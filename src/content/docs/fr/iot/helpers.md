@@ -3,11 +3,26 @@ title: "Assistants"
 description: "Les valeurs des gens de l'usine, comme l'objectif de lot ou l'équipe : interrupteurs, nombres, listes, textes, compteurs, minuteries, plannings"
 ---
 
-Un assistant est une valeur qui appartient aux gens de l'usine et non à un automate. « La ligne 2 est en changement de série. » « L'objectif de lot du jour est de 1 250 kg. » « L'équipe B est en poste. » « Douze pièces rebutées depuis la dernière remise à zéro. » « Il reste neuf minutes à la purge. » Rien de tout cela ne vit dans un registre, et tout cela est exactement ce que les règles et les écrans ont besoin de savoir.
+Une partie de ce sur quoi tourne une usine ne vit jamais dans un registre :
 
-HotLoop en compte sept sortes. Un assistant est une entité comme une autre : il a un `entity_id`, un état, des attributs et des services, il se place dans l'arbre des équipements, il apparaît dans `/api/states`, sur l'écran Entités, dans `list_entities` via MCP et dans le déclencheur d'état d'une automatisation. Ce qui change, c'est l'endroit où vit sa valeur : HotLoop la garde, dans la base de données, et **aucun service d'un assistant n'écrit jamais un tag**.
+* « La ligne 2 est en changement de série. »
+* « L'objectif du lot d'aujourd'hui est de 1 250 kg. »
+* « L'équipe B est en poste. »
+* « Douze pièces au rebut depuis la dernière remise à zéro. »
+* « Il reste neuf minutes à la purge. »
 
-## Les sept
+Ces valeurs appartiennent aux gens de l'usine, et les règles et les écrans en ont besoin tout autant. Un helper est une valeur que possèdent les gens de l'usine, et HotLoop en a sept sortes.
+
+Un helper est une entité comme les autres, avec un `entity_id`, un état, des attributs et des services. Il se place dans l'arbre de l'usine, et il apparaît dans :
+
+* `/api/states`.
+* L'écran Entités.
+* `list_entities` par MCP.
+* Le déclencheur d'état d'une automatisation.
+
+Ce qui change, c'est l'endroit où vit sa valeur : HotLoop la garde dans la base de données, et **aucun service d'un helper n'écrit jamais un tag**.
+
+## Sept sortes de helpers couvrent interrupteurs, nombres, choix, textes, compteurs, minuteries et plannings
 
 | Domaine | État | Options | Services |
 |---|---|---|---|
@@ -21,11 +36,11 @@ HotLoop en compte sept sortes. Un assistant est une entité comme une autre : il
 
 Le compteur est `input_counter`, pas `counter`. `counter` est déjà le composite d'automate dont la remise à zéro écrit un tag, et il reste exactement ce qu'il est.
 
-Chaque option est vérifiée quand l'assistant est enregistré, et `initial` par rapport à toutes les autres : un `input_number` de 0 à 100 qui démarre à 150 est refusé, il n'est pas démarré à 100. Une option qu'un domaine n'accepte pas est une erreur, pas un réglage ignoré en silence. Les options d'assistant (`initial`, `restore`, `choices`, `duration_sec`, `mode`, `schedule`) sont refusées sur tous les autres domaines pour la même raison.
+HotLoop vérifie chaque option à l'enregistrement du helper, et vérifie `initial` contre toutes les autres. Un `input_number` de 0 à 100 qui démarre à 150 est refusé, pas démarré à 100. Une option qu'un domaine ne prend pas est une erreur, pas un réglage ignoré en silence. Les options de helper (`initial`, `restore`, `choices`, `duration_sec`, `mode`, `schedule`) sont refusées sur tous les autres domaines pour la même raison.
 
-## En créer un
+## Un admin crée un helper en une seule étape
 
-Un administrateur crée des assistants (`entities.write`). Sur l'écran Entités, **Nouvel assistant**, à côté de Nouvel équipement. Par l'API :
+Un admin crée des helpers (`entities.write`). Utilisez **Nouveau helper** sur l'écran Entités, ou l'API :
 
 ```
 POST /api/helpers
@@ -33,69 +48,81 @@ POST /api/helpers
  "options": {"min": 0, "max": 5000, "step": 50, "initial": 1000}}
 ```
 
-L'`entity_id` est fabriqué à partir du nom (`input_number.batch_target`) sauf si vous en donnez un. `PUT /api/helpers/{entity_id}` change son nom, son icône, son unité ou ses options ; `DELETE /api/helpers/{entity_id}` le supprime avec sa valeur. Toute l'API est dans [l'API HTTP](/fr/iot/api/#assistants).
+L'`entity_id` est formé à partir du nom (`input_number.batch_target`) sauf si vous en donnez un. Deux autres routes suivent :
 
-Un changement d'options qui laisserait la valeur actuelle de l'assistant hors de leurs limites est refusé : resserrer une plage en dessous de la valeur, ou retirer le choix qui est sélectionné. Fixez d'abord la valeur, ou choisissez des options qui l'incluent. Une valeur n'est jamais déplacée pour entrer dans les limites.
+* `PUT /api/helpers/{entity_id}` change son nom, son icône, son unité ou ses options.
+* `DELETE /api/helpers/{entity_id}` le supprime avec sa valeur.
 
-## En fixer un
+Toute l'API figure dans [L'API HTTP](/fr/iot/api/#assistants).
 
-Toute personne qui a `helpers.write` fixe des assistants. Les opérateurs l'ont : manier le sélecteur d'équipe et compter les rebuts relève de l'exploitation, pas de la configuration. Les lecteurs ne l'ont pas. Ce n'est pas `values.write`, parce qu'un assistant n'écrit aucun tag.
+Un changement d'options qui laisserait la valeur actuelle du helper en dehors d'elles est refusé : restreindre une plage au-delà de la valeur, ou retirer le choix sélectionné. Fixez d'abord la valeur, ou choisissez des options qui l'incluent. Une valeur n'est jamais déplacée pour rentrer.
 
-Fixer un assistant est un appel de service d'entité, le même appel que prend toute autre entité :
+## Les opérateurs règlent les helpers, et un helper n'écrit aucun tag
+
+Quiconque détient `helpers.write` règle les helpers. Les operators le détiennent, parce que conduire le sélecteur d'équipe et compter les rebuts relève de l'exploitation et non de la configuration. Les viewers ne le détiennent pas. Ce n'est pas `values.write`, parce qu'un helper n'écrit aucun tag.
+
+Régler un helper est un appel de service d'entité, le même appel que prend toute autre entité :
 
 ```
 POST /api/services/input_counter/increment   {"entity_id": "input_counter.scrap", "reason": "short shot"}
 POST /api/services/timer/start               {"entity_id": "timer.purge", "duration": "0:15:00"}
 ```
 
-La réponse dit ce qu'est l'assistant maintenant : `{"call_id": "...", "state": "13", "writes": []}`. `?dry_run=true` fonctionne aussi et répond dans les mêmes termes que le vrai appel, sans rien changer.
+La réponse dit ce qu'est le helper maintenant : `{"call_id": "...", "state": "13", "writes": []}`. `?dry_run=true` fonctionne aussi : il répond dans les mêmes mots que l'appel réel, sans rien changer.
 
-Sur l'écran Entités, un assistant a sa propre tuile, jamais fusionnée avec une autre (il n'a pas de tags par lesquels fusionner), avec ses commandes pour qui détient `helpers.write`. Chaque changement est d'abord confirmé, avec un motif, comme toute autre commande.
+Un helper a sa propre tuile sur l'écran Entités. Chaque changement est d'abord confirmé, avec une raison, comme toute autre commande. La tuile porte les commandes pour qui détient `helpers.write`.
 
-Côté MCP, il n'y a aucun nouvel outil : `list_entities` trouve les assistants, `get_states` les lit, `call_service` les fixe. Un agent ne change un assistant que sur un déploiement où `HOTLOOP_ALLOW_WRITES` est activé, le même commutateur qu'il faut pour écrire un tag. Un assistant ne bouge aucun équipement, mais c'est sur lui que les règles agissent, et un agent qui bascule l'interrupteur de changement de série est un agent qui lance ce que fait la règle de changement de série.
+Depuis MCP, il n'y a pas de nouvel outil :
 
-## Refusé, jamais tronqué
+* `list_entities` trouve les helpers.
+* `get_states` les lit.
+* `call_service` les règle.
 
-Une valeur qu'un assistant n'accepte pas est refusée, et rien ne change :
+Un agent ne change un helper que si `HOTLOOP_ALLOW_WRITES` est activé, le même interrupteur qu'il faut pour écrire un tag. Un helper ne déplace aucun équipement, mais des règles agissent sur lui : un agent qui bascule l'interrupteur de changement de série lance tout ce que fait la règle de changement de série.
 
-- un nombre hors de `min`..`max`, ou hors de son `step` (compté à partir de `min`) ;
-- un `increment` qui dépasserait `max`, un `decrement` qui passerait sous `min` (refusé, pas arrêté à la limite : « arrêté à la limite » est une valeur que personne n'a demandée) ;
-- une option qui ne figure pas parmi les choix possibles ; `select_next` après le dernier choix avec `cycle: false` ;
-- un texte plus long que `max_length`, ou qui ne correspond pas à `pattern` (le texte entier doit correspondre) ;
-- un compte qui n'est pas un nombre entier, ou qui dépasse le `min` ou le `max` du compteur ;
-- une minuterie mise en pause alors qu'elle ne tourne pas, annulée ou terminée alors qu'elle est inactive, ou démarrée pour moins d'une seconde ou plus de sept jours ;
-- un assistant désactivé ; un appelant sans `helpers.write` ; un agent dont les écritures MCP sont désactivées.
+## Une valeur qu'un helper n'accepte pas est refusée, jamais écrêtée
 
-Chaque refus est un avertissement dans le journal système (`GET /api/events`) sur l'assistant, avec qui l'a demandé et pourquoi il a été refusé, exactement comme le refus d'un acquittement d'alarme. Une erreur dans la requête elle-même (un champ que le service n'accepte pas, `"50"` là où un nombre est attendu) est une erreur de l'appelant, répondue par un 400, et ne change ni n'enregistre rien.
+Une valeur refusée ne change rien. Sont refusés :
 
-## Où les changements sont enregistrés
+* Un nombre hors de `min`..`max`, ou hors de son `step` (compté à partir de `min`).
+* Un `increment` qui dépasserait `max`, ou un `decrement` qui passerait sous `min`. Ils sont refusés et non arrêtés à la limite, parce que « arrêté à la limite » est une valeur que personne n'a demandée.
+* Une option qui n'est pas l'un des choix, et `select_next` après le dernier choix avec `cycle: false`.
+* Un texte plus long que `max_length`, ou qui ne correspond pas à `pattern`. Le texte entier doit correspondre.
+* Un compte qui n'est pas un nombre entier, ou qui dépasse le `min` ou le `max` du compteur.
+* Une minuterie mise en pause alors qu'elle ne tourne pas, ou annulée ou terminée alors qu'elle est inactive.
+* Une minuterie lancée pour moins d'une seconde ou plus de sept jours.
+* Un helper désactivé, un appelant sans `helpers.write`, et un agent dont les écritures MCP sont désactivées.
 
-Chaque changement est une ligne du journal système sur l'assistant : qui, de quoi, vers quoi, l'identifiant de l'appel, d'où il venait, et le motif s'il y en avait un.
+Chaque refus est un avertissement dans le journal système (`GET /api/events`) contre le helper. Il dit qui a demandé et pourquoi c'était refusé, exactement comme un acquittement d'alarme refusé. Une erreur dans la requête elle-même est l'erreur de l'appelant : elle répond 400 et n'enregistre rien. Par exemple un champ que le service ne prend pas, ou `"50"` là où un nombre est attendu.
+
+## Chaque changement est consigné, avec qui, quoi et pourquoi
+
+Chaque changement est une ligne du journal système contre le helper. La ligne dit qui a fait le changement, de quoi à quoi, et l'identifiant d'appel. Elle dit aussi d'où venait le changement et la raison, s'il y en avait une.
 
 ```
 otto   input_counter.increment: 12 -> 13; reason: short shot
 system timer finished: active -> idle, due at 2026-09-27T21:10:00Z
 ```
 
-La ligne est écrite dans la même transaction que la valeur, donc il n'y a jamais de changement sans sa ligne ni de ligne sans son changement.
+La ligne est écrite dans la même transaction que la valeur : il n'y a jamais de changement sans sa ligne ni de ligne sans son changement.
 
-Un changement d'état est aussi une ligne dans le [journal](/fr/iot/logbook/), dans cette même transaction, avec le même qui, la même source et le même identifiant d'appel. Elle est écrite par le processus qui a fait le changement, quel qu'il soit, donc le changement d'un agent par `--mcp-stdio` est lui aussi journalisé, et une seule fois. Les lignes d'assistant ne sont jamais limitées en fréquence : chacune est quelqu'un qui décide quelque chose. Un appel qui laisse l'état tel qu'il était (un nombre réglé à la valeur qu'il a déjà) figure dans le journal système mais pas dans le journal, parce que rien n'a changé.
+Un changement d'état est aussi une ligne du [journal](/fr/iot/logbook/). Il est écrit dans la même transaction, avec le même qui, la même source et le même identifiant d'appel. Le processus qui a fait le changement l'écrit, quel qu'il soit : le changement d'un agent par `--mcp-stdio` est donc consigné aussi, et une seule fois. Les lignes de helper ne sont jamais limitées en débit, parce que chacune est quelqu'un qui décide quelque chose. Un appel qui ne change rien figure dans le journal système mais pas dans le journal : un nombre réglé à la valeur qu'il a déjà en est un exemple.
 
-## Redémarrages
+## Un helper garde sa valeur à travers un redémarrage
 
-Un assistant garde sa valeur après un redémarrage : le Gateway revient avec l'équipe encore B et le compteur encore à 13. Mettez `restore: false` sur celui qui doit repartir de zéro à chaque fois (un compteur « depuis le dernier redémarrage ») : le Gateway le remet à sa valeur initiale au démarrage et le dit dans le journal. Seul le Gateway lui-même le fait. Un processus `--mcp-stdio` qu'un agent lance à côté d'un Gateway en marche détient les mêmes assistants et entend chaque changement, mais ne remet jamais rien à zéro, car réinitialiser les valeurs de l'usine parce qu'un agent s'est connecté serait absurde.
+Le Gateway revient avec l'équipe toujours B et le compteur toujours à 13. Mettez `restore: false` sur un helper qui doit repartir à neuf à chaque fois, comme un compteur « depuis le dernier redémarrage ». Le Gateway le remet à sa valeur initiale au démarrage et le dit dans le journal.
 
-## Minuteries
+Seul le Gateway lui-même fait cela. Un processus `--mcp-stdio` qu'un agent lance à côté d'un Gateway en marche détient les mêmes helpers et entend chaque changement. Il ne réinitialise jamais rien, parce que remettre à zéro les valeurs de l'usine à chaque connexion d'un agent serait absurde.
 
-Une minuterie tourne sur l'horloge murale. Lancée pour dix minutes, elle se termine dix minutes plus tard quoi qu'il arrive entre-temps : un redémarrage de deux minutes lui laisse huit minutes à courir. Une minuterie en pause reste en pause, avec le temps qu'il lui restait, au fil d'un nombre quelconque de redémarrages, et `start` la reprend.
+## Une minuterie suit l'horloge murale : un redémarrage ne l'allonge pas
 
-Une minuterie arrivée à échéance **alors qu'aucun HotLoop ne tournait** revient à `idle` au prochain démarrage de HotLoop, avec `finished_late_at` réglé sur l'heure à laquelle elle était due, et un avertissement dans le journal. **Rien ne se déclenche pour elle.** Une règle qui attend que cette minuterie devienne inactive ne s'exécute pas, parce que le premier regard du moteur sur elle après un démarrage est une référence, pas un changement. Ce qu'elle chronométrait (une purge, une cuisson) s'est passé il y a longtemps ou pas du tout, et le faire maintenant, en retard et sans que personne l'ait demandé, est pire que de dire qu'on l'a manqué. Cherchez `finished_late_at` et décidez.
+Une minuterie lancée pour dix minutes se termine dix minutes plus tard, quoi qu'il arrive entre-temps. Un redémarrage de deux minutes lui en laisse huit à courir. Une minuterie en pause reste en pause, avec le temps qu'il lui restait, à travers autant de redémarrages qu'il faut, et `start` la reprend.
 
-Une minuterie n'est pas un verrouillage de sécurité. Elle tourne sur l'horloge d'un processus, à travers une base de données et un réseau, à la seconde et généralement à la milliseconde. Tout ce qui doit s'arrêter à l'heure relève de l'automate.
+Une minuterie arrivée à terme **pendant qu'aucun HotLoop ne tournait** est remise à `idle` au prochain démarrage de HotLoop. `finished_late_at` est fixé à l'heure où elle était due, et un avertissement entre dans le journal. **Rien ne se déclenche pour elle.** Une règle qui attendait que cette minuterie passe à idle ne s'exécute pas. Le premier regard du moteur sur elle après un démarrage est une base de référence, pas un changement. Ce qu'elle chronométrait, une purge ou une cuisson, s'est passé il y a longtemps ou pas du tout : le faire maintenant, en retard et sans qu'on l'ait demandé, est pire que de dire qu'on l'a manqué. Cherchez `finished_late_at` et décidez.
 
-## Plannings
+Une minuterie n'est pas un verrouillage de sécurité. Elle tourne sur l'horloge d'un processus, à travers une base de données et un réseau, à la seconde et en général à la milliseconde. Tout ce qui doit s'arrêter à temps relève de l'automate.
 
-Un planning est actif dans ses blocs et inactif en dehors :
+## Un planning est actif dans ses blocs et inactif en dehors
 
 ```json
 {"schedule": {
@@ -105,23 +132,23 @@ Un planning est actif dans ses blocs et inactif en dehors :
 }}
 ```
 
-- Les jours vont de `mon` à `sun`. Une heure s'écrit `HH:MM` ou `HH:MM:SS` ; `24:00` est la fin d'une journée.
-- Un bloc dont le `to` est antérieur au `from` passe minuit : de 22:00 à 06:00 le vendredi, il est actif jusqu'à samedi 06:00.
-- Les blocs qui se touchent forment un seul tronçon actif ; les blocs qui se chevauchent sont refusés, parce que choisir les données de l'un ou de l'autre reviendrait à deviner.
-- Pendant qu'un bloc est actif, son `data` est dans les attributs de l'entité (`crew: "B"`), et `next_event` dit toujours quand le planning change ensuite.
-- Il se lit sur l'horloge murale du fuseau horaire du site (`HOTLOOP_SITE_TIMEZONE`), parce qu'une équipe qui commence à 06:00 commence à 06:00 aussi le jour du changement d'heure. La nuit où l'on avance les horloges, l'heure qui n'existe pas n'est pas active ; la nuit où on les recule, l'heure qui arrive deux fois est active les deux fois.
+* Les jours vont de `mon` à `sun`. Une heure s'écrit `HH:MM` ou `HH:MM:SS`, et `24:00` est la fin d'une journée.
+* Un bloc dont `to` est antérieur à `from` passe minuit : le 22:00 à 06:00 du vendredi est actif jusqu'à samedi 06:00.
+* Les blocs qui se touchent forment un seul tronçon actif. Les blocs qui se chevauchent sont refusés, parce que savoir quelles données s'appliquent serait une devinette.
+* Tant qu'un bloc est actif, son `data` figure dans les attributs de l'entité (`crew: "B"`). `next_event` dit toujours quand le planning change ensuite.
+* Un planning se lit sur l'horloge murale, dans le fuseau du site (`HOTLOOP_SITE_TIMEZONE`). Une équipe qui commence à 06:00 commence à 06:00 aussi le jour du changement d'heure. La nuit où l'on avance les horloges, l'heure qui n'existe pas n'est pas active ; la nuit où on les recule, l'heure qui se produit deux fois est active les deux fois.
 
-## Plus d'un processus
+## Tous les processus qui détiennent des helpers sont d'accord
 
-Chaque changement est annoncé par un `NOTIFY` de Postgres, et chaque processus qui détient les assistants écoute. Un assistant réglé dans un processus montre sa nouvelle valeur dans tous les autres en un aller-retour, un assistant créé ou supprimé dans l'un apparaît ou disparaît dans les autres, et un changement fait par `PUT /api/helpers/{entity_id}` est pris en compte de la même façon (un changement fait par `PUT /api/entities/{entity_id}` parvient aux autres à leur prochaine synchronisation du registre, comme celui de n'importe quelle entité). Chaque écriture est conditionnée à la révision de la ligne, donc deux processus qui comptent le même compteur en même temps ne perdent jamais un comptage, et une minuterie que les deux détiennent est terminée par un seul des deux.
+HotLoop annonce chaque changement avec le `NOTIFY` de Postgres, et chaque processus qui détient les helpers écoute. Un helper réglé dans un processus montre sa nouvelle valeur dans tous les autres en un aller-retour. Un helper créé ou supprimé dans un processus apparaît ou disparaît dans les autres. Un changement fait par `PUT /api/helpers/{entity_id}` est repris de la même façon. Un changement fait par `PUT /api/entities/{entity_id}` atteint les autres à leur prochaine synchronisation du registre, comme pour toute entité.
 
-## Sauvegardes
+Chaque écriture est conditionnée à la révision de la ligne. Deux processus qui comptent le même compteur en même temps ne perdent jamais un compte. Un seul des deux termine une minuterie qu'ils détiennent tous les deux.
 
-Les assistants sont dans chaque sauvegarde : leur configuration avec les entités, et leurs valeurs dans `helper_state`, révisions comprises. Une usine restaurée revient avec l'équipe, les objectifs et les comptages qu'elle avait, et une minuterie qui tournait tourne toujours sur l'horloge murale (ou, si elle est arrivée à échéance entre-temps, inactive et marquée en retard, comme ci-dessus).
+## Les helpers reviennent avec chaque sauvegarde
 
-## Dans les automatisations
+Les helpers figurent dans chaque sauvegarde. Leur configuration est avec les entités, et leurs valeurs sont dans `helper_state`, révisions comprises. Une usine restaurée revient avec l'équipe, les objectifs et les comptes qu'elle avait. Une minuterie qui tournait tourne toujours sur l'horloge murale. Si elle est arrivée à terme entre-temps, elle revient inactive et marquée en retard, comme ci-dessus.
 
-Un assistant est ce sur quoi les règles agissent et qu'elles fixent :
+## Les règles agissent sur les helpers et les règlent
 
 ```json
 {"triggers": [{"type": "state", "entityId": "input_boolean.changeover", "to": "on"}],
@@ -129,4 +156,4 @@ Un assistant est ce sur quoi les règles agissent et qu'elles fixent :
    "service": "number.set_value", "data": {"value": 0}}}]}
 ```
 
-L'écriture de la règle sur le tag passe par Safe writes comme n'importe quelle autre, avec la règle comme acteur. `states['input_select.shift'] == 'B'` fonctionne dans une condition, et une règle peut fixer un assistant avec `call_service` de la même façon qu'elle actionne un interrupteur.
+L'écriture de la règle sur le tag passe par Safe writes comme toute autre, avec la règle comme acteur. `states['input_select.shift'] == 'B'` fonctionne dans une condition. Une règle peut aussi régler un helper avec `call_service`, comme elle règle un interrupteur.

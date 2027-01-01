@@ -3,11 +3,30 @@ title: "Registro delle attività"
 description: "Cambi di stato, scritture, allarmi, esecuzioni di regole e modifiche di configurazione su un'unica linea del tempo, per l'impianto, un'area o un'entità."
 ---
 
-Un'unica linea del tempo di ciò che è successo nell'impianto, dal più recente: la pompa si è avviata, qualcuno ha scritto 180 nel setpoint della zona 1, l'allarme di temperatura alta è scattato ed è stato riconosciuto, è stata eseguita l'automazione di raffreddamento, un dispositivo è stato riconfigurato. Per tutto l'impianto, un punto dell'albero delle apparecchiature e tutto ciò che sta sotto, o una sola entità. È la scheda Registro, una sezione del pannello di ogni entità, `GET /api/logbook` (vedi [l'API HTTP](/it/iot/api/#registro-eventi)) e lo strumento MCP `get_logbook` (vedi [Accesso per gli agenti](/it/iot/mcp/)).
+Quando qualcosa va storto, la prima domanda è «cosa è successo un attimo prima?». La risposta stava in cinque posti:
 
-La prima domanda quando qualcosa va storto è «che cosa è successo subito prima?», e finora la risposta stava in cinque posti: l'audit delle scritture, lo storico degli allarmi, le esecuzioni delle automazioni, il log di sistema e la memoria di nessuno su ciò che ha fatto l'apparecchiatura stessa. Il registro delle attività è quei cinque in un'unica lista.
+* L'audit delle scritture.
+* La cronologia degli allarmi.
+* Le esecuzioni delle automazioni.
+* Il registro di sistema.
+* La memoria di nessuno su ciò che hanno fatto le apparecchiature.
 
-## Che cosa contiene
+Il registro mette quei cinque in un'unica lista, così leggi un'unica linea del tempo dell'impianto, dalla più recente:
+
+* La pompa si è accesa.
+* Qualcuno ha scritto 180 nel setpoint della zona 1.
+* L'allarme di temperatura alta è stato sollevato e riconosciuto.
+* L'automazione di raffreddamento è stata eseguita.
+* Un dispositivo è stato riconfigurato.
+
+Leggilo per l'intero impianto, per un punto dell'albero dell'impianto con tutto ciò che c'è sotto, o per una sola entità. Lo ottieni in quattro modi:
+
+* La scheda Registro.
+* Una sezione del cassetto di ogni entità.
+* `GET /api/logbook` (vedi [L'API HTTP](/it/iot/api/#registro-eventi)).
+* Lo strumento MCP `get_logbook` (vedi [Accesso degli agenti](/it/iot/mcp/)).
+
+## Un'unica lista sostituisce i cinque posti che dovevi controllare
 
 | Tipo | Da | Che cosa dice una riga |
 |---|---|---|
@@ -19,55 +38,84 @@ La prima domanda quando qualcosa va storto è «che cosa è successo subito prim
 | `script` | `script_runs` | uno [script](/it/iot/scripts/) è stato eseguito, come è finito, chi l'ha avviato e che cosa l'ha chiamato |
 | `recipe` | `recipe_applications` | una [ricetta](/it/iot/recipes/) è stata applicata o rifiutata: quale versione, da chi, quanti target hanno ricevuto il valore e sono stati riletti |
 
-Solo `state` è nuovo. Gli altri vengono letti dove già si trovano, al momento della query, e uniti. Nulla viene scritto due volte, quindi nulla può contraddire la traccia da cui proviene, e ogni traccia mantiene la propria conservazione (sotto).
+Solo `state` è nuovo. Gli altri tipi vengono letti dove già si trovano, al momento della richiesta, e fusi. Nulla viene scritto due volte, quindi nulla può contraddire la traccia da cui viene. Ogni traccia mantiene la propria conservazione (più sotto).
 
-Dal log di sistema, il registro prende la categoria `config` e le righe proprie della categoria `write`: il riepilogo di una chiamata di servizio, di una chiamata di servizio di allarme, il motivo dato per una scrittura. Le righe "wrote ..." e "write of ... refused" di Safe writes sono escluse, perché dicono esattamente ciò che l'audit delle scritture già contiene e ogni scrittura apparirebbe due volte.
+Il registro prende due cose dal registro di sistema:
 
-### Che cosa non contiene di proposito
+* La categoria `config`.
+* Le righe proprie della categoria `write`, cioè il riepilogo di una chiamata di servizio, di una chiamata di servizio d'allarme e il motivo dato per una scrittura.
 
-**Le letture numeriche.** Un sensore, un numero, un anello o un contatore PLC cambia a ogni interrogazione, e ogni lettura è già nello storico. Registrarle di nuovo seppellirebbe ogni riga che qualcuno vuole leggere sotto un milione al giorno che nessuno vuole. Ricavatene invece i trend.
+Lascia fuori le righe che dicono che una scrittura sicura è stata eseguita o rifiutata: l'audit delle scritture le contiene già, quindi altrimenti ogni scrittura comparirebbe due volte.
 
-**I pulsanti.** Lo stato di un pulsante è l'ora della sua ultima pressione, e ogni pressione è già una scrittura nell'audit. Inoltre torna a sconosciuto a ogni riavvio, il che sarebbe una riga per pulsante per riavvio senza dire nulla.
+### Cosa resta fuori, così le righe che vuoi sono facili da trovare
 
-**Gli stati delle entità di allarme.** La storia propria dell'allarme è nel registro come righe `alarm`, con più contenuto (il valore, la nota, chi l'ha riconosciuto).
+**Le letture numeriche.** Un sensore, un numero, un anello o un contatore di PLC cambia a ogni lettura, e lo storico contiene già ogni lettura. Registrarle di nuovo seppellirebbe le righe che tutti vogliono sotto un milione al giorno: falle invece vedere in trend.
 
-Tutto il resto viene registrato: sensori binari, interruttori, testo, selezioni, motori, valvole, helper e script man mano che arrivano.
+**I pulsanti.** Lo stato di un pulsante è l'ora della sua ultima pressione, e ogni pressione è già una scrittura nell'audit. Un pulsante torna anche a sconosciuto a ogni riavvio, il che farebbe una riga per pulsante per riavvio senza dire nulla.
 
-**Gli helper vengono registrati da chi li ha cambiati.** La modifica di un helper viene scritta nel registro nella stessa transazione del suo valore, dal processo che ha fatto la modifica, con chi l'ha fatta, da dove e con quale id di chiamata, e senza limiti di frequenza. Il registratore lascia stare gli helper: gira solo nel Gateway, quindi la modifica di un agente tramite `--mcp-stdio` gli sfuggirebbe, e ogni processo che detiene l'helper vede la modifica, quindi verrebbe registrata una volta per processo. La pianificazione è l'eccezione, perché nessuno la imposta e la muove l'orologio: il registratore la annota come qualsiasi altra entità.
+**Gli stati delle entità di allarme.** La cronologia propria dell'allarme è nel registro come righe `alarm`. Portano di più: il valore, la nota e chi ha riconosciuto.
 
-## Rimbalzo
+Tutto il resto viene registrato: sensori binari, interruttori, testi, selezioni, motori, valvole, helper e script, man mano che arrivano.
 
-Un contatto che rimbalza a 10 Hz è un solo fatto («ha rimbalzato, tante volte»), non trentaseimila righe all'ora. Ogni entità ha dieci cambi di seguito, poi uno ogni due secondi. Un cambio oltre questo non viene registrato, e viene contato nella riga successiva dell'entità:
+**Gli helper vengono registrati da chi li ha cambiati.** Il cambiamento di un helper viene scritto nel registro nella stessa transazione del suo valore. Lo scrive il processo che ha fatto il cambiamento, con chi l'ha fatto, da dove e con quale id di chiamata. Non ha mai un limite di frequenza. Il registratore lascia stare gli helper per due motivi:
+
+* Gira solo nel Gateway, quindi il cambiamento di un agente tramite `--mcp-stdio` gli sfuggirebbe.
+* Ogni processo che tiene l'helper vede il cambiamento, quindi ognuno lo registrerebbe.
+
+L'orario fa eccezione, perché nessuno lo imposta e lo muove l'orologio: il registratore lo registra come ogni altra entità.
+
+## Un contatto che rimbalza diventa una riga, non trentaseimila all'ora
+
+Un contatto che rimbalza a 10 Hz è un solo fatto: ha vibrato, tante volte. Non sono trentaseimila righe all'ora. Ogni entità ottiene dieci cambiamenti di fila, poi uno ogni due secondi. Un cambiamento oltre non viene registrato, e viene contato sulla riga successiva dell'entità:
 
 ```
 changed to closed (was open); 14 changes before this not logged, it was changing faster than the logbook records
 ```
 
-Il conteggio è esatto: le righe più i loro conteggi sono tutti i cambi che l'entità ha fatto. Quando il rimbalzo cessa, lo stato finale dell'entità viene sempre registrato, entro due secondi, così il registro non finisce mai su uno stato che l'apparecchiatura ha lasciato. Il numero soppresso dall'avvio è `suppressed` in `/api/diagnostics`, sotto `logbook`.
+Il conteggio è esatto, perché le righe più i loro conteggi sono ogni cambiamento che l'entità ha fatto. Quando le vibrazioni cessano, lo stato finale dell'entità viene sempre registrato entro due secondi: il registro non finisce mai su uno stato che l'apparecchiatura ha lasciato. `/api/diagnostics` mostra il numero soppresso dall'avvio come `suppressed` sotto `logbook`.
 
-## last_changed sopravvive a un riavvio
+## Un riavvio conserva `last_changed`, quindi nulla sembra appena cambiato
 
-Lo stato di un'entità è calcolato dai tag in tempo reale e mai memorizzato, quindi prima del registro ogni riavvio faceva sembrare ogni entità appena cambiata. Il registro conserva lo stato più recente di ogni entità tracciata e quando è cambiato l'ultima volta (`entity_last_state`), e il motore delle entità lo legge all'avvio. Un'entità il cui stato torna uguale mantiene il suo `last_changed`.
+Lo stato di un'entità è calcolato dai tag in tempo reale e mai memorizzato. Prima del registro, ogni riavvio faceva sembrare ogni entità appena cambiata. Il registro ora conserva l'ultimo stato di ogni entità tracciata e quando è cambiato l'ultima volta (`entity_last_state`). Il motore delle entità lo legge all'avvio: un'entità il cui stato torna uguale mantiene il suo `last_changed`.
 
-Un riavvio visto dall'interno appare così: un dispositivo non è ancora connesso, quindi le sue entità diventano non disponibili, poi sconosciute, poi mostrano la loro lettura. Questi passaggi sono questo processo che si mette in pari, non l'impianto che cambia, quindi si aspetta che passino. Uno stato che è davvero cambiato mentre il Gateway era fermo riceve un `last_changed` nuovo e una riga che dice com'era prima. Per lo stesso motivo il registro trattiene un cambio a non disponibile o sconosciuto per il primo minuto dopo un avvio: un dispositivo ancora fermo dopo quel tempo viene registrato allora, all'ora in cui è stato visto fermo la prima volta.
+Un riavvio visto dall'interno somiglia a questo. Un dispositivo non è ancora connesso, quindi le sue entità vanno a unavailable, poi a unknown, poi mostrano la loro lettura. Quei passaggi sono questo processo che recupera, non l'impianto che cambia: il registro li aspetta quindi. Uno stato che è davvero cambiato mentre il Gateway era fermo riceve un nuovo `last_changed`, e una riga che dice cos'era prima.
 
-## Filtri
+Per lo stesso motivo il registro trattiene un passaggio a unavailable o unknown durante il primo minuto dopo un avvio. Un dispositivo ancora giù dopo di allora viene registrato allora, all'ora in cui è stato visto giù la prima volta.
 
-- **Dove:** un nodo dell'albero delle apparecchiature e tutto ciò che sta sotto. Un luogo viene trasformato in tutti i nomi con cui le tracce lo conoscono: le entità che vi si trovano (per il loro posto o, in mancanza, quello del loro dispositivo, la stessa regola della schermata Entità), i dispositivi che vi si trovano e ogni tag che portano, gli allarmi su quei tag, le automazioni con un trigger su uno qualsiasi di essi e il nodo stesso per le sue modifiche di configurazione. Anche l'esecuzione di un'automazione è in un luogo se vi ha scritto mentre girava, qualunque cosa l'abbia avviata. Gli eventi di una console UniFi si trovano tramite la rete, non tramite qualcosa che una persona ha collocato nell'albero: lo switch a cui è appeso un dispositivo collegato, e ogni switch tra lui e il gateway, così uno switch che cade compare sotto ogni riga che alimenta. Una console collocata nell'albero trova gli eventi su tutto ciò che ha adottato. Vedi [UniFi Network](/it/iot/unifi/#eventi).
-- **Entità:** lo stesso, per una sola entità: i suoi cambi di stato, le scritture su di essa e sui suoi tag, i suoi allarmi, le regole che innesca o che hanno scritto su di essa, e le modifiche di configurazione su di essa o sui suoi tag. Un'entità eliminata nel frattempo si trova ancora con il nome che aveva.
-- **Chi:** parte dell'attore, senza distinguere maiuscole: `alice`, `automation:cooldown` (le esecuzioni della regola e ogni scrittura che ha fatto), `mcp:` (tutto ciò che ha fatto un agente). Un cambio di stato fatto dall'apparecchiatura da sola non ha attore.
-- **Tipi:** uno qualsiasi dei cinque.
-- **Quando:** `from` e `to`.
+## Restringi la lista per posto, entità, persona, tipo o ora
 
-La paginazione avviene tramite cursore, l'ora, il tipo e l'id dell'ultima riga, così una pagina non viene mai spostata dalle righe aggiunte dopo la precedente.
+* **Dove:** un nodo dell'albero dell'impianto e tutto ciò che c'è sotto. HotLoop trasforma un posto in ogni nome con cui le tracce lo conoscono:
+  * Le entità che ci sono, per il loro posto, altrimenti quello del loro dispositivo, la stessa regola della schermata Entità.
+  * I dispositivi che ci sono e ogni tag che portano.
+  * Gli allarmi su quei tag.
+  * Le automazioni con un trigger su una qualsiasi di queste cose.
+  * Il nodo stesso, per i suoi cambi di configurazione.
+  * Un'esecuzione di automazione è anche in un posto se vi ha scritto mentre girava, qualunque cosa l'abbia fatta scattare.
+* **Eventi UniFi:** gli eventi di una console UniFi si trovano dalla rete, non da qualcosa che una persona ha collocato nell'albero. Appartengono allo switch a cui è appeso un dispositivo collegato e a ogni switch tra esso e il gateway. Uno switch che cade compare quindi sotto ogni linea che alimenta. Una console collocata nell'albero trova gli eventi su tutto ciò che ha adottato. Vedi [UniFi Network](/it/iot/unifi/#eventi).
+* **Entità:** lo stesso, per una sola entità. Trova:
+  * I suoi cambi di stato.
+  * Le scritture su di essa e sui suoi tag.
+  * I suoi allarmi.
+  * Le regole che fa scattare o che vi hanno scritto.
+  * I cambi di configurazione su di essa o sui suoi tag.
+  * Un'entità cancellata nel frattempo si trova ancora con il nome che aveva.
+* **Chi:** una parte dell'attore, senza distinguere le maiuscole. Esempi:
+  * `alice`.
+  * `automation:cooldown`, cioè le esecuzioni della regola e ogni scrittura che ha fatto.
+  * `mcp:`, cioè tutto ciò che ha fatto un qualsiasi agente.
+  * Un cambio di stato che l'apparecchiatura ha fatto da sola non ha attore.
+* **Tipi:** uno qualsiasi dei tipi della tabella sopra.
+* **Quando:** `from` e `to`.
 
-La schermata si aggiorna dal vivo. Il flusso dal vivo guarda le tracce una volta al secondo mentre qualcuno sta guardando, e invia un evento `logbook` che nomina i tipi con qualcosa di nuovo; la schermata chiede quindi di nuovo la sua pagina. Osserva le tabelle, non questo processo, quindi una scrittura fatta da un agente tramite `--mcp-stdio`, che è un altro processo, compare comunque.
+La paginazione usa un cursore: l'ora, il tipo e l'id dell'ultima riga. Una pagina non viene mai spostata dalle righe aggiunte dopo quella precedente.
 
-## Per quanto tempo conserva
+La schermata si aggiorna in tempo reale. Finché qualcuno guarda, il flusso in tempo reale esamina le tracce una volta al secondo. Invia un evento `logbook` che nomina i tipi con qualcosa di nuovo, e la schermata chiede allora di nuovo la sua pagina. Il flusso osserva le tabelle e non questo processo: una scrittura che un agente fa tramite `--mcp-stdio` compare quindi lo stesso, da un altro processo.
 
-`entity_state_log` è partizionata per mese, in entrambe le modalità di storico (è una normale tabella partizionata PostgreSQL che `tag_history` sia o no una hypertable), e un mese viene eliminato per intero quando ogni riga al suo interno è più vecchia di `HOTLOOP_LOGBOOK_RETENTION_DAYS`. Predefinito **90**. Eliminare un mese è istantaneo; eliminarne le righe una a una no, ed è per questo che è partizionata. Quindi una riga viene conservata tra 90 giorni e 90 giorni più un mese. `0` conserva tutto, e il Gateway lo dice all'avvio, perché la tabella cresce allora finché il volume non si riempie.
+## Imposta per quanto il registro conserva le righe: 90 giorni per impostazione predefinita
 
-La manutenzione propria del registro fa questo, una volta all'avvio e poi ogni giorno. Crea in anticipo la partizione del mese scorso e quelle dei tre mesi successivi, così una riga ha sempre dove cadere; una riga di un mese senza partizione cade nella partizione predefinita, e la manutenzione le sposta nel loro mese quando lo crea (ed è ciò che accade dopo un ripristino, vedi [Backup e ripristino](/it/iot/backup/)) oppure le elimina quando superano la conservazione.
+`entity_state_log` è partizionata per mese, in entrambe le modalità di storico. È una normale tabella partizionata PostgreSQL, che `tag_history` sia o no una hypertable. Un mese viene eliminato per intero quando ogni riga in esso è più vecchia di `HOTLOOP_LOGBOOK_RETENTION_DAYS`. Il valore predefinito è **90**. Eliminare un mese è istantaneo, mentre cancellarne le righe una a una non lo è: per questo la tabella è partizionata. Una riga viene quindi conservata tra 90 giorni e 90 giorni più un mese. `0` conserva tutto, e il Gateway lo dice all'avvio, perché la tabella cresce allora finché il volume si riempie.
+
+Se ne occupa la manutenzione propria del registro, una volta all'avvio e poi ogni giorno. Crea in anticipo la partizione del mese scorso e quelle dei tre mesi successivi: una riga ha così sempre dove finire. Una riga di un mese senza partizione finisce nella partizione predefinita. La manutenzione sposta quelle righe nel loro mese quando crea quella partizione, cosa che accade dopo un ripristino (vedi [Backup e ripristino](/it/iot/backup/)), e le elimina una volta superata la conservazione.
 
 Le altre tracce conservano ciò che hanno sempre conservato:
 
@@ -78,20 +126,31 @@ Le altre tracce conservano ciò che hanno sempre conservato:
 | `automation_runs` | le 500 esecuzioni più recenti di ogni automazione |
 | `events` | le 100.000 righe più recenti |
 
-Quindi, in un impianto molto attivo, le scritture e gli allarmi del registro possono risalire più indietro dei suoi cambi di stato, e le sue esecuzioni di automazioni e modifiche di configurazione meno. Il registro mostra ciò che hanno le tracce.
+In uno stabilimento attivo, scritture e allarmi risalgono più indietro dei cambi di stato, mentre le esecuzioni delle automazioni e i cambi di configurazione meno. Il registro mostra ciò che le tracce hanno.
 
-## Registra un solo processo
+## Un solo processo registra, quindi nessun cambiamento viene registrato due volte
 
-Registra il Gateway. Un secondo processo avviato con `--mcp-stdio` (l'helper di un agente accanto al Gateway) legge il registro e la sua linea di base, così ciò che dice su `last_changed` concorda con quello del Gateway, ma non scrive nulla e non mantiene nulla: due registratori annoterebbero ogni cambio due volte.
+Il Gateway registra. L'helper di un agente può girare accanto come secondo processo avviato con `--mcp-stdio`: quel processo legge il registro e la sua linea di base, così ciò che dice su `last_changed` concorda con il Gateway. Non scrive nulla e non mantiene nulla, perché due registratori registrerebbero ogni cambiamento due volte.
 
-Il registratore è un hook sul motore delle entità che si limita ad accodare. Una volta al secondo, una goroutine trasforma ciò che è in coda in righe, applica il limite di frequenza e le scrive con un `COPY` e un upsert degli stati più recenti, in una transazione. La coda contiene 50.000 cambi; oltre, i più vecchi vengono scartati e contati. Un database fermo mantiene le righe in coda, fino allo stesso limite, ed entrano quando torna. `/api/diagnostics` mostra tutto sotto `logbook`:
+Il registratore è un hook sul motore delle entità che si limita ad accodare. Una volta al secondo, un worker prende ciò che è in coda:
+
+* Trasforma la coda in righe e applica il limite di frequenza.
+* Le scrive con un solo `COPY` e un solo upsert degli stati più recenti, in una sola transazione.
+
+La coda contiene 50.000 cambiamenti, e oltre i più vecchi vengono scartati e contati. Un database che è giù tiene le righe in coda fino allo stesso limite, e queste entrano al suo ritorno.
+
+`/api/diagnostics` mostra tutto sotto `logbook`:
 
 ```json
 {"recording":true,"retentionDays":90,"queued":0,"dropped":0,"written":212,"suppressed":36,"writeErrors":0}
 ```
 
-`dropped` sopra zero significa che nel registro mancano dei cambi; `queued` che continua a crescere significa che il database non regge il ritmo; `lastError` dice perché l'ultima scrittura è fallita.
+Leggi i numeri così:
 
-## Backup
+* `dropped` sopra zero significa che mancano cambiamenti nel registro.
+* Un `queued` che continua a crescere significa che il database non tiene il passo.
+* `lastError` dice perché l'ultima scrittura è fallita.
 
-Entrambe le tabelle sono in ogni backup: `entity_last_state` dopo le tabelle delle entità, `entity_state_log` subito prima di `tag_history`. Vedi [Backup e ripristino](/it/iot/backup/).
+## Entrambe le tabelle del registro vanno in ogni backup
+
+`entity_last_state` viene dopo le tabelle delle entità, ed `entity_state_log` subito prima di `tag_history`. Vedi [Backup e ripristino](/it/iot/backup/).

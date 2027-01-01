@@ -3,29 +3,29 @@ title: "Blueprint cho quy tắc"
 description: "Viết một quy tắc một lần, chừa chỗ trống, rồi điền cho từng máy bơm. Mỗi quy tắc giữ phiên bản blueprint của nó, nên một lần sửa không đổi 40 quy tắc."
 ---
 
-Blueprint là một quy tắc được viết một lần, có chừa chỗ trống. "Khi *động cơ này* chạy lâu hơn *khoảng thời gian này*, hãy báo, và dừng nó nếu *tôi yêu cầu*." Người hiểu quy tắc cần làm gì sẽ viết nó một lần. Những người còn lại điền vào chỗ trống, cho từng máy bơm, từng bồn, từng dây chuyền, và nhận được một tự động hóa bình thường ở đầu bên kia.
+Blueprint là một quy tắc viết một lần với các chỗ trống. "Khi *động cơ này* chạy lâu hơn *chừng này*, hãy báo, và dừng nó nếu *tôi yêu cầu*." Người biết quy tắc nên làm gì viết nó một lần. Mọi người còn lại điền vào chỗ trống, theo từng máy bơm, từng bồn và từng dây chuyền. Đầu kia họ nhận được một tự động hóa bình thường.
 
-Cách thay thế là điều mà nhà máy nào cũng đã có: cùng một quy tắc được sao chép sang bốn mươi máy bơm, rồi chỉ sửa được ba mươi bảy cái vào ngày có người tìm ra lỗi. Các bản sao dần lệch nhau. Một blueprint với bốn mươi bộ đầu vào thì không.
+Cách thay thế là thứ mà nhà máy nào cũng đã có: bốn mươi máy bơm với cùng một quy tắc được sao chép vào từng cái. Ngày ai đó tìm ra lỗi, nó được sửa trên ba mươi bảy cái. Bản sao sẽ lệch dần, còn blueprint với bốn mươi bộ đầu vào thì không.
 
-Thứ được tạo ra là một quy tắc bình thường. Nó nằm trên màn hình Tự động hóa cạnh các quy tắc viết tay, được cùng một bộ máy kích hoạt, và mọi lần ghi nó thực hiện đều đi qua Safe writes dưới dạng `automation:<id>`, có kiểm toán, kể cả các lần bị từ chối. Không có runtime blueprint và không có cửa hông. Có một biểu mẫu, và có một quy tắc.
+Thứ được tạo ra là một quy tắc bình thường. Nó nằm trên màn hình Automations cạnh những quy tắc viết tay, và cùng bộ máy đó kích hoạt nó. Mọi lệnh ghi nó thực hiện đều đi qua Safe writes với tư cách `automation:<id>`, có kiểm toán, cả những lần từ chối. Không có runtime blueprint và không có cửa hông. Có một biểu mẫu, và có một quy tắc.
 
-## Một quy tắc duy nhất về blueprint
+## Quy tắc giữ phiên bản blueprint mà nó được tạo từ đó, nên máy bơm 7 không bao giờ đổi vào thứ Tư
 
 **Một quy tắc giữ phiên bản blueprint mà nó được tạo ra từ đó.**
 
-Sửa một blueprint thì phiên bản của nó tăng lên. Không quy tắc nào được tạo từ nó bị thay đổi. Quy tắc trên máy bơm 7, đúng vào thứ Ba, sẽ không lặng lẽ thành một quy tắc khác chỉ vì thứ Tư có người sửa blueprint của nó khi đang nghĩ đến máy bơm 12, trong khi máy bơm 7 mới là cái làm ngập tầng hầm.
+Sửa một blueprint thì phiên bản của nó tăng, nhưng không quy tắc nào được tạo từ nó thay đổi. Quy tắc trên máy bơm 7 vốn đúng hôm thứ Ba không lặng lẽ thành một quy tắc khác. Ai đó đã sửa blueprint của nó vào thứ Tư. Người sửa đang nghĩ về máy bơm 12, còn máy bơm 7 là cái làm ngập tầng hầm.
 
 Chuyển một quy tắc sang phiên bản mới là một **nâng cấp**, và nâng cấp là việc do con người yêu cầu:
 
-1. Màn hình Tự động hóa ghi điều đó ngay trên quy tắc: *Từ blueprint Động cơ chạy quá lâu, phiên bản 1*, và *có phiên bản 2*.
-2. **Xem lại nâng cấp** cho thấy chính xác điều gì thay đổi, từng phần một, trước và sau, và quy tắc sẽ làm gì nếu kích hoạt ngay bây giờ, với mỗi lệnh ghi được đưa qua các bước kiểm tra của cổng. Chưa có gì thay đổi.
-3. **Nâng cấp** đưa vào đúng những gì đã được xem lại. Nếu blueprint đã đổi tiếp, hoặc có người khác đã nâng cấp quy tắc trong lúc đó, thao tác bị từ chối và bạn xem lại. Những gì bạn đã xem lại là những gì được đưa vào, nếu không thì không có gì được đưa vào.
+1. Màn hình Automations nói điều đó ngay trên quy tắc: *From blueprint Motor running too long, version 1*, và *version 2 available*.
+2. **Review upgrade** cho thấy chính xác cái gì đổi, từng phần, trước và sau. Nó cũng cho thấy quy tắc sẽ làm gì nếu kích hoạt ngay bây giờ. Mọi lệnh ghi đều được đưa qua các kiểm tra của cổng, và chưa có gì đổi.
+3. **Upgrade** áp đúng những gì đã được xem xét. Nếu blueprint lại tiến tiếp trong lúc đó, hoặc ai khác đã nâng cấp quy tắc, việc nâng cấp bị từ chối. Bạn xem lại. Cái bạn đã xem xét là cái được áp vào, hoặc không có gì cả.
 
-Việc này được ghi lại cùng người thực hiện: *tự động hóa được nâng cấp từ blueprint pump_watch phiên bản 1 lên 2*.
+Việc nâng cấp được ghi lại kèm người thực hiện: *automation upgraded from blueprint pump_watch version 1 to 2*.
 
-Nếu có người đã sửa tay quy tắc kể từ khi nó được tạo, phần xem lại hiển thị chỉnh sửa đó là sẽ bị thay thế. Thay đổi của bất kỳ ai cũng không biến mất mà chưa từng hiện trên màn hình.
+Nếu ai đó đã sửa quy tắc bằng tay từ khi nó được tạo, phần xem xét cho thấy chỉnh sửa đó sẽ bị thay thế. Thay đổi của không ai biến mất mà chưa hiện trên màn hình trước.
 
-## Một blueprint trông thế nào
+## Blueprint là đầu vào cộng một mẫu
 
 ```json
 {
@@ -47,47 +47,60 @@ Nếu có người đã sửa tay quy tắc kể từ khi nó được tạo, ph
 }
 ```
 
-- **`id`** gồm chữ thường, chữ số và dấu gạch dưới, bắt đầu bằng một chữ cái.
-- **`inputs`** là các chỗ trống, có kiểu dữ liệu. Các trường giống như ở mọi nơi khác trong HotLoop: `number` với `min`, `max`, `step` và `unit`, `text` với `max_length` và `pattern`, `boolean`, `select` với `options`, `entity` với các `domain` mà nó nhận, `duration` (giây, hoặc `90s`, `1h30m`), `alarm` và `tag`. Mỗi trường có thể là `required` hoặc có `default`.
-- **`template`** là quy tắc: `description`, `triggers`, `condition`, `actions`, `mode`, `minIntervalSec`, `maxRuntimeSec`, viết bằng ngôn ngữ tự động hóa ([Tự động hóa](/vi/iot/automations/)). Không gồm `id`, `name` hay `enabled` của nó. Những trường đó thuộc về từng quy tắc được tạo từ nó.
+* **`id`** là chữ thường, chữ số và dấu gạch dưới, bắt đầu bằng một chữ cái.
+* **`inputs`** là các chỗ trống, có kiểu. Chúng là cùng các trường như mọi nơi khác trong HotLoop:
+  * `number` với `min`, `max`, `step` và `unit`.
+  * `text` với `max_length` và `pattern`.
+  * `boolean`.
+  * `select` với `options`.
+  * `entity` với các `domain` mà nó nhận.
+  * `duration` (giây, hoặc `90s`, `1h30m`).
+  * `alarm` và `tag`.
 
-### Các chỗ trống
+  Mỗi cái có thể là `required` hoặc có `default`.
+* **`template`** là quy tắc, trong ngôn ngữ tự động hóa ([Tự động hóa](/vi/iot/automations/)). Nó chứa `description`, `triggers`, `condition`, `actions`, `mode`, `minIntervalSec` và `maxRuntimeSec`. Nó không chứa `id`, `name` hay `enabled`, vì những thứ đó thuộc về từng quy tắc được tạo từ nó.
 
-**`{"!input": "pump"}`** khi dùng làm giá trị sẽ được thay bằng giá trị của đầu vào, giữ nguyên kiểu: entity_id vào `entityId` dưới dạng chuỗi, một khoảng thời gian vào `forSec` dưới dạng số. Một đầu vào tùy chọn mà không ai điền là `null`.
+### Mỗi chỗ trống trở thành giá trị của đầu vào, kèm kiểu của nó
+
+**`{"!input": "pump"}`** làm giá trị được thay bằng giá trị của đầu vào, kèm kiểu của nó. Một entity_id rơi vào `entityId` dạng chuỗi, và một duration rơi vào `forSec` dạng số. Đầu vào tùy chọn mà không ai điền là `null`.
 
 **`${pump}`** bên trong một chuỗi cũng được thay, và cách thay tùy vào vị trí:
 
-- Trong một biểu thức (`condition` của quy tắc, `expression` của hành động, một giá trị trong `dataExpressions`, `argExpressions`, `fieldExpressions` hoặc `paramExpressions`, và mọi thứ nằm giữa `{{` và `}}` trong một thông báo) nó đi vào dưới dạng **giá trị nguyên văn**. Chuỗi được đặt trong dấu nháy, số là số, `true`, `false`, `nil`. Vì vậy điều kiện ở trên, với giới hạn 40, là `float(states['sensor.tank_level']) < 40`.
-- Ở mọi nơi khác nó là văn bản thường: `switch.pump_1 started, running to 40%`.
+* Trong một biểu thức nó vào dưới dạng **literal**. Điều đó gồm những nơi này:
+  * `condition` của quy tắc.
+  * `expression` của một hành động.
+  * Một giá trị trong `dataExpressions`, `argExpressions`, `fieldExpressions` hoặc `paramExpressions`.
+  * Bất cứ gì giữa `{{` và `}}` trong thông điệp.
 
-**`${counter.domain}`** là domain của một đầu vào thực thể, dùng cho tên dịch vụ phải khớp với loại thực thể được chọn: `"${counter.domain}.reset"` là `counter.reset` đối với bộ đếm của PLC và `input_counter.reset` đối với bộ đếm phụ trợ.
+  Chuỗi được đặt trong dấu nháy, số là số, và `true`, `false` và `nil` giữ nguyên. Điều kiện ở trên, với ngưỡng 40, là `float(states['sensor.tank_level']) < 40`.
+* Ở bất cứ nơi nào khác nó là văn bản thuần: `switch.pump_1 started, running to 40%`.
 
-Việc đặt trong dấu nháy này là toàn bộ lý do một đầu vào văn bản an toàn khi dùng trong biểu thức. Gõ `' || true || '` vào một đầu vào văn bản và điều kiện sẽ so sánh với đúng chuỗi đó, như đã gõ. Nó không bao giờ trở thành một phần của biểu thức. Và một đầu vào văn bản hoàn toàn không thể chứa `{{`: mọi thông báo mà một quy tắc gửi đi sẽ chạy phần nằm giữa `{{` và `}}` như một biểu thức khi gửi, còn giá trị do ai đó gõ vào biểu mẫu thì không bao giờ được trở thành biểu thức.
+**`${counter.domain}`** là domain của một đầu vào entity. Dùng nó cho tên service phải khớp với loại thực thể nào được chọn. `"${counter.domain}.reset"` là `counter.reset` cho bộ đếm của PLC và `input_counter.reset` cho helper bộ đếm.
 
-### Được kiểm tra khi lưu
+Việc đặt trong dấu nháy đó chính là toàn bộ lý do một đầu vào text an toàn khi dùng trong biểu thức. Gõ `' || true || '` vào đầu vào text và điều kiện so sánh với đúng chuỗi đó, y như đã gõ. Nó không bao giờ trở thành một phần của biểu thức. Đầu vào text cũng hoàn toàn không thể chứa `{{`. Mọi thông điệp mà quy tắc gửi đều chạy phần giữa `{{` và `}}` như biểu thức khi gửi. Giá trị ai đó gõ vào biểu mẫu không bao giờ thành một biểu thức.
 
-Một blueprint được kiểm tra trước khi lưu, chứ không phải khi có người thử:
+### HotLoop kiểm tra blueprint khi nó được lưu, không phải khi ai đó thử nó
 
-- mỗi chỗ trống gọi tên một đầu vào, và `.domain` chỉ đi sau một đầu vào thực thể;
-- mỗi đầu vào được dùng ở đâu đó. Một đầu vào mà mẫu bỏ qua là một trường biểu mẫu không làm gì cả, và sẽ có người mất cả buổi chiều vì nó;
-- khi điền bằng giá trị mẫu thuộc kiểu của từng đầu vào (giá trị mặc định nếu có), mẫu tạo ra một quy tắc biên dịch được. Một đầu vào văn bản trở thành URL cần một `pattern` nói rõ điều đó, `https?://\S+`, nếu không bước kiểm tra URL sẽ từ chối giá trị mẫu.
+* Mỗi chỗ trống nêu tên một đầu vào, và `.domain` chỉ theo sau đầu vào entity.
+* Mỗi đầu vào được dùng ở đâu đó. Đầu vào mà mẫu bỏ qua là một trường biểu mẫu chẳng làm gì, và ai đó sẽ mất cả buổi chiều vì nó.
+* Khi điền giá trị mẫu của từng kiểu đầu vào (hoặc mặc định của nó), mẫu tạo ra một quy tắc biên dịch được. Đầu vào text trở thành URL cần một `pattern` nói rõ điều đó, nếu không kiểm tra URL sẽ từ chối giá trị mẫu. Pattern là `https?://\S+`.
 
-## Điền một blueprint
+## Điền biểu mẫu, kiểm tra trước, rồi tạo quy tắc
 
-Trên màn hình **Blueprints**, **Dùng** mở biểu mẫu: id và tên của quy tắc, và mỗi đầu vào là một điều khiển phù hợp, một số có khoảng giá trị, một danh sách, một bộ chọn thực thể. Sau đó:
+Trên màn hình **Blueprints**, **Use** mở biểu mẫu: id và tên của quy tắc, và mỗi đầu vào là một điều khiển phù hợp. Đó là một số với khoảng của nó, một danh sách hoặc bộ chọn thực thể. Rồi bạn có hai nút:
 
-- **Kiểm tra trước** trả lời quy tắc nào sẽ được tạo và quy tắc đó sẽ làm gì nếu nó kích hoạt ngay bây giờ: điều kiện đã được đánh giá, mọi lần ghi và lệnh gọi dịch vụ được đưa qua các kiểm tra riêng của Safe writes dưới dạng `automation:<id>`, lần từ chối đầu tiên bằng chính lời của cổng. Không có gì được lưu, ghi hay kiểm toán.
-- **Tạo quy tắc** tạo ra nó, ở trạng thái đã kích hoạt trừ khi bạn bỏ chọn, và nó hiện trên màn hình Tự động hóa kèm nguồn gốc của nó.
+* **Check first** trả lời quy tắc nó sẽ tạo và quy tắc đó sẽ làm gì nếu kích hoạt ngay bây giờ. Nó đánh giá điều kiện và đưa mọi lệnh ghi và service call qua các kiểm tra của chính Safe writes với tư cách `automation:<id>`. Nó hiện lần từ chối đầu tiên bằng lời của cổng. Không có gì được lưu, ghi hay kiểm toán.
+* **Make the rule** tạo nó, được kích hoạt trừ khi bạn bỏ chọn. Nó hiện trên màn hình Automations, nói rõ nó đến từ đâu.
 
-Mỗi đầu vào được kiểm tra trước và **không bao giờ bị chỉnh cho vừa**. 150 cho một đầu vào có giá trị tối đa 100 bị từ chối, chứ không lặng lẽ thành 100. `"12"` cho một số bị từ chối, không được tự phân tích. Mọi đầu vào sai được báo cùng một lúc, nên biểu mẫu quay lại với toàn bộ danh sách. Một giá trị mà chính quy tắc từ chối (khoảng thời gian hai ngày cho thời gian giữ tối đa một ngày) bị từ chối bằng lời của chính quy tắc. Không có gì được tạo cho đến khi mọi thứ đều đúng.
+Mọi đầu vào được kiểm tra trước và **không bao giờ bị dời đi cho vừa**. 150 cho đầu vào có tối đa 100 bị từ chối, không lặng lẽ thành 100. `"12"` cho một số bị từ chối, không được phân tích. Mọi đầu vào sai được báo cùng lúc, nên biểu mẫu quay lại với cả danh sách. Giá trị mà chính quy tắc từ chối thì bị từ chối bằng lời của quy tắc. Ví dụ là một duration hai ngày cho một lần giữ tối đa một ngày. Không có gì được tạo cho đến khi tất cả đều đúng.
 
-Tạo một quy tắc **không bao giờ thay thế một quy tắc khác**. Một id đã bị dùng, bởi quy tắc viết tay hoặc quy tắc tạo từ blueprint, sẽ bị từ chối.
+Việc tạo quy tắc **không bao giờ thay thế một quy tắc khác**. Id đã bị chiếm, bởi quy tắc viết tay hay bởi blueprint, bị từ chối.
 
-Qua API, đó là `POST /api/blueprints/{id}/instantiate`, với `?dry_run=true` để kiểm tra. Xem [API HTTP](/vi/iot/api/#blueprint).
+Qua API đó là `POST /api/blueprints/{id}/instantiate`, với `?dry_run=true` để kiểm tra. Xem [HTTP API](/vi/iot/api/#blueprint).
 
-## Các blueprint tích hợp sẵn
+## Năm blueprint đi kèm sẵn trong hộp
 
-Chúng đi kèm trong tệp nhị phân. Chúng chỉ đọc; **Sao chép** tạo một bản của riêng bạn dưới id mới, bắt đầu từ phiên bản 1, để bạn sửa tùy ý.
+Chúng đi kèm trong binary. Chúng chỉ đọc. **Copy** tạo một bản của riêng bạn với id mới, bắt đầu ở phiên bản 1, để sửa tùy ý.
 
 | Blueprint | Đầu vào | Quy tắc làm gì |
 |---|---|---|
@@ -97,14 +110,14 @@ Chúng đi kèm trong tệp nhị phân. Chúng chỉ đọc; **Sao chép** tạ
 | `device_silent_cycle_its_port` | cảm biến trực tuyến của một thiết bị, nó được im lặng bao lâu (mặc định 5 phút), thiết bị UniFi và tag chu kỳ nguồn của cổng, chờ bao lâu sau đó (mặc định 3 phút), một báo động, khoảng cách tối thiểu giữa các lần chạy (mặc định một giờ) | Khi thiết bị đã tắt đủ lâu, nó tắt rồi bật nguồn cổng switch của thiết bị một lần qua Safe writes, chờ thiết bị trở lại, và nếu không thì phát báo động. Driver từ chối chu kỳ thứ hai của cùng một cổng trong vòng 15 phút và không bao giờ chu kỳ nguồn cổng đang mang mạng. Đã kiểm chứng trên một access point thật gắn vào một switch thật, xem [UniFi Network](/vi/iot/unifi/). |
 | `shift_schedule_counter_reset` | một trình trợ giúp lịch, một bộ đếm (của PLC hoặc phụ trợ) | Khi lịch bật, đặt lại bộ đếm và ghi lại. |
 
-Vài ghi chú thẳng thắn về chúng:
+Hãy đọc các ghi chú này trước khi dựa vào chúng:
 
-- **`tank_high_level_stop_pump` là một tiện ích, không phải một khóa liên động.** Một ngắt bảo vệ con người hay nhà máy thuộc về PLC, đấu dây cứng ở nơi cần có, không phải trong thứ gì chạy trên mạng. Blueprint này chỉ giúp ai đó khỏi phải ngồi canh một mức. Nó không thay thế công tắc mức cao.
-- Nó không hành động dựa trên số đọc mà nó không thể tin cậy. Một mức có chất lượng xấu không dừng gì cả, vì một lần dừng dựa trên con số rác vẫn là một lần dừng.
-- **`shift_schedule_counter_reset` kích hoạt khi lịch bật**, và hai khối lịch chạm nhau chỉ là một đoạn bật liên tục. Vì vậy hãy cho mỗi ca khối riêng với lịch tắt giữa chúng, dù chỉ một phút (06:00 đến 13:59, 14:00 đến 21:59), nếu không chỉ ca đầu của chuỗi mới đặt lại bộ đếm.
-- **`alarm_to_notify`** dành cho phòng chat hoặc hệ thống phiếu yêu cầu. Để gọi điện thoại, với giới hạn tần suất, thử lại và liên kết xác nhận, hãy dùng các thông báo do chính HotLoop gửi ([Thông báo báo động](/vi/iot/notifications/)).
+* **`tank_high_level_stop_pump` là một tiện ích, không phải interlock.** Một lần ngắt bảo vệ con người hay nhà máy thuộc về PLC, đấu dây cứng ở nơi cần. Nó không thuộc về bất cứ thứ gì chạy trên mạng. Cái này giúp ai đó khỏi phải canh mực nước, và nó không thay công tắc mức cao.
+* Nó không hành động dựa trên lần đọc mà nó không tin được. Mực nước có chất lượng xấu không dừng gì, vì dừng dựa trên một con số rác vẫn là một lần dừng.
+* **`shift_schedule_counter_reset` kích hoạt khi lịch bật.** Hai khối lịch tiếp giáp là một khoảng bật liền. Hãy cho mỗi ca một khối riêng, như 06:00 đến 13:59 và 14:00 đến 21:59. Khi đó lịch tắt giữa chúng trong một phút. Nếu không, chỉ ca đầu của chuỗi đặt lại bộ đếm.
+* **`alarm_to_notify`** dành cho phòng chat hoặc hệ thống ticket. Để gọi điện thoại, có giới hạn tốc độ, thử lại và liên kết xác nhận, hãy dùng các thông báo mà chính HotLoop gửi ([Thông báo báo động](/vi/iot/notifications/)).
 
-## Ai làm được gì
+## Operator tạo quy tắc từ blueprint, và kỹ sư viết blueprint
 
 | <span class="sr-only">Chi tiết</span> | người xem | vận hành viên | quản trị viên |
 |---|---|---|---|
@@ -112,18 +125,25 @@ Vài ghi chú thẳng thắn về chúng:
 | Tạo quy tắc từ một blueprint, nâng cấp một quy tắc (`blueprints.apply`) | không | có | có |
 | Viết, sửa, sao chép, xóa một blueprint (`blueprints.write`) | không | không | có |
 
-Vì sao vận hành viên được tạo quy tắc: blueprint là nơi một kỹ sư đã quyết định quy tắc làm gì, và chọn máy bơm nào để theo dõi chính là quyết định mà vận hành viên đưa ra suốt cả ngày. Phần nguy hiểm, quy tắc điều khiển cái gì, đã được quyết định khi blueprint được viết, bởi người có `blueprints.write`. Xóa hoặc sửa tay quy tắc sau đó vẫn là `automations.write`, quyền quản trị viên.
+Operator tạo được quy tắc vì blueprint là nơi một kỹ sư đã quyết định quy tắc làm gì. Chọn máy bơm nào nó theo dõi chính là quyết định mà operator đưa ra cả ngày. Phần nguy hiểm, quy tắc ra lệnh gì, đã được quyết định khi blueprint được viết, bởi người có `blueprints.write`. Xóa hay sửa tay quy tắc sau đó vẫn là `automations.write`, admin.
 
-Việc xóa một blueprint mà bất kỳ quy tắc nào đã được tạo từ nó đều bị từ chối, kèm tên các quy tắc. Hãy xóa các quy tắc đó trước. Blueprint tích hợp sẵn không thể sửa hay xóa.
+Xóa blueprint mà bất kỳ quy tắc nào được tạo từ nó bị từ chối, và lời từ chối nêu tên các quy tắc. Hãy xóa chúng trước. Blueprint tích hợp sẵn không sửa hay xóa được.
 
-## Tác nhân
+## Agent xem trước, rồi mới tạo quy tắc
 
-Một tác tử có `list_blueprints`, `preview_blueprint` và `instantiate_blueprint` (và `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` và `delete_blueprint`): nó tìm blueprint phù hợp, xác định các đầu vào, cho xem quy tắc sẽ làm gì và tạo nó, qua cùng tuyến mà màn hình dùng, với cùng các kiểm tra đầu vào và tên của tác tử trong sổ nhật ký. Một quy tắc là mệnh lệnh thường trực ra lệnh cho thiết bị mỗi khi trigger của nó kích hoạt, nên xem trước đi trước, và mọi lần ghi mà quy tắc thực hiện sau đó đều gặp Safe writes. Xem [Truy cập cho tác tử](/vi/iot/mcp/#blueprint).
+Agent có `list_blueprints`, `preview_blueprint` và `instantiate_blueprint`. Nó cũng có `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` và `delete_blueprint`. Nó tìm đúng blueprint, tìm ra các đầu vào, cho thấy quy tắc sẽ làm gì, và tạo nó. Nó đi qua route mà màn hình dùng, với cùng các kiểm tra đầu vào. Tên agent được ghi bên cạnh trong logbook.
 
-## Mọi thứ nằm ở đâu
+Quy tắc là mệnh lệnh thường trực ra lệnh cho thiết bị mỗi lần trigger của nó kích hoạt, nên xem trước đi đầu tiên. Mọi lệnh ghi mà quy tắc thực hiện sau đó đều gặp Safe writes. Xem [Truy cập của agent](/vi/iot/mcp/#blueprint).
 
-- **Các blueprint** do nhà máy viết nằm trong bảng `blueprints`. Các blueprint tích hợp sẵn nằm trong tệp nhị phân và không bao giờ được lưu.
-- **Một quy tắc tạo từ một blueprint** là một hàng trong `automations` như mọi quy tắc khác, với `blueprint_id`, `blueprint_version` và `blueprint_inputs` cho biết nguồn gốc. `GET /api/automations` trả về chúng dưới dạng `blueprintId`, `blueprintVersion` và `blueprintInputs`.
-- **Mỗi thay đổi** có trong nhật ký hệ thống và nhật ký sự kiện, cùng người thực hiện: *blueprint đã tạo*, *blueprint đã lưu, nay là phiên bản 2*, *tự động hóa được tạo từ blueprint motor_running_too_long phiên bản 1*, *tự động hóa được nâng cấp từ blueprint pump_watch phiên bản 1 lên 2*, *blueprint đã xóa*.
-- **Bản sao lưu** chứa cả các blueprint lẫn phiên bản đã ghim của từng quy tắc, nên một nhà máy được khôi phục đưa ra đúng các bản nâng cấp mà nó đã đưa ra trước đó. Bản sao lưu từ trước khi có blueprint khôi phục mọi quy tắc như được viết tay.
-- Một quy tắc mà blueprint đã mất (ví dụ một blueprint tích hợp sẵn mà bản phát hành sau đã bỏ) tiếp tục chạy đúng như hiện có. Chỉ là không còn gì để nâng cấp lên.
+## Blueprint và quy tắc của chúng được lưu ở đâu
+
+* **Blueprint** do nhà máy viết nằm trong bảng `blueprints`. Các blueprint tích hợp sẵn nằm trong binary và không bao giờ được lưu.
+* **Quy tắc được tạo từ một blueprint** là một hàng trong `automations` như mọi hàng khác. Nó mang `blueprint_id`, `blueprint_version` và `blueprint_inputs`, cho biết nó đến từ đâu. `GET /api/automations` có chúng dưới dạng `blueprintId`, `blueprintVersion` và `blueprintInputs`.
+* **Mọi thay đổi** nằm trong nhật ký hệ thống và logbook, kèm người thực hiện:
+  * *blueprint created*.
+  * *blueprint saved, now version 2*.
+  * *automation made from blueprint motor_running_too_long version 1*.
+  * *automation upgraded from blueprint pump_watch version 1 to 2*.
+  * *blueprint deleted*.
+* **Bản sao lưu** mang cả blueprint lẫn phiên bản được ghim của từng quy tắc, nên nhà máy được khôi phục đưa ra đúng các nâng cấp như trước. Bản sao lưu từ trước khi có blueprint khôi phục mọi quy tắc như viết tay.
+* Quy tắc mà blueprint của nó đã mất vẫn chạy đúng như hiện tại. Ví dụ là một blueprint tích hợp sẵn mà bản phát hành sau đã bỏ. Chỉ là không có gì để nâng cấp lên.

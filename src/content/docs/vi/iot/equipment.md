@@ -3,9 +3,9 @@ title: "Cây nhà máy"
 description: "Một cây ISA-95 từ doanh nghiệp tới thiết bị, cùng với nhãn, để quy tắc và tác tử nói về cái bơm chứ không phải thanh ghi 40001."
 ---
 
-Một nhà máy vốn đã có cách tự sắp xếp, và mọi hệ thống SCADA, MES và historian của nhà máy đều dùng cách đó: ISA-95. Doanh nghiệp, địa điểm, khu vực, dây chuyền, ô, đơn vị, thiết bị. HotLoop dùng đúng như vậy, một cây duy nhất, chứ không phải một danh sách cho các tầng, một danh sách khác cho các khu vực và danh sách thứ ba cho các thiết bị. Xem [Thực thể](/vi/iot/entities/) để biết những gì treo dưới cây.
+Một nhà máy vốn đã tự tổ chức, và mọi SCADA, MES và historian của nó đều dùng ISA-95. Các cấp là doanh nghiệp, site, khu vực, dây chuyền, cell, đơn vị và thiết bị. HotLoop dùng đúng một cây đó, không phải danh sách riêng cho tầng, danh sách khác cho khu vực và danh sách thứ ba cho thiết bị. Xem [Thực thể](/vi/iot/entities/) để biết những gì treo trên nó.
 
-## Cấp
+## Bảy cấp bao từ cả công ty xuống một động cơ
 
 | Cấp | Thường là gì |
 |---|---|
@@ -17,46 +17,53 @@ Một nhà máy vốn đã có cách tự sắp xếp, và mọi hệ thống SC
 | `unit` | Một đơn vị sản xuất: một lò phản ứng, một máy làm lạnh, một lò nung |
 | `equipment` | Một máy hoặc một phần của máy: một cái bơm, một skid, một động cơ |
 
-Nút con luôn ở cấp thấp hơn nút cha, nên một địa điểm không bao giờ nằm dưới một dây chuyền. Có thể bỏ qua cấp: một đơn vị nằm thẳng dưới một khu vực là được, và một dây chuyền nằm thẳng dưới một địa điểm trong nhà máy không có khu vực cũng vậy. Ngoại lệ duy nhất là `equipment` trong `equipment`, vì một skid chứa các bơm và một cái bơm chứa một động cơ, và ISA-95 ngừng đặt tên cho các cấp từ rất lâu trước khi một nhà máy ngừng lồng các thứ vào nhau. Một nút có thể nằm ở gốc ở bất kỳ cấp nào; hầu hết nhà máy bắt đầu từ `site`.
+Nút con luôn thấp cấp hơn nút cha, nên một site không bao giờ nằm dưới một dây chuyền. Nó có thể bỏ qua cấp. Một đơn vị nằm thẳng dưới khu vực là ổn. Một dây chuyền nằm thẳng dưới site trong nhà máy không có khu vực cũng vậy. Ngoại lệ duy nhất là `equipment` trong `equipment`, vì một skid chứa các máy bơm và một máy bơm chứa một động cơ. ISA-95 ngừng đặt tên cấp từ rất lâu trước khi nhà máy ngừng lồng các thứ vào nhau. Một nút có thể nằm ở gốc ở bất kỳ cấp nào, và đa số nhà máy bắt đầu ở `site`.
 
 Hai nút anh em cùng cấp và cùng tên là cùng một nơi, nên cây từ chối nút thứ hai.
 
-Một nút không bao giờ có thể trở thành tổ tiên của chính nó: việc di chuyển một nút xuống dưới chính nó hoặc dưới bất kỳ nút nào nằm dưới nó đều bị từ chối. Cách duy nhất để tạo ra một vòng lặp là chỉnh sửa bảng `equipment` bằng tay. Nếu có ai làm vậy, không thứ gì duyệt qua cây bị treo, và việc thay đổi một nút trong vòng lặp bị từ chối kèm thông báo nêu tên các nút và bảo bạn đặt `parent_id` của một trong số đó thành NULL.
+Một nút không bao giờ trở thành tổ tiên của chính nó, nên việc chuyển nút xuống dưới chính nó hoặc bất cứ thứ gì bên dưới nó bị từ chối. Cách duy nhất để tạo vòng lặp là sửa bảng `equipment` bằng tay. Nếu ai đó làm vậy, không gì duyệt cây bị treo. Sửa một nút trong vòng lặp bị từ chối. Thông báo nêu tên các nút và bảo bạn đặt `parent_id` của một nút trong đó thành NULL.
 
-## Văn bản địa điểm, khu vực và dây chuyền vẫn hoạt động
+## Văn bản site, area và line vẫn dùng được, và luôn khớp với cây
 
-Mỗi thiết bị đều có các trường văn bản tự do `site`, `area` và `line` từ trước khi cây tồn tại. Chúng không biến mất. Trình chỉnh sửa thiết bị của 4.15 ghi chúng, `list_devices` và `describe_device` đọc chúng, và mọi tác tử cũng như tập lệnh mà ai đó viết dựa trên chúng cũng vậy. Vì thế văn bản và cây được giữ đồng bộ, theo cả hai chiều, trong cùng một giao dịch với thay đổi:
+Mọi thiết bị có các trường văn bản tự do `site`, `area` và `line` từ trước khi có cây. Chúng không đi đâu cả. Trình soạn thiết bị của 4.15 ghi chúng. `list_devices` và `describe_device` đọc chúng, và mọi agent và script ai đó viết dựa trên chúng cũng vậy. Vì vậy HotLoop giữ văn bản và cây khớp nhau, theo cả hai chiều, trong cùng giao dịch với thay đổi.
 
-**Lưu một thiết bị có văn bản mà không có `equipmentId`** sẽ tìm địa điểm, khu vực và dây chuyền mà văn bản nêu tên, hoặc tạo ra chúng, cái nọ dưới cái kia, rồi đặt thiết bị vào nút sâu nhất. Hai thiết bị có cùng văn bản sẽ rơi vào cùng một nút; không bao giờ có gì bị nhân đôi. Văn bản bạn gửi chính là văn bản được lưu, đúng từng chữ: một client không biết gì về cây nhận lại những gì nó vẫn luôn nhận, cộng thêm một `equipmentId` mà nó có thể bỏ qua.
+**Lưu một thiết bị có văn bản mà không có `equipmentId`** sẽ tìm site, area và line mà văn bản nêu tên, hoặc tạo chúng. Mỗi cái nằm dưới cái trước, và thiết bị rơi vào cái sâu nhất. Hai thiết bị có cùng văn bản rơi vào cùng nút, và không bao giờ có gì bị nhân đôi. Văn bản bạn gửi chính là văn bản được lưu, y nguyên. Client không biết gì về cây nhận lại đúng những gì nó vẫn luôn nhận, cộng thêm một `equipmentId` mà nó có thể bỏ qua.
 
-**Lưu một thiết bị với `equipmentId` làm nó di chuyển** sẽ lấy văn bản từ đường dẫn của nút, bất kể văn bản đi kèm là gì. Đặt một thiết bị lên một ô dưới `Plant A / Packing / Line 2` và văn bản của nó trở thành `Plant A`, `Packing`, `Line 2`.
+**Lưu một thiết bị có `equipmentId` làm nó di chuyển** thì văn bản lấy từ đường dẫn của nút. Bất cứ văn bản nào đi kèm đều bị thay. Đặt một thiết bị vào một cell dưới `Plant A / Packing / Line 2`. Văn bản của nó trở thành `Plant A`, `Packing` và `Line 2`.
 
 Hai chi tiết giúp điều này an toàn với các client không biết về cây:
 
-- Văn bản vẫn nói đúng điều mà nút hiện tại của thiết bị nói thì giữ thiết bị ở nguyên chỗ. Văn bản chỉ có ba cột, nên một thiết bị trên một ô hoặc một máy bên dưới dây chuyền chỉ có thể nói tới dây chuyền. Lưu nó với cùng văn bản đó không đẩy nó lên dây chuyền.
-- Một client đọc một thiết bị rồi gửi trả cả thiết bị, kèm `equipmentId` và mọi thứ, với văn bản đã chỉnh sửa, sẽ nhận được việc chỉnh sửa văn bản. `equipmentId` mà nó gửi lại chính là cái thiết bị đã có, nên đó không phải di chuyển, và văn bản quyết định.
+* Văn bản vẫn nói đúng điều mà nút hiện tại của thiết bị nói thì giữ thiết bị ở nguyên chỗ. Văn bản chỉ có ba cột. Vì vậy thiết bị nằm trên một cell hay máy dưới dây chuyền của nó chỉ có thể nói tên dây chuyền. Lưu nó với cùng văn bản đó không đẩy nó lên dây chuyền.
+* Client có thể đọc một thiết bị và gửi lại toàn bộ, gồm cả `equipmentId`, với văn bản đã sửa. Nó nhận được phần sửa văn bản. `equipmentId` mà nó gửi lại là cái thiết bị đã có, nên đó không phải một lần di chuyển. Văn bản quyết định.
 
-Một địa điểm được tìm thấy ở bất kỳ đâu, không chỉ ở gốc, nên việc đặt `Plant A` dưới một doanh nghiệp không khiến thiết bị tiếp theo nói `Plant A` tạo ra cái thứ hai.
+Site được tìm thấy ở bất cứ đâu, không chỉ ở gốc. Đặt `Plant A` dưới một doanh nghiệp không làm thiết bị kế tiếp nói `Plant A` tạo ra cái thứ hai.
 
-**Đổi tên hoặc di chuyển một nút** ghi lại văn bản của mọi thiết bị tại nút đó hoặc bên dưới nó, trong cùng một giao dịch. Nếu bất kỳ phần nào thất bại, không có gì xảy ra: một cây nói một đằng và văn bản thiết bị nói một nẻo chính là điều việc giữ đồng bộ cả hai nhằm ngăn chặn. Phản hồi và nhật ký hệ thống liệt kê mọi thiết bị có văn bản bị thay đổi.
+**Đổi tên hoặc di chuyển một nút** sẽ ghi lại văn bản của mọi thiết bị tại nút đó hoặc bên dưới nó, trong cùng giao dịch. Nếu bất kỳ phần nào thất bại, không có gì xảy ra. Giữ cả hai khớp nhau là để tránh một cây nói một đằng và văn bản thiết bị nói một nẻo. Phản hồi và nhật ký hệ thống liệt kê mọi thiết bị có văn bản đã đổi.
 
-### Nâng cấp
+### Nâng cấp dựng cây từ văn bản bạn đã có
 
-Bản di chuyển `0006_hierarchy.sql` dựng cây từ văn bản mà mỗi thiết bị hiện có đã mang sẵn: một địa điểm cho mỗi tên địa điểm khác nhau, một khu vực cho mỗi tên khu vực khác nhau dưới địa điểm của nó, một dây chuyền cho mỗi dây chuyền khác nhau dưới khu vực của nó, và mỗi thiết bị ở nút sâu nhất mà văn bản của nó nêu tên. Thiết bị có khu vực mà không có địa điểm nhận một khu vực ở gốc; thiết bị có dây chuyền mà không có khu vực nhận một dây chuyền nằm thẳng dưới địa điểm của nó. Văn bản chỉ toàn dấu cách thì không nêu tên gì cả. Văn bản được dùng đúng như đã lưu, kể cả dấu cách và chữ hoa chữ thường, vì tên trong cây là thứ mà văn bản sau này được ghi lại từ đó, và việc cắt bớt khi nâng cấp sẽ là một lần đổi tên âm thầm cho mọi thiết bị có thừa một dấu cách. Không có văn bản thiết bị nào thay đổi khi nâng cấp.
+Nâng cấp dựng cây từ văn bản mà mọi thiết bị hiện có đã mang:
 
-Phía Go đặt một thiết bị theo cùng các quy tắc, và một bài kiểm thử giữ hai bên khớp nhau: mọi thiết bị mà bản nâng cấp đã đặt, lưu lại mà không chạm vào, vẫn ở nguyên chỗ và không làm cây to thêm gì.
+* Một site cho mỗi tên site khác nhau.
+* Một area cho mỗi area khác nhau dưới site của nó.
+* Một line cho mỗi line khác nhau dưới area của nó.
+* Mỗi thiết bị trên nút sâu nhất mà văn bản của nó nêu tên.
 
-## Xóa một nút
+Thiết bị có area mà không có site nhận một area ở gốc. Thiết bị có line mà không có area nhận một line nằm thẳng dưới site của nó. Văn bản chỉ toàn dấu cách không nêu tên gì.
 
-**Một nút có bất kỳ thứ gì bên dưới sẽ bị từ chối**: các nút con, hoặc các thiết bị đặt trên nó. Hãy di chuyển chúng trước. Thông báo từ chối nêu rõ cái gì đang cản đường.
+Nâng cấp dùng văn bản đúng như đã lưu, gồm cả dấu cách và chữ hoa thường. Tên trong cây là thứ mà văn bản được ghi lại từ đó về sau. Cắt dấu cách khi nâng cấp sẽ lặng lẽ đổi tên mọi thiết bị có dấu cách thừa. Văn bản của không thiết bị nào thay đổi khi nâng cấp. Mọi thiết bị mà nâng cấp đã đặt chỗ, khi lưu lại mà không đụng gì, vẫn ở nguyên chỗ và không làm cây lớn thêm.
 
-Cách thay thế là gắn các nút con vào nút cha của nút bị xóa. Việc đó di chuyển mọi thiết bị bên dưới và ghi lại văn bản của chúng, dưới một nút mà không ai đụng tới, và có thể đặt một dây chuyền thẳng dưới một địa điểm mà không có khu vực ở giữa, một cây mà không ai vẽ ra. Còn nếu bỏ vị trí của các thiết bị, văn bản của chúng sẽ nêu một nơi không còn tồn tại, và lần lưu tiếp theo của bất kỳ thiết bị nào trong số đó sẽ âm thầm tạo lại nút. Cả hai đều gây bất ngờ. Một lời từ chối cho biết cần di chuyển gì thì không.
+## Nút có bất cứ thứ gì bên dưới thì không xóa được
 
-Các thực thể đặt trên một nút bị xóa mất vị trí và quay lại đi theo thiết bị của chúng.
+**Nút có bất cứ thứ gì bên dưới bị từ chối**, dù là nút con hay thiết bị đặt trên nó. Hãy chuyển chúng đi trước. Lời từ chối nêu tên thứ đang cản.
 
-## Thực thể trên cây
+Phương án khác là chuyển các nút con lên nút cha của nút bị xóa. Việc đó di chuyển mọi thiết bị bên dưới và ghi lại văn bản của chúng, dưới một nút mà không ai đụng tới. Nó cũng có thể đặt một dây chuyền thẳng dưới một site mà không có area ở giữa, và không ai vẽ cái cây đó. Còn bỏ đặt các thiết bị thì để văn bản của chúng nêu tên một nơi không còn tồn tại. Lần lưu kế tiếp của bất kỳ cái nào sẽ lặng lẽ tạo lại nút. Cả hai đều là bất ngờ, còn lời từ chối nói phải chuyển gì thì không.
 
-Mỗi phản hồi thực thể giờ mang thêm ba trường:
+Thực thể đặt trên nút bị xóa mất vị trí và quay về theo thiết bị của chúng.
+
+## Thực thể cũng nằm trên cây, nên tag có thể ở trong lò nung trong khi PLC của nó ở Utilities
+
+Mỗi phản hồi thực thể mang thêm ba trường:
 
 | Trường | Ý nghĩa |
 |---|---|
@@ -64,27 +71,27 @@ Mỗi phản hồi thực thể giờ mang thêm ba trường:
 | `area_id` | `area` gần nhất tại nút riêng của thực thể hoặc phía trên nó, hoặc nút của thiết bị khi nó không có. Mọi thứ nhóm theo khu vực đều đọc trường này. Null khi không có khu vực nào phía trên |
 | `labels` | Các label_id của thực thể |
 
-Vị trí riêng của một thực thể được ưu tiên hơn vị trí của thiết bị của nó. Điều này quan trọng với một thiết bị là cả một PLC: tag nhiệt độ của nó thuộc về lò nung, tag máy làm lạnh của nó thuộc về Tiện ích. Đặt một thực thể bằng `PUT /api/entities/{entity_id}`:
+Vị trí riêng của thực thể thắng vị trí của thiết bị. Điều đó quan trọng với thiết bị là cả một PLC. Tag nhiệt độ của nó thuộc về lò nung, và tag máy làm lạnh thuộc về Utilities. Đặt thực thể bằng `PUT /api/entities/{entity_id}`:
 
 ```json
 { "equipment_id": 42, "labels": ["critical"] }
 ```
 
-`"equipment_id": null` quay lại đi theo thiết bị. `labels` thay thế toàn bộ tập. Cả hai đều cần `entities.write`, như mọi trường sổ đăng ký khác.
+`"equipment_id": null` quay về theo thiết bị, và `labels` thay thế toàn bộ tập. Cả hai cần `entities.write`, như mọi trường khác của sổ đăng ký.
 
-## Nhãn
+## Nhãn gắn cho thiết bị và thực thể những cái tên mà đội bạn đã dùng
 
-Nhãn là một tag theo nghĩa thông thường: `critical`, `line 1 utilities`, `calibrate quarterly`. Thiết bị và thực thể mang bao nhiêu nhãn cũng được.
+Nhãn là một tag theo nghĩa thường ngày, như `critical`, `line 1 utilities` hay `calibrate quarterly`. Thiết bị và thực thể mang số nhãn tùy ý.
 
-Một nhãn có `label_id` và `name`. `label_id` được tạo từ tên lần đầu tiên (chữ thường, chữ số và dấu gạch dưới, thêm `_2`, `_3` khi trùng) và không bao giờ thay đổi, vì đó là thứ mà tự động hóa và màn hình tham chiếu tới. Tên có thể đổi bất cứ lúc nào. Bạn cũng có thể tự chọn `label_id` khi tạo nhãn.
+Nhãn có `label_id` và `name`. HotLoop tạo `label_id` từ tên lần đầu, bằng chữ thường, chữ số và dấu gạch dưới. Trùng thì thêm `_2`, rồi `_3`. Nó không bao giờ đổi, vì tự động hóa và màn hình tham chiếu tới nó. Tên thì đổi lúc nào cũng được. Bạn cũng có thể tự chọn `label_id` khi tạo.
 
 Xóa một nhãn sẽ gỡ nó khỏi mọi thứ đang mang nó.
 
-Nhãn của thiết bị được đặt bằng `PUT /api/devices/{id}/labels`, không phải qua `POST /api/devices`. Mọi client lưu thiết bị hiện nay đều gửi cả thiết bị mà không có nhãn, và sẽ xóa sạch nhãn ở mỗi lần lưu.
+Nhãn của thiết bị được đặt bằng `PUT /api/devices/{id}/labels`, không phải qua `POST /api/devices`. Mọi client lưu thiết bị hiện nay gửi cả thiết bị mà không có nhãn. Nó sẽ xóa sạch nhãn ở mỗi lần lưu.
 
-## API
+## Mọi route thiết bị và nhãn, kèm quyền của nó
 
-Các endpoint thiết bị và nhãn dùng tên trường snake_case, như các endpoint thực thể, vì cây là sổ đăng ký khu vực của mô hình thực thể và được tạo hình cho cùng những bên sử dụng. Trường mới của thiết bị là `equipmentId`, camelCase, như phần còn lại của API thiết bị.
+Các endpoint thiết bị và nhãn dùng tên trường snake_case, như các endpoint thực thể. Cây là sổ đăng ký khu vực của mô hình thực thể, được định hình cho cùng các bên tiêu thụ. Trường mới của thiết bị là `equipmentId`, camelCase, như phần còn lại của API thiết bị.
 
 | Endpoint | Quyền | Ý nghĩa |
 |---|---|---|
@@ -102,24 +109,36 @@ Các endpoint thiết bị và nhãn dùng tên trường snake_case, như các 
 | `POST /api/devices` | `devices.write` | Có thêm `equipmentId` tùy chọn, như trên |
 | `GET /api/devices/{id}` | `devices.read` | Có thêm `labels` bên cạnh `device` và `tags` |
 
-Mọi vai trò đều có `equipment.read`: mọi thứ ở đâu là điều mà địa điểm và khu vực của một thiết bị vốn đã cho người xem biết. Chỉ quản trị viên có `equipment.write`, vì đổi tên hoặc di chuyển một nút sẽ ghi lại địa điểm, khu vực và dây chuyền của mọi thiết bị bên dưới, và đó là cấu hình.
+Hai quyền điều khiển các route:
 
-Mọi thay đổi đều vào nhật ký hệ thống, danh mục `config`, chủ đề `equipment:<id>` hoặc `label:<label_id>`.
+* Mọi vai trò có `equipment.read`, vì site và area của thiết bị vốn đã cho viewer biết mọi thứ ở đâu.
+* Chỉ admin có `equipment.write`, vì đổi tên hay di chuyển một nút là cấu hình. Nó ghi lại site, area và line của mọi thiết bị bên dưới.
 
-## MCP
+Mọi thay đổi đều vào nhật ký hệ thống, danh mục `config`, chủ thể `equipment:<id>` hoặc `label:<label_id>`.
 
-`list_devices` và `describe_device` trả lời từ văn bản, như trước nay, và đầu ra của chúng không đổi. Một bài kiểm thử cố định nó từng byte theo những gì phiên bản trước khi có cây đã trả lời, rồi sắp xếp lại cây quanh thiết bị (một doanh nghiệp phía trên địa điểm của nó, một ô dưới dây chuyền của nó, một nhãn) và kiểm tra rằng không có gì mà tác tử nhìn thấy bị xê dịch. Khi cây thật sự đổi văn bản, chẳng hạn do đổi tên, tác tử thấy văn bản mới, y như khi ai đó nhập nó vào thiết bị. `list_entities` là nơi tác tử nhìn thấy cây: nó lọc theo một nút và mọi thứ bên dưới, và cho biết vị trí của từng thực thể. Xem [Truy cập cho tác tử](/vi/iot/mcp/#thực-thể).
+## Agent MCP thấy cùng văn bản như mọi khi, cộng thêm cây
 
-## Sao lưu và khôi phục
+`list_devices` và `describe_device` trả lời từ văn bản như mọi khi, và đầu ra của chúng không đổi. Bạn có thể sắp xếp lại cây quanh một thiết bị mà không làm đổi gì agent nhìn thấy. Đặt một doanh nghiệp phía trên site của nó, một cell phía dưới dây chuyền của nó, hay thêm một nhãn. Khi cây thật sự đổi văn bản, như đổi tên, agent thấy văn bản mới. Giống như ai đó đã gõ nó vào thiết bị.
 
-`equipment`, `labels`, `entity_labels` và `device_labels` nằm trong bản sao lưu, các cột `equipment_id` mới cũng vậy. `equipment` tham chiếu chính nó (`parent_id`), điều mà một lần khôi phục không thể sắp thứ tự: sau khi một nút được di chuyển, nút cha rất dễ được lưu sau nút con của nó. Ràng buộc là `DEFERRABLE INITIALLY DEFERRED`, nên nó được kiểm tra khi lần khôi phục commit, khi mọi dòng đã vào, và điều tương tự áp dụng cho bất cứ thứ gì ghi lại cây bằng nhiều hơn một câu lệnh. Bài kiểm thử bảo vệ sao lưu chỉ cho phép một bảng tham chiếu chính nó khi ràng buộc đó được hoãn, và bài kiểm thử đi và về lưu một nút con trước nút cha của nó.
+`list_entities` là nơi agent thấy cây. Nó lọc theo một nút và mọi thứ bên dưới, và cho vị trí của từng thực thể. Xem [Truy cập của agent](/vi/iot/mcp/#thực-thể).
 
-Một bản sao lưu được tạo trước phiên bản này vẫn khôi phục được. Các tệp `devices` và `entities` của nó ít hơn một cột; lần khôi phục nạp chúng vào các cột đầu của bảng (cột mới luôn được thêm vào cuối) và cột mới nhận giá trị mặc định. Rồi, trong cùng giao dịch, nó đặt mọi thiết bị được khôi phục vào cây theo văn bản của chúng, như bản nâng cấp sẽ làm.
+## Bản sao lưu mang theo cây, và bản sao lưu cũ vẫn khôi phục được
 
-## Màn hình Nhà máy
+`equipment`, `labels`, `entity_labels` và `device_labels` nằm trong bản sao lưu, cả các cột `equipment_id` mới. `equipment` tham chiếu chính nó (`parent_id`), điều mà khôi phục không sắp thứ tự được. Sau khi một nút di chuyển, nút cha rất dễ được lưu sau nút con. Ràng buộc là `DEFERRABLE INITIALLY DEFERRED`, nên nó được kiểm tra khi khôi phục commit, khi mọi hàng đã vào. Điều tương tự đúng với bất cứ gì khác ghi lại cây bằng nhiều hơn một câu lệnh.
 
-Cây nằm bên cạnh, với một thẻ cho nút được chọn: đường dẫn của nó, các thiết bị trên nó, các thực thể đặt trên nó và những gì bên dưới. Quản trị viên có thể thêm một nút ở gốc hoặc dưới nút đang chọn, đổi tên, đổi cấp, di chuyển, xóa, đặt một thiết bị lên nó hoặc gỡ một thiết bị ra, và đặt nhãn cho thiết bị. Danh sách cấp chỉ đưa ra các cấp mà quy tắc cho phép, cả với nút cha lẫn với các nút con đã có bên dưới, và việc di chuyển chỉ đưa ra các nút cha mà một nút ở cấp đó có thể nằm dưới, không bao giờ là chính nút đó hay bất cứ thứ gì bên dưới nó. Máy chủ kiểm tra lại tất cả, và một lời từ chối (chẳng hạn xóa khi còn thứ gì bên dưới) được hiển thị đúng như nó viết. Di chuyển một thiết bị là cùng một lần lưu mà trình chỉnh sửa thiết bị thực hiện, với một `equipmentId`, nên văn bản đi theo cây như mô tả ở trên.
+Bản sao lưu chụp trước phiên bản này vẫn khôi phục được, dù các tệp `devices` và `entities` của nó ít hơn một cột. Cột mới luôn được thêm vào cuối, nên khôi phục nạp chúng vào các cột đầu tiên của bảng. Cột mới nhận giá trị mặc định. Sau đó khôi phục đặt mọi thiết bị đã khôi phục lên cây theo văn bản của chúng, như nâng cấp sẽ làm.
 
-Nhãn được quản lý ở cuối màn hình: một tên, một màu và một mô tả, với `label_id` được chọn một lần và cố định. Thực thể nhận vị trí và nhãn từ ngăn kéo của chúng trên màn hình Thực thể.
+## Dựng cây trên màn hình Plant
+
+Màn hình Plant hiện cây ở bên cạnh, với một thẻ cho nút được chọn. Thẻ giữ đường dẫn của nó, các thiết bị trên nó, các thực thể đặt trên nó và những gì bên dưới. Admin có thể:
+
+* Thêm một nút ở gốc hoặc dưới nút đang chọn.
+* Đổi tên một nút, đổi cấp, di chuyển hoặc xóa nó.
+* Đặt một thiết bị lên một nút hoặc chuyển một thiết bị ra khỏi nút.
+* Đặt nhãn cho một thiết bị.
+
+Danh sách cấp chỉ đưa ra các cấp mà quy tắc cho phép, cả với nút cha lẫn với các nút con đã có bên dưới. Việc di chuyển chỉ đưa ra các nút cha mà nút cấp đó đặt vào được. Nó không bao giờ đưa ra chính nút đó hay bất cứ thứ gì bên dưới nó. Máy chủ kiểm tra lại tất cả. Lời từ chối, như xóa khi còn thứ gì bên dưới, được hiện đúng như máy chủ viết. Di chuyển thiết bị là chính lần lưu mà trình soạn thiết bị thực hiện, với `equipmentId`. Văn bản theo cây như mô tả ở trên.
+
+Nhãn được quản lý ở cuối màn hình. Mỗi nhãn có tên, màu và mô tả, và `label_id` được chọn một lần rồi cố định. Thực thể nhận vị trí và nhãn từ ngăn của chúng trên màn hình Entities.
 
 Mọi người khác thấy cùng màn hình đó mà không có gì để nhấn.

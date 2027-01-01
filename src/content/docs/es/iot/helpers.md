@@ -3,11 +3,26 @@ title: "Ayudantes"
 description: "Valores que son de la gente de planta, como el objetivo del lote o el turno: interruptores, números, listas, textos, contadores, temporizadores y horarios."
 ---
 
-Un ayudante es un valor que pertenece a las personas de la planta y no a un PLC. «La línea 2 está en cambio de formato.» «El objetivo del lote de hoy es 1.250 kg.» «Está el turno B.» «Doce piezas desechadas desde el último reinicio.» «A la purga le quedan nueve minutos.» Nada de eso vive en un registro, y todo es justo lo que las reglas y las pantallas necesitan saber.
+Parte de lo que una planta necesita nunca vive en un registro:
 
-HotLoop tiene siete tipos. Un ayudante es una entidad como cualquier otra: tiene un `entity_id`, un estado, atributos y servicios, se sitúa en el árbol de equipos, aparece en `/api/states`, en la pantalla Entidades, en `list_entities` por MCP y en el disparador de estado de una automatización. Lo que cambia es dónde vive su valor: HotLoop lo guarda, en la base de datos, y **ningún servicio de un ayudante escribe jamás un tag**.
+* «La línea 2 está en cambio de formato.»
+* «El objetivo del lote de hoy es 1250 kg.»
+* «Está el turno B.»
+* «Doce piezas desechadas desde el último reinicio.»
+* «A la purga le quedan nueve minutos.»
 
-## Los siete
+La gente de la planta es dueña de esos valores, y las reglas y las pantallas los necesitan igualmente. Un ayudante es un valor que pertenece a la gente de la planta, y HotLoop tiene siete tipos.
+
+Un ayudante es una entidad como cualquier otra, con un `entity_id`, un estado, atributos y servicios. Está en el árbol de planta y aparece en:
+
+* `/api/states`.
+* La pantalla Entidades.
+* `list_entities` por MCP.
+* El disparador de estado de una automatización.
+
+Lo que cambia es dónde vive su valor. HotLoop lo guarda en la base de datos, y **ningún servicio de un ayudante escribe nunca un tag**.
+
+## Siete tipos de ayudante cubren interruptores, números, opciones, texto, recuentos, temporizadores y horarios
 
 | Dominio | Estado | Opciones | Servicios |
 |---|---|---|---|
@@ -19,13 +34,13 @@ HotLoop tiene siete tipos. Un ayudante es una entidad como cualquier otra: tiene
 | `timer` | `idle` / `active` / `paused` | `duration_sec` (obligatorio, de 1 segundo a 7 días), `restore` | `start {duration}`, `pause`, `cancel`, `finish` |
 | `schedule` | `on` / `off` | `schedule` (obligatorio) | ninguno: sigue el reloj |
 
-El contador es `input_counter`, no `counter`. `counter` ya es el compuesto de PLC cuyo reinicio escribe un tag, y sigue siendo exactamente lo que es.
+El contador es `input_counter`, no `counter`. `counter` ya es el compuesto de PLC cuyo reinicio escribe un tag, y se queda exactamente como está.
 
-Cada opción se comprueba al guardar el ayudante, y `initial` contra todas las demás: un `input_number` de 0 a 100 que empieza en 150 se rechaza, no se arranca en 100. Una opción que un dominio no admite es un error, no un ajuste que se ignora en silencio. Las opciones de ayudante (`initial`, `restore`, `choices`, `duration_sec`, `mode`, `schedule`) se rechazan en todos los demás dominios por la misma razón.
+HotLoop comprueba cada opción al guardar el ayudante, y comprueba `initial` contra todas las demás. Un `input_number` de 0 a 100 que empieza en 150 se rechaza, no se arranca en 100. Una opción que un dominio no admite es un error, no un ajuste que se ignora en silencio. Las opciones de ayudante (`initial`, `restore`, `choices`, `duration_sec`, `mode`, `schedule`) se rechazan en todos los demás dominios por la misma razón.
 
-## Crear uno
+## Un administrador crea un ayudante en un solo paso
 
-Un administrador crea ayudantes (`entities.write`). En la pantalla Entidades, **Nuevo ayudante**, junto a Nuevo equipo. Por la API:
+Un administrador crea ayudantes (`entities.write`). Use **Nuevo ayudante** en la pantalla Entidades, o la API:
 
 ```
 POST /api/helpers
@@ -33,69 +48,81 @@ POST /api/helpers
  "options": {"min": 0, "max": 5000, "step": 50, "initial": 1000}}
 ```
 
-El `entity_id` se forma a partir del nombre (`input_number.batch_target`) a menos que usted indique uno. `PUT /api/helpers/{entity_id}` cambia su nombre, icono, unidad u opciones; `DELETE /api/helpers/{entity_id}` lo borra junto con su valor. Toda la API está en [la API HTTP](/es/iot/api/#ayudantes).
+El `entity_id` se forma a partir del nombre (`input_number.batch_target`) salvo que usted dé uno. Siguen dos rutas más:
 
-Se rechaza un cambio de opciones que dejaría el valor actual del ayudante fuera de ellas: estrechar un rango por debajo del valor, o quitar la opción que está seleccionada. Fije primero el valor, o elija opciones que lo incluyan. Un valor nunca se mueve para ajustarlo.
+* `PUT /api/helpers/{entity_id}` cambia su nombre, icono, unidad u opciones.
+* `DELETE /api/helpers/{entity_id}` lo borra junto con su valor.
 
-## Fijar uno
+Toda la API está en [la API HTTP](/es/iot/api/#ayudantes).
 
-Cualquiera con `helpers.write` fija ayudantes. Los operadores lo tienen: manejar el selector de turno y contar el desecho es operación, no configuración. Los visores no. No es `values.write`, porque un ayudante no escribe ningún tag.
+Se rechaza un cambio de opciones que dejaría el valor actual del ayudante fuera de ellas. Eso incluye estrechar un rango por debajo del valor y quitar la opción que está elegida. Fije primero el valor, o elija opciones que lo incluyan. Un valor nunca se mueve para que encaje.
 
-Fijar un ayudante es una llamada a un servicio de entidad, la misma llamada que admite cualquier otra entidad:
+## Los operadores fijan ayudantes, y un ayudante no escribe ningún tag
+
+Cualquiera con `helpers.write` fija ayudantes. Los operadores lo tienen, porque manejar el selector de turno y contar los desechos es operación y no configuración. Los visores no lo tienen. No es `values.write`, porque un ayudante no escribe ningún tag.
+
+Fijar un ayudante es una llamada a un servicio de entidad, la misma que admite cualquier otra entidad:
 
 ```
 POST /api/services/input_counter/increment   {"entity_id": "input_counter.scrap", "reason": "short shot"}
 POST /api/services/timer/start               {"entity_id": "timer.purge", "duration": "0:15:00"}
 ```
 
-La respuesta dice qué es ahora el ayudante: `{"call_id": "...", "state": "13", "writes": []}`. `?dry_run=true` también funciona y responde con las mismas palabras que la llamada real, sin cambiar nada.
+La respuesta dice qué es ahora el ayudante: `{"call_id": "...", "state": "13", "writes": []}`. `?dry_run=true` también funciona. Responde con las mismas palabras que la llamada real, sin cambiar nada.
 
-En la pantalla Entidades un ayudante tiene su propia ficha, nunca agrupada con otra (no tiene tags por los que agrupar), con sus controles para quien tenga `helpers.write`. Todo cambio se confirma primero, con un motivo, como cualquier otro comando.
+Un ayudante tiene su propia ficha en la pantalla Entidades. Todo cambio se confirma primero, con un motivo, como cualquier otro comando. La ficha lleva los controles para quien tenga `helpers.write`.
 
-Por MCP no hay ninguna herramienta nueva: `list_entities` encuentra ayudantes, `get_states` los lee y `call_service` los fija. Un agente solo cambia un ayudante en una instalación con `HOTLOOP_ALLOW_WRITES` activado, el mismo interruptor que necesita una escritura en un tag. Un ayudante no mueve ningún equipo, pero es aquello sobre lo que actúan las reglas, y un agente que pulsa el interruptor de cambio de formato es un agente que pone en marcha lo que haga la regla de cambio de formato.
+Desde MCP no hay ninguna herramienta nueva:
 
-## Rechazado, nunca recortado
+* `list_entities` encuentra ayudantes.
+* `get_states` los lee.
+* `call_service` los fija.
 
-Un valor que un ayudante no admite se rechaza y no cambia nada:
+Un agente cambia un ayudante solo con `HOTLOOP_ALLOW_WRITES` activado, el mismo interruptor que necesita una escritura a un tag. Un ayudante no mueve ningún equipo, pero las reglas actúan sobre él. Un agente que cambia el interruptor de cambio de formato es un agente que pone en marcha lo que haga la regla de cambio de formato.
 
-- un número fuera de `min`..`max`, o que no cae en su `step` (contado desde `min`);
-- un `increment` que pasaría de `max`, un `decrement` que bajaría de `min` (se rechaza, no se detiene en el límite: «detenido en el límite» es un valor que nadie pidió);
-- una opción que no figura entre las opciones disponibles; `select_next` más allá de la última opción con `cycle: false`;
-- un texto más largo que `max_length`, o que no cumple `pattern` (debe cumplirlo el texto entero);
-- una cuenta que no es un número entero, o que pasa del `min` o del `max` del contador;
-- un temporizador pausado cuando no está en marcha, cancelado o finalizado cuando está inactivo, o iniciado por menos de un segundo o por más de siete días;
-- un ayudante desactivado; quien llama sin `helpers.write`; un agente con las escrituras de MCP desactivadas.
+## Un valor que un ayudante no acepta se rechaza, nunca se recorta
 
-Cada rechazo es una advertencia en el registro del sistema (`GET /api/events`) sobre el ayudante, con quién lo pidió y por qué se rechazó, exactamente como el rechazo de un reconocimiento de alarma. Un error en la propia petición (un campo que el servicio no admite, `"50"` donde va un número) es un error de quien llama, se responde con 400 y no cambia ni registra nada.
+Un valor rechazado no cambia nada. Se rechazan:
 
-## Dónde se registran los cambios
+* Un número fuera de `min`..`max`, o que no cae en su `step` (contado desde `min`).
+* Un `increment` que pasaría de `max`, o un `decrement` que bajaría de `min`. Se rechazan y no se detienen en el límite, porque «detenido en el límite» es un valor que nadie pidió.
+* Una opción que no es una de las opciones, y `select_next` pasado el último valor con `cycle: false`.
+* Un texto más largo que `max_length`, o que no cumple `pattern`. Todo el texto debe cumplirlo.
+* Un recuento que no es un número entero, o que pasa del `min` o `max` del contador.
+* Un temporizador pausado cuando no está en marcha, o cancelado o terminado cuando está inactivo.
+* Un temporizador iniciado por menos de un segundo o por más de siete días.
+* Un ayudante deshabilitado, un llamante sin `helpers.write` y un agente con las escrituras MCP desactivadas.
 
-Cada cambio es una línea en el registro del sistema sobre el ayudante: quién, de qué, a qué, el id de la llamada, de dónde vino y el motivo si se dio uno.
+Cada rechazo es una advertencia en el registro del sistema (`GET /api/events`) sobre el ayudante. Dice quién lo pidió y por qué se rechazó, exactamente como el rechazo de un reconocimiento de alarma. Un error en la propia petición es un error de quien llama, y responde 400 y no registra nada. Son ejemplos un campo que el servicio no admite y `"50"` donde va un número.
+
+## Cada cambio queda registrado con quién, qué y por qué
+
+Cada cambio es una línea en el registro del sistema sobre el ayudante. La línea dice quién hizo el cambio, de qué a qué y el id de la llamada. También dice de dónde vino el cambio y el motivo, si se dio uno.
 
 ```
 otto   input_counter.increment: 12 -> 13; reason: short shot
 system timer finished: active -> idle, due at 2026-09-27T21:10:00Z
 ```
 
-La línea se escribe en la misma transacción que el valor, así que nunca hay un cambio sin su línea ni una línea sin su cambio.
+La línea se escribe en la misma transacción que el valor. Nunca hay un cambio sin su línea ni una línea sin su cambio.
 
-Un cambio de estado también es una línea en el [registro](/es/iot/logbook/), en esa misma transacción, con el mismo quién, origen e id de llamada. La escribe el proceso que hizo el cambio, sea cual sea, así que el cambio de un agente a través de `--mcp-stdio` también se registra, y una sola vez. Las líneas de los ayudantes nunca tienen límite de frecuencia: cada una es alguien que decide algo. Una llamada que deja el estado como estaba (un número fijado al valor que ya tiene) está en el registro del sistema pero no en el registro, porque nada cambió.
+Un cambio de estado también es una línea en el [registro de actividad](/es/iot/logbook/). Se escribe en la misma transacción, con el mismo quién, origen e id de llamada. La escribe el proceso que hizo el cambio, sea cual sea. Por eso el cambio de un agente mediante `--mcp-stdio` también queda registrado, y una sola vez. Las líneas de los ayudantes nunca se limitan por frecuencia, porque cada una es alguien que decide algo. Una llamada que no cambia nada está en el registro del sistema pero no en el registro de actividad. Un número fijado al valor que ya tiene es un ejemplo.
 
-## Reinicios
+## Un ayudante conserva su valor tras un reinicio
 
-Un ayudante conserva su valor tras un reinicio: el Gateway vuelve con el turno todavía en B y el contador todavía en 13. Ponga `restore: false` en uno que deba empezar de cero cada vez (un contador «desde el último reinicio»): el Gateway lo devuelve a su valor inicial al arrancar y lo anota en el registro. Eso solo lo hace el propio Gateway. Un proceso `--mcp-stdio` que un agente inicia junto a un Gateway en marcha tiene los mismos ayudantes y oye todos los cambios, pero nunca restablece nada, porque restablecer los valores de la planta porque se conectó un agente sería absurdo.
+El Gateway vuelve con el turno todavía en B y el contador todavía en 13. Defina `restore: false` en un ayudante que deba empezar de cero cada vez, como un contador «desde el último reinicio». El Gateway lo devuelve a su valor inicial al arrancar, y lo dice en el registro.
 
-## Temporizadores
+Eso solo lo hace el propio Gateway. Un proceso `--mcp-stdio` que un agente inicia junto a un Gateway en marcha tiene los mismos ayudantes y oye cada cambio. Nunca restablece nada, porque restablecer los valores de la planta cada vez que se conectara un agente sería absurdo.
 
-Un temporizador corre con el reloj de pared. Iniciado por diez minutos, termina diez minutos después pase lo que pase entre medias: un reinicio que duró dos minutos le deja ocho por correr. Un temporizador en pausa sigue en pausa, con el tiempo que le quedaba, tras cualquier número de reinicios, y `start` lo reanuda.
+## Un temporizador corre según el reloj de pared, así que un reinicio no lo alarga
 
-Un temporizador que se agotó **mientras HotLoop no estaba en marcha** vuelve a `idle` cuando HotLoop arranca de nuevo, con `finished_late_at` fijado a cuándo le tocaba, y una advertencia en el registro. **No se dispara nada por él.** Una regla que espere a que ese temporizador quede inactivo no se ejecuta, porque la primera mirada del motor tras un arranque es una línea base, no un cambio. Aquello que estuviera cronometrando (una purga, un curado) ocurrió hace mucho o no ocurrió, y hacerlo ahora, tarde y sin que nadie lo pida, es peor que decir que se perdió. Busque `finished_late_at` y decida.
+Un temporizador iniciado por diez minutos termina diez minutos después, pase lo que pase entre medias. Un reinicio que tardó dos minutos le deja ocho por correr. Un temporizador en pausa sigue en pausa, con el tiempo que le quedaba, tras cualquier número de reinicios, y `start` lo reanuda.
+
+Un temporizador que se agotó **mientras HotLoop no estaba en marcha** vuelve a `idle` cuando HotLoop arranca de nuevo. `finished_late_at` se fija en el momento en que le tocaba terminar, y se anota una advertencia en el registro. **No se dispara nada por él.** Una regla que espera a que ese temporizador pase a inactivo no se ejecuta. La primera mirada del motor tras un arranque es una referencia y no un cambio. Lo que estuviera midiendo, una purga o un curado, ocurrió hace mucho o no ocurrió. Hacerlo ahora, tarde y sin que nadie lo pida, es peor que decir que se perdió. Busque `finished_late_at` y decida.
 
 Un temporizador no es un enclavamiento. Corre con el reloj de un proceso, a través de una base de datos y una red, al segundo y normalmente al milisegundo. Todo lo que deba parar a tiempo pertenece al PLC.
 
-## Horarios
-
-Un horario está activo dentro de sus bloques e inactivo fuera de ellos:
+## Un horario está activo dentro de sus bloques e inactivo fuera de ellos
 
 ```json
 {"schedule": {
@@ -105,23 +132,23 @@ Un horario está activo dentro de sus bloques e inactivo fuera de ellos:
 }}
 ```
 
-- Los días son de `mon` a `sun`. Una hora es `HH:MM` o `HH:MM:SS`; `24:00` es el final de un día.
-- Un bloque cuyo `to` es anterior a su `from` pasa de medianoche: de las 22:00 a las 06:00 del viernes está activo hasta el sábado a las 06:00.
-- Los bloques que se tocan son un único tramo activo; los bloques que se solapan se rechazan, porque decidir qué datos de qué bloque valen sería adivinar.
-- Mientras un bloque está activo, su `data` está en los atributos de la entidad (`crew: "B"`), y `next_event` siempre dice cuándo cambiará el horario.
-- Se lee con el reloj de pared de la zona horaria del sitio (`HOTLOOP_SITE_TIMEZONE`), porque un turno que empieza a las 06:00 empieza a las 06:00 también el día del cambio de hora. La noche en que se adelantan los relojes, la hora que no ocurre no está activa; la noche en que se atrasan, la hora que ocurre dos veces está activa las dos veces.
+* Los días son `mon` a `sun`. Una hora es `HH:MM` o `HH:MM:SS`, y `24:00` es el final de un día.
+* Un bloque cuyo `to` es anterior a su `from` pasa de medianoche. El de las 22:00 a las 06:00 del viernes está activo hasta el sábado a las 06:00.
+* Los bloques que se tocan son un solo tramo activo. Los bloques que se solapan se rechazan, porque decidir qué datos del bloque valen sería adivinar.
+* Mientras un bloque está activo, su `data` está en los atributos de la entidad (`crew: "B"`). `next_event` siempre dice cuándo cambia el horario la próxima vez.
+* Un horario se lee con el reloj de pared en la zona horaria del sitio (`HOTLOOP_SITE_TIMEZONE`). Un turno que empieza a las 06:00 empieza a las 06:00 también el día en que cambian los relojes. La noche en que los relojes se adelantan, la hora que no ocurre no está activa. La noche en que se atrasan, la hora que ocurre dos veces está activa las dos veces.
 
-## Más de un proceso
+## Todos los procesos que tienen ayudantes están de acuerdo
 
-Cada cambio se anuncia con `NOTIFY` de Postgres, y todos los procesos que tienen los ayudantes escuchan. Un ayudante fijado en un proceso muestra su nuevo valor en todos los demás en un viaje de ida y vuelta, un ayudante creado o borrado en uno aparece o desaparece en los otros, y un cambio hecho mediante `PUT /api/helpers/{entity_id}` se recoge del mismo modo (uno hecho mediante `PUT /api/entities/{entity_id}` llega a los demás en su siguiente sincronización del registro, como el de cualquier entidad). Toda escritura es condicional a la revisión de la fila, así que dos procesos que cuentan el mismo contador a la vez nunca pierden una cuenta, y un temporizador que ambos tienen lo finaliza exactamente uno de ellos.
+HotLoop anuncia cada cambio con Postgres `NOTIFY`, y todos los procesos que tienen los ayudantes escuchan. Un ayudante fijado en un proceso muestra su nuevo valor en todos los demás en un viaje de ida y vuelta. Un ayudante creado o borrado en uno aparece o desaparece en los demás. Un cambio hecho con `PUT /api/helpers/{entity_id}` se recoge del mismo modo. Uno hecho con `PUT /api/entities/{entity_id}` llega a los demás en su siguiente sincronización del registro, como el de cualquier entidad.
 
-## Copias de seguridad
+Toda escritura está condicionada a la revisión de la fila. Dos procesos que cuentan el mismo contador a la vez nunca pierden una cuenta. Exactamente uno de ellos termina un temporizador que ambos tienen.
 
-Los ayudantes están en toda copia de seguridad: su configuración con las entidades, y sus valores en `helper_state`, revisiones incluidas. Una planta restaurada vuelve con el turno, los objetivos y las cuentas que tenía, y un temporizador que estaba en marcha sigue en marcha según el reloj de pared (o, si se agotó entretanto, inactivo y marcado como tardío, como se explicó arriba).
+## Los ayudantes vuelven con cada copia de seguridad
 
-## En las automatizaciones
+Los ayudantes están en cada copia de seguridad. Su configuración va con las entidades y sus valores están en `helper_state`, revisiones incluidas. Una planta restaurada vuelve con el turno, los objetivos y los recuentos que tenía. Un temporizador que estaba en marcha sigue en marcha según el reloj de pared. Si se agotó mientras tanto, vuelve inactivo y marcado como tardío, como se explicó arriba.
 
-Un ayudante es aquello sobre lo que actúan las reglas y que las reglas fijan:
+## Las reglas actúan sobre los ayudantes y los fijan
 
 ```json
 {"triggers": [{"type": "state", "entityId": "input_boolean.changeover", "to": "on"}],
@@ -129,4 +156,4 @@ Un ayudante es aquello sobre lo que actúan las reglas y que las reglas fijan:
    "service": "number.set_value", "data": {"value": 0}}}]}
 ```
 
-La escritura de la regla en el tag pasa por Safe writes como cualquier otra, con la regla como actor. `states['input_select.shift'] == 'B'` funciona en una condición, y una regla puede fijar un helper con `call_service` igual que acciona un interruptor.
+La escritura de la regla al tag pasa por Safe writes como cualquier otra, con la regla como actor. `states['input_select.shift'] == 'B'` funciona en una condición. Una regla también puede fijar un ayudante con `call_service`, igual que fija un interruptor.
