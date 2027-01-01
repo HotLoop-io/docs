@@ -787,7 +787,6 @@ add('iot/historian-targets',
   { sub: [/,\s+which\s+Azure's\s+Kafka\s+endpoint\s+is\s+not\s+verified\s+here\s+to\s+take\./, '.'] },
   { sub: [/\*\*NOT verified:\*\* against an Azure Event Hubs namespace or a Fabric Eventstream:\s+that needs an Azure subscription\./, '**Next:** the same contract run against an Azure Event Hubs namespace and a Fabric Eventstream.'] },
   { sub: [/\*\*NOT verified:\*\* against Amazon S3 itself, which needs an AWS account \(its virtual\s+hosted addressing and its own error codes are written from the documentation\)\./, '**Next:** the same contract run against Amazon S3 itself.'] });
-add('edge/edge-publish',
 add('iot/protocols',
   { sub: [/,\s+read\s+from\s+the\s+specification\s+and\s+not\s+checked\s+against\s+another\s+stack\./, ', read from the specification.'] },
   { sub: [/Not\s+run\s+against\s+any\s+real\s+device\s+or\s+a\s+physical\s+USB\s+serial\s+adapter\./, 'Next: a real device and a physical USB serial adapter.'] },
