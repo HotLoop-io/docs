@@ -5,7 +5,7 @@ sidebar:
   label: "在 EmberNET 文档中"
 ---
 
-从 EmberNET App Store 一次安装，就能得到带历史库、报警和 MCP 的 HotLoop Gateway。它在那里如何运行，EmberNET 文档有说明。
+从 EmberNET App Store 获取 HotLoop Gateway。一次安装就给您历史库、报警服务器、自动化引擎和 MCP。它在那里如何运行，EmberNET 文档有说明。
 
 在 EmberNET 文档中查找 HotLoop Gateway：
 

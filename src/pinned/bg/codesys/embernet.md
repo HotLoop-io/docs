@@ -5,7 +5,7 @@ sidebar:
   label: "В документацията на EmberNET"
 ---
 
-Инсталирайте HotLoop for CODESYS от App Store на EmberNET и той работи до вашия runtime. Документацията на EmberNET описва инсталацията.
+Инсталирайте HotLoop for CODESYS от App Store на EmberNET и сложете екрани до своя CODESYS runtime. Документацията на EmberNET описва инсталацията.
 
 Намерете HotLoop for CODESYS в документацията на EmberNET:
 

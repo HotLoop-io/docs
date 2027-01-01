@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-Αποκτήστε το HotLoop Gateway, με ιστορικό, συναγερμούς και MCP, από το App Store του EmberNET με μία εγκατάσταση. Η τεκμηρίωση του EmberNET καλύπτει πώς τρέχει εκεί.
+Αποκτήστε το HotLoop Gateway από το App Store του EmberNET. Μία εγκατάσταση σάς δίνει το ιστορικό, τον διακομιστή συναγερμών, τη μηχανή αυτοματισμών και το MCP. Η τεκμηρίωση του EmberNET καλύπτει πώς τρέχει εκεί.
 
 Βρείτε το HotLoop Gateway στην τεκμηρίωση του EmberNET:
 

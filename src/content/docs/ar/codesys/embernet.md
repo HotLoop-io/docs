@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-ثبّت HotLoop for CODESYS من متجر تطبيقات EmberNET فيعمل بجانب الـ runtime الخاص بك. تغطي وثائق EmberNET التثبيت.
+ثبّت HotLoop for CODESYS من متجر تطبيقات EmberNET وضع الشاشات بجانب runtime الخاص بـ CODESYS. تغطي وثائق EmberNET التثبيت.
 
 اعثر على HotLoop for CODESYS في وثائق EmberNET:
 

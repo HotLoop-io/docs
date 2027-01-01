@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-EmberNETのApp Storeから、ヒストリアン、アラーム、MCPを備えたHotLoop Gatewayを1回の導入で入手できます。そこでの動作はEmberNETのドキュメントにあります。
+EmberNETのApp StoreからHotLoop Gatewayを入手できます。1回の導入で、ヒストリアン、アラームサーバー、オートメーションエンジン、MCPが手に入ります。そこでの動作はEmberNETのドキュメントにあります。
 
 EmberNETのドキュメントでHotLoop Gatewayを探す:
 

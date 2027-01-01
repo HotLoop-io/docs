@@ -5,7 +5,7 @@ sidebar:
   label: "Στην τεκμηρίωση του EmberNET"
 ---
 
-Εγκαταστήστε το HotLoop for CODESYS από το App Store του EmberNET και τρέχει δίπλα στο runtime σας. Η τεκμηρίωση του EmberNET καλύπτει την εγκατάσταση.
+Εγκαταστήστε το HotLoop for CODESYS από το App Store του EmberNET και βάλτε οθόνες δίπλα στο runtime CODESYS σας. Η τεκμηρίωση του EmberNET καλύπτει την εγκατάσταση.
 
 Βρείτε το HotLoop for CODESYS στην τεκμηρίωση του EmberNET:
 

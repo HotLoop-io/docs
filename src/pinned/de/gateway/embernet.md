@@ -5,7 +5,7 @@ sidebar:
   label: "In der EmberNET-Dokumentation"
 ---
 
-Holen Sie sich HotLoop Gateway mit Historian, Alarmen und MCP aus dem EmberNET App Store in einer Installation. Die EmberNET-Dokumentation erklärt, wie es dort läuft.
+Holen Sie sich HotLoop Gateway aus dem EmberNET App Store. Eine Installation liefert Ihnen den Historian, den Alarmserver, die Automatisierungs-Engine und MCP. Die EmberNET-Dokumentation erklärt, wie es dort läuft.
 
 Finden Sie HotLoop Gateway in der EmberNET-Dokumentation:
 

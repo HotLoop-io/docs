@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-从 EmberNET App Store 安装 HotLoop for CODESYS，它就运行在您的运行时旁边。EmberNET 文档说明了安装方法。
+从 EmberNET App Store 安装 HotLoop for CODESYS，把画面放到您的 CODESYS 运行时旁边。EmberNET 文档说明了安装方法。
 
 在 EmberNET 文档中查找 HotLoop for CODESYS：
 

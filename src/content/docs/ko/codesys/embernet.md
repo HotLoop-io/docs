@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-EmberNET App Store에서 HotLoop for CODESYS를 설치하면 런타임 옆에서 실행됩니다. 설치 방법은 EmberNET 문서에 있습니다.
+EmberNET App Store에서 HotLoop for CODESYS를 설치하고 CODESYS 런타임 옆에 화면을 두세요. 설치 방법은 EmberNET 문서에 있습니다.
 
 EmberNET 문서에서 HotLoop for CODESYS 찾기:
 

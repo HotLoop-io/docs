@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-EmberNET App Store से HotLoop for CODESYS इंस्टॉल करें और वह आपके रनटाइम के पास चलता है। इंस्टॉल की जानकारी EmberNET के दस्तावेज़ों में है।
+EmberNET App Store से HotLoop for CODESYS इंस्टॉल करें और अपने CODESYS रनटाइम के पास स्क्रीन रखें। इंस्टॉल की जानकारी EmberNET के दस्तावेज़ों में है।
 
 EmberNET दस्तावेज़ों में HotLoop for CODESYS खोजें:
 

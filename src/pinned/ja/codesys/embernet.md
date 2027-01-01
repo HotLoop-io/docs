@@ -5,7 +5,7 @@ sidebar:
   label: "EmberNET ドキュメントで"
 ---
 
-EmberNETのApp StoreからHotLoop for CODESYSを導入すると、ランタイムのそばで動きます。導入方法はEmberNETのドキュメントにあります。
+EmberNETのApp StoreからHotLoop for CODESYSを導入して、CODESYSランタイムのそばに画面を置けます。導入方法はEmberNETのドキュメントにあります。
 
 EmberNETのドキュメントでHotLoop for CODESYSを探す:
 
