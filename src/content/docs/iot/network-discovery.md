@@ -5,33 +5,27 @@ description: "HotLoop listens with mDNS, SSDP and DHCP and shows what is on the 
 editUrl: false
 ---
 
-HotLoop listens to the plant network and tells you what's on it: the ESPHome
-node in the yard, the Shelly on the compressor, the OPC UA server on line 3,
-the UPnP box somebody plugged in and forgot, the thing that just asked for an
-address. Each one shows up on Devices, Discovered, under the devices that
-announced themselves over MQTT ([MQTT discovery](/iot/mqtt-discovery/)), with what it
-is and how HotLoop could talk to it.
+A device somebody plugged in and forgot is the one that bites you at three in the morning. HotLoop listens to the plant network and tells you what's on it:
 
-Then a person decides. Nothing heard on the network is ever added by itself,
-and nothing is ever armed.
+* The ESPHome node in the yard.
+* The Shelly on the compressor.
+* The OPC UA server on line 3.
+* The UPnP box nobody remembers.
+* The thing that just asked for an address.
 
-## Listen, don't scan
+Each one shows up on Devices, Discovered, under the devices that announced themselves over MQTT ([MQTT discovery](/iot/mqtt-discovery/)). It comes with what it is and how HotLoop talks to it.
 
-On an OT network you read, you don't scan. A port sweep has knocked over more
-than one PLC that answered a packet it never expected, and "it's just
-discovery" is no comfort at three in the morning. So by default HotLoop sends
-nothing at all:
+Then a person decides. Nothing heard on the network is ever added by itself, and nothing is ever armed.
 
-- **mDNS** (on): devices announce their services when they start, and every
-  answer to anybody's question is multicast to the whole segment. A phone
-  opening an app or a laptop looking for a printer asks; HotLoop overhears.
-- **SSDP** (on): UPnP devices multicast `NOTIFY ssdp:alive` when they join
-  and every few minutes after. HotLoop overhears those too.
-- **DHCP** (off, see below): a device joining the network broadcasts a
-  request for an address with its MAC and usually its name.
+## Listen, don't scan: HotLoop sends nothing until you list a network
 
-Asking is **probing**, and it's switched on per network, by the deployment,
-never by a button:
+On an OT network you read, you don't scan. A port sweep has knocked over more than one PLC that answered a packet it never expected. "It's just discovery" is no comfort at three in the morning. So by default HotLoop sends nothing at all:
+
+* **mDNS** (on): devices announce their services when they start. Every answer to anybody's question is multicast to the whole segment. A phone opening an app or a laptop looking for a printer asks, and HotLoop overhears.
+* **SSDP** (on): UPnP devices multicast `NOTIFY ssdp:alive` when they join and every few minutes after. HotLoop overhears those too.
+* **DHCP** (off, see below): a device joining the network broadcasts a request for an address. The request carries its MAC and usually its name.
+
+Asking is **probing**. The deployment switches it on per network, and a button never does:
 
 | Variable | Default | <span class="sr-only">Details</span> |
 |---|---|---|
@@ -41,13 +35,14 @@ never by a button:
 | `HOTLOOP_NETDISC_PROBE_NETWORKS` | empty | the networks probing is on for, as CIDRs: `10.20.0.0/24,192.168.7.0/24` |
 | `HOTLOOP_NETDISC_PROBE_INTERVAL` | `15m` | how often a probe runs there |
 
-On a listed network a probe sends an mDNS question for every service type and
-for the ones HotLoop knows, asks again about each type that turned up, sends
-one SSDP `M-SEARCH`, and reads each UPnP device's description (its name, maker
-and model) from the device. On every other network it sends nothing, and the
-Probe now button is refused where nothing is listed. List the networks you
-mean: a /8 is 16 million addresses, and HotLoop will ask on it if you tell it
-to.
+On a listed network, a probe does four things:
+
+* It sends an mDNS question for every service type, including the types HotLoop has a name for.
+* It asks again about each type that turned up.
+* It sends one SSDP `M-SEARCH`.
+* It reads each UPnP device's description (its name, maker and model) from the device.
+
+On every other network it sends nothing, and the Probe now button is refused where nothing is listed. List the networks you mean. A /8 is 16 million addresses, and HotLoop will ask on it if you tell it to.
 
 ## What it knows how to talk to
 
@@ -62,91 +57,52 @@ to.
 | DHCP | a device asking for an address: MAC, host name, vendor class | records it |
 | a UDP search on 48899 (probing on) | a serial server: a USR IoT USR-W610 (keyword `www.usr.cn`, answered with IP, MAC, MID and version, from the USR-W610 manual's Search in LAN) or a Hi-Flying module such as the Elfin EW11 (`HF-A11ASSISTHREAD`, answered `ip,mac,model`, as other projects' own discovery uses it) | records it and makes no device: HotLoop cannot tell what is wired to the adapter's serial line. The card says how to add the device (protocol `serialdef`, `tcp://` or `rfc2217://` address, and the definition of the equipment, see [Serial and text protocol devices](/iot/serial-protocols/)) |
 
-"Records it" is still worth a click. On a plant network every box should be
-one somebody knows about, and an accepted find is a decision with a name and
-a time on it. The next unknown thing stands out.
+"Records it" is still worth a click. On a plant network every box should be one somebody knows about. An accepted find is a decision with a name and a time on it. The next unknown thing stands out.
 
-A card says when two finds are the same box: an ESPHome node's mDNS MAC and
-its MQTT announcement, a DHCP request and an mDNS host on the same address.
+A card says when two finds are the same box. An example is an ESPHome node's mDNS MAC and its MQTT announcement. Another is a DHCP request and an mDNS host on the same address.
 
-Accepting arms nothing. A device accepting makes has no tags until somebody
-picks them, and every point on it is read-only until somebody arms it in the
-tag editor, through the same Safe writes as everything else. The address in the
-proposal came from the device's own announcement, and the accept dialog shows
-it so you can check it's the box you think it is.
+Accepting arms nothing. A device that accepting makes has no tags until somebody picks them. Every point on it is read-only until somebody arms it in the tag editor. Arming goes through the same Safe writes as everything else. The address in the proposal came from the device's own announcement. The accept dialog shows it, so you can check it's the box you think it is.
 
-**Ignore** hides a find and keeps it hidden when it's heard again.
-**Un-ignore** brings it back.
+**Ignore** hides a find and keeps it hidden when it's heard again. **Un-ignore** brings it back.
 
-## Untrusted, all of it
+## Every packet is untrusted, so every string is cleaned
 
-Anybody who can put a packet on the segment can claim to be anything. So:
+Anybody who can put a packet on the segment can claim to be anything. So HotLoop treats all of it as untrusted:
 
-- every string is clipped and stripped of control characters, and the screen
-  puts it on the page as text, never HTML;
-- a UPnP description is read only from the address the announcement came from,
-  only on a probe network, never through a redirect, and never more than
-  64 KiB. A spoofed `NOTIFY` pointing `LOCATION` at a PLC's web page, or at
-  HotLoop itself, gets nothing fetched;
-- each listener takes 500 datagrams a second and drops and counts the rest;
-- the record holds 1,024 finds. New ones past that are dropped and counted
-  until somebody deals with some, and the screen says so;
-- a question on the wire is somebody's question, not an announcement: the
-  known answers it carries are the asker's beliefs, and nothing is made of
-  them.
+* Every string is clipped and stripped of control characters. The screen puts it on the page as text, never HTML.
+* A UPnP description is read only from the address the announcement came from. It is read only on a probe network, never through a redirect, and never more than 64 KiB. A spoofed `NOTIFY` pointing `LOCATION` at a PLC's web page, or at HotLoop itself, gets nothing fetched.
+* Each listener takes 500 datagrams a second and drops and counts the rest.
+* The record holds 1,024 finds. New ones past that are dropped and counted until somebody deals with some, and the screen says so.
+* A question on the wire is somebody's question, not an announcement. The known answers it carries are the asker's beliefs, and nothing is made of them.
 
-## Where HotLoop has to sit to hear anything
+## HotLoop has to sit on the plant segment to hear anything
 
-Multicast and broadcast don't cross a router, a NAT or a container network.
-HotLoop hears the segment it's on, and nothing else:
+Multicast and broadcast don't cross a router, a NAT or a container network. HotLoop hears the segment it's on, and nothing else:
 
-- **A box on the plant network** (the binary, or Podman with
-  `--network host`): hears it all.
-- **Kubernetes with a pod network**: hears nothing from the plant. The
-  Discovered screen shows the interfaces it's listening on, which is how you
-  find out. Give the pod `hostNetwork: true`, or a second interface on the
-  plant segment (Multus with macvlan), and it hears the plant. The chart
-  doesn't do either for you: putting a pod on the host's network is a decision
-  about the node, not a default.
+* **A box on the plant network** (the binary, or Podman with `--network host`) hears it all.
+* **Kubernetes with a pod network** hears nothing from the plant. The Discovered screen shows the interfaces it's listening on, which is how you find out. Give the pod `hostNetwork: true`, or a second interface on the plant segment, and it hears the plant. The second interface is Multus with macvlan. The chart does neither for you. Putting a pod on the host's network is a decision about the node and not a default.
 
-mDNS (5353) and SSDP (1900) are ordinary ports above 1024, so they need no
-privilege. HotLoop shares them with whatever already holds them, an
-avahi-daemon on the host included.
+mDNS (5353) and SSDP (1900) are ordinary ports above 1024, so they need no privilege. HotLoop shares them with whatever already holds them, an avahi-daemon on the host included.
 
-## DHCP
+## DHCP needs two things a container doesn't get by default
 
-Feasible, honestly, but it needs two things a container doesn't get by
-default, which is why it's off:
+DHCP listening is feasible, and it is off by default because it needs two things:
 
-1. **The plant's broadcasts.** A DHCP request goes to 255.255.255.255, so
-   HotLoop has to be on the segment: host networking or an interface on it,
-   same as above.
-2. **UDP port 67**, which is below 1024. HotLoop's image runs as uid 65532.
-   Either give the binary `CAP_NET_BIND_SERVICE` (`setcap
-   cap_net_bind_service=+ep /hotloop`), or set the host's
-   `net.ipv4.ip_unprivileged_port_start` to 67 or lower. In Kubernetes, adding
-   `NET_BIND_SERVICE` to a non-root container's capabilities doesn't make it
-   effective on its own; the file capability or the sysctl does.
+1. **The plant's broadcasts.** A DHCP request goes to 255.255.255.255, so HotLoop has to be on the segment. That means host networking or an interface on it, the same as above.
+2. **UDP port 67**, which is below 1024. HotLoop's image runs as uid 65532. Either give the binary `CAP_NET_BIND_SERVICE` with `setcap cap_net_bind_service=+ep /hotloop`. Or set the host's `net.ipv4.ip_unprivileged_port_start` to 67 or lower. In Kubernetes, adding `NET_BIND_SERVICE` to a non-root container's capabilities doesn't make it effective on its own. The file capability or the sysctl does.
 
-It never needs a raw socket or a privileged container: an ordinary UDP socket
-on port 67 receives the broadcasts. It never answers, never offers an address,
-never sends a byte. It shares the port, so a DHCP server on the same host that
-shares it too keeps working; one that holds the port to itself makes HotLoop's
-listener fail, and the screen says why, with the server untouched.
+HotLoop never needs a raw socket or a privileged container. An ordinary UDP socket on port 67 receives the broadcasts. It never answers, never offers an address and never sends a byte. It shares the port, so a DHCP server on the same host that shares it too keeps working. A server that holds the port to itself makes HotLoop's listener fail. The screen says why, and the server is untouched.
 
-What it can't see: renewals, which go unicast to the server. HotLoop hears a
-device when it joins, not every hour after.
+DHCP listening can't see renewals, which go unicast to the server. HotLoop hears a device when it joins, and not every hour after.
 
-## Several replicas
+## Several replicas share one listener
 
-Only the replica holding the network discovery lock listens and probes; the
-others try again every 30 seconds, so one takes over if the holder goes. Two
-probing would ask every device twice.
+Only the replica holding the network discovery lock listens and probes. The others try again every 30 seconds, so one takes over if the holder goes. Two probing would ask every device twice.
 
-## Backups
+## Backups keep who accepted or ignored what
 
-`net_finds` and `net_finds_adapters` are in every backup. The serial servers have a table of their own. They hold what was heard, and who accepted or ignored what. The decisions are the part the network never says again.
+`net_finds` and `net_finds_adapters` are in every backup, and the serial servers have a table of their own. Both hold what was heard, and who accepted or ignored what. The decisions are the part the network never says again.
 
-## How it's tested
+## Discovery has run on real networks against real announcers
 
-Discovery has been run on real networks against real announcers, ESPHome, Shelly and OPC UA nodes, a UPnP media server, and DHCP clients, and on bare metal on 2026-11-17.
+Discovery has been run on real networks against real announcers. The announcers were ESPHome, Shelly and OPC UA nodes, a UPnP media server and DHCP clients. It has also run on bare metal, on 2026-11-17.
