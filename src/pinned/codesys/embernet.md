@@ -5,7 +5,7 @@ sidebar:
   label: "On the EmberNET docs"
 ---
 
-Install HotLoop for CODESYS from the EmberNET App Store and it runs next to your runtime. The EmberNET docs cover the install.
+Install HotLoop for CODESYS from the EmberNET App Store and put screens beside your CODESYS runtime. The EmberNET docs cover how EmberNET packages and deploys it.
 
 Find HotLoop for CODESYS on the EmberNET docs:
 
