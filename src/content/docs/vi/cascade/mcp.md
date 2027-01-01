@@ -1,6 +1,6 @@
 ---
 title: "Máy chủ MCP"
-description: "Cascade có máy chủ MCP vừa đọc vừa ghi: 91 công cụ, mỗi công cụ là một tuyến API chạy qua trình xử lý riêng, có quyền, lý do và một dòng kiểm toán."
+description: "Cascade có máy chủ MCP vừa đọc vừa ghi: 106 công cụ, mỗi công cụ là một tuyến API chạy qua trình xử lý riêng, có quyền, lý do và một dòng kiểm toán."
 ---
 
 MCP chạy theo cả hai chiều trong Cascade, và trang này có cả hai nửa. [Máy chủ](#máy-chủ) là nơi một tác tử kết nối với Cascade. [Máy khách](#cascade-làm-máy-khách-mcp) là nơi một bước tác tử bên trong một quy trình gọi công cụ trên các máy chủ MCP do người khác vận hành.

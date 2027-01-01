@@ -1,6 +1,6 @@
 ---
 title: "El servidor MCP"
-description: "Cascade tiene un servidor MCP que lee y escribe: 91 herramientas, cada una es una ruta de la API con su propio manejador, permiso, motivo y fila de auditoría."
+description: "Cascade tiene un servidor MCP que lee y escribe: 106 herramientas, cada una es una ruta de la API con su propio manejador, permiso, motivo y fila de auditoría."
 ---
 
 MCP funciona en ambas direcciones en Cascade, y esta página tiene las dos mitades. El [servidor](#el-servidor) es donde un agente se conecta a Cascade. El [cliente](#cascade-como-cliente-mcp) es donde un paso de agente dentro de un workflow llama a herramientas de servidores MCP que ejecuta otra persona.

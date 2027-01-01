@@ -1,6 +1,6 @@
 ---
 title: "MCP-serveren"
-description: "Cascade har en MCP-server som leser og skriver: 91 verktøy, hvert en API-rute med sin egen behandler, sin tillatelse, en begrunnelse og en revisjonsrad."
+description: "Cascade har en MCP-server som leser og skriver: 106 verktøy, hvert en API-rute med sin egen behandler, sin tillatelse, en begrunnelse og en revisjonsrad."
 ---
 
 MCP går begge veier i Cascade, og denne siden har de to halvdelene. [Serveren](#serveren) er der en agent kobler seg til Cascade. [Klienten](#cascade-som-mcp-klient) er der et agentsteg inne i en workflow kaller verktøy på MCP-servere noen andre driver.
