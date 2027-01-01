@@ -1132,3 +1132,8 @@ add('iot/entities',
   { sub: [/^## Entity IDs$/m, '## Entity ids never change'] },
   { sub: [/^## State$/m, "## Read an entity's state"] },
   { sub: [/^## Services$/m, '## Call services to change an entity'] });
+add('iot/api',
+  { sub: [/\/iot\/mqtt-discovery\/#other-brokers/g, '/iot/mqtt-discovery/#use-a-broker-other-than-hotloops-own'] },
+  { sub: [/\/iot\/mqtt-discovery\/#commands\b/g, '/iot/mqtt-discovery/#arm-a-command-point-by-point'] });
+add('iot/entities', { sub: [/\]\(#services\)/g, '](#call-services-to-change-an-entity)'] });
+add('iot/automations', { sub: [/\/iot\/entities\/#services\b/g, '/iot/entities/#what-each-domain-takes'] });
