@@ -1,11 +1,11 @@
 ---
-title: "HotLoop Flow, il motore di flussi visuale"
+title: "Flow: collega e rivedi come codice"
 description: "Un motore di flussi visuale per l'impianto in un binario Go, con un tetto per coda, rilasci rivedibili e i flussi Node-RED caricati senza modifiche."
 ---
 
 **Cablare l'impianto. Rivederlo come codice.**
 
-HotLoop Flow è un motore di flussi visuale per l'impianto, scritto in Go. Si collegano sensori, broker, PLC e database su una tela, e li esegue in un unico binario statico abbastanza piccolo per una scheda, con uno scheduler che non cede quando un sensore comincia a parlare più in fretta di ciò che lo legge.
+Il tuo motore di flussi non dovrebbe mai essere il motivo per cui una linea resta muta. HotLoop Flow è un motore di flussi visuale scritto in Go. Colleghi sensori, broker, PLC e database su una tela, e Flow esegue quei collegamenti in un unico binario statico. Il binario sta su una macchina a basso costo. Il suo scheduler continua ad avanzare quando un sensore parla più in fretta di ciò che lo legge.
 
 ## Alternative a Node-RED e alternative a LabVIEW
 
@@ -23,17 +23,17 @@ Vuoi il lavoro di LabVIEW in reparto. HotLoop è compatibile con LabVIEW e fa lo
 
 Le [alternative a Node-RED](https://hotloop.io/node-red-alternative/) mantengono il tuo `flows.json`, e le [alternative a LabVIEW](https://hotloop.io/labview-alternative/) partono dai tuoi VI in FlowLab. Entrambe leggono l'impianto che già gestisci.
 
-Che cosa significa in una brutta notte:
+Ecco che cosa ottieni in una brutta notte:
 
-- **Ogni coda ha un tetto, e ogni messaggio che non ci sta viene contato.** Un sensore veloce davanti a un historian lento si accumula, blocca o scarta secondo la politica scelta, e lo si vede su un grafico prima di vederlo come un OOM kill senza nulla nel log.
-- **Un historian fermo per un'ora non costa un'ora.** Si segna un collegamento come durevole e, quando il nodo a valle smette di accettare messaggi, questi vanno su disco in ordine e sono ancora lì dopo un `kill -9`. Finché tutto è sano, non si scrive nulla. [Store and forward](/it/flow/store-and-forward/) è stato provato contro un vero InfluxDB rimasto fermo per dieci minuti.
-- **Ogni nodo gira per conto suo.** Una goroutine per nodo, quindi un nodo Function che macina un payload grosso costa un core, non l'editor e tutti gli altri flussi della macchina.
-- **Il file del flusso si può rivedere.** Si carica e si salva byte per byte, la modifica di una proprietà è un diff di una riga, e ogni salvataggio è atomico con tre backup dietro. Ogni rilascio è [un record](/it/flow/deploys/): chi, quando, perché e i byte esatti, e due qualsiasi si [confrontano nodo per nodo](/it/flow/deploys/#il-diff-si-legge-come-una-revisione), nell'API, da riga di comando e dentro `git diff`. Ognuno può essere [ripristinato](/it/flow/deploys/#rimetterlo-a-posto), credenziali comprese.
-- **Non parte senza protezione.** L'assenza di autenticazione è un errore di avvio, non un valore predefinito. Il nodo `exec` esce disattivato, i nodi file sono confinati nella directory dei dati, e le credenziali sono cifrate con AES-256-GCM sotto una chiave Argon2id.
+- **Ogni coda ha un tetto, e Flow conta ogni messaggio che non ci sta.** Un sensore veloce davanti a uno storico lento si accumula, blocca o scarta secondo la politica che hai scelto. Lunghezza della coda, picco e scarti di ogni nodo compaiono su un grafico, così lo vedi arrivare.
+- **Quando lo storico si ferma per un'ora, le tue letture aspettano su disco.** Segna un collegamento come durevole e, quando il nodo dietro di esso smette di accettare messaggi, questi vanno su disco in ordine. Sono ancora lì dopo un `kill -9`. Finché il nodo è sano, non viene scritto nulla. [Store and forward](/it/flow/store-and-forward/) è stato provato contro un vero InfluxDB fermo per dieci minuti.
+- **Ogni nodo gira per conto suo.** Una goroutine per nodo, quindi un nodo Function che mastica un grosso payload ti costa un core. L'editor e tutti gli altri flussi della macchina continuano ad avanzare.
+- **Il file del flusso si legge come codice che puoi rivedere.** Si carica e si salva byte per byte, quindi modificare una proprietà dà un diff di una riga. Ogni salvataggio è atomico, con tre backup dietro. Ogni deploy è [un record](/it/flow/deploys/): chi, quando, perché e i byte esatti. Due qualsiasi si [confrontano nodo per nodo](/it/flow/deploys/#il-diff-si-legge-come-una-revisione), nell'API, da riga di comando e dentro `git diff`. Ognuno si può [ripristinare](/it/flow/deploys/#rimetterlo-a-posto), credenziali comprese.
+- **Parte bloccato.** Flow parte solo con l'autenticazione configurata, quindi un editor aperto non è mai l'impostazione predefinita. Il nodo `exec` arriva disattivato, mentre i nodi file sono confinati nella directory dei dati. Le credenziali sono in AES-256-GCM con una chiave Argon2id.
 
-Esegue anche i flussi esistenti senza modifiche. Se ne parla [più sotto](/it/flow/migrating-from-node-red/), perché è una funzione, non il punto.
+I tuoi flussi Node-RED esistenti si caricano senza modifiche, quindi [l'importazione in Flow](/it/flow/migrating-from-node-red/) dà loro gli stessi tetti, gli stessi deploy rivedibili e la stessa partenza bloccata. Collega l'impianto, rivedilo come codice e tienilo in marcia anche con uno storico fermo o una marea di sensori.
 
-La versione attuale è `2.23.2`. L'immagine è `ghcr.io/hotloop-io/hotloop-flow:2.23.2` per amd64 e arm64, il repository Helm è `https://hotloop.io/hotloop-flow/`, e [Distribuire Flow](/it/flow/deploying/) copre Kubernetes, Podman e Quadlet. Ha 117 tipi di nodo per i messaggi e 39 per i diagrammi FlowLab. L'uso domestico è gratuito, così come quello di scuole, organizzazioni non profit e pubblica amministrazione, e l'uso tramite EmberNET, una piattaforma partner, uso aziendale incluso, è illimitato, secondo l'HotLoop Source License Agreement.
+La versione attuale è `2.23.2`. L'immagine è `ghcr.io/hotloop-io/hotloop-flow:2.23.2` per amd64 e arm64, il repository Helm è `https://hotloop.io/hotloop-flow/`, e [Distribuire Flow](/it/flow/deploying/) copre Kubernetes, Podman e Quadlet. Ha 117 tipi di nodo per i messaggi e 39 per i diagrammi FlowLab. L'uso domestico è gratuito, come quello di scuole, organizzazioni senza scopo di lucro e pubbliche amministrazioni. L'uso tramite EmberNET, la piattaforma di distribuzione premier di HotLoop, è senza restrizioni, uso aziendale compreso, secondo l'HotLoop Source License Agreement.
 
 ## I numeri
 

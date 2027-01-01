@@ -1,9 +1,9 @@
 ---
-title: "Cuando Flow se niega a arrancar"
-description: "Los errores de arranque que Flow da qué significa cada uno y la solución de una línea."
+title: "Arregle un rechazo de arranque de Flow"
+description: "Lea cada rechazo de arranque que da Flow, qué significa y la corrección de una línea."
 ---
 
-Más allá de los errores de configuración simples (un error tipográfico en el YAML, un puerto fuera de rango), se niega a arrancar por cinco motivos. Cada uno imprime la solución en lugar de una traza de pila, porque quien lo lee está mirando un CrashLoopBackOff y no necesita mis rutas de Go.
+Más allá de los errores de configuración simples, como un error tipográfico en el YAML o un puerto incorrecto, Flow se niega a arrancar por cinco motivos. Cada rechazo protege la planta. Cada uno imprime la corrección en lugar de un volcado de pila. Quien mira un CrashLoopBackOff lee la respuesta en el registro.
 
 | Rechazo | Solución |
 |---|---|
@@ -13,6 +13,6 @@ Más allá de los errores de configuración simples (un error tipográfico en el
 | Sin secreto de credenciales | Defina `HOTLOOP_FLOW_CREDENTIAL_SECRET`. O `HOTLOOP_FLOW_ALLOW_PLAINTEXT_CREDENTIALS=true` si esta instancia no guarda ningún secreto. |
 | `discovery` o `exec` activados con una lista de permitidos vacía | Enumere lo que se permite, o desactive la función. Una lista de permitidos vacía leída de forma permisiva es exactamente cómo una capacidad estrecha se convierte en un shell. |
 
-Lo que *no* hará es negarse a arrancar por un solo nodo defectuoso. Un flujo con un único nodo roto ejecuta todos los demás nodos y registra el fallo, porque parar una línea por un error tipográfico en un cuadro de diálogo es peor que ejecutar 40 nodos de 41 y decirlo. Lo mismo con una lista de permitidos de exec que nombra algo que aún no está en el `PATH`: avisa al arrancar y lo resuelve de nuevo cuando un flujo lo usa, ya que un contenedor de inicio o un volumen montado pueden traerlo legítimamente después del arranque.
+Un nodo defectuoso nunca impide que Flow arranque. Un flujo con un solo nodo roto ejecuta todos los demás nodos y registra el fallo. Ejecutar 40 nodos de 41 y decirlo vale más que parar una línea por un error tipográfico en un cuadro de diálogo. Una lista de permitidos de exec que nombra algo que aún no está en el `PATH` avisa al arrancar. Vuelve a resolverse cuando un flujo lo usa, ya que un volumen montado puede incorporarlo después del arranque.
 
-Si el archivo del flujo no se puede analizar, prueba las copias de respaldo de la más reciente a la más antigua, guarda el archivo corrupto a su lado como `.corrupt` y registra exactamente a qué copia recurrió. Si tampoco se puede analizar ninguna de ellas, se detiene ahí, en lugar de arrancar vacío y parecer sano mientras todos sus flujos han desaparecido. Y un despliegue escribe el archivo del flujo *antes* de detener el runtime anterior, de modo que si el guardado falla, sus flujos anteriores siguen funcionando en lugar de que la línea se pare por un mal guardado. Ese orden no es el obvio, no es un accidente, y una prueba falla si alguien lo cambia.
+Si el archivo de flujo no se puede analizar, Flow prueba las copias de seguridad de la más nueva a la más antigua. Conserva el archivo dañado a su lado como `.corrupt` y registra exactamente a qué copia recurrió. Si ninguna se puede analizar, se detiene ahí. Nunca arranca vacío aparentando estar sano mientras todos sus flujos han desaparecido. Un despliegue escribe el archivo de flujo *antes* de detener el runtime anterior. Si falla el guardado, sus flujos anteriores siguen funcionando. Ese orden es deliberado, y una prueba falla si alguien lo invierte.

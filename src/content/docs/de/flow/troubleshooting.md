@@ -1,9 +1,9 @@
 ---
-title: "Wenn Flow den Start verweigert"
-description: "Die Startfehler, die Flow ausgibt, was jeder bedeutet und die Lösung in einer Zeile."
+title: "Flow-Startverweigerung in einer Zeile"
+description: "Lesen Sie jede Startverweigerung von Flow, was sie bedeutet und die Lösung in einer Zeile."
 ---
 
-Abgesehen von den einfachen Konfigurationsfehlern (ein Tippfehler im YAML, ein Port außerhalb des Bereichs) verweigert es den Start aus fünf Gründen. Jeder gibt die Lösung aus statt eines Stack-Traces, denn wer ihn liest, starrt auf einen CrashLoopBackOff und braucht meine Go-Pfade nicht.
+Über einfache Konfigurationsfehler wie einen YAML-Tippfehler oder einen falschen Port hinaus verweigert Flow den Start aus fünf Gründen. Jede Verweigerung schützt die Anlage. Jede gibt die Lösung aus statt eines Stack-Traces. Wer auf einen CrashLoopBackOff starrt, liest die Antwort im Log.
 
 | Verweigerung | Lösung |
 |---|---|
@@ -13,6 +13,6 @@ Abgesehen von den einfachen Konfigurationsfehlern (ein Tippfehler im YAML, ein P
 | Kein Zugangsdaten-Geheimnis | Setzen Sie `HOTLOOP_FLOW_CREDENTIAL_SECRET`. Oder `HOTLOOP_FLOW_ALLOW_PLAINTEXT_CREDENTIALS=true`, wenn diese Instanz gar keine Geheimnisse hält. |
 | `discovery` oder `exec` aktiv mit leerer Positivliste | Listen Sie auf, was erlaubt ist, oder schalten Sie die Funktion ab. Eine leere Positivliste, großzügig gelesen, ist genau der Weg, auf dem aus einer schmalen Fähigkeit eine Shell wird. |
 
-Was es *nicht* verweigert, ist der Start wegen eines einzelnen fehlerhaften Knotens. Ein Flow mit einem einzigen kaputten Knoten führt alle anderen Knoten aus und protokolliert den Fehler, denn eine Linie wegen eines Tippfehlers in einem Dialog stillzulegen ist schlimmer, als 40 von 41 Knoten laufen zu lassen und das zu sagen. Dasselbe gilt für eine exec-Positivliste, die etwas nennt, das noch nicht im `PATH` liegt: Es warnt beim Booten und löst es erneut auf, wenn ein Flow es benutzt, da ein Init-Container oder ein eingehängtes Volume es nach dem Start legitim nachliefern können.
+Ein fehlerhafter Node verhindert nie den Start von Flow. Ein Flow mit einem einzigen defekten Node führt alle anderen Nodes aus und protokolliert den Fehler. 40 von 41 Nodes laufen zu lassen und das zu sagen, ist besser, als eine Linie wegen eines Tippfehlers in einem Dialog stillzulegen. Eine exec-Allowlist, die etwas nennt, das noch nicht im `PATH` liegt, warnt beim Start. Sie wird erneut aufgelöst, sobald ein Flow sie nutzt, da ein eingehängtes Volume sie nach dem Start bringen kann.
 
-Lässt sich die Flow-Datei nicht parsen, probiert es die Sicherungen von der neuesten an, behält die beschädigte Datei daneben als `.corrupt` und protokolliert genau, auf welche Sicherung es zurückgegriffen hat. Lässt sich auch keine davon parsen, hält es dort an, statt leer hochzukommen und gesund auszusehen, während alle Ihre Flows weg sind. Und ein Deployment schreibt die Flow-Datei *bevor* es die alte Runtime stoppt, sodass Ihre bisherigen Flows weiterlaufen, wenn das Speichern fehlschlägt, statt dass die Linie wegen eines misslungenen Speicherns steht. Diese Reihenfolge ist nicht die naheliegende, sie ist kein Zufall, und ein Test schlägt fehl, wenn jemand sie vertauscht.
+Lässt sich die Flow-Datei nicht parsen, probiert Flow die Backups von neu nach alt. Die beschädigte Datei bleibt daneben als `.corrupt` erhalten, und Flow protokolliert genau, auf welches Backup es zurückgegriffen hat. Lässt sich keines parsen, hält es dort an. Es startet nie leer und wirkt gesund, während alle Ihre Flows weg sind. Ein Deployment schreibt die Flow-Datei, *bevor* es die alte Runtime stoppt. Schlägt das Speichern fehl, laufen Ihre bisherigen Flows weiter. Diese Reihenfolge ist Absicht, und ein Test schlägt fehl, wenn jemand sie vertauscht.

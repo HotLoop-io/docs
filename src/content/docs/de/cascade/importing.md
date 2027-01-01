@@ -1,6 +1,14 @@
 ---
-title: "Einen Workflow übernehmen"
-description: "So importieren Sie einen vorhandenen Workflow in Cascade: was übernommen wird und was der Import als nicht übertragbar meldet."
+title: "Workflow übernehmen und offene Punkte sehen"
+description: "Importieren Sie einen vorhandenen Workflow in Cascade und lesen Sie den Bericht, was übernommen wird und was ausgeschaltet ankommt."
 ---
 
-`hotloop-cascade workflows convert export.json -o workflow.yaml --report report.json` wandelt einen Workflow um, der als JSON aus einem anderen Werkzeug exportiert wurde. Übernommen wird, was sich sicher abbilden lässt: die Schritte, die Cascade kennt, und die Feldzugriffe in deren Einstellungen. Alles andere kommt ausgeschaltet an, mit den ursprünglichen Einstellungen in den Notizen, und der Bericht listet jeden Eintrag samt Grund auf. Ein JavaScript-Ausdruck wird nie zu einer Vermutung darüber, was er meinte, und Zugangsdaten werden nie mitgebracht, weil ein Export keine enthält: Der Bericht sagt, welcher Platz welche braucht. Danach legt `workflows import workflow.yaml` ihn an.
+Bringen Sie die Workflows, die Sie schon gebaut haben, nach Cascade, mit einem Bericht darüber, was angekommen ist und was Ihre Aufmerksamkeit braucht.
+
+Führen Sie dies aus, um einen Workflow umzuwandeln, der als JSON aus einem anderen Werkzeug exportiert wurde:
+
+```sh
+hotloop-cascade workflows convert export.json -o workflow.yaml --report report.json
+```
+
+Es übernimmt, was es sicher kennt: die Schritte, die es versteht, und die Feldzugriffe in deren Einstellungen. Alles andere kommt ausgeschaltet an, und die ursprünglichen Einstellungen liegen in den Notizen. Der Bericht führt jeden Fall samt Grund auf. Aus einem JavaScript-Ausdruck wird nie eine Vermutung, was er wohl meinte. Zugangsdaten bringt es nie mit, weil ein Export keine enthält, daher nennt der Bericht, welcher Platz welche braucht. Danach übernimmt `workflows import workflow.yaml` den Workflow.

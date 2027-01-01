@@ -1,6 +1,6 @@
 ---
-title: "Trinnene for filer"
-description: "Trinnene som leser, skriver, lister og flytter filer, lager CSV eller Excel og leser en PDF, alle avgrenset til én mappe og slått av til du angir den."
+title: "Les, skriv og flytt filer i én mappe"
+description: "Les, skriv, list og flytt filer, lag CSV eller Excel og les en PDF, alt innenfor én katalog du velger, og slått på som standard."
 ---
 
-Filtrinnene (lese, skrive, liste, flytte, slette, bygge en CSV- eller Excel-fil, lese Excel eller teksten i en PDF, og utløseren for en fil som dukker opp) jobber i én mappe, `HOTLOOP_CASCADE_FILES_DIR`, og kommer ikke til noe utenfor den. De er på: uten noen angitt jobber de i `files/` inne i datamappen, og chartet gir dem et eget volum montert på `/files`. Sett variabelen til `off` for å slå dem av.
+La en arbeidsflyt håndtere filer i én katalog du velger. Filstegene jobber i `HOTLOOP_CASCADE_FILES_DIR`, så ingenting utenfor katalogen blir rørt. De leser, skriver, lister, flytter og sletter filer, og de lager CSV- eller Excel-filer. De leser også Excel og teksten i en PDF, og en trigger utløses når en fil dukker opp. Stegene er slått på: uten noe navn jobber de i `files/` inne i datakatalogen. Charten gir dem et eget volum montert på `/files`. Sett variabelen til `off` for å slå dem av.

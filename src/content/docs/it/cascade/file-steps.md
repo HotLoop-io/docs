@@ -1,6 +1,6 @@
 ---
-title: "I passaggi sui file"
-description: "Passaggi che leggono, scrivono, elencano e spostano file, creano CSV o Excel e leggono un PDF, limitati a una cartella, disattivati finché non è impostata."
+title: "Leggi, scrivi e sposta file in una cartella"
+description: "Leggi, scrivi, elenca e sposta file, crea CSV o Excel e leggi un PDF, tutto in una sola directory che scegli tu e attivo di default."
 ---
 
-I passi di file (leggere, scrivere, elencare, spostare, eliminare, creare un file CSV o Excel, leggere un Excel o il testo di un PDF, e il trigger per un file che compare) lavorano in una sola directory, `HOTLOOP_CASCADE_FILES_DIR`, e non possono raggiungere nulla fuori di essa. Sono attivi: se non ne viene indicata nessuna, lavorano in `files/` dentro la directory dei dati, e il chart dà loro un volume proprio montato su `/files`. Imposta la variabile su `off` per disattivarli.
+Lascia che un workflow gestisca i file in una sola directory che scegli tu. I passi sui file lavorano dentro `HOTLOOP_CASCADE_FILES_DIR`, quindi nulla fuori da quella directory viene toccato. Leggono, scrivono, elencano, spostano ed eliminano file, e creano file CSV o Excel. Leggono anche Excel e il testo di un PDF, e un trigger scatta quando arriva un file. I passi sono attivi: se non indichi nulla, lavorano in `files/` dentro la directory dei dati. Il chart dà loro un volume proprio montato su `/files`. Imposta la variabile su `off` per disattivarli.

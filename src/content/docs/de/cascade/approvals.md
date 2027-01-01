@@ -1,6 +1,6 @@
 ---
-title: "Eine Person fragen"
-description: "Ein Lauf hält an und fragt jemanden auf dem Handy, und merkt sich, wer Ja gesagt hat: Freigaben in jeder Sprache, mit Eintrag in Editor, API und Audit."
+title: "Freigabe per Handy anfordern"
+description: "Halten Sie einen Lauf an, damit jemand per Handy freigibt, und behalten Sie, wer zugestimmt hat, mit Eintrag im Editor, in der API und im Audit-Protokoll."
 ---
 
-Der Schritt Freigabe anfordern hält einen Lauf an und fragt jemanden. Die Person öffnet einen Link auf dem Handy, liest, was Sie geschrieben haben, füllt ein kleines Formular aus, falls es eines gibt, und tippt auf Freigeben oder Ablehnen, und der Lauf geht weiter mit der Angabe, wer geantwortet hat und was. Cascade bewahrt jede Antwort als Eintrag auf, im Editor, in der API und im MCP-Server sowie im Audit-Protokoll. Die Seite gibt es in allen vierzehn Sprachen.
+Holen Sie einen Menschen in den Ablauf: Der Schritt Freigabe anfordern hält einen Lauf an und fragt jemanden. Die Person öffnet einen Link auf dem Handy und liest, was Sie geschrieben haben. Gibt es ein kleines Formular, füllt sie es aus und tippt auf Freigeben oder Ablehnen. Der Lauf geht weiter mit der Angabe, wer geantwortet hat und was. Cascade bewahrt jede Antwort als Eintrag im Editor, in der API, im MCP-Server und im Audit-Protokoll auf. Die Seite gibt es in allen vierzehn Sprachen.

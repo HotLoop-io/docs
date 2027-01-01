@@ -1,9 +1,9 @@
 ---
-title: "HotLoop Flow 빠른 시작"
-description: "HotLoop Flow를 빌드하거나 실행하고, 필수인 관리자 계정과 자격 증명 시크릿을 설정해 시작합니다. 소스 또는 이미지로 시작할 수 있습니다."
+title: "빠른 시작: 1880 포트에서 Flow 실행"
+description: "HotLoop Flow를 빌드하거나 실행하고, 필요한 관리자 계정과 자격 증명 시크릿을 설정한 뒤, 1880 포트에서 편집기를 여세요."
 ---
 
-소스에서 시작하려면:
+Flow가 1880 포트에서 편집기를 제공하게 하세요. 시작에 필요한 관리자 계정과 자격 증명 시크릿도 함께 설정합니다. 소스에서 빌드합니다.
 
 ```bash
 cd web && npm install && npm run build && cd ..
@@ -17,23 +17,26 @@ export HOTLOOP_FLOW_CREDENTIAL_SECRET="$(openssl rand -hex 32)"
 ./hotloop-flow
 ```
 
-편집기 빌드가 먼저이며 선택 사항이 아닙니다. 번들은 `go:embed`로 포함되므로, 이것 없이 Go 빌드를 하면 편집기가 없는 바이너리가 만들어지는 대신 패턴을 찾지 못해 실패합니다.
+편집기를 먼저 빌드하세요. 번들은 `go:embed`로 내장되므로 번들이 있어야 Go 빌드가 성공합니다. 만들어지는 모든 바이너리에는 편집기가 들어 있습니다.
 
-아니면 이 모든 과정을 건너뛰세요.
+또는 게시된 이미지를 실행해 빌드를 건너뛰세요.
 
 ```bash
 podman run --rm -p 1880:1880 -v hotloop-flow-data:/data \
   -e HOTLOOP_FLOW_ADMIN_USER=admin \
   -e HOTLOOP_FLOW_ADMIN_PASSWORD_HASH='<bcrypt hash>' \
   -e HOTLOOP_FLOW_CREDENTIAL_SECRET="$(openssl rand -hex 32)" \
-  ghcr.io/hotloop-io/hotloop-flow:2.22.0
+  ghcr.io/hotloop-io/hotloop-flow:2.23.2
 ```
 
-`podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.22.0 hash-password -password 'something-long'`로 해시를 생성합니다. 이미지는 루트가 아닌 distroless이고 셸이 없으므로, `exec`로 들어갈 곳이 없고 코드 실행 권한을 얻은 사람이 발판으로 삼을 것도 없습니다.
+해시는 `podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.23.2 hash-password -password 'something-long'`로 만듭니다. 이미지는 distroless이고 루트 없이 실행되며 안에 셸이 없습니다. `exec`로 들어갈 곳도, 거점으로 삼을 곳도 없습니다.
 
-그다음 <http://localhost:1880>을 엽니다. 데이터 디렉터리에 `flows.json`을 넣고 재시작하거나, 편집기에서 바로 플로를 만드십시오. 편집기는 순수 TypeScript와 네이티브 SVG 캔버스 위에 Svelte 아일랜드를 얹은 Astro이며, 바이너리 안의 정적 파일로 빌드됩니다. 최소화한 JS 190.7 kB와 CSS 30.1 kB, gzip 시 62.5 kB와 6.8 kB이며, `npm run build` 후 `web/dist/_astro`에서 읽은 값입니다. 어떤 것도 외부에서 가져오지 않으므로 인터넷이 없는 장비에서도 동작합니다.
+편집기에서 플로를 만들려면 <http://localhost:1880>을 여세요. 또는 데이터 디렉터리에 `flows.json`을 넣고 다시 시작하세요. 편집기는 순수 TypeScript와 네이티브 SVG 캔버스 위에 Svelte 아일랜드를 얹은 Astro입니다. 바이너리 안에 정적 파일로 빌드되므로 인터넷이 없는 장비에서도 동작합니다. `npm run build` 뒤 `web/dist/_astro`에서 읽은 크기는 다음과 같습니다.
 
-## 명령어
+- JS: gzip 62.5 kB, minify 190.7 kB
+- CSS: gzip 6.8 kB, minify 30.1 kB
+
+## 바이너리가 실행하는 모든 명령
 
 | 명령어 | 하는 일 |
 |---|---|
