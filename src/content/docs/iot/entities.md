@@ -50,7 +50,7 @@ Every alarm definition gets an **alarm entity** too, the same way: see
 [Alarm entities](#alarm-entities).
 
 Commanding a control entity (turning a switch on, setting a number) is a service call. A service call is tag writes through `runtime.Manager.Write` and Safe writes, like every other write. There is no other door. See
-[Services](#services).
+[Services](#call-services-to-change-an-entity).
 
 Equipment made of more than one tag is a **composite** that you build out of those tags. A pump has a run command, a running contact and a fault, and a valve has limit switches. Build both as described in
 [Composite equipment](#composite-equipment).
@@ -243,7 +243,7 @@ understands this one.
 | `DELETE /api/entities/{entity_id}` | `entities.write` | Delete a composite or an orphan. Anything else is 409 |
 | `GET /api/states` | `entities.read` | Every enabled entity's state, ordered by entity_id. Filter: `?domain=` |
 | `GET /api/states/{entity_id}` | `entities.read` | One state |
-| `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` for `alarm`) | Call a service on one entity. See [Services](#services). `?dry_run=true` asks what it would do instead; see [Asking first](#asking-first-the-dry-run) |
+| `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` for `alarm`) | Call a service on one entity. See [Services](#call-services-to-change-an-entity). `?dry_run=true` asks what it would do instead; see [Asking first](#asking-first-the-dry-run) |
 | `GET /api/writes?entity={entity_id}` | `values.read` | Every write service calls made or had refused on one entity, newest first |
 
 Every role holds `entities.read`: an entity's state is a tag's value under
