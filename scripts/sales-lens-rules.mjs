@@ -207,12 +207,6 @@ export const PRE = {
     { sub: [ws('`cmd/relay` never imports `internal/store` (PostgreSQL/TimescaleDB), `internal/api` (the web UI and auth), `internal/mcpserver`, `internal/mcpclient`, `internal/automation` or `internal/entity` (the entity registry).'),
       'It carries no database, no web UI, no authentication, no MCP server or client, no automation engine and no entity registry.'] },
   ],
-  'iot/integrations': [
-    { sub: [ws("| Microsoft's opc-plc 2.12.48 |"), '| A real OPC UA server |'] },
-    { sub: [ws("| net-snmp's `snmpd` 5.9.4, v1, v2c and v3 |"), '| A real SNMP agent, v1, v2c and v3 |'] },
-    { sub: [ws('| bacpypes3 0.0.110, an independent BACnet stack |'), '| An independent BACnet stack |'] },
-    { sub: [ws("| CODESYS Control for Linux SL 4.22.0.0, running HotLoop's lab program and a second, much larger program |"), '| CODESYS Control for Linux SL 4.22.0.0, running two real PLC programs, one much larger |'] },
-  ],
   'flow/durable-state': [
     { sub: [ws('Measured 2026-10-19 on Linux under WSL2, with the native binary built from this branch and a real InfluxDB 2.9.1 (`docker.io/library/influxdb:2.9.1`, the newest 2.x on docker.io that day) in Podman. Nothing is mocked. The script is store-and-forward.sh, and it is the whole experiment:'),
       'Measured with a real InfluxDB 2.9.1 in Podman. Nothing is mocked.'] },
