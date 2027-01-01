@@ -184,10 +184,10 @@ deploys in between, that's a 409 and a red pipeline, not a quiet overwrite.
 hotloop-flow token -name ci
 ```
 
-prints a token, once, for the CI secret store, and the hash to give the
+prints a token, once, for your CI/CD pipeline's secret store, and the hash to give the
 runtime: `HOTLOOP_FLOW_DEPLOY_TOKEN_HASH` for a deploy token, or `auth.tokens`
 in the config file for anything else. The runtime only ever holds the hash, same
-as a password. A deploy token can read the flows and deploy, which includes rolling back. It has no settings, no inject and no editor. Both commands read the token from `HOTLOOP_FLOW_TOKEN` (or `-token-file`) and the instance from `HOTLOOP_FLOW_URL` (or `-url`). A token on the command line would land in the process list and every CI log that echoes the command. It never goes there. The
+as a password. A deploy token can read the flows and deploy, which includes rolling back. It has no settings, no inject and no editor. Both commands read the token from `HOTLOOP_FLOW_TOKEN` (or `-token-file`) and the instance from `HOTLOOP_FLOW_URL` (or `-url`). A token on the command line would land in the process list and every CI/CD pipeline log that echoes the command. It never goes there. The
 history shows the token as the deployer, `token:ci`, with the note the pipeline
 passed.
 

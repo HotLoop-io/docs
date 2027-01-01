@@ -122,7 +122,7 @@ hotloop-flow deploy -file flows.json -note "PR #12: line 3 pressure check"
 hotloop-flow token -name ci
 ```
 
-CI 시크릿 저장소용 토큰을 한 번 출력하고, 런타임에 줄 해시도 출력합니다. 배포 토큰은 `HOTLOOP_FLOW_DEPLOY_TOKEN_HASH`, 그 외에는 설정 파일의 `auth.tokens`입니다. 런타임은 비밀번호처럼 해시만 보관합니다. 배포 토큰은 플로를 읽고 배포할 수 있으며 롤백도 포함됩니다. 설정, inject, 편집기는 없습니다. 두 명령 모두 토큰은 `HOTLOOP_FLOW_TOKEN`(또는 `-token-file`)에서, 인스턴스는 `HOTLOOP_FLOW_URL`(또는 `-url`)에서 읽습니다. 명령줄의 토큰은 프로세스 목록과 명령을 출력하는 모든 CI 로그에 남게 됩니다. 그래서 절대 거기에 두지 않습니다. 기록에는 토큰이 배포자로 `token:ci`로 표시되고, 파이프라인이 전달한 메모가 함께 남습니다.
+CI/CD 파이프라인의 시크릿 저장소용 토큰을 한 번 출력하고, 런타임에 줄 해시도 출력합니다. 배포 토큰은 `HOTLOOP_FLOW_DEPLOY_TOKEN_HASH`, 그 외에는 설정 파일의 `auth.tokens`입니다. 런타임은 비밀번호처럼 해시만 보관합니다. 배포 토큰은 플로를 읽고 배포할 수 있으며 롤백도 포함됩니다. 설정, inject, 편집기는 없습니다. 두 명령 모두 토큰은 `HOTLOOP_FLOW_TOKEN`(또는 `-token-file`)에서, 인스턴스는 `HOTLOOP_FLOW_URL`(또는 `-url`)에서 읽습니다. 명령줄의 토큰은 프로세스 목록과 명령을 출력하는 모든 CI/CD 파이프라인 로그에 남게 됩니다. 그래서 절대 거기에 두지 않습니다. 기록에는 토큰이 배포자로 `token:ci`로 표시되고, 파이프라인이 전달한 메모가 함께 남습니다.
 
 자격 증명은 이 방식으로는 절대 이동하지 않습니다. 플로 파일에 들어 있지 않으므로 git에서의 배포는 모든 브로커 비밀번호를 있던 자리에 그대로 둡니다.
 

@@ -122,7 +122,7 @@ hotloop-flow deploy -file flows.json -note "PR #12: line 3 pressure check"
 hotloop-flow token -name ci
 ```
 
-会为 CI 密钥库打印一次令牌，以及要交给运行时的哈希：部署令牌用 `HOTLOOP_FLOW_DEPLOY_TOKEN_HASH`，其他令牌用配置文件中的 `auth.tokens`。运行时只保存哈希，就像密码一样。部署令牌可以读取流程并部署，其中包括回滚。它没有设置、没有 inject，也没有编辑器。两个命令都从 `HOTLOOP_FLOW_TOKEN`（或 `-token-file`）读取令牌，从 `HOTLOOP_FLOW_URL`（或 `-url`）读取实例。命令行上的令牌会出现在进程列表和每一份回显该命令的 CI 日志里。它绝不会放到那里。历史把令牌显示为部署者 `token:ci`，并附上流水线传入的备注。
+会为您的 CI/CD 流水线的密钥库打印一次令牌，以及要交给运行时的哈希：部署令牌用 `HOTLOOP_FLOW_DEPLOY_TOKEN_HASH`，其他令牌用配置文件中的 `auth.tokens`。运行时只保存哈希，就像密码一样。部署令牌可以读取流程并部署，其中包括回滚。它没有设置、没有 inject，也没有编辑器。两个命令都从 `HOTLOOP_FLOW_TOKEN`（或 `-token-file`）读取令牌，从 `HOTLOOP_FLOW_URL`（或 `-url`）读取实例。命令行上的令牌会出现在进程列表和每一份回显该命令的 CI/CD 流水线日志里。它绝不会放到那里。历史把令牌显示为部署者 `token:ci`，并附上流水线传入的备注。
 
 凭据绝不会以这种方式传递。它们不在流程文件里，所以从 git 部署会让每个 broker 密码保持在原处。
 

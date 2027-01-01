@@ -122,7 +122,7 @@ hotloop-flow deploy -file flows.json -note "PR #12: line 3 pressure check"
 hotloop-flow token -name ci
 ```
 
-skriver ut et token, én gang, for CI-hemmelighetslageret, og hashen som skal gis til kjøretiden: `HOTLOOP_FLOW_DEPLOY_TOKEN_HASH` for et utrullingstoken, eller `auth.tokens` i konfigurasjonsfilen for alt annet. Kjøretiden holder bare hashen, som et passord. Et utrullingstoken kan lese flytene og rulle ut, noe som inkluderer tilbakerulling. Det har ingen innstillinger, ingen inject og ingen editor. Begge kommandoene leser tokenet fra `HOTLOOP_FLOW_TOKEN` (eller `-token-file`) og instansen fra `HOTLOOP_FLOW_URL` (eller `-url`). Et token på kommandolinjen ville havnet i prosesslisten og i hver CI-logg som gjentar kommandoen. Det havner aldri der. Historikken viser tokenet som utruller, `token:ci`, med merknaden pipelinen sendte.
+skriver ut et token, én gang, for hemmelighetslageret til CI/CD-pipelinen din, og hashen som skal gis til kjøretiden: `HOTLOOP_FLOW_DEPLOY_TOKEN_HASH` for et utrullingstoken, eller `auth.tokens` i konfigurasjonsfilen for alt annet. Kjøretiden holder bare hashen, som et passord. Et utrullingstoken kan lese flytene og rulle ut, noe som inkluderer tilbakerulling. Det har ingen innstillinger, ingen inject og ingen editor. Begge kommandoene leser tokenet fra `HOTLOOP_FLOW_TOKEN` (eller `-token-file`) og instansen fra `HOTLOOP_FLOW_URL` (eller `-url`). Et token på kommandolinjen ville havnet i prosesslisten og i hver logg fra CI/CD-pipelinen som gjentar kommandoen. Det havner aldri der. Historikken viser tokenet som utruller, `token:ci`, med merknaden pipelinen sendte.
 
 Påloggingsdata reiser aldri denne veien. De ligger ikke i flytfilen, så en utrulling fra git lar hvert meglerpassord stå akkurat der det var.
 

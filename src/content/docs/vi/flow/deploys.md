@@ -122,7 +122,7 @@ hotloop-flow deploy -file flows.json -note "PR #12: line 3 pressure check"
 hotloop-flow token -name ci
 ```
 
-in ra một token, một lần, cho kho bí mật của CI, và mã băm để đưa cho môi trường chạy: `HOTLOOP_FLOW_DEPLOY_TOKEN_HASH` cho token triển khai, hoặc `auth.tokens` trong tệp cấu hình cho loại khác. Môi trường chạy chỉ giữ mã băm, như mật khẩu. Token triển khai có thể đọc các luồng và triển khai, bao gồm cả quay lui. Nó không có thiết lập, không có inject và không có trình chỉnh sửa. Cả hai lệnh đọc token từ `HOTLOOP_FLOW_TOKEN` (hoặc `-token-file`) và phiên bản từ `HOTLOOP_FLOW_URL` (hoặc `-url`). Token trên dòng lệnh sẽ rơi vào danh sách tiến trình và mọi nhật ký CI lặp lại lệnh. Nó không bao giờ đi đến đó. Lịch sử hiển thị token là người triển khai, `token:ci`, với ghi chú mà pipeline truyền vào.
+in ra một token, một lần, cho kho bí mật của pipeline CI/CD của bạn, và mã băm để đưa cho môi trường chạy: `HOTLOOP_FLOW_DEPLOY_TOKEN_HASH` cho token triển khai, hoặc `auth.tokens` trong tệp cấu hình cho loại khác. Môi trường chạy chỉ giữ mã băm, như mật khẩu. Token triển khai có thể đọc các luồng và triển khai, bao gồm cả quay lui. Nó không có thiết lập, không có inject và không có trình chỉnh sửa. Cả hai lệnh đọc token từ `HOTLOOP_FLOW_TOKEN` (hoặc `-token-file`) và phiên bản từ `HOTLOOP_FLOW_URL` (hoặc `-url`). Token trên dòng lệnh sẽ rơi vào danh sách tiến trình và mọi nhật ký của pipeline CI/CD lặp lại lệnh. Nó không bao giờ đi đến đó. Lịch sử hiển thị token là người triển khai, `token:ci`, với ghi chú mà pipeline truyền vào.
 
 Thông tin xác thực không bao giờ đi theo cách này. Chúng không nằm trong tệp luồng, nên một lần triển khai từ git giữ mọi mật khẩu broker đúng chỗ cũ.
 
