@@ -7,22 +7,16 @@ sidebar:
   label: "Automations"
 ---
 
-A rule is three things: something happens, a condition holds, actions run.
+:::note[Covers what is coming]
+This page also covers a few things that are newer than HotLoop core 4.33.1, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
+:::
 
-Rules can command equipment, so two properties are not negotiable.
+A rule runs your plant's logic the same way every time: something happens, a condition holds, and actions run. Rules can command equipment, so two properties are not negotiable.
 
-**Conditions are compiled when a rule is saved, not when it fires.** A syntax
-error is something the author sees while still looking at the editor, rather
-than a rule that silently never runs, or worse, one that throws at 3am halfway
-through a sequence that has already half-executed. The editor validates as you
-type; a rule that does not compile is refused at save.
+**Conditions are compiled when a rule is saved, not when it fires.** The author sees a syntax error while still looking at the editor. No rule silently never runs, and none throws at 3am halfway through a sequence that has already half-executed. The editor validates as you type, and a rule that does not compile is refused at save.
 
 **Conditions are evaluated in a sandbox.** [expr-lang](https://expr-lang.org)
-has no I/O, cannot reach the filesystem or the network, type-checks at compile
-time, and is guaranteed to terminate. That last property matters most: a
-condition is evaluated on the path that leads to a write, and an expression
-language that can loop forever is one that can wedge the engine holding the
-write lock.
+has no I/O and cannot reach the filesystem or the network, and it type-checks at compile time. It is guaranteed to terminate, which matters most here. A condition is evaluated on the path that leads to a write, and an expression language that can loop forever can wedge the engine holding the write lock.
 
 ## Ten trigger types start a rule
 
@@ -45,12 +39,9 @@ Any one trigger firing runs the rule.
 ### Thresholds fire on the crossing
 
 `threshold` fires when a value *crosses* the limit, not while it sits above it.
-Firing on "value is above 200" means the rule fires on every scan the value
-stays high, which for a rule that commands something is a command storm.
+Firing on "value is above 200" means the rule fires on every scan the value stays high. For a rule that commands something, that is a command storm.
 
-`hysteresis` stops a value hovering on the limit from re-arming on every wobble:
-once above, the value must fall below `threshold - hysteresis` before the
-trigger can fire again.
+`hysteresis` stops a value hovering on the limit from re-arming on every wobble. Once above, the value must fall below `threshold - hysteresis` before the trigger can fire again.
 
 ```json
 {
@@ -60,17 +51,11 @@ trigger can fire again.
 }
 ```
 
-`direction` is `rising`, `falling` or `either`. The first reading after startup
-establishes a baseline and does not fire, otherwise every threshold rule fires
-once on boot regardless of what the value is.
+`direction` is `rising`, `falling` or `either`. The first reading after startup establishes a baseline and does not fire. Otherwise every threshold rule would fire once on boot, whatever the value is.
 
 ### State triggers follow entities
 
-`state` fires when an entity's state string changes: `off` to `on`, `212.5` to
-`213`, `on` to `unavailable`. `from` and `to` narrow it. Leave both out and it
-fires on every change, including to and from `unavailable`, which is usually
-what you want for "tell somebody" and never what you want for "command
-something". Say `to`.
+`state` fires when an entity's state string changes: `off` to `on`, `212.5` to `213`, `on` to `unavailable`. `from` and `to` narrow it. Leave both out and it fires on every change, including to and from `unavailable`. That is usually what you want for "tell somebody" and never what you want for "command something", so say `to`.
 
 ```json
 {
@@ -85,14 +70,10 @@ going bad while the state holds its last good value, is not a change of state.
 
 Here is exactly when it fires, because a rule that commands equipment deserves
 to know. The trigger follows the entity engine's own record of what changed,
-not the tag bus. The engine computes an entity's state as readings arrive, and
-once a second recomputes everything as a backstop for a batch it was too slow
-to take. Each change it computes it reports once, in order, and the trigger
+not the tag bus. The engine computes an entity's state as readings arrive. Once a second it recomputes everything as a backstop for a batch it was too slow to take. Each change it computes it reports once, in order, and the trigger
 sees every one of them. So:
 
-- **It fires once per change.** The once-a-second recompute only reports what
-  moved since the engine last looked, so it cannot report a change twice, and a
-  rule reload resets nothing a state trigger depends on.
+- **It fires once per change.** The once-a-second recompute only reports what moved since the engine last looked, so it cannot report a change twice. A rule reload resets nothing a state trigger depends on.
 - **It does not miss a change the engine saw.** A slow bus costs a second of
   latency, not the change.
 - **It cannot see a change nobody saw.** A coil that goes off, on, off between
@@ -104,10 +85,7 @@ sees every one of them. So:
 - **Startup is a baseline.** Every entity appearing when the Gateway starts, or
   when one is enabled, is not a change and does not fire.
 
-If rules ever fall 10,000 changes behind (the database too slow to record the
-runs they start), the oldest are dropped, counted, and logged, and
-`GET /api/diagnostics` shows `stateChangesPending` and `stateChangesDropped`
-under `automations`.
+If rules fall 10,000 changes behind because the database is too slow to record the runs they start, the oldest changes are dropped, counted and logged. `GET /api/diagnostics` shows `stateChangesPending` and `stateChangesDropped` under `automations`.
 
 Rename an entity and every rule naming its old `entity_id` stops firing. That
 is the cost of names that mean something; rename deliberately, and search the
@@ -132,7 +110,7 @@ when the state it changed to has held for that many seconds.
   five minutes is two changes: the first ends the hold, the second starts a
   new one from zero. It does not add up time. A drop to `unavailable` is a
   change of state too, so a device that goes quiet mid-hold calls it off.
-- **Only the state counts.** An attribute changing does not call it off. The quality going bad while the state holds does not either. They do not fire a plain state trigger, the same. A trigger with an `attribute`, below, is the one that follows attributes. If a hold should not survive a bad reading, guard
+- **Only the state counts.** An attribute changing does not call it off. The quality going bad while the state holds does not either. They do not fire a plain state trigger, the same. A trigger with an `attribute`, below, is the one that follows attributes. If a hold must not survive a bad reading, guard
   the rule's condition on `qualities`.
 - **It fires once per hold.** Holding for an hour fires a five-minute rule
   once, at five minutes, not every five minutes.
@@ -142,19 +120,11 @@ when the state it changed to has held for that many seconds.
   `binary_sensor.press_01_run changed from off to on and held for 300s`, and
   `fromState`, `toState` and `entity` are those of the change that started
   the hold.
-- **A hold does not survive a restart.** It is kept in memory and nothing
-  re-arms it: the minutes a press had held before the restart count for
-  nothing after it. What the process sees as it comes back is every entity
-  appearing (a baseline, not a change), usually as `unknown`, and then the
-  device's first reading moving it to what it reads. With `"from": "off"`
+- **A hold does not survive a restart.** It is kept in memory and nothing re-arms it, so the minutes a press had held before the restart count for nothing after it. The process sees every entity appear as it comes back (a baseline, not a change), usually as `unknown`. Then the device's first reading moves it to what it reads. With `"from": "off"`
   that is not a match, so a press that was running before the restart starts
   no hold, and the rule fires the next time the press goes from off to on and
   runs for five minutes. Without `from` it depends on a race you do not
-  control. If the first reading lands after the rules are listening, it is a
-  change, `unknown` to `on`, and it starts a hold from zero: the rule fires
-  five minutes after that, and its trace says `changed from unknown to on`. If
-  the device answers faster than the Gateway comes up, the press is simply
-  `on` from the start, nothing changed, and nothing fires until it next does.
+  control. If the first reading lands after the rules are listening, it is a change, `unknown` to `on`, and it starts a hold from zero. The rule fires five minutes after that, and its trace says `changed from unknown to on`. If the device answers faster than the Gateway comes up, the press is simply `on` from the start, so nothing changed and nothing fires until it next does.
   Say `from` when a restart must not count as a start, and don't write a rule
   that needs one to. Editing, disarming or deleting the rule drops
   its holds too; saving some other rule does not.
@@ -183,10 +153,7 @@ An attribute the entity does not have reads as `""`. A trigger on an attribute t
 
 ### Sun triggers
 
-Yard lights, heat trace, a parking lot, anything that cares whether it's dark
-outside. `sun` fires at `dawn`, `sunrise`, `noon`, `sunset` or `dusk` at this
-site, moved by `offsetSec`: negative is before, so this is half an hour before
-sunset.
+Yard lights, heat trace, a parking lot, anything that cares whether it's dark outside: `sun` fires at `dawn`, `sunrise`, `noon`, `sunset` or `dusk` at this site. `offsetSec` moves it, and negative is before, so this example is half an hour before sunset.
 
 ```json
 {"type": "sun", "event": "sunset", "offsetSec": -1800}
@@ -307,8 +274,7 @@ writable, the value must be in range, and the attempt is audited as
 ### call_service
 
 Commands an entity by its service, the way `POST /api/services/...` and the
-MCP `call_service` tool do. See [Entities](/iot/entities/#services) for what
-each domain takes.
+MCP `call_service` tool do, and [Entities](/iot/entities/#services) lists what each domain takes.
 
 ```json
 {
@@ -333,19 +299,11 @@ With data, literal or computed:
 }
 ```
 
-`service` is `domain.service` and its domain must be the entity's, so a rule
-that names a number with a switch's service is refused at save. So is a
-service the domain does not take, and the list of what each domain takes comes
-from the entity layer itself: when a domain gains a service there, rules can
-use it with no change here. `data` is the literal service data;
-`dataExpressions` are evaluated at run time and merged over it.
+`service` is `domain.service`, and its domain must be the entity's, so a rule that names a number with a switch's service is refused at save. So is a service the domain does not take. The entity layer supplies the list of what each domain takes, so when a domain gains a service there, rules can use it with no change here. `data` is the literal service data, and `dataExpressions` are evaluated at run time and merged over it.
 
 It is `write_tag` with a name on it. The call becomes tag writes through the
 same gate, audited as `automation:<rule-id>` with the entity, the service and
-the call id on every row. A refusal (writes off, the tag disarmed, a value off
-the entity's step) fails the step and the run, with the refusal in the trace,
-exactly as a refused `write_tag` does, and every write the call made or had
-refused is in the step's output. A call is never rolled back: a composite that
+the call id on every row. A refusal (writes off, the tag disarmed, a value off the entity's step) fails the step and the run, exactly as a refused `write_tag` does. The refusal is in the trace, and every write the call made or had refused is in the step's output. A call is never rolled back: a composite that
 got two writes into three stops there and says so.
 
 ### condition
@@ -591,9 +549,8 @@ A run is cancelled where it is, a wait or a delay included, and recorded as
   holds, queued runs, the run slot and interval timers of every unchanged rule
   carry on as they were.
 - **the process stops**: `the process is stopping`. Shutdown does not wait out
-  a wait. Nothing resumes the run on the next start; a run the process could
-  not record as cancelled (a crash, a power cut) is marked cancelled on the
-  next start instead.
+  a wait. Nothing resumes the run on the next start; the next start marks cancelled any run the process failed to record as
+  cancelled (a crash, a power cut).
 
 A step that was cancelled or ran out of budget stops the run even when it has
 `continueOnError`: that flag is for a step that failed, not for a run somebody
@@ -648,7 +605,7 @@ that even if everything else is wrong it cannot command the plant more than once
 every ten minutes.
 
 The same idea with entities: start the extraction fan when the press starts
-running, but only if nobody has disarmed the fan.
+running, but only when nobody has disarmed the fan.
 
 ```json
 {
