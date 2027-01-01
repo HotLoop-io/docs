@@ -1,21 +1,21 @@
 ---
 title: "HotLoop Transmitter: Überblick"
-description: "CODESYS-Bibliothek in Structured Text über SysSocket UDP, die SPS-Werte als OPC UA PubSub (UADP) veröffentlicht, ohne weitere Bibliothek und Konfigurator."
+description: "Bringen Sie SPS-Werte als OPC UA PubSub (UADP) ins Netz, mit einer einzigen CODESYS-Bibliothek in Structured Text. Ohne weitere Bibliothek, ohne Konfigurator."
 ---
 
-HotLoop Transmitter stellt die Werte einer SPS als OPC UA PubSub ins Netz, so wie es Teil 14 der OPC-UA-Spezifikation vorsieht, aus einer Bibliothek, die Sie in das CODESYS-Projekt legen. Es ist ein Transmitter im Sinne der Messschleife: das Teil, das den Prozesswert auf die Leitung bringt, damit ihn etwas anderes lesen kann.
+HotLoop Transmitter bringt SPS-Werte als OPC UA PubSub nach Teil 14 ins Netz. Es ist eine Bibliothek, die Sie in das CODESYS-Projekt legen. Es ist ein Messumformer im Sinne der Messschleife: Er legt den Prozesswert auf die Leitung, damit ihn alles lesen kann.
 
-Es ist in Structured Text über `SysSocket` UDP geschrieben und braucht keine weitere Bibliothek, keine zusätzliche Lizenz und keinen Konfigurator. Sie fügen die Bibliothek hinzu, rufen einen Funktionsbaustein einmal pro Zyklus auf, und in jedem Veröffentlichungsintervall geht eine UADP NetworkMessage an eine Unicast-Adresse oder eine Multicast-Gruppe.
+Sie ist in Structured Text über UDP von `SysSocket` geschrieben. Sie braucht keine weitere Bibliothek, keine zusätzliche Lizenz und keinen Konfigurator. Sie fügen die Bibliothek hinzu und rufen einen Funktionsbaustein einmal pro Zyklus auf. Danach geht in jedem Publishing-Intervall eine UADP-NetworkMessage an eine Unicast-Adresse oder eine Multicast-Gruppe hinaus.
 
-Was das für Sie heißt: Eine SPS ohne PubSub-Bibliothek kann mit ein paar Zeilen Structured Text alles speisen, was OPC UA PubSub abonniert, auch HotLoop selbst. Jede Nachricht trägt einen Zeitstempel der SPS-Uhr, außer Sie schalten ihn mit `bTimestamp` ab.
+Wenige Zeilen Structured Text genügen, damit eine CODESYS-SPS jeden OPC-UA-PubSub-Subscriber versorgt, HotLoop eingeschlossen. Jede Nachricht trägt einen Zeitstempel aus der Uhr der SPS, und `bTimestamp` schaltet ihn ab.
 
-## Warum Structured Text und nicht Go
+## Sie läuft im eigenen Zyklus Ihrer SPS, in Structured Text
 
-Jedes neue HotLoop-Werkzeug ist in Go geschrieben, außer es gibt einen echten Grund. Das ist der echte Grund: Es muss im eigenen Scan der SPS laufen, in der IEC-61131-3-Runtime, als Bibliothek, die der Programmierer aus seinem Projekt einbindet. Eine CODESYS-Runtime führt Structured Text aus, kein Go. Die Tests und Werkzeuge rund um die Bibliothek (das Capture-Werkzeug, der Verifizierer) sind in Go.
+Die Bibliothek läuft im eigenen Zyklus der SPS, in der IEC-61131-3-Runtime, und das Projekt referenziert sie. Eine CODESYS-Runtime führt Structured Text aus, darum ist die Bibliothek darin geschrieben. Die Tests und Werkzeuge drumherum (das Capture-Tool, der Verifier) sind in Go geschrieben.
 
-## So nutzen Sie es
+## Veröffentlichen Sie Ihre ersten Werte in zwei Schritten
 
-1. Installieren Sie `HotLoopTransmitter-1.3.0.library` im CODESYS-Bibliotheksrepository (Tools, Library Repository, Install), oder installieren Sie `HotLoopTransmitter-1.3.0.package` mit dem CODESYS Installer, und fügen Sie sie dann dem Library Manager des Projekts hinzu. Die [Installationsseite](/de/transmitter/install/) hat die Downloads und die Einzelheiten.
+1. Installieren Sie `HotLoopTransmitter-1.3.0.library` über Tools, Library Repository, Install, oder installieren Sie `HotLoopTransmitter-1.3.0.package` mit dem CODESYS Installer. Fügen Sie sie danach dem Library Manager des Projekts hinzu. Die [Installationsseite](/de/transmitter/install/) hat die Downloads und die Einzelheiten.
 2. Deklarieren Sie einen Publisher, fügen Sie die zu veröffentlichenden Variablen einmal beim Start hinzu und rufen Sie ihn in jedem Zyklus auf:
 
 ```iecst
@@ -41,18 +41,18 @@ pub.bEnable := TRUE;
 pub();
 ```
 
-Die [API-Seite](/de/transmitter/api/) listet jeden Eingang, Ausgang und jede Methode auf. Die [Seite zum Leitungsformat](/de/transmitter/wire-format/) zeigt das Paket Byte für Byte, mit den Abschnitten der Spezifikation, die jedes Byte definieren.
+Die [API-Seite](/de/transmitter/api/) listet jeden Eingang, Ausgang und jede Methode auf. Die [Seite zum Übertragungsformat](/de/transmitter/wire-format/) zeigt das Paket Byte für Byte, mit den Abschnitten der Spezifikation, die jedes Byte festlegen.
 
-## Was es mit Ihrem Zyklus macht und was nicht
+## Ihr Zyklus behält seine Zeit
 
 * Es blockiert nie. Der Socket ist nicht blockierend, und die Nachricht wird in einem festen Puffer aufgebaut.
-* Die Kosten eines Aufrufs sind die Kosten, eine Nachricht aufzubauen, und sie fallen nur in den Zyklen an, in denen eine Nachricht hinausgeht. Gemessen auf einem 20-ms-Task mit zwei Publishern und eingeschalteten Zeitstempeln: im Mittel etwa 9,6 us zusätzlich pro Zyklus, 10 bis 100 us in den Zyklen, die senden, und der längste Zyklus im Lauf dauerte 81 us. Ein ausgelasteter Host hat einen einzelnen Sendevorgang schon auf Millisekunden gedehnt. Die gemessenen Zahlen und ihre Grenzen stehen auf der [Zeitseite](/de/transmitter/timing/).
-* Ein Socket-Fehler, eine falsche Adresse oder eine zu große Feldliste lässt die Anwendung nie ausfallen. Der Baustein meldet einen `eState` und einen `eError`, zählt den Fehler, und das Programm scannt weiter.
-* Es fragmentiert nicht. Eine Nachricht ist höchstens 1472 Byte groß. Passt eine Feldliste nicht, geht der Baustein in `ConfigError` und sendet nichts.
+* Ein Aufruf kostet den Aufbau einer Nachricht, und zwar nur in Zyklen, die senden. Bei einer 20-ms-Task mit zwei Publishern und aktiven Zeitstempeln kommen im Mittel etwa 9,6 us pro Zyklus hinzu. Sendende Zyklen brauchen 10 bis 100 us mehr, und der längste Zyklus im Lauf dauerte 81 us. Ein ausgelasteter Host hat ein einzelnes Senden auf Millisekunden gedehnt. Die [Zeitseite](/de/transmitter/timing/) hat die gemessenen Zahlen und ihre Grenzen.
+* Ein Socket-Fehler, eine falsche Adresse oder eine zu große Feldliste versetzt die Applikation nie in einen Fehlerzustand. Der Baustein meldet einen `eState` und einen `eError`, zählt den Fehler, und das Programm läuft weiter.
+* Jede Nachricht passt in ein Paket, höchstens 1472 Byte, also wird nichts fragmentiert. Eine Feldliste, die nicht hineinpasst, versetzt den Baustein in `ConfigError`, und es wird nichts gesendet.
 
-## Getestet mit
+## Nachweis: Sie lief auf CODESYS Control für Linux und auf Bare Metal
 
-Der CODESYS Control for Linux SL 4.22.0.0 Runtime und auf Bare Metal (2026-11-17). Auf der [Zeitseite](/de/transmitter/timing/) und der [Nachweisseite](/de/transmitter/proof/) steht, was ausgeführt und zurückgelesen wurde.
+Sie lief auf CODESYS Control for Linux SL 4.22.0.0 und auf Bare Metal (2026-11-17). Die [Zeitseite](/de/transmitter/timing/) und die [Nachweisseite](/de/transmitter/proof/) zeigen, was ausgeführt und was zurückgelesen wurde.
 
 Im Einsatz in einem Werk? [HotLoop im Unternehmen nutzen](/de/business/) behandelt die Lizenzierung und wie Sie uns erreichen.
 

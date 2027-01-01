@@ -1,15 +1,15 @@
 ---
 title: "Εγκατάσταση του HotLoop Transmitter"
-description: "Εγκαταστήστε τη βιβλιοθήκη στο αποθετήριο βιβλιοθηκών του CODESYS, προσθέστε την σε ένα έργο και δείτε τι να κάνετε όταν το block αναφέρει σφάλμα."
+description: "Εγκαταστήστε τη βιβλιοθήκη στο αποθετήριο βιβλιοθηκών του CODESYS, προσθέστε την στο έργο σας και λύστε κάθε σφάλμα block με τον πίνακα."
 ---
 
-Χρειάζεστε σύστημα ανάπτυξης CODESYS 3.5 SP22 ή νεότερο, και ένα runtime του οποίου ο στόχος έχει τα components SysSocket και SysTimeRtc, που τα έχουν τα runtimes CODESYS Control για Linux SL (το δεύτερο είναι νέο στο 1.1.0, για τη χρονοσφραγίδα).
+Χρειάζεστε CODESYS 3.5 SP22 ή νεότερο και ένα runtime του οποίου ο στόχος διαθέτει τα στοιχεία SysSocket και SysTimeRtc. Τα runtime CODESYS Control για Linux SL έχουν και τα δύο. Το SysTimeRtc είναι νέο στην 1.1.0 και δίνει τη χρονοσφραγίδα.
 
-## Από το CODESYS Installer
+## Εγκαταστήστε τα πάντα με μία κίνηση μέσω του CODESYS Installer
 
-Από το 1.1.0 η έκδοση έχει και το `HotLoopTransmitter-1.3.0.package`, στη διεύθυνση https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. Εγκαταστήστε το με το CODESYS Installer (στο IDE: Tools, CODESYS Installer), ή χωρίς παράθυρο με τη γραμμή εντολών του, `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`. Ο Installer βάζει τη βιβλιοθήκη στο αποθετήριο βιβλιοθηκών αυτού του προφίλ, κάτω από την εταιρεία HotLoop, και συνεχίζετε στο βήμα 3 παρακάτω. Το πακέτο είναι η ίδια βιβλιοθήκη με το αρχείο `.library`, σε ένα ZIP που διαβάζει ο Installer, οπότε οι δύο διαδρομές δίνουν την ίδια βιβλιοθήκη.
+Από την 1.1.0 η έκδοση περιλαμβάνει και το `HotLoopTransmitter-1.3.0.package`. Θα το βρείτε στη διεύθυνση https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. Εγκαταστήστε το με τον CODESYS Installer στο IDE: Tools, CODESYS Installer. Ή παρακάμψτε το παράθυρο και χρησιμοποιήστε τη γραμμή εντολών του, `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`. Ο Installer τοποθετεί τη βιβλιοθήκη στο αποθετήριο βιβλιοθηκών του προφίλ, κάτω από την εταιρεία HotLoop. Μετά πηγαίνετε στο βήμα 3 παρακάτω. Το πακέτο είναι η ίδια βιβλιοθήκη με το αρχείο `.library`, μέσα σε ένα ZIP που διαβάζει ο Installer, οπότε και οι δύο δρόμοι δίνουν την ίδια βιβλιοθήκη.
 
-## Από το αρχείο της βιβλιοθήκης
+## Εγκαταστήστε από το αρχείο της βιβλιοθήκης, βήμα βήμα
 
 1. Κατεβάστε το `HotLoopTransmitter-1.3.0.library` από https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.library και ελέγξτε το με το `SHA256SUMS` στον ίδιο φάκελο (`sha256sum -c SHA256SUMS`).
 2. Στο IDE του CODESYS: Tools, Library Repository, Install, επιλέξτε το αρχείο. Είναι πλέον στο αποθετήριο κάτω από την εταιρεία HotLoop.
@@ -17,15 +17,15 @@ description: "Εγκαταστήστε τη βιβλιοθήκη στο αποθ
 4. Δηλώστε ένα `HLTX.FB_HLTX_Publisher`, προσθέστε τα πεδία σας και καλέστε το σε κάθε κύκλο (το README έχει το παράδειγμα).
 5. Κατεβάστε στον ελεγκτή. Ο προορισμός πρέπει να είναι προσβάσιμος από το δίκτυο του ελεγκτή· για multicast οι switches του δικτύου πρέπει να μεταφέρουν την ομάδα.
 
-Το αρχείο `.compiled-library` είναι η ίδια βιβλιοθήκη χωρίς τον πηγαίο κώδικα. Εγκαταστήστε αυτό αν θέλετε το Structured Text να είναι κρυμμένο στο Library Manager. Βρίσκεται στον ίδιο φάκελο, ως `HotLoopTransmitter-1.3.0.compiled-library`.
+Το αρχείο `.compiled-library` είναι η ίδια βιβλιοθήκη χωρίς τον πηγαίο κώδικά της. Εγκαταστήστε αυτό για να μένει κρυφό το Structured Text στο Library Manager. Βρίσκεται στον ίδιο φάκελο, ως `HotLoopTransmitter-1.3.0.compiled-library`.
 
-Για να ελέγξετε τι φτάνει, κάθε UDP listener στη θύρα προορισμού κάνει τη δουλειά. Ένα μικρό πρόγραμμα Go που ακούει σε μια θύρα ή μπαίνει σε ομάδα multicast και τυπώνει κάθε datagram ως γραμμή JSON με το δεκαεξαδικό του δουλεύει καλά.
+Οποιοσδήποτε UDP listener στη θύρα προορισμού σάς δείχνει τι φτάνει. Ένα μικρό πρόγραμμα Go κάνει καλά τη δουλειά: ακούει σε μια θύρα ή μπαίνει σε μια ομάδα multicast και τυπώνει κάθε datagram ως μία γραμμή JSON με το δεκαεξαδικό του.
 
-## HotLoop Alarms
+## Προσθέστε το HotLoop Alarms για τους συναγερμούς του ίδιου του PLC
 
-Από το 1.2.0 η έκδοση περιλαμβάνει και το `HotLoopAlarms-1.0.0.0.library` και το `HotLoopAlarms-1.0.0.0.compiled-library`, τη βιβλιοθήκη για τους δικούς του συναγερμούς ενός PLC, στον ίδιο φάκελο. Εγκαταστήστε όποιο από τα δύο με τον ίδιο τρόπο όπως τη βιβλιοθήκη του Transmitter και προσθέστε το στο Library Manager της εφαρμογής. Το έργο χρειάζεται ένα Alarm Configuration, και το HotLoop 4.23.6 και μεταγενέστερα διαβάζει το μπλοκ.
+Από την 1.2.0 ο ίδιος φάκελος περιέχει και τα `HotLoopAlarms-1.0.0.0.library` και `HotLoopAlarms-1.0.0.0.compiled-library`. Είναι η βιβλιοθήκη για τους συναγερμούς του ίδιου του PLC. Εγκαταστήστε όποιο από τα δύο θέλετε με τον ίδιο τρόπο όπως τη βιβλιοθήκη Transmitter και προσθέστε το στο Library Manager της εφαρμογής. Το έργο χρειάζεται ένα Alarm Configuration, και το HotLoop 4.23.6 και νεότερο διαβάζει το block.
 
-## Αν το block αναφέρει σφάλμα
+## Λύστε ένα σφάλμα block με τον πίνακα
 
 | `eError` | Σημασία | Τι να κάνετε |
 |---|---|---|

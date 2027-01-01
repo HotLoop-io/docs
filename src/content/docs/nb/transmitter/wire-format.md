@@ -1,9 +1,9 @@
 ---
-title: "Hva som går på ledningen"
-description: "NetworkMessage og DataSetMessage som HotLoop Transmitter sender, byte for byte, med delene av OPC 10000-14 og 10000-6 som definerer hver av dem."
+title: "Transmitters dataformat, byte for byte"
+description: "Les NetworkMessage og DataSetMessage som HotLoop Transmitter sender, byte for byte, med seksjonene i OPC 10000-14 og 10000-6 som definerer hver enkelt."
 ---
 
-Hver byte nedenfor kommer fra OPC 10000-14 (del 14, PubSub) versjon 1.05 og OPC 10000-6 (del 6, mappinger), lest på reference.opcfoundation.org 2026-10-31. Delnumrene er de du åpner når en byte ser feil ut. Ingenting her er lært ved å se på en annen leverandørs pakker.
+Hver byte nedenfor kommer fra OPC 10000-14 (del 14, PubSub) versjon 1.05 og OPC 10000-6 (del 6, mappinger). Vi leste begge på reference.opcfoundation.org 2026-10-31. Seksjonsnumrene er de du åpner når en byte ser feil ut. Ingenting her er lært ved å se på en annen leverandørs pakker.
 
 Én publisher-blokk sender én NetworkMessage per publiseringsintervall. En NetworkMessage bærer én DataSetMessage, en Data Key Frame, så hver melding inneholder alle feltene. Siden 1.1.0 har hver melding et tidsstempel fra PLS-ens klokke, både i NetworkMessage og i DataSetMessage, med mindre `bTimestamp` er FALSE, og da er bytene nøyaktig de fra 1.0.0. Tabellene viser begge: radene merket stemplet finnes bare når tidsstempelet er på.
 
@@ -44,11 +44,11 @@ Fordi Count er 1, har nyttelasten ingen Sizes-matrise. Blokken sender ikke oppde
 
 Etter `AddDataSet` er Count i PayloadHeader antall DataSet og lister hver DataSetWriterId, og nyttelasten starter med Sizes-arrayen, én UInt16-bytestørrelse per DataSetMessage (7.2.4.5.3), så DataSetMessage-ene etter hverandre. DataSet 1 bruker blokkens egen writer-id, sekvensnummer og ConfigurationVersion; hvert av de andre DataSet-ene har sin egen writer-id, hovedversjon og DataSetMessage-sekvensnummer. Timestamp for NetworkMessage og for hver DataSetMessage er samme tidspunkt. Uten `AddDataSet` er meldingen nøyaktig som før, Count 1 og ingen Sizes.
 
-## Deltarammer og KeepAlive
+## Delta-rammer og KeepAlive sender bare det som er endret
 
 Med `bDeltaFrames` er DataSetMessage-typen i DataSetFlags2 (bit 0 til 3) 0 for en nøkkelramme, 1 for en Data Delta Frame og 3 for en KeepAlive, og Timestamp-biten er som før. En nøkkelramme går først og så hver `uiKeyFrameEvery` melding. Mellom dem sammenligner blokken hvert felts variabel (og status) med det forrige melding bar: en deltaramme er `FieldCount` for feltene som endret seg (UInt16), så for hvert av dem dets nullbaserte `FieldIndex` (UInt16) og dets Variant; når ingenting endret seg, er meldingen en KeepAlive, DataSetMessage-headeren uten nyttelast. En KeepAlive bærer sekvensnummeret til neste DataSetMessage og bruker det ikke opp, mens sekvensnummeret til NetworkMessage teller den. RawData-DataSet sender alltid nøkkelrammer.
 
-## Tidsstempelet
+## Tidsstempelet kommer fra PLS-ens egen klokke
 
 Blokken leser PLS-ens sanntidsklokke én gang per melding med `SysTimeRtcHighResGet` (systembiblioteket SysTimeRtc, som runtime leverer), som er millisekunder siden 1970-01-01 UTC, og skriver `milliseconds * 10000 + 11644473600 * 10000000` som DateTime. Begge tidsstemplene i en melding er den ene verdien. Hvis runtime ikke kan svare på det høyoppløselige kallet, eller `bHighResTimestamp` er FALSE, leser den `SysTimeRtcGet` (hele sekunder) og skriver `(seconds + 11644473600) * 10000000`, slik 1.1.0 gjorde. To ting følger av det:
 
@@ -93,6 +93,6 @@ Ingen maske og ingen telling: hvert felt er bare verdien sin, i rekkefølge, så
 
 Dette er lesemåten til OPC Foundations egen referansestakk. I UA-.NETStandard (commit `fcfc84eab5c105780d7268474a47d344d100aca1`) sier `src/Opc.Ua.PubSub/Encoding/Uadp/UadpBinaryReader.cs`, linje 389 til 403, at en streng "read like a Structure field (Int32 length prefix and value) from a fixed-size 4 + MaxStringLength byte block whose remainder is zero padding", og at for en array "the array's Part 6 length (or dimensions) prefix gives the actual element count and the block is padded to product(arrayDimensions) elements". `TryReadPaddedArray` på linje 593 til 648 implementerer det, og `tests/Opc.Ua.PubSub.Tests/Encoding/Uadp/UadpRawDataPaddingTests.cs` hevder det. `docs/PROOF.md` har resten.
 
-## Størrelse
+## Hver melding får plass i én pakke
 
 Blokken bygger meldingen i en buffer på 1472 byte: 1500 byte Ethernet-nyttelast minus 20 for IP og 8 for UDP, så en melding fragmenteres aldri. En feltliste som ikke får plass setter blokken i `ConfigError` med feilen `TooBig`; den kutter ikke. En REAL-matrise med 250 elementer i Variant-koding er 1005 byte, så en melding med den matrisen pluss headeren får plass, og to får ikke.

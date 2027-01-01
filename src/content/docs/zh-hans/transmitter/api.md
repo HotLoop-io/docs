@@ -1,11 +1,11 @@
 ---
-title: "Transmitter API 参考"
-description: "HotLoop Transmitter 发布器功能块的全部输入、输出和方法。"
+title: "Transmitter API：全部输入与方法"
+description: "查阅 HotLoop Transmitter 发布者功能块的每个输入、输出和方法，不用猜测就能配置好发布。"
 ---
 
-一切都在 `HLTX` 命名空间中。功能块是 `HLTX.FB_HLTX_Publisher`。
+一切都在 `HLTX` 命名空间里，功能块是 `HLTX.FB_HLTX_Publisher`。
 
-## 输入
+## 输入：配置发布者
 
 | 输入 | 类型 | 默认值 | 含义 |
 |---|---|---|---|
@@ -27,7 +27,7 @@ description: "HotLoop Transmitter 发布器功能块的全部输入、输出和�
 | `bHighResTimestamp` | BOOL | TRUE | 运行时支持时,用时钟的毫秒时间打时间戳。FALSE 则打整秒,与 1.1.0 相同 |
 | `tRetry` | TIME | T#2S | 连续十次发送失败后，重新打开套接字前等待的时间 |
 
-## 输出
+## 输出：读取功能块的状态和计数器
 
 | 输出 | 类型 | 含义 |
 |---|---|---|
@@ -46,7 +46,7 @@ description: "HotLoop Transmitter 发布器功能块的全部输入、输出和�
 | `udiLastCallUs`, `udiMaxCallUs` | UDINT | 功能块最近一次调用所用的微秒数，以及自启用或 `Clear()` 以来的最大值 |
 | `udiMaxEncodeUs`, `udiMaxSendUs` | UDINT | 自启用或 `Clear()` 以来，构建一条消息所用的最长时间，以及发送调用本身所用的最长时间 |
 
-## 方法
+## 方法：添加要发布的字段
 
 在第一次调用之前，按接收端应读取的顺序一次性添加字段。字段被接受时，每个方法返回 TRUE。最多 128 个字段。
 
@@ -63,18 +63,18 @@ description: "HotLoop Transmitter 发布器功能块的全部输入、输出和�
 
 功能块会保存你给它的地址，所以在移动变量的在线更改之后，请调用 `Clear()` 并重新添加字段。WORD、DWORD 和 LWORD 通过同样大小的方法分别作为 UINT、UDINT 和 ULINT 加入。
 
-## 如何调用
+## 在同一个任务里每个周期调用一次
 
 每个周期从一个任务中调用一次实例。不要从两个任务调用同一个实例。一个程序中有多个发布器没有问题，每个都有自己的套接字；请给每个发布器各自的 writer group id 和 dataset writer id。
 
-## FB_HLTX_TaskInfo：任务的扫描时间
+## FB_HLTX_TaskInfo：读取任务的扫描时间
 
-一个功能块把运行时自己的任务统计，也就是 CODESYS 任务监视器显示的数字，读入普通变量。这样任务的扫描时间就以程序变量的形式到达 HotLoop、EmberCORE 和任何 OPC UA 客户端。把实例命名为 `HLTX_Task<名称>`：HotLoop 像读任何变量一样读取它，HotLoop for CODESYS 无需修改配置文件就保留每个 `HLTX_Task` 变量，EmberCORE 在该运行时的扫描时间下列出这个任务。
+一个功能块把运行时自己的任务统计，也就是 CODESYS 任务监视器显示的数字，读入普通变量。这样任务的扫描时间就以程序变量的形式到达 HotLoop、EmberCORE 和任何 OPC UA 客户端。把实例命名为 `HLTX_Task<name>`：HotLoop 像读任何变量一样读取它，HotLoop for CODESYS 无需修改配置文件就保留每个 `HLTX_Task` 变量，EmberCORE 在该运行时的扫描时间下列出这个任务。
 
 ```iecst
-GVL_Scan.HLTX_TaskMain : HLTX.FB_HLTX_TaskInfo;   // 在符号配置中导出
+GVL_Scan.HLTX_TaskMain : HLTX.FB_HLTX_TaskInfo;   // export it in the Symbol Configuration
 
-// 在该任务中运行的程序末尾
+// at the end of the program that runs in the task
 GVL_Scan.HLTX_TaskMain();
 ```
 
@@ -92,6 +92,6 @@ GVL_Scan.HLTX_TaskMain();
 | `bValid` | 功能块读取到任务后为 TRUE |
 | `udiResult` | 运行时自己对最后一次读取的结果，0 表示正常 |
 
-### 调用
+### 每个任务一个实例
 
 每个任务调用一个实例，每个周期一次，放在该任务中运行的程序末尾，这样 `udiCycleUs` 就是刚结束的周期。它只读取计数器，不向运行时写入任何内容。给每个任务各自的实例：从两个任务调用的实例会报告最后调用它的那个任务。

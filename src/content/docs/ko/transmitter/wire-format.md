@@ -1,9 +1,9 @@
 ---
-title: "선로에 실리는 내용"
-description: "HotLoop Transmitter가 보내는 NetworkMessage와 DataSetMessage를 바이트 단위로, 각각을 정의하는 OPC 10000-14와 10000-6의 절과 함께 설명합니다."
+title: "Transmitter 패킷 구조, 바이트별"
+description: "HotLoop Transmitter가 보내는 NetworkMessage와 DataSetMessage를 바이트 단위로 읽고 각 바이트를 정의한 OPC 10000-14, 10000-6 절을 확인하세요."
 ---
 
-아래의 모든 바이트는 2026-10-31에 reference.opcfoundation.org에서 읽은 OPC 10000-14(14부, PubSub) 1.05판과 OPC 10000-6(6부, 매핑)에서 나온 것입니다. 바이트가 이상해 보일 때 열어 볼 곳이 절 번호입니다. 다른 업체의 패킷을 들여다보고 알아낸 것은 하나도 없습니다.
+아래의 모든 바이트는 OPC 10000-14(Part 14, PubSub) 1.05 버전과 OPC 10000-6(Part 6, 매핑)에서 가져왔습니다. 두 문서 모두 2026-10-31에 reference.opcfoundation.org에서 읽었습니다. 바이트가 이상해 보일 때는 표시된 섹션 번호를 열어 보세요. 다른 업체의 패킷을 보고 알아낸 내용은 하나도 없습니다.
 
 퍼블리셔 블록 하나는 발행 주기마다 NetworkMessage 하나를 보냅니다. NetworkMessage는 DataSetMessage 하나, 즉 Data Key Frame을 담으므로 모든 메시지가 모든 필드를 가집니다. 1.1.0부터 `bTimestamp`가 FALSE가 아니면 모든 메시지가 NetworkMessage와 DataSetMessage 모두에 PLC 시계의 타임스탬프를 담으며, FALSE이면 바이트는 1.0.0과 완전히 같습니다. 표는 둘 다 보여 주며, 타임스탬프 있음으로 표시한 행은 타임스탬프가 켜져 있을 때만 존재합니다.
 
@@ -44,11 +44,11 @@ Count가 1이므로 페이로드에는 Sizes 배열이 없습니다. 블록은 �
 
 `AddDataSet` 이후 PayloadHeader의 Count는 DataSet의 수이고 각 DataSetWriterId를 나열하며, 페이로드는 Sizes 배열(DataSetMessage당 UInt16 바이트 크기 하나, 7.2.4.5.3)로 시작하고 그 뒤에 DataSetMessage가 차례로 이어집니다. DataSet 1은 블록 자체의 writer id, 시퀀스 번호, ConfigurationVersion을 쓰고, 나머지 DataSet은 각자의 writer id, 주 버전, DataSetMessage 시퀀스 번호를 가집니다. NetworkMessage의 Timestamp와 모든 DataSetMessage의 Timestamp는 같은 시각입니다. `AddDataSet`이 없으면 메시지는 예전과 똑같이 Count 1에 Sizes가 없습니다.
 
-## 델타 프레임과 KeepAlive
+## 델타 프레임과 KeepAlive는 바뀐 것만 보냅니다
 
 `bDeltaFrames`를 켜면 DataSetFlags2(비트 0~3)의 DataSetMessage 유형이 키 프레임은 0, Data Delta Frame은 1, KeepAlive는 3이며 Timestamp 비트는 그대로입니다. 키 프레임이 먼저 나가고 이후 `uiKeyFrameEvery` 메시지마다 나갑니다. 그 사이에 블록은 각 필드의 변수(와 그 상태)를 마지막 메시지가 실은 값과 비교합니다. 델타 프레임은 변경된 필드의 `FieldCount`(UInt16) 뒤에 각 필드의 0부터 시작하는 `FieldIndex`(UInt16)와 Variant가 옵니다. 아무것도 바뀌지 않았으면 메시지는 KeepAlive, 즉 페이로드 없는 DataSetMessage 헤더입니다. KeepAlive는 다음 DataSetMessage의 시퀀스 번호를 싣고 그 번호를 소모하지 않으며, NetworkMessage 시퀀스 번호는 이를 셉니다. RawData DataSet은 항상 키 프레임을 보냅니다.
 
-## 타임스탬프
+## 타임스탬프는 PLC 자체 시계에서 나옵니다
 
 블록은 메시지마다 한 번 `SysTimeRtcHighResGet`(런타임이 제공하는 시스템 라이브러리 SysTimeRtc)으로 PLC의 실시간 클록을 읽습니다. 이는 1970-01-01 UTC 이후의 밀리초이며, `milliseconds * 10000 + 11644473600 * 10000000`을 DateTime으로 씁니다. 한 메시지의 두 타임스탬프는 이 하나의 값입니다. 런타임이 고해상도 호출에 답하지 못하거나 `bHighResTimestamp`가 FALSE이면 `SysTimeRtcGet`(정수 초)을 읽고 1.1.0처럼 `(seconds + 11644473600) * 10000000`을 씁니다. 여기서 두 가지가 따라옵니다:
 
@@ -93,6 +93,6 @@ CODESYS WSTRING은 UTF-16이며 어떤 가정도 필요하지 않습니다. 16�
 
 이것은 OPC Foundation 자체 참조 스택의 해석입니다. UA-.NETStandard(커밋 `fcfc84eab5c105780d7268474a47d344d100aca1`)의 `src/Opc.Ua.PubSub/Encoding/Uadp/UadpBinaryReader.cs` 389~403행은 문자열이 "read like a Structure field (Int32 length prefix and value) from a fixed-size 4 + MaxStringLength byte block whose remainder is zero padding" 라고 하고, 배열에 대해서는 "the array's Part 6 length (or dimensions) prefix gives the actual element count and the block is padded to product(arrayDimensions) elements" 라고 합니다. 593~648행의 `TryReadPaddedArray`가 이를 구현하며 `tests/Opc.Ua.PubSub.Tests/Encoding/Uadp/UadpRawDataPaddingTests.cs`가 이를 검증합니다. 나머지는 `docs/PROOF.md`에 있습니다.
 
-## 크기
+## 모든 메시지는 패킷 하나에 들어갑니다
 
 블록은 1472바이트 버퍼에 메시지를 만듭니다. 이더넷 페이로드 1500바이트에서 IP 20바이트와 UDP 8바이트를 뺀 값이라 메시지는 절대 단편화되지 않습니다. 들어가지 않는 필드 목록은 블록을 오류 `TooBig`와 함께 `ConfigError`로 만들며, 잘라 내지 않습니다. Variant 인코딩의 250개 요소 REAL 배열은 1005바이트이므로 그 배열과 헤더를 합친 메시지는 들어가고, 두 개는 들어가지 않습니다.

@@ -1,21 +1,21 @@
 ---
 title: "HotLoop Transmitter の概要"
-description: "SysSocket UDP 上の Structured Text で書かれた CODESYS ライブラリ。他のライブラリや設定ツールなしで PLC の値を OPC UA PubSub (UADP) で発行します。"
+description: "Structured Text で書かれた CODESYS ライブラリ 1 つで、PLC の値を OPC UA PubSub (UADP) としてネットワークへ送ります。他のライブラリも設定ツールも不要です。"
 ---
 
-HotLoop Transmitter は、CODESYS プロジェクトに組み込むライブラリから、OPC UA 仕様のパート 14 が定める方法のとおりに PLC の値を OPC UA PubSub としてネットワークに送り出します。計装ループでいうトランスミッターと同じ役目です。プロセス値を線路に乗せ、ほかの機器が読めるようにする部分です。
+HotLoop Transmitter は、PLC の値を Part 14 に沿った OPC UA PubSub としてネットワークに送ります。CODESYS プロジェクトに入れるだけのライブラリです。計装ループでいう伝送器と同じ役割で、プロセス値を伝送路に載せ、誰でも読めるようにします。
 
-`SysSocket` UDP 上の Structured Text で書かれており、ほかのライブラリも追加ライセンスも設定ツールも要りません。ライブラリを追加し、サイクルごとにファンクションブロックを 1 回呼ぶだけで、発行間隔ごとに UADP NetworkMessage がユニキャストアドレスまたはマルチキャストグループへ出ていきます。
+`SysSocket` の UDP 上で Structured Text により書かれています。他のライブラリも追加ライセンスも設定ツールも要りません。ライブラリを追加し、ファンクションブロックをサイクルごとに 1 回呼び出すだけです。すると発行間隔ごとに UADP NetworkMessage が、ユニキャストアドレスまたはマルチキャストグループへ送られます。
 
-つまり、PubSub ライブラリを持たない PLC でも、数行の Structured Text で、OPC UA PubSub を購読するあらゆるもの、HotLoop 自体も含めてデータを供給できます。各メッセージには PLC の時計によるタイムスタンプが付きます。`bTimestamp` で切ることもできます。
+Structured Text を数行書くだけで、CODESYS PLC が HotLoop を含むすべての OPC UA PubSub サブスクライバーに値を供給できます。すべてのメッセージには PLC のクロックによるタイムスタンプが付き、`bTimestamp` でオフにできます。
 
-## Go ではなく Structured Text な理由
+## PLC 自身のスキャンの中で、Structured Text として動きます
 
-HotLoop の新しいツールは、確かな理由がない限りすべて Go で書きます。これがその確かな理由です。このライブラリは PLC 自身のスキャンの中、IEC 61131-3 ランタイムの中で、プログラマーがプロジェクトから参照するライブラリとして動く必要があります。CODESYS ランタイムが実行するのは Go ではなく Structured Text です。ライブラリの周りのテストやツール(キャプチャツール、検証ツール)は Go です。
+ライブラリは PLC 自身のスキャンの中、IEC 61131-3 ランタイム上で動き、プロジェクトがそれを参照します。CODESYS ランタイムは Structured Text を実行するので、ライブラリも Structured Text で書かれています。周辺のテストやツール（キャプチャツール、ベリファイア）は Go 製です。
 
-## 使い方
+## 2 ステップで最初の値を発行する
 
-1. `HotLoopTransmitter-1.3.0.library` を CODESYS のライブラリリポジトリにインストールするか (Tools, Library Repository, Install)、CODESYS Installer で `HotLoopTransmitter-1.3.0.package` をインストールし、プロジェクトの Library Manager に追加します。ダウンロードと詳細は[インストールのページ](/ja/transmitter/install/)にあります。
+1. Tools, Library Repository, Install から `HotLoopTransmitter-1.3.0.library` をインストールするか、CODESYS Installer で `HotLoopTransmitter-1.3.0.package` をインストールします。そのあと、プロジェクトの Library Manager に追加します。ダウンロードと詳細は[インストールのページ](/ja/transmitter/install/)にあります。
 2. パブリッシャーを宣言し、発行したい変数を起動時に一度だけ追加して、毎サイクル呼び出します。
 
 ```iecst
@@ -41,18 +41,18 @@ pub.bEnable := TRUE;
 pub();
 ```
 
-[API のページ](/ja/transmitter/api/)には、すべての入力、出力、メソッドが載っています。[ワイヤーフォーマットのページ](/ja/transmitter/wire-format/)は、パケットをバイト単位で示し、各バイトを定める仕様の節も挙げています。
+[API のページ](/ja/transmitter/api/)には、すべての入力、出力、メソッドが載っています。[ワイヤーフォーマットのページ](/ja/transmitter/wire-format/)では、パケットをバイト単位で示し、各バイトを定めた仕様の節も併せて示します。
 
-## スキャンに対してすること、しないこと
+## スキャン時間はそのまま保たれます
 
 * ブロックしません。ソケットはノンブロッキングで、メッセージは固定バッファの中で組み立てます。
-* 呼び出しのコストはメッセージ 1 つを組み立てるコストで、メッセージが出るサイクルでだけ発生します。パブリッシャー 2 つ、タイムスタンプありの 20 ms タスクで測ると、1 サイクルあたり平均約 9.6 us の増加、送信するサイクルで 10 から 100 us、実行中で最長のサイクルは 81 us でした。負荷の高いホストでは、1 回の送信が数ミリ秒に伸びたことがあります。測定値とその限界は[タイミングのページ](/ja/transmitter/timing/)にあります。
-* ソケットエラー、不正なアドレス、大きすぎるフィールドリストでアプリケーションがフォールトすることはありません。ブロックは `eState` と `eError` を報告し、失敗を数え、プログラムはスキャンを続けます。
-* フラグメント化しません。メッセージは最大 1472 バイトです。収まらないフィールドリストの場合、ブロックは `ConfigError` になり、何も送りません。
+* 呼び出しのコストはメッセージ 1 件の組み立てで、送信するサイクルでだけ発生します。パブリッシャー 2 つ、タイムスタンプありの 20 ms タスクでは、サイクルあたり平均で約 9.6 us 増えます。送信するサイクルでは 10〜100 us 増え、この実行で最も長かったサイクルは 81 us でした。負荷の高いホストでは、1 回の送信がミリ秒単位まで伸びたこともあります。測定値とその限界は[タイミングのページ](/ja/transmitter/timing/)にあります。
+* ソケットエラー、誤ったアドレス、大きすぎるフィールドリストがあっても、アプリケーションがフォルトになることはありません。ブロックが `eState` と `eError` を報告し、失敗を数え、プログラムはスキャンを続けます。
+* すべてのメッセージは 1 パケット、最大 1472 バイトに収まるので、分割されることはありません。収まらないフィールドリストでは、ブロックが `ConfigError` になり、何も送信しません。
 
-## テスト環境
+## 実証: CODESYS Control for Linux とベアメタルで動かしました
 
-CODESYS Control for Linux SL 4.22.0.0 ランタイム、およびベアメタル (2026-11-17)。何を実行し何を読み戻したかは、[タイミングのページ](/ja/transmitter/timing/)と[検証のページ](/ja/transmitter/proof/)をご覧ください。
+CODESYS Control for Linux SL 4.22.0.0 とベアメタルで動かしました（2026-11-17）。何を実行し、何を読み戻したかは、[タイミングのページ](/ja/transmitter/timing/)と[実証のページ](/ja/transmitter/proof/)にあります。
 
 工場で使いますか。[ビジネスでの HotLoop の利用](/ja/business/)で、ライセンスと連絡方法を説明しています。
 
