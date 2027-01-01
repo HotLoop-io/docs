@@ -4,10 +4,10 @@ title: "Deploy HotLoop Gateway from the App Store"
 description: "Find every docs.embernet.ai page on HotLoop Gateway, from its App Store listing to the platform pages that cover deploying it."
 sidebar:
   label: "On the EmberNET docs"
-Get HotLoop Gateway, with its historian, alarms and MCP, from the EmberNET App Store in one install. The EmberNET docs cover how it runs there.
+editUrl: false
 ---
 
-Deploy HotLoop Gateway from the EmberNET App Store for the full historian, alarm server, automation engine and MCP surface. The EmberNET docs cover how it installs.
+Get HotLoop Gateway, with its historian, alarms and MCP, from the EmberNET App Store in one install. The EmberNET docs cover how it runs there.
 
 Find HotLoop Gateway on the EmberNET docs:
 
