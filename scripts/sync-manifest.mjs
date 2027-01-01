@@ -290,7 +290,7 @@ Object.assign(SLUG_RULES, {
   ],
   // The sync refuses the license name on purpose. This sentence credits a library the Kafka target links, so it says permissive and keeps the credit.
   'iot/historian-targets': [
-    [ws('package is on [gokrb5](https://github.com/jcmturner/gokrb5) (Apache-2.0)'), 'package is on [gokrb5](https://github.com/jcmturner/gokrb5) (permissively licensed)'],
+    [/package (?:is )?on \[gokrb5\]\(https:\/\/github\.com\/jcmturner\/gokrb5\) \(Apache-2\.0\)/g, 'package is on [gokrb5](https://github.com/jcmturner/gokrb5) (permissively licensed)'],
   ],
   'iot/mcp': [
     [/mcp:pat@example\.com/g, 'mcp:support@example.com'],
