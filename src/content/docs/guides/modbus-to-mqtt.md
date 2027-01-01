@@ -84,7 +84,7 @@ The [protocols page](/iot/protocols/#modbus-tcprtu) has the whole reference, and
 
 ## Keep every reading when the uplink drops
 
-The relay queues readings to a file on disk. When the broker returns, the queue drains oldest first, before live readings go out. Each replayed reading is flagged `is_historical`, so the host upstream never mistakes a replay for the tag's current value. The queue holds up to 64 MiB by default. Delivery is at least once, so whatever consumes it tolerates a duplicate after a crash mid-replay.
+The relay queues readings to a file on disk. When the broker returns, the queue drains oldest first, before live readings go out. Each replayed reading is flagged `is_historical`, so the host upstream never mistakes a replay for the tag's current value. The queue holds up to 64 MiB by default. Delivery is at least once, so make sure whatever consumes it accepts a duplicate after a crash mid-replay.
 
 ## Publish from the Gateway's own broker with nothing extra to deploy
 
