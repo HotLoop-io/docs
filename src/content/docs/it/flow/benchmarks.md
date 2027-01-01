@@ -13,7 +13,7 @@ Cinque nodi: un endpoint HTTP, tre modifiche di proprietà, una risposta. È la 
 
 ## Provalo tu stesso
 
-`hotloop-flow bench` è incluso nel binario. `-launch` avvia il binario e misura quanto passa prima che il flusso risponda (avvio a freddo). Legge la memoria residente del processo due secondi dopo (a riposo), poi la campiona durante il carico e tiene il picco. `-target` senza `-launch` pilota via HTTP un'istanza già in esecuzione, un container o un pod, e misura throughput e latenza.
+`hotloop-flow bench` è incluso nel binario. `-launch` avvia il binario e misura quanto tempo passa finché il flusso risponde (avvio a freddo). Legge la memoria residente del processo due secondi dopo (a riposo), poi la campiona durante il carico e tiene il picco. `-target` senza `-launch` pilota un'istanza già in esecuzione, un container o un pod, via HTTP. Misura throughput e latenza.
 
 ```bash
 hotloop-flow bench -mode http -launch ./hotloop-flow -target http://127.0.0.1:18897 -path /bench -duration 30s -warmup 5s -connections 8
@@ -54,7 +54,7 @@ Tenuta a pieno carico per 600 secondi, lo stesso comando sulla stessa scheda si 
 
 **Una forma di flusso, una dimensione di payload, una concorrenza.** Un flusso con I/O reale, una pubblicazione MQTT o una scrittura su database, è dominato dall'I/O. Questi numeri sono l'overhead proprio del runtime su un carico di lavoro.
 
-**La coda si muove più della mediana.** In saturazione tutto si accoda e l'accodamento domina p99, mentre la mediana è dove si vede il costo di gestire una richiesta.
+**La coda si muove più della mediana.** Sotto saturazione tutto si accoda e l'accodamento governa il p99. La mediana è dove compare il costo di gestire una richiesta.
 
 **Questo è il flusso del benchmark.** Lo store dietro un filo durevole e le scritture su scheda SD sono misurati nella pagina dello stato durevole.
 

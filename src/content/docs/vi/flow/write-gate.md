@@ -4,7 +4,7 @@ description: "Mọi lệnh ghi Modbus của một flow đi qua cổng ghi: công
 ---
 
 :::note[Bao gồm những gì sắp tới]
-Trang này cũng đề cập một vài điều mới hơn HotLoop Flow 2.23.2, bản phát hành mới nhất. Một số phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết điều gì đã thay đổi.
+Trang này cũng đề cập vài điều mới hơn HotLoop Flow 2.23.2, bản phát hành mới nhất. Một số phần có thể không có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết điều gì đã thay đổi.
 :::
 
 Mọi lần ghi Modbus và Siemens S7 mà một luồng thực hiện đều đi qua cổng ghi mà HotLoop Gateway dùng. Không giá trị nào tới thiết bị của bạn mà không có bản ghi. Cổng kiểm tra công tắc chính, rồi cờ cho phép ghi và phạm vi của mục tiêu. Nó ghi một dòng kiểm toán trước khi giá trị được gửi, hoàn tất sau đó và ghi nhận một lần từ chối là từ chối. Một yêu cầu ghi là một dòng kiểm toán, dù mang bao nhiêu thanh ghi. Dòng đó nêu tên thiết bị: unit với Modbus, rack và slot với S7. Nó nêu mục tiêu, như `holding:100:float32` hoặc `DB2.DBW50`, và giá trị hoặc danh sách. Nó cũng nêu luồng và nút đã yêu cầu.

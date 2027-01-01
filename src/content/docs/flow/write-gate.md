@@ -6,7 +6,7 @@ editUrl: false
 ---
 
 :::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop Flow 2.23.2, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
+This page also covers a few things that are newer than HotLoop Flow 2.23.2, the latest release. Parts of it can be missing from what you have installed. The [release notes](/releases/) say what moved.
 :::
 
 Every Modbus and Siemens S7 write a flow makes goes through the write gate HotLoop Gateway uses. No value reaches your equipment without a record. The gate checks the master switch, then the target's writable flag and range. It writes an audit row before the value is sent, completes it after, and records a refusal as a refusal. A write request is one audit row, whatever number of registers it carries. The row names the device: the unit for Modbus, the rack and slot for S7. It names the target, such as `holding:100:float32` or `DB2.DBW50`, and the value or list. It also names the flow and node that asked.

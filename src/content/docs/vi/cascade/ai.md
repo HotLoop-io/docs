@@ -252,7 +252,7 @@ Lưu bộ dữ liệu bằng `PUT /api/v1/workflows/{workflow}/eval-dataset` (`s
 
 ### Chạy nó
 
-**Evals: test a workflow** (`eval.run`) chạy một quy trình khác của dự án, mỗi trường hợp một lần. Quy trình đó bắt đầu bằng **When another workflow runs this one**. Các trường hợp chạy như quy trình con, `parallel` cái một lúc (mặc định 4, tối đa 32). Chúng chờ trong cơ sở dữ liệu như công cụ của tác tử, nên một eval dài không giữ worker nào và khởi động lại không làm mất gì. Nó nhận một item, và câu trả lời mang `score`, `passed`, `failed` và `pass` của lần chạy, cùng các kiểm tra của từng trường hợp. `pass` nghĩa là điểm đạt `minScore` (mặc định 0.8). `failBelow` dừng bước khi điểm thiếu. Bước này dùng bộ dữ liệu của chính quy trình, hoặc `cases` riêng.
+**Evals: test a workflow** (`eval.run`) chạy một quy trình khác của dự án, mỗi ca một lần. Quy trình đó bắt đầu bằng **When another workflow runs this one**. Các ca chạy như quy trình con, `parallel` ca một lúc (mặc định 4, tối đa 32). Chúng chờ trong cơ sở dữ liệu như công cụ của tác tử. Nên một bài đánh giá dài không giữ worker và một lần khởi động lại không mất gì. Nó nhận một mục. Câu trả lời của nó mang điểm của lần chạy, `score`, `passed`, `failed` và `pass`, cùng các kiểm tra của từng ca. `pass` nghĩa là điểm đạt `minScore` (mặc định 0,8). `failBelow` dừng bước khi điểm còn thiếu. Bước lấy bộ dữ liệu riêng của quy trình, hoặc `cases` riêng của nó.
 
 Kiểm tra `judge` cần một thông tin xác thực mô hình AI trong ô **judge** của bước. Các lệnh gọi của nó được đo và tính ngân sách như mọi lệnh gọi mô hình khác.
 

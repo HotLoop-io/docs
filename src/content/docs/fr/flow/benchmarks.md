@@ -13,7 +13,7 @@ Cinq nœuds : un endpoint HTTP, trois modifications de propriétés, une répons
 
 ## Faites-le vous-même
 
-`hotloop-flow bench` est livré dans le binaire. `-launch` démarre le binaire et mesure le temps avant que le flux réponde (démarrage à froid). Il lit la mémoire résidente du processus deux secondes plus tard (repos), puis l'échantillonne pendant la charge et retient le pic. `-target` sans `-launch` pilote par HTTP une instance déjà en marche, un conteneur ou un pod, et mesure le débit et la latence.
+`hotloop-flow bench` est fourni dans le binaire. `-launch` démarre le binaire et mesure le temps jusqu'à ce que le flux réponde (démarrage à froid). Il lit la mémoire résidente du processus deux secondes plus tard (au repos), puis l'échantillonne pendant la charge et garde le pic. `-target` sans `-launch` pilote une instance déjà en cours d'exécution, un conteneur ou un pod, en HTTP. Il mesure le débit et la latence.
 
 ```bash
 hotloop-flow bench -mode http -launch ./hotloop-flow -target http://127.0.0.1:18897 -path /bench -duration 30s -warmup 5s -connections 8
@@ -54,7 +54,7 @@ Maintenue à pleine charge pendant 600 secondes, la même commande sur la même 
 
 **Une forme de flux, une taille de charge, une concurrence.** Un flux qui fait de vraies E/S, une publication MQTT ou une écriture en base, est dominé par les E/S. Ces chiffres sont la surcharge propre de l'environnement d'exécution sur une charge de travail.
 
-**La queue bouge davantage que la médiane.** Sous saturation, tout fait la queue et la file gouverne p99, tandis que la médiane est là où apparaît le coût du traitement d'une requête.
+**La queue bouge plus que la médiane.** Sous saturation, tout fait la queue et la file d'attente gouverne le p99. La médiane est l'endroit où apparaît le coût du traitement d'une requête.
 
 **C'est le flux du benchmark.** Le stockage derrière un fil durable et les écritures sur carte SD sont mesurés sur la page de l'état durable.
 

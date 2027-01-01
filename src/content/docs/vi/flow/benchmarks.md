@@ -13,7 +13,7 @@ Năm nút: một endpoint HTTP, ba lần chỉnh thuộc tính, một phản h�
 
 ## Tự chạy thử
 
-`hotloop-flow bench` có sẵn trong tệp nhị phân. `-launch` khởi động tệp nhị phân và đo mất bao lâu để luồng trả lời (khởi động nguội). Nó đọc bộ nhớ thường trú của tiến trình hai giây sau (nghỉ), rồi lấy mẫu trong suốt tải và giữ đỉnh. `-target` không có `-launch` điều khiển một phiên bản đã chạy, một container hoặc một pod, qua HTTP, và đo thông lượng và độ trễ.
+`hotloop-flow bench` có sẵn trong tệp nhị phân. `-launch` khởi động tệp nhị phân và đo thời gian cho đến khi luồng trả lời (khởi động nguội). Nó đọc bộ nhớ thường trú của tiến trình hai giây sau đó (nhàn rỗi), rồi lấy mẫu trong lúc chịu tải và giữ đỉnh. `-target` không kèm `-launch` điều khiển một instance đã chạy sẵn, một container hoặc một pod, qua HTTP. Nó đo thông lượng và độ trễ.
 
 ```bash
 hotloop-flow bench -mode http -launch ./hotloop-flow -target http://127.0.0.1:18897 -path /bench -duration 30s -warmup 5s -connections 8
@@ -54,7 +54,7 @@ Giữ ở tải tối đa trong 600 giây, cùng lệnh đó trên cùng bo mạ
 
 **Một hình dạng luồng, một kích thước tải, một mức đồng thời.** Luồng làm I/O thật, một lần đăng MQTT hay ghi cơ sở dữ liệu, bị I/O chi phối. Những con số này là chi phí riêng của runtime trên một khối lượng công việc.
 
-**Phần đuôi dao động nhiều hơn trung vị.** Khi bão hòa mọi thứ xếp hàng và hàng đợi quyết định p99, còn trung vị là nơi chi phí xử lý một yêu cầu hiện ra.
+**Phần đuôi dao động nhiều hơn trung vị.** Khi bão hòa, mọi thứ xếp hàng và hàng đợi quyết định p99. Trung vị là nơi chi phí xử lý một yêu cầu lộ ra.
 
 **Đây là luồng đo.** Kho lưu phía sau dây bền vững và việc ghi thẻ SD được đo ở trang trạng thái bền vững.
 

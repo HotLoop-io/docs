@@ -195,7 +195,7 @@ Verktøy med innhold tar en `body`, den samme JSON-en REST-API-et tar. `describe
 
 ### Ruter som trenger en pålogget person
 
-Ti ruter avviser en nøkkel selv, fordi de vil ha en innlogget person, og MCP-serveren sier det. De lager en API-nøkkel, lager en tjenestekontonøkkel, lager et SCIM-token, legger til, endrer og sletter en ekstern hemmelighetsleverandør, legger til, endrer og sletter en loggdestinasjon, og setter en persons eget passord. En nøkkel som kan lage nøkler, eller endre hvor revisjonsloggen sendes, er en lekket nøkkel som holder seg selv i live. Hver av dem ville vært ett verktøy som bare ville svart «ikke tillatt», så ingen tilbys. Alt ved siden av er et verktøy. Verktøy lister loggdestinasjonene, hemmelighetsleverandørene og SCIM-tokenene, tilbakekaller et SCIM-token, tester en leverandør eller en destinasjon, lister og tilbakekaller nøkler, og åpner en workflows test-webhook. Et annet starter en OAuth2-pålogging og gir tilbake adressen en person så åpner. En nøkkel kan tilbakekalle seg selv, og det er det innehaveren av en lekket nøkkel bør kunne først.
+Ti ruter avviser en nøkkel selv, fordi de vil ha en innlogget person, og MCP-serveren sier det. De lager en API-nøkkel, en tjenestekontonøkkel eller et SCIM-token. De legger til, endrer og sletter en ekstern hemmelighetsleverandør eller en loggdestinasjon. Og de setter en persons eget passord. En nøkkel som kan lage nøkler eller omdirigere revisjonsloggen er en lekket nøkkel som holder seg selv i live. Hver av dem ville vært ett verktøy som bare ville svart «ikke tillatt», så ingen tilbys. Alt ved siden av er et verktøy. Verktøy lister loggdestinasjonene, hemmelighetsleverandørene og SCIM-tokenene. Andre tilbakekaller et SCIM-token, tester en leverandør eller en destinasjon, og lister og tilbakekaller nøkler. Ett åpner en workflows test-webhook. Et annet starter en OAuth2-pålogging og gir tilbake adressen en person så åpner. En nøkkel kan tilbakekalle seg selv, og det er det innehaveren av en lekket nøkkel bør kunne først.
 
 `/api/v1/openapi.json` er ikke et verktøy: `describe_tool_body` gir innholdet.
 
@@ -203,11 +203,11 @@ Ti ruter avviser en nøkkel selv, fordi de vil ha en innlogget person, og MCP-se
 
 Et agentsteg kan kalle verktøy på eksterne MCP-servere, for eksempel en historians, et CMMS-s, en leverandørs, eller en ditt eget team driver. Det leveres påslått, uten noe å slå på. Steget er `ai.agent`, «AI: run an agent». Verktøyene kommer i to slag side om side: andre workflows i samme prosjekt, som før, og verktøyene til MCP-serverne du legger til.
 
-Den snakker strømbar HTTP, og den eldre HTTP+SSE for servere som ikke har gått over. Den bruker protokollversjonene Cascades egen server snakker, så klienten tilbyr den nyeste, 2026-07-28, og lander på den nyeste serveren også har, ned til 2024-11-05. Håndtrykket og hvert kall går over TLS. Klienten foretrekker den sterkeste post-kvantenøkkelutvekslingen, ML-KEM-1024 med P-384, og faller bare tilbake til klassisk for en server som ikke tilbyr den.
+Den snakker strømbar HTTP, og den eldre HTTP+SSE for servere som ikke har gått over. Den bruker protokollversjonene Cascades egen server snakker. Klienten tilbyr den nyeste, 2026-07-28, og lander på den nyeste serveren også har, ned til 2024-11-05. Håndtrykket og hvert kall går over TLS. Klienten foretrekker den sterkeste post-kvantenøkkelutvekslingen, ML-KEM-1024 med P-384. Den faller bare tilbake til klassisk for en server som ikke tilbyr den.
 
 ### En server er en legitimasjon
 
-Lag en legitimasjon av typen **MCP server** (`mcpServer`), i editoren under Credentials eller gjennom API-et. Den er en legitimasjon som alle andre. Den forsegles i hvelvet, oppbevares i et prosjekt og deles til andre prosjekter for å brukes og aldri leses der. Den kan leses og skrives fra editoren, REST API-et og Cascades egen MCP-server, og den strykes fra alt en kjøring lagrer eller logger.
+Lag en legitimasjon av typen **MCP server** (`mcpServer`), i editoren under Credentials eller gjennom API-et. Den er en legitimasjon som alle andre. Den forsegles i hvelvet og oppbevares i et prosjekt. Den deles til andre prosjekter for å brukes og aldri leses der. Den kan leses og skrives fra editoren, REST API-et og Cascades egen MCP-server. Den strykes fra alt en kjøring lagrer eller logger.
 
 | Felt | Hva det er |
 |---|---|
@@ -220,7 +220,7 @@ Lag en legitimasjon av typen **MCP server** (`mcpServer`), i editoren under Cred
 
 Adressen må være `https`. Vanlig `http` godtas bare til denne maskinen eller en privat nettverksadresse. Et token i klartekst over et anleggsnettverk er nettopp det TLS er der for å hindre. Ingenting bærer brukernavn og passord i adressen, for det er det token-feltet er til.
 
-Forbindelsen går ut gjennom utgangspolicyen, som hvert kall en workflow gjør. En server på en privat eller lokal adresse nås når en administrator har åpnet den adressen i `HOTLOOP_CASCADE_EGRESS_ALLOW`, og til da sier feilen det. Cascade tilbyr ikke transporten `stdio`, som starter et program på maskinen klienten er på. Cascades image er ett statisk program uten noe å starte et annet med, og retten til å redigere en workflow er ikke retten til å kjøre en kommando på serveren.
+Forbindelsen går ut gjennom utgangspolicyen, som hvert kall en workflow gjør. En server på en privat eller lokal adresse nås når en administrator har åpnet den adressen i `HOTLOOP_CASCADE_EGRESS_ALLOW`. Til da sier feilen det. Cascade tilbyr ikke transporten `stdio`, som starter et program på maskinen klienten er på. Cascades image er ett statisk program uten noe å starte et annet med. Retten til å redigere en workflow er ikke retten til å kjøre en kommando på serveren.
 
 ### Velge verktøy
 
@@ -241,8 +241,8 @@ I stegets innstilling **MCP-servere** er hver server en oppføring:
     "mcp:plant": "<the MCP server credential>"
 ```
 
-- `name` er hva serveren kalles i steget. Verktøyene når modellen som `plant__read_tag`. Prefikset er serverens navn, to understreker og verktøyets navn, så to servere kan ha et verktøy med samme navn og en modell kan skille dem. Selve serveren er legitimasjonen i sporet `mcp:plant`, og et steg med en oppføring og uten legitimasjon for den kan ikke lagres.
-- `tools` er `all`, eller en liste med verktøynavnene agenten kan bruke. Et verktøy som ikke er valgt, tilbys ikke, og en modell som ber om det likevel får vite at det ikke finnes noe slikt verktøy, mens serveren aldri blir spurt. Editoren lister hva serveren tilbyr nå. Knappen **Refresh** kobler til og spør igjen, og hvert verktøy har en avkrysningsboks. Den samme listen er `POST /api/v1/credentials/{credential}/mcp-tools`, og den er også verktøyet `list_mcp_tools` i Cascades egen server. En servers verktøy leses hver gang steget kjører, så et verktøy serveren la til dukker opp med `all`, og et den fjernet slutter å tilbys.
+- `name` er hva serveren kalles i steget. Verktøyene når modellen som `plant__read_tag`. Prefikset er serverens navn, to understreker og verktøyets navn. Så to servere kan ha et verktøy med samme navn, og en modell kan skille dem. Selve serveren er legitimasjonen i sporet `mcp:plant`. Et steg med en oppføring og uten legitimasjon for den kan ikke lagres.
+- `tools` er `all`, eller en liste med verktøynavnene agenten kan bruke. Et verktøy som ikke er valgt, tilbys ikke. En modell som ber om det likevel får vite at det ikke finnes noe slikt verktøy, mens serveren aldri blir spurt. Editoren lister hva serveren tilbyr nå. Knappen **Refresh** kobler til og spør igjen, og hvert verktøy har en avkrysningsboks. Den samme listen er `POST /api/v1/credentials/{credential}/mcp-tools`, og den er også verktøyet `list_mcp_tools` i Cascades egen server. En servers verktøy leses hver gang steget kjører. Så et verktøy serveren la til dukker opp med `all`, og et den fjernet slutter å tilbys.
 - `approve` er `none` (standard), `all`, `writes`, eller en liste over verktøynavn. `writes` betyr hvert verktøy serveren ikke merker som skrivebeskyttet. Det er måten en server sier at et verktøy endrer noe. En server kan ta feil om det, derfor er det din innstilling og ikke serverens.
 - En agent tilbys høyst 128 verktøy, workflows og servere til sammen, og opptil 8 servere. En modell som får hundrevis av verktøy velger dårligere, og hvert enkelt betales for i hver runde. Velg verktøyene den trenger i stedet for `all` for en stor server.
 
@@ -297,4 +297,4 @@ Et verktøys svar går tilbake som tekst, kuttet ved 32 KB. Tekstinnhold kommer 
 
 ### Å være på den sikre siden
 
-Cascade skriver aldri til utstyr, og et eksternt verktøy er ikke et unntak den gjør for seg selv. Et verktøy som beveger en ventil er serverens, og `approve` er måten du setter en person foran det. Eksterne svar er data og ikke instruksjoner, og en modell som leser et verktøys svar kan la seg lede av det. Så gi en agent verktøyene jobben trenger, sett de som endrer noe til å vente, og la revisjonsloggen være det du leser etterpå.
+Cascade skriver aldri til utstyr, og et eksternt verktøy er ikke et unntak den gjør for seg selv. Et verktøy som beveger en ventil er serverens. `approve` er måten du setter en person foran det. Eksterne svar er data og ikke instruksjoner, og en modell som leser et verktøys svar kan la seg lede av det. Så gi en agent verktøyene jobben trenger. Sett de som endrer noe til å vente, og la revisjonsloggen være det du leser etterpå.

@@ -252,7 +252,7 @@ Lagre et datasett med `PUT /api/v1/workflows/{workflow}/eval-dataset` (`set_eval
 
 ### Kjør den
 
-**Evals: test a workflow** (`eval.run`) kjører en annen arbeidsflyt i prosjektet, én gang per tilfelle. Den arbeidsflyten starter med **When another workflow runs this one**. Tilfellene kjører som underarbeidsflyter, `parallel` om gangen (standard 4, opptil 32). De venter i databasen som en agents verktøy, så en lang eval holder ingen worker og en omstart mister ingenting. Den tar ett element, og svaret bærer kjøringens `score`, `passed`, `failed` og `pass`, pluss sjekkene for hvert tilfelle. `pass` betyr at poengsummen nådde `minScore` (standard 0.8). `failBelow` stopper trinnet når poengsummen er for lav. Trinnet tar arbeidsflytens eget datasett, eller egne `cases`.
+**Evals: test a workflow** (`eval.run`) kjører en annen workflow i prosjektet, én gang per tilfelle. Den workflowen starter med **When another workflow runs this one**. Tilfellene kjører som underworkflows, `parallel` om gangen (standard 4, opptil 32). De venter i databasen som en agents verktøy. Så en lang evaluering holder ingen worker og en omstart mister ingenting. Den tar ett element. Svaret bærer kjøringens poengsum, `score`, `passed`, `failed` og `pass`, pluss sjekkene for hvert tilfelle. `pass` betyr at poengsummen nådde `minScore` (standard 0,8). `failBelow` stopper steget når poengsummen er for lav. Steget tar workflowens eget datasett, eller egne `cases`.
 
 En `judge`-sjekk trenger en KI-modelllegitimasjon i trinnets **judge**-plass. Kallene måles og budsjetteres som alle andre modellkall.
 

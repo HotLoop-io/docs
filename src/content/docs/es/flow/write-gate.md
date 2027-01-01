@@ -4,7 +4,7 @@ description: "Cada escritura Modbus de un flujo pasa por la puerta de escritura:
 ---
 
 :::note[Cubre lo que viene]
-Esta página también cubre algunas cosas más nuevas que HotLoop Flow 2.23.2, la última versión. Partes de ella pueden no estar en lo que tiene instalado. Las [notas de la versión](/es/releases/) dicen qué cambió.
+Esta página también cubre algunas cosas más nuevas que HotLoop Flow 2.23.2, la última versión. Partes de ella pueden faltar en lo que usted tiene instalado. Las [notas de la versión](/es/releases/) dicen qué cambió.
 :::
 
 Cada escritura Modbus y Siemens S7 que hace un flujo pasa por la puerta de escritura que usa HotLoop Gateway. Ningún valor llega a sus equipos sin un registro. La puerta comprueba el interruptor general y luego la marca de escritura y el rango del destino. Escribe una fila de auditoría antes de enviar el valor, la completa después y registra una negativa como una negativa. Una petición de escritura es una fila de auditoría, sea cual sea el número de registros que lleve. La fila nombra el dispositivo: la unidad en Modbus, el rack y la ranura en S7. Nombra el destino, como `holding:100:float32` o `DB2.DBW50`, y el valor o la lista. También nombra el flujo y el nodo que lo pidió.

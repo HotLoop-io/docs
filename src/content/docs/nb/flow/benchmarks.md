@@ -13,7 +13,7 @@ Fem noder: et HTTP-endepunkt, tre egenskapsredigeringer, et svar. Det er formen 
 
 ## Kjør den selv
 
-`hotloop-flow bench` følger med i binærfilen. `-launch` starter binærfilen og måler hvor lang tid det tar før flyten svarer (kaldstart). Den leser prosessens resident minne to sekunder senere (hvile), og sampler det så gjennom lasten og beholder toppen. `-target` uten `-launch` driver en instans som allerede kjører, en container eller en pod, over HTTP, og måler gjennomstrømning og ventetid.
+`hotloop-flow bench` følger med i binærfilen. `-launch` starter binærfilen og måler hvor lang tid det tar til flowen svarer (kaldstart). Den leser prosessens resident minne to sekunder senere (hvile), og sampler det så gjennom lasten og beholder toppen. `-target` uten `-launch` kjører mot en instans som allerede kjører, en container eller en pod, over HTTP. Den måler gjennomstrømming og latens.
 
 ```bash
 hotloop-flow bench -mode http -launch ./hotloop-flow -target http://127.0.0.1:18897 -path /bench -duration 30s -warmup 5s -connections 8
@@ -54,7 +54,7 @@ Holdt på full last i 600 sekunder stabiliserer den samme kommandoen på samme k
 
 **Én flytform, én nyttelaststørrelse, én samtidighet.** En flyt med ekte I/O, en MQTT-publisering eller en databaseskriving, domineres av I/O-en. Disse tallene er kjøretidens egen overhead på én arbeidsbelastning.
 
-**Halen beveger seg mer enn medianen.** Under metning står alt i kø og køen eier p99, mens medianen er der kostnaden ved å håndtere en forespørsel viser seg.
+**Halen flytter seg mer enn medianen.** Under metning køes alt, og køen eier p99. Medianen er der kostnaden ved å håndtere en forespørsel viser seg.
 
 **Dette er benchmark-flyten.** Lageret bak en varig ledning og skriving til SD-kort måles på siden om varig tilstand.
 

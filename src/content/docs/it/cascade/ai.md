@@ -252,7 +252,7 @@ Conserva un dataset con `PUT /api/v1/workflows/{workflow}/eval-dataset` (`set_ev
 
 ### Eseguilo
 
-**Evals: test a workflow** (`eval.run`) esegue un altro workflow del progetto, una volta per caso. Quel workflow inizia con **When another workflow runs this one**. I casi girano come sotto-workflow, `parallel` alla volta (predefinito 4, fino a 32). Aspettano nel database come gli strumenti di un agente, quindi una valutazione lunga non occupa alcun worker e un riavvio non perde nulla. Prende un item, e la sua risposta porta `score`, `passed`, `failed` e `pass` dell'esecuzione, più i controlli di ogni caso. `pass` significa che il punteggio ha raggiunto `minScore` (predefinito 0.8). `failBelow` ferma il passo quando il punteggio è insufficiente. Il passo prende il dataset del workflow stesso, o dei `cases` propri.
+**Evals: test a workflow** (`eval.run`) esegue un altro workflow del progetto, una volta per caso. Quel workflow inizia con **When another workflow runs this one**. I casi girano come sotto-workflow, `parallel` alla volta (4 di default, fino a 32). Attendono nel database come gli strumenti di un agente. Così una valutazione lunga non trattiene alcun worker e un riavvio non perde nulla. Prende un elemento. La sua risposta porta il punteggio dell'esecuzione, `score`, `passed`, `failed` e `pass`, più i controlli di ogni caso. `pass` significa che il punteggio ha raggiunto `minScore` (0,8 di default). `failBelow` ferma il passo quando il punteggio è insufficiente. Il passo prende il dataset del workflow stesso, oppure `cases` propri.
 
 Un controllo `judge` richiede una credenziale di modello di IA nello slot **judge** del passo. Le sue chiamate sono misurate e soggette a budget come ogni altra chiamata al modello.
 

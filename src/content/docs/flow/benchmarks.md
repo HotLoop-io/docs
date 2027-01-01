@@ -15,7 +15,7 @@ Five nodes: an HTTP endpoint, three property edits, a reply. It's the shape of a
 
 ## Run it yourself
 
-`hotloop-flow bench` ships in the binary. `-launch` starts the binary and times how long until the flow answers (cold start). It reads the process's resident memory two seconds later (idle), then samples it through the load and keeps the peak. `-target` without `-launch` drives an instance that is already running, a container or a pod, over HTTP, and measures throughput and latency.
+`hotloop-flow bench` ships in the binary. `-launch` starts the binary and times how long until the flow answers (cold start). It reads the process's resident memory two seconds later (idle), then samples it through the load and keeps the peak. `-target` without `-launch` drives an instance that is already running, a container or a pod, over HTTP. It measures throughput and latency.
 
 ```bash
 hotloop-flow bench -mode http -launch ./hotloop-flow -target http://127.0.0.1:18897 -path /bench -duration 30s -warmup 5s -connections 8
@@ -56,7 +56,7 @@ Held at full load for 600 seconds, the same command on the same board settles at
 
 **One flow shape, one payload size, one concurrency.** A flow doing real I/O, an MQTT publish or a database write, is dominated by the I/O. These numbers are the runtime's own overhead on one workload.
 
-**The tail moves more than the median.** Under saturation everything queues and queueing owns p99, while the median is where the cost of handling a request shows up.
+**The tail moves more than the median.** Under saturation everything queues and queueing owns p99. The median is where the cost of handling a request shows up.
 
 **This is the bench flow.** The store behind a durable wire and SD card writes are measured on the durable state page.
 

@@ -13,7 +13,7 @@ Cinco nodos: un endpoint HTTP, tres ediciones de propiedades y una respuesta. Es
 
 ## Pruébelo usted mismo
 
-`hotloop-flow bench` viene en el binario. `-launch` arranca el binario y mide cuánto tarda el flujo en responder (arranque en frío). Lee la memoria residente del proceso dos segundos después (reposo), luego la muestrea durante la carga y guarda el pico. `-target` sin `-launch` maneja por HTTP una instancia que ya está en marcha, un contenedor o un pod, y mide el rendimiento y la latencia.
+`hotloop-flow bench` se incluye en el binario. `-launch` inicia el binario y mide cuánto tarda hasta que el flujo responde (arranque en frío). Lee la memoria residente del proceso dos segundos después (en reposo), luego la muestrea durante la carga y se queda con el pico. `-target` sin `-launch` maneja una instancia que ya está en ejecución, un contenedor o un pod, por HTTP. Mide el rendimiento y la latencia.
 
 ```bash
 hotloop-flow bench -mode http -launch ./hotloop-flow -target http://127.0.0.1:18897 -path /bench -duration 30s -warmup 5s -connections 8
@@ -54,7 +54,7 @@ Mantenida a plena carga durante 600 segundos, el mismo comando en la misma placa
 
 **Una forma de flujo, un tamaño de carga, una concurrencia.** Un flujo con E/S real, una publicación MQTT o una escritura en base de datos, está dominado por la E/S. Estas cifras son la sobrecarga propia del entorno de ejecución en una carga de trabajo.
 
-**La cola se mueve más que la mediana.** Bajo saturación todo hace cola y la cola manda en p99, mientras que la mediana es donde aparece el coste de atender una petición.
+**La cola se mueve más que la mediana.** Bajo saturación todo hace cola y la cola manda en p99. La mediana es donde aparece el costo de atender una petición.
 
 **Este es el flujo del benchmark.** El almacén detrás de un cable duradero y las escrituras en tarjeta SD se miden en la página de estado duradero.
 

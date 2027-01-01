@@ -13,7 +13,7 @@ Fünf Knoten: ein HTTP-Endpunkt, drei Eigenschaftsänderungen, eine Antwort. Das
 
 ## Selbst ausführen
 
-`hotloop-flow bench` ist im Binary enthalten. `-launch` startet das Binary und misst, wie lange es dauert, bis der Flow antwortet (Kaltstart). Es liest den residenten Speicher des Prozesses zwei Sekunden später (Leerlauf), tastet ihn dann während der Last ab und behält den Spitzenwert. `-target` ohne `-launch` treibt eine bereits laufende Instanz, einen Container oder einen Pod, über HTTP an und misst Durchsatz und Latenz.
+`hotloop-flow bench` steckt in der Binärdatei. `-launch` startet die Binärdatei und misst, wie lange es dauert, bis der Flow antwortet (Kaltstart). Es liest den residenten Speicher des Prozesses zwei Sekunden später (Leerlauf), tastet ihn dann unter Last ab und behält die Spitze. `-target` ohne `-launch` fährt eine bereits laufende Instanz an, einen Container oder einen Pod, über HTTP. Es misst Durchsatz und Latenz.
 
 ```bash
 hotloop-flow bench -mode http -launch ./hotloop-flow -target http://127.0.0.1:18897 -path /bench -duration 30s -warmup 5s -connections 8
@@ -54,7 +54,7 @@ Bei 600 Sekunden Volllast pendelt sich derselbe Befehl auf demselben Board bei 1
 
 **Eine Flow-Form, eine Payload-Größe, eine Parallelität.** Ein Flow mit echter I/O, einem MQTT-Publish oder einem Datenbankschreibvorgang, wird von der I/O dominiert. Diese Zahlen sind der eigene Overhead der Laufzeit bei einer Last.
 
-**Das Ende schwankt stärker als der Median.** Unter Sättigung staut sich alles, und der Stau bestimmt p99, während der Median zeigt, was die Bearbeitung einer Anfrage kostet.
+**Der Schwanz bewegt sich mehr als der Median.** Unter Sättigung staut sich alles, und das Warten bestimmt p99. Der Median ist dort, wo sich die Kosten der Anfragebearbeitung zeigen.
 
 **Das ist der Benchmark-Flow.** Der Speicher hinter einer dauerhaften Verbindung und SD-Karten-Schreibvorgänge werden auf der Seite zum dauerhaften Zustand gemessen.
 
