@@ -167,7 +167,7 @@ Thực thể **bị vô hiệu hóa** hoàn toàn không có trạng thái. Nó 
 
 Bộ máy subscribe tag bus với tên `entities` và hàng đợi 256 lô. Đó là cùng hợp đồng cho phép mất mát như bộ máy báo động và tự động hóa. Bên tiêu thụ chậm sẽ mất lô và không bao giờ làm đứng một lần polling. Một lô bị rơi tốn tối đa một giây, vì bộ máy tính lại mọi thực thể từ bộ đệm mỗi giây. Nhịp đó cũng bắt được những thay đổi mà không gì thông báo, như lần polling đầu tiên của thiết bị vừa tới.
 
-Các bên đăng ký bên trong tiến trình dùng `Engine.OnStateChanged`. Chúng chạy trên goroutine riêng của bộ máy, theo thứ tự các thay đổi xảy ra. Quy tắc "từ X sang Y" cần điều đó. Chúng phải nhanh. Bộ máy không bao giờ chờ chúng; nếu chúng chậm hơn hơn 10.000 thay đổi, những thay đổi cũ nhất bị bỏ và được đếm.
+Các bên đăng ký bên trong tiến trình dùng `Engine.OnStateChanged`. Chúng chạy trên goroutine riêng của bộ máy, theo thứ tự các thay đổi xảy ra. Quy tắc "từ X sang Y" cần điều đó. Chúng phải nhanh. Bộ máy không bao giờ chờ chúng; nếu chúng chậm quá 10.000 thay đổi, những thay đổi cũ nhất bị bỏ và được đếm.
 
 `GET /api/diagnostics` báo cáo nó dưới `entities`:
 
@@ -483,10 +483,10 @@ Một van tự báo (phát hiện MQTT) cho biết nó ở đâu bằng lời tr
 Các vai trò quyết định: mọi vai trò đã được liên kết trong `opened`, `closed`, `position`, `fault`. Trạng thái, theo quy tắc khớp đầu tiên:
 
 1. `fault` bật: **`fault`**.
-2. cả hai công tắc hành trình đều đóng: **`fault`**, kèm `limit_conflict: true`. Một van không thể vừa mở vừa đóng, nên một công tắc đang nói dối, và đó là cái nào thì không phải thứ để đoán.
-3. công tắc hành trình mở đóng: **`open`**. Công tắc hành trình đóng đóng: **`closed`**.
+2. cả hai công tắc hành trình cùng tác động: **`fault`**, kèm `limit_conflict: true`. Một van không thể vừa mở vừa đóng, nên một công tắc đang nói dối, và đó là cái nào thì không phải thứ để đoán.
+3. công tắc hành trình mở tác động: **`open`**. Công tắc hành trình đóng tác động: **`closed`**.
 4. không có công tắc hành trình, chỉ có vị trí: từ 1% trở xuống là **`closed`**, từ 99% trở lên là **`open`**.
-5. giữa hai đầu, đang di chuyển hoặc dừng theo lệnh nó được giao: một lệnh vị trí đọc lại cao hơn vị trí hơn 1% là **`opening`**, thấp hơn hơn 1% là **`closing`**, trong phạm vi 1% là **`stopped`**; một lệnh đóng mở đọc lại là bật thì **`opening`**, tắt thì **`closing`**; không có gì để dựa vào thì **`stopped`**.
+5. giữa hai đầu, đang di chuyển hoặc dừng theo lệnh nó được giao: một lệnh vị trí đọc lại cao hơn vị trí hiện tại quá 1% là **`opening`**, thấp hơn quá 1% là **`closing`**, trong phạm vi 1% là **`stopped`**; một lệnh đóng mở đọc lại là bật thì **`opening`**, tắt thì **`closing`**; không có gì để dựa vào thì **`stopped`**.
 
 Một van đóng mở dừng giữa hai đầu hành trình trong khi vẫn đang được lệnh mở sẽ đọc là `opening`. Nếu bạn cần thấy nó đang dừng ở đó, hãy liên kết `position`.
 
