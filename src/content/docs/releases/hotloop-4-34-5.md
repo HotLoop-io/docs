@@ -9,10 +9,10 @@ sidebar:
 
 After a power cut, your plant screen reads "HotLoop is starting" and shows what it waits on. A browser error used to sit there for minutes. The page becomes the real screen the moment HotLoop answers, and after two minutes it names the slow step. It speaks all 14 languages of the UI.
 
-Your logbook stays light on a big box. The live feed reads only the lines written since its last look. Every month of the logbook has an index on its time. The feed waits when a look runs long. On a month of 39 million lines, the look fell from 4 seconds to 12 milliseconds. A device that drops every few seconds no longer writes a line for each flip between unknown and unavailable, so your logbook holds what happened on the plant.
+Your logbook stays light on a big box. The live feed reads only the lines written since its last look, and it waits when a look runs long. Every month of the logbook has an index on its time. On a month of 39 million lines, the look fell from 4 seconds to 12 milliseconds. A device that drops every few seconds no longer writes a line for each flip between unknown and unavailable. So your logbook holds what happened on the plant.
 
 Three screen files ship ready to import: an operator line, a maintenance machine and per-container usage. A plant starts from a working layout and changes it.
 
-A historian database that takes the connection and stops answering now reads Down after the write timeout. The target says why and tries again on a fresh connection, where it used to sit on Starting with no word. Readings wait in its queue and go out the moment the database answers.
+A historian database that takes the connection and stops answering now reads Down after the write timeout. The target says why and tries again on a fresh connection. It used to sit on Starting with no word. Readings wait in its queue and go out the moment the database answers.
 
 Upgrade in one command with `helm upgrade`, and every setting and reading carries over. There are no new migrations.
