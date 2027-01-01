@@ -9,7 +9,7 @@ editUrl: false
 This page also covers a few things that are newer than HotLoop core 4.33.1, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
 :::
 
-A plant's network is equipment. When a PLC goes quiet, the first question is whether the fault sits in the PLC or its switch port. Until now the answer lived in the UniFi app on somebody's phone. So HotLoop reads the UniFi console itself. Every switch, every port, PoE draw, the WAN links and the site's health arrive as ordinary tags. That means alarms, trends, entities, automations, OPC UA and
+A plant's network is equipment. When a PLC goes quiet, the first question is whether the fault is the PLC or its switch port. Until now the answer lived in the UniFi app on somebody's phone. So HotLoop reads the UniFi console itself. Every switch, every port, PoE draw, the WAN links and the site's health arrive as ordinary tags. That means alarms, trends, entities, automations, OPC UA and
 MCP all work on them without knowing UniFi exists.
 
 This page covers the driver and the OT watch on top of it. It also covers the screens, the events stream and the first commands (U1 to U5 on the [roadmap](/roadmap/)). **It reads the
@@ -42,9 +42,7 @@ HotLoop saves a UniFi device only when it has a key to encrypt the password with
 
 ### Why the certificate is pinned
 
-Consoles ship self-signed certificates, and the lazy answer is to skip
-verification. That's fine for reading a meter. That is not fine for a login that sees the whole plant network. From the write PRs on, it can cycle ports too. A pinned console that presents a different certificate is refused in the TLS handshake. That happens **before the username or password is sent**. The error names both fingerprints. The pin is on the public key, so a console that re-issues its
-certificate on the same key keeps working.
+Consoles ship self-signed certificates, and the lazy answer is to skip verification. That works for a meter read, and not for a login that sees the whole plant network. From the write PRs on, it can cycle ports too. A pinned console that presents a different certificate is refused in the TLS handshake. That happens **before the username or password is sent**. The error names both fingerprints. The pin is on the public key, so a console that re-issues its certificate on the same key still works.
 
 There is no silent "trust on first use". Trusting a certificate means something only when a person is looking at it, so that is when it happens.
 
@@ -60,14 +58,13 @@ account out. Twice. So:
   A session that dies twice inside a minute makes the device read bad until the minute is up. That is the trade we want.
 - **A refused login is not retried.** A wrong password, a cloud account or a 429 lockout waits at least five minutes. It waits longer if the console's `Retry-After` says so. The device's error says which one it was. Switching the device off
   and on doesn't buy another try: the process remembers.
-- **It logs out** when the last device using a console stops, so restarts don't
-  pile sessions up on the console.
+- It logs out when the last device using a console stops, so restarts never pile up sessions.
 - **An `--mcp-stdio` helper never logs in.** It runs beside the Gateway, which already holds the session. A second login from the same box is exactly what earns the 429. Its UniFi devices stay down there while they run in the
   Gateway.
 
 ## Every switch, port and WAN link arrives as a tag
 
-The driver makes every tag, and it is read-only until a person arms it. Tags are named from MAC addresses and port numbers, never display names, so renaming in the UniFi app breaks nothing. Here `<mac>` is the device's MAC in lower case without separators, and `<nn>` is the two-digit port number.
+The driver makes every tag, and it is read-only until a person arms it. Tags are named from MAC addresses and port numbers, never display names, so renames in the UniFi app break nothing. Here `<mac>` is the device's MAC in lower case without separators, and `<nn>` is the two-digit port number.
 
 | Tag | Type | What it is |
 |---|---|---|
@@ -98,11 +95,9 @@ The driver makes every tag, and it is read-only until a person arms it. Tags are
 | `site.last_event` | text | The newest event the console reported on the site, in its own words |
 | `d.<mac>.last_event` | text | The newest event about that device. Empty until it has had one |
 
-The device classes carry through to the entities, so links read as connectivity sensors and PoE draw as power sensors. Nobody has to set either.
+The device classes carry through to the entities, so links become connectivity sensors and PoE draw becomes power sensors. Nobody has to set either.
 
-**Tags add themselves, and never go away on their own.** A switch adopted next
-week shows up as tags on the next poll, on the same session, without restarting
-anything. A switch that's unplugged reads `online` 0 and its ports go bad quality. An alarm on it says so, instead of vanishing with it. Deleting its
+**Tags add themselves, and never go away on their own.** A switch adopted next week shows up as tags on the next poll, on the same session, with no restart. A switch that's unplugged reads `online` 0 and its ports go bad quality. An alarm on it says so, instead of vanishing with it. Deleting its
 tags is a person's decision. A tag somebody switched off stays off: the driver
 doesn't get a vote.
 
@@ -135,7 +130,7 @@ It has no locate, no PoE mode and no port disable, and its client actions cover 
 `forward: "disabled"` on its own is stored back as `all`. The console has no built-in Disabled port profile to point a port at, because `rest/portconf` is empty. That is why 10.6 seemed unable to do it. It is the same shape the maintained Terraform provider for UniFi settled on
 (<https://github.com/ubiquiti-community/terraform-provider-unifi/pull/470>). Taking the override back off turns the port on.
 
-A power cycle can hurt a plant, because an automation cycling a PLC every two minutes cooks its power supply. So two rules hold, whoever asks. A port is cycled at most once in 15 minutes. The time of the last cycle is kept in the database, so a restart does not forget it. HotLoop refuses a cycle whose time it cannot check. A port that carries the network is never cycled. That is an uplink, and any port another piece of equipment hangs off, as the console's own topology says. The port that powers a 5G backup is one of them. A refusal says which rule it
+A power cycle can hurt a plant, because an automation that cycles a PLC every two minutes cooks its supply. So two rules hold, whoever asks. A port is cycled at most once in 15 minutes. The time of the last cycle is kept in the database, so a restart does not forget it. HotLoop refuses a cycle whose time it cannot check. A port that carries the network is never cycled. That is an uplink, and any port another piece of equipment hangs off, as the console's own topology says. The port that powers a 5G backup is one of them. A refusal says which rule it
 was. A command the console itself refuses does not use up the cooldown.
 
 ## Clients, OT networks, and where a PLC is plugged in
@@ -163,8 +158,8 @@ A linked device's client gets tags and an alarm, **"PLC-07 off the network"**, a
 
 ### OT networks and the known list
 
-Mark a network OT (`PUT /api/unifi/{id}/networks/{network}` with `{"ot": true}`). Then accept what's on it. Accept everything as it is now in one call (`POST .../accept-all`), or one device at a time. Marking it makes the alarm
-**"Unknown device on SCADA"**, priority 1, on `n.<network>.unknown`. `n.<network>.unknown_last` names the newest stranger. It gives its MAC, what it calls itself, its IP and the switch port or SSID it came in on.
+Mark a network OT (`PUT /api/unifi/{id}/networks/{network}` with `{"ot": true}`). Then accept what's on it, all at once (`POST .../accept-all`) or one device at a time. Marking it makes the alarm
+**"Unknown device on SCADA"**, priority 1, on `n.<network>.unknown`. `n.<network>.unknown_last` names the newest stranger. It gives the MAC, its own name, its IP and the switch port or SSID it came in on.
 
 You can **watch** a known device (`"watch": true`). It gets the same tags and the same off-the-network alarm as a linked one. A watched device on a cable belongs on the switch port it was plugged into when accepted. A second alarm, **"PLC-07 on a different port"**, raises when it turns up anywhere else. That can be another port, another switch, or the air. Somebody moved the cable, or
 somebody is on the rack. Moved on purpose? Accept it again as it is, with
@@ -202,7 +197,7 @@ Only watched and linked clients get `c.*` tags, so a guest network churning 300 
 ### Reading it without asking the console
 
 `GET /api/unifi/{id}/networks`, `/clients` and `/known`, the drawer, and the
-MCP tool `find_network_client` all read the driver's last read. None of them makes a request of its own. A screen left open, or an agent asking in a loop, costs the console nothing and can't earn the 429. The flip side:
+MCP tool `find_network_client` all read the driver's last read. None of them makes a request of its own, so they never touch the console. A screen left open, or an agent asking in a loop, costs the console nothing and can't earn the 429. The flip side:
 an `--mcp-stdio` helper, which never logs in, says there's no console read in
 its process.
 
@@ -248,24 +243,23 @@ Overview (or `POST /api/unifi/{id}/starter-alarms`, see [the HTTP API](/iot/api/
 | a gateway on a backup WAN | `d.<mac>.wan.failover`, for a gateway with two or more WANs | 2 | 30 s |
 | a PoE port over a limit | `p.<mac>.<nn>.poe_w`, only when you give a limit in watts | 3 | 30 s |
 
-They are ordinary alarm definitions. You can shelve them, acknowledge them, send them to Discord, edit the delay or the limit, or delete one. Pressing it again after adopting more gear adds only the new gear. A tag that already has an alarm on it, made by hand or by an earlier press, is left alone. The PoE alarm takes a limit you give, not one HotLoop picks. No console we read says what a port's budget is. A number we guessed would be a number someone trusted. The button does not make "Unknown device on an OT network" or "a watched client off the network". HotLoop makes those tags when a network is OT or a device is watched or linked, and the record gives them meaning.
+They are ordinary alarm definitions, so you can shelve, acknowledge, edit or delete them, and send them to Discord. Pressing it again after adopting more gear adds only the new gear. A tag that already has an alarm on it, made by hand or by an earlier press, is left alone. The PoE alarm takes a limit you give, not one HotLoop picks. No console we read says what a port's budget is. A number we guessed would be a number someone trusted. The button does not make "Unknown device on an OT network" or "a watched client off the network". HotLoop makes those tags once a network is OT or a device is watched or linked.
 
 ## Events
 
-The console's events websocket
-(`/proxy/network/wss/s/<site>/events` on UniFi OS, `/wss/s/<site>/events` on
-the self-hosted application), on the same session as everything else. It never logs in on its own. A refused handshake with 401 goes through the same login budget as a read. HotLoop waits out a refused login instead of retrying.
+The console's events websocket shares the session of every other call. Its path is
+`/proxy/network/wss/s/<site>/events` on UniFi OS and `/wss/s/<site>/events` on
+the self-hosted application. It never logs in on its own. A refused handshake with 401 goes through the same login budget as a read. HotLoop waits out a refused login instead of retrying.
 
 **Polling is still the truth.** An event never writes a tag, and what it does is this:
 
 1. It lands in the **logbook** the moment it arrives, with the controller's
-   own sentence ("Switch[...] was disconnected") and its key. A switch
-   dropping is on the timeline when it happens, not when the next poll
+   own sentence ("Switch[...] was disconnected") and its key. A dropping switch shows on the timeline when it happens, not when the next poll
    notices. It is filed under the switch, access point or gateway it is about, not under the console's own device. The console is the box the controller runs on, not the thing that dropped. An event that names only a client is filed under the switch or AP where the last read placed it. The console says who joined, not where. If the client is new, it waits up to thirty seconds for the read the event has just asked for. If that read never has the client, the event goes under the console. The logbook's Where filter finds an event from the plant. Start from a HotLoop device linked to its client, or from the switch the console puts that client on. You can also start from every switch between there and the gateway on the console's own downlink table. A
    dropped switch is on the timeline of every line it feeds and on none that
    it doesn't. Asking for the console itself works as it always did. The system log by `subject` equal to the console's id returns all of that console's events, the per-switch ones included. So does the logbook with the console among the devices in scope.
-2. It goes in the log the Overview shows, and into `site.last_event` and
-   `d.<mac>.last_event`, so an automation can trigger on one.
+2. It goes in the log the Overview shows and into `site.last_event` and
+   `d.<mac>.last_event`. An automation can trigger on either.
 3. It asks for the next read now. The read floor is ten seconds, and an event shortens it to five. So the tags and entities catch up within the next poll, not up to ten seconds later. A busy WiFi network sends an event for every phone that walks by. The console isn't read for each of them.
 
 The controller flags the events that mean something went wrong (`is_negative`), and those are warnings in the logbook. A switch losing contact is one, and a client disconnecting is not. Everything else is information, including keys HotLoop
@@ -289,9 +283,7 @@ auto-recovery, `cycle_enabled`) is not touched. The PDU tests run against a cons
 
 ## UniFi Protect
 
-A separate device, protocol `unifi-protect`, because Protect has its own API and its
-own key. See [Native drivers](/iot/protocols/#unifi-protect) for the tags, the events stream
-and the writes. The Integration API is the one the console documents (`/proxy/protect/integration/v1`, the key in the `X-API-KEY` header). You make the key in the console's Integrations page. You can revoke it on its own, and that does not touch the Network login. The certificate is pinned as for the Network
+A separate device with protocol `unifi-protect`, because Protect has its own API and key. See [Native drivers](/iot/protocols/#unifi-protect) for the tags, events and writes. The Integration API is the one the console documents (`/proxy/protect/integration/v1`, the key in the `X-API-KEY` header). You make the key in the console's Integrations page. You can revoke it on its own, and that does not touch the Network login. The certificate is pinned as for the Network
 device. Camera motion needs the events websocket: while it is down the camera's
 motion reads bad and `site.events_live` reads 0. The sensors' own state is on the REST
 record and stays good.
