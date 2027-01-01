@@ -327,7 +327,7 @@ Object.assign(SLUG_RULES, {
   // The queue behind "backfilled, not a hole" is bounded, and the overview sentence did not say so. Say how long the default holds at a stated rate.
   // The sync refuses the license name on purpose. These sentences are about libraries Flow links, not about a HotLoop product, so they say permissive and keep the facts.
   'flow/plugins': [
-    [ws('both MIT or Apache-2.0, compiled into'), 'both permissively licensed, compiled into'],
+    [ws('both MIT or Apache-2.0. They compile into'), 'both permissively licensed. They compile into'],
   ],
   'flow/mcp': [
     [ws('Apache-2.0 with some files still MIT while the project finishes relicensing'), 'permissively licensed, with some files still MIT while the project finishes relicensing'],
