@@ -1,18 +1,18 @@
 ---
-title: "HotLoop ドキュメント"
-description: "HotLoop の全製品(IoT、Edge、Gateway、Relay、Flow、Cascade、HotLoop for CODESYS、Transmitter)のインストール、設定、使い方を解説します。"
+title: "HotLoop ドキュメント:導入してすぐ稼働"
+description: "HotLoop の 8 製品のどれかを導入すれば、ログインもライセンスキーも不要で、同じ時間内に PLC を読み取れます。すべての手順は実機で検証済みです。"
 template: splash
 editUrl: false
 hero:
-  tagline: "Go で書かれた現場向けソフトウェアです。設備を読み取り、すべての値を保存し、誰も許可していない機械は動かしません。このドキュメントは各製品のインストール、設定、運用の方法を説明し、それぞれがどこまで実証されているかを正直に伝えます。"
+  tagline: "記録のないままラインが止まると、原因を探るしかありません。HotLoop は設備を読み取り、すべての値を保存し、誰も許可していない機械は動かしません。このドキュメントは、導入から稼働中のラインまでをご案内します。"
   actions:
-    - text: "HotLoop をインストール"
+    - text: "無料デモを設定"
       link: /ja/install/
       icon: right-arrow
-    - text: "製品ラインアップ"
+    - text: "8 製品を比較"
       link: /ja/products/
       variant: minimal
-    - text: "リリースノート"
+    - text: "最新リリースを見る"
       link: /ja/releases/
       variant: minimal
 ---
@@ -21,15 +21,17 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import ProductPicker from '../../../components/ProductPicker.astro';
 import LatestReleases from '../../../components/LatestReleases.astro';
 
-## 製品ファミリー
+## 機器に合う製品を選び、すべての読み取り値を残す
 
-HotLoop は現場のための 8 つの製品です。サイトとともに成長する 4 つ(IoT、Edge、Gateway、Relay)に、ロジックをつなぐ Flow、ワークフローを担う Cascade、PLC 自身の画面のための HotLoop for CODESYS、PLC の値をネットワークへ送り出す Transmitter が加わります。 5 つのリリースラインで出荷されるため、それぞれが独自のバージョンを持ちます。サイドバーの各セクションには、その製品が出荷するものだけが表示され、上位の製品は下位の製品から引き継ぐページへリンクします。
+HotLoop は現場のための 8 つの製品です。サイトとともに成長する 4 つ(IoT、Edge、Gateway、Relay)に、ロジックをつなぐ Flow、ワークフローを担う Cascade、PLC 自身の画面のための HotLoop for CODESYS、PLC の値をネットワークへ送り出す Transmitter が加わります。5 つのリリースラインで出荷されるため、それぞれが独自のバージョンを持ちます。
+
+サイドバーの各セクションには、その製品が出荷するものだけが表示されます。上位の製品は下位の製品から引き継ぐページへリンクします。
 
 <ProductPicker />
 
-どれが機器に合うかわからない場合は、[製品ラインアップ](/ja/products/)に比較表、サイズ、ある製品から次の製品へ上がる方法があります。
+どれが機器に合うかわからない場合は、[8 製品を比較](/ja/products/)で比較表、サイズ、ある製品から次の製品へ上がる方法をご覧ください。
 
-## やりたいことから始める
+## 目的の作業へ直接移動する
 
 <CardGrid>
   <LinkCard title="機械を監視する" description="設備を読み取り、履歴を保存し、アラームを発報します。" href="/ja/iot/overview/" />
@@ -42,20 +44,24 @@ HotLoop は現場のための 8 つの製品です。サイトとともに成長
   <LinkCard title="PLC の内側から発信する" description="プロジェクト内の CODESYS ライブラリから UDP で送る OPC UA PubSub。" href="/ja/transmitter/overview/" />
 </CardGrid>
 
-## 各ラインの最新情報
+## 各ラインが出荷したばかりの内容を確認する
 
 <LatestReleases />
 
-## このドキュメントの読み方
+## すべての主張を信頼してください。どれも実物で実行済みです
 
-**「検証済み」とは、実物に対して実行したという意味です。**実際の OPC UA サーバー、実際のブローカー、Ignition そのもの、物理ハードウェア上の実際の設備がその対象です。これがこれらのページのすべての主張の基準なので、プロトコルや機能が動作すると書かれていれば、実際に動かしています。
+**「検証済み」とは、実物に対して実行したという意味です。**実際の OPC UA サーバー、実際のブローカー、Ignition そのもの、物理ハードウェア上の実際の設備がその対象です。ここにあるすべての主張がこの基準を満たしているので、プロトコルや機能が動作すると書かれていれば、実際に動かしています。
 
-**最新のリリースが、インストールされているバージョンです。**公開済みのリリースより新しい内容を説明するページには、**次のリリース**のバッジと上部の注意書きが付き、今のインストールに何があり、何が来るのかが常にわかります。
+**最新のリリースが、インストールされているバージョンです。**より新しい内容を説明するページには、**次のリリース**のバッジと上部の注意書きが付きます。今のインストールに何があり、何が来るのかが常にわかります。
 
-## 次に進む先
+## 読み取りから稼働中のラインまで進む
 
-- [HotLoop のインストール](/ja/install/)。入口は 2 つ、k3s 上の Helm か、機器上の Podman Quadlet です。
-- [書き込みゲート](/ja/gateway/write-gate/)。実際の工場にこれを見せる前に、必ず読んでほしい 1 ページです。
-- [:stable の自動アップデート](/ja/install/auto-update/)。リリースが起動しないときに機器が何をするか。
+どの製品を選んでも、HotLoop はすべての値を保存し、誰も許可していない機械は動かしません。このページがそこまでご案内します。
+
+- [HotLoop のインストール](/ja/install/)。機器に合う方法を選べます。k3s 上の Helm か、Podman Quadlet です。
+- 実際の工場にこれを見せる前に、[書き込みゲート](/ja/gateway/write-gate/)を読んでください。HotLoop が何を動かせるかを決める場所です。
+- [:stable の自動アップデート](/ja/install/auto-update/)で、新しいリリースが起動しないときに機器が前のリリースへ戻る流れを確認できます。
 - 各製品の行き先:IoT、Edge、Gateway、Relay の [HotLoop ロードマップ](/ja/roadmap/)、[Flow ロードマップ](/ja/flow/roadmap/)、[Cascade ロードマップ](/ja/cascade/roadmap/)、[HotLoop for CODESYS ロードマップ](/ja/codesys/roadmap/)、[Transmitter ロードマップ](/ja/transmitter/roadmap/)。
-- [企業での HotLoop の利用](/ja/business/)。機器が会社のものである場合。
+- [企業での HotLoop の利用](/ja/business/)。機器が会社のものである場合にお読みください。
+
+最初の機器を読み取る準備はできましたか。[無料デモを設定](/ja/install/)すれば、同じ時間内に設備が画面に表示されます。

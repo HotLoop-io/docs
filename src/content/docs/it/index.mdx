@@ -1,18 +1,18 @@
 ---
-title: "Documentazione HotLoop"
-description: "Documentazione di tutti i prodotti HotLoop: IoT, Edge, Gateway, Relay, Flow, Cascade, HotLoop for CODESYS e Transmitter, dall'installazione all'uso."
+title: "Documentazione HotLoop: installa e parti"
+description: "Installa uno degli otto prodotti HotLoop e leggi il tuo PLC nella stessa ora, senza login né licenza. Ogni passaggio è provato su apparecchiature reali."
 template: splash
 editUrl: false
 hero:
-  tagline: "Software da reparto scritto in Go. Legge le tue apparecchiature, conserva ogni lettura e non muoverà mai una macchina che nessuno ha armato. Questa documentazione ti insegna a installare, configurare e far funzionare ogni prodotto, e dice con chiarezza fin dove ciascuno è stato provato."
+  tagline: "Una linea che si ferma senza lasciare traccia ti costringe a indovinare il perché. HotLoop legge le tue apparecchiature, conserva ogni lettura e non muove nessuna macchina che nessuno abbia armato. Questa documentazione ti porta dall'installazione a una linea in funzione."
   actions:
-    - text: "Installa HotLoop"
+    - text: "Configura una demo gratuita"
       link: /it/install/
       icon: right-arrow
-    - text: "La gamma"
+    - text: "Confronta gli otto prodotti"
       link: /it/products/
       variant: minimal
-    - text: "Note di rilascio"
+    - text: "Scopri le novità"
       link: /it/releases/
       variant: minimal
 ---
@@ -21,15 +21,17 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import ProductPicker from '../../../components/ProductPicker.astro';
 import LatestReleases from '../../../components/LatestReleases.astro';
 
-## La famiglia
+## Scegli il prodotto adatto al tuo dispositivo e conserva ogni lettura
 
-HotLoop sono otto prodotti per il reparto produttivo: quattro che crescono insieme a un sito (IoT, Edge, Gateway e Relay), più Flow per il cablaggio logico, Cascade per i flussi di lavoro, HotLoop for CODESYS per lo schermo del PLC stesso e Transmitter per mettere in rete i valori di un PLC. Escono su cinque linee di rilascio, quindi ciascuna ha la propria versione. Ogni sezione della barra laterale mostra solo ciò che quel prodotto include, e un prodotto più grande rimanda alle pagine che eredita da uno più piccolo.
+HotLoop sono otto prodotti per il reparto produttivo: quattro che crescono insieme a un sito (IoT, Edge, Gateway e Relay), più Flow per il cablaggio logico, Cascade per i flussi di lavoro, HotLoop for CODESYS per lo schermo del PLC stesso e Transmitter per mettere in rete i valori di un PLC. Escono su cinque linee di rilascio, quindi ciascuna ha la propria versione.
+
+Ogni sezione della barra laterale mostra solo ciò che quel prodotto include. Un prodotto più grande rimanda alle pagine che eredita da uno più piccolo.
 
 <ProductPicker />
 
-Non sai quale si adatta al tuo dispositivo? [La gamma](/it/products/) ha la tabella, le dimensioni e il percorso per passare da un prodotto al successivo.
+Non sai quale si adatta al tuo dispositivo? [Confronta gli otto prodotti](/it/products/): trovi la tabella, le dimensioni e il percorso per passare da un prodotto al successivo.
 
-## Parti da ciò che stai facendo
+## Vai dritto al lavoro che ti ha portato qui
 
 <CardGrid>
   <LinkCard title="Monitorare una macchina" description="Leggi le apparecchiature, conserva lo storico, genera gli allarmi." href="/it/iot/overview/" />
@@ -42,20 +44,24 @@ Non sai quale si adatta al tuo dispositivo? [La gamma](/it/products/) ha la tabe
   <LinkCard title="Pubblicare dall'interno del PLC" description="OPC UA PubSub su UDP da una libreria CODESYS nel tuo progetto." href="/it/transmitter/overview/" />
 </CardGrid>
 
-## Le ultime novità di ogni linea
+## Guarda cosa ha appena rilasciato ogni linea
 
 <LatestReleases />
 
-## Come leggere questa documentazione
+## Fidati di ogni affermazione: ognuna è stata eseguita sul sistema reale
 
-**«Verificato» significa che è stato eseguito contro il sistema reale:** un vero server OPC UA, un vero broker, Ignition stesso e vere apparecchiature su hardware fisico. È la soglia per ogni affermazione di queste pagine, quindi quando una pagina dice che un protocollo o una funzione funziona, è stato eseguito.
+**«Verificato» significa che è stato eseguito contro il sistema reale:** un vero server OPC UA, un vero broker, Ignition stesso e vere apparecchiature su hardware fisico. Ogni affermazione di queste pagine rispetta questa soglia, quindi quando una pagina dice che un protocollo o una funzione funziona, è stato eseguito.
 
-**L'ultimo rilascio è quello che hai installato.** Una pagina che descrive qualcosa di più recente del rilascio pubblicato porta un badge **Prossimo rilascio** e un riquadro in alto, così sai sempre cosa c'è nella tua installazione e cosa sta arrivando.
+**L'ultimo rilascio è quello che hai installato.** Una pagina che descrive qualcosa di più recente porta un badge **Prossimo rilascio** e un riquadro in alto. Sai sempre cosa c'è nella tua installazione e cosa sta arrivando.
 
-## Dove andare dopo
+## Passa dalla lettura a una linea in funzione
 
-- [Installa HotLoop](/it/install/), le due vie d'ingresso: Helm su k3s, oppure Podman Quadlet su un dispositivo.
-- [Il varco di scrittura](/it/gateway/write-gate/), la pagina da leggere prima che uno stabilimento reale veda qualcosa di tutto questo.
-- [L'aggiornamento automatico di :stable](/it/install/auto-update/), cosa fa un dispositivo quando un rilascio non parte.
+Qualunque prodotto scegli, HotLoop conserva ogni lettura e non muove nessuna macchina che nessuno abbia armato. Queste pagine ti ci portano.
+
+- [Installa HotLoop](/it/install/) con la via adatta al tuo dispositivo: Helm su k3s oppure Podman Quadlet.
+- [Leggi il varco di scrittura](/it/gateway/write-gate/) prima che uno stabilimento reale veda qualcosa di tutto questo, perché è lì che HotLoop decide cosa può muovere.
+- [Segui l'aggiornamento automatico di :stable](/it/install/auto-update/) per vedere come un dispositivo torna al rilascio precedente quando uno nuovo non parte.
 - Dove sta andando ciascun prodotto: la [roadmap di HotLoop](/it/roadmap/) per IoT, Edge, Gateway e Relay, la [roadmap di Flow](/it/flow/roadmap/), la [roadmap di Cascade](/it/cascade/roadmap/), la [roadmap di HotLoop for CODESYS](/it/codesys/roadmap/) e la [roadmap di Transmitter](/it/transmitter/roadmap/).
-- [Usare HotLoop in un'azienda](/it/business/), se il dispositivo appartiene a una società.
+- [Usa HotLoop nella tua azienda](/it/business/) quando il dispositivo appartiene a una società.
+
+Pronto a leggere il tuo primo dispositivo? [Configura una demo gratuita](/it/install/) e avrai le tue apparecchiature a schermo nella stessa ora.

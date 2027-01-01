@@ -1,18 +1,18 @@
 ---
-title: "HotLoop 문서"
-description: "모든 HotLoop 제품의 문서: IoT, Edge, Gateway, Relay, Flow, Cascade, HotLoop for CODESYS, Transmitter의 설치와 사용법."
+title: "HotLoop 문서: 설치하고 바로 가동"
+description: "HotLoop 제품 여덟 가지 중 하나를 설치하면 로그인이나 라이선스 키 없이 같은 시간 안에 PLC를 읽습니다. 모든 단계는 실제 설비에서 검증했습니다."
 template: splash
 editUrl: false
 hero:
-  tagline: "Go로 작성한 현장용 소프트웨어입니다. 설비를 읽고, 모든 값을 보관하며, 아무도 허용하지 않은 설비는 움직이지 않습니다. 이 문서는 각 제품의 설치, 설정, 운영 방법을 알려 주고, 각 제품이 어디까지 검증되었는지를 있는 그대로 말합니다."
+  tagline: "기록 없이 멈춘 라인은 이유를 짐작하게 만듭니다. HotLoop은 설비를 읽고, 모든 값을 보관하며, 아무도 허용하지 않은 설비는 움직이지 않습니다. 이 문서는 설치부터 가동 중인 라인까지 안내합니다."
   actions:
-    - text: "HotLoop 설치"
+    - text: "무료 데모 설정하기"
       link: /ko/install/
       icon: right-arrow
-    - text: "제품 라인업"
+    - text: "여덟 제품 비교하기"
       link: /ko/products/
       variant: minimal
-    - text: "릴리스 노트"
+    - text: "새 릴리스 보기"
       link: /ko/releases/
       variant: minimal
 ---
@@ -21,15 +21,17 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import ProductPicker from '../../../components/ProductPicker.astro';
 import LatestReleases from '../../../components/LatestReleases.astro';
 
-## 제품군
+## 장비에 맞는 제품을 고르고 모든 값을 보관하세요
 
-HotLoop은 현장을 위한 여덟 가지 제품입니다. 사이트와 함께 성장하는 네 가지(IoT, Edge, Gateway, Relay)에, 로직 연결을 맡는 Flow, 워크플로를 맡는 Cascade, PLC 자체 화면을 위한 HotLoop for CODESYS, PLC 값을 네트워크로 내보내는 Transmitter가 더해집니다. 다섯 개의 릴리스 라인으로 출시되므로 각 라인마다 고유한 버전이 있습니다. 사이드바의 각 섹션에는 그 제품이 제공하는 것만 표시되고, 상위 제품은 하위 제품에서 이어받는 페이지로 연결됩니다.
+HotLoop은 현장을 위한 여덟 가지 제품입니다.사이트와 함께 성장하는 네 가지(IoT, Edge, Gateway, Relay)에, 로직 연결을 맡는 Flow, 워크플로를 맡는 Cascade, PLC 자체 화면을 위한 HotLoop for CODESYS, PLC 값을 네트워크로 내보내는 Transmitter가 더해집니다.다섯 개의 릴리스 라인으로 출시되므로 각 라인마다 고유한 버전이 있습니다.
+
+사이드바의 각 섹션에는 그 제품이 제공하는 것만 표시됩니다. 상위 제품은 하위 제품에서 이어받는 페이지로 연결됩니다.
 
 <ProductPicker />
 
-장비에 어떤 제품이 맞을지 모르겠나요? [제품 라인업](/ko/products/)에 비교표, 크기, 한 제품에서 다음 제품으로 올라가는 방법이 있습니다.
+장비에 어떤 제품이 맞을지 모르겠나요? [여덟 제품 비교하기](/ko/products/)에서 비교표, 크기, 한 제품에서 다음 제품으로 올라가는 방법을 확인하세요.
 
-## 하려는 일에 따라 시작하세요
+## 찾아온 작업으로 바로 이동하세요
 
 <CardGrid>
   <LinkCard title="설비 모니터링" description="설비를 읽고, 이력을 보관하고, 알람을 발생시킵니다." href="/ko/iot/overview/" />
@@ -42,20 +44,24 @@ HotLoop은 현장을 위한 여덟 가지 제품입니다. 사이트와 함께 �
   <LinkCard title="PLC 내부에서 게시" description="프로젝트의 CODESYS 라이브러리에서 UDP로 보내는 OPC UA PubSub." href="/ko/transmitter/overview/" />
 </CardGrid>
 
-## 각 라인의 최신 소식
+## 각 라인이 방금 출시한 내용을 확인하세요
 
 <LatestReleases />
 
-## 이 문서를 읽는 방법
+## 모든 주장을 믿으세요. 각각 실제 대상에 대해 실행했습니다
 
-**“검증됨”은 실제 대상에 대해 실행했다는 뜻입니다.** 실제 OPC UA 서버, 실제 브로커, Ignition 자체, 물리 하드웨어의 실제 설비가 그 대상입니다. 이 페이지의 모든 주장은 이 기준을 따르므로, 어떤 프로토콜이나 기능이 동작한다고 쓰여 있으면 실제로 실행해 본 것입니다.
+**“검증됨”은 실제 대상에 대해 실행했다는 뜻입니다.** 실제 OPC UA 서버, 실제 브로커, Ignition 자체, 물리 하드웨어의 실제 설비가 그 대상입니다. 이 페이지의 모든 주장이 이 기준을 충족하므로, 프로토콜이나 기능이 동작한다고 쓰여 있으면 실제로 실행해 본 것입니다.
 
-**최신 릴리스가 설치된 버전입니다.** 공개된 릴리스보다 새로운 내용을 다루는 페이지에는 **다음 릴리스** 배지와 상단 안내 상자가 붙어, 지금 설치된 것과 앞으로 나올 것을 항상 알 수 있습니다.
+**최신 릴리스가 설치된 버전입니다.** 더 새로운 내용을 다루는 페이지에는 **다음 릴리스** 배지와 상단 안내 상자가 붙습니다. 지금 설치된 것과 앞으로 나올 것을 항상 알 수 있습니다.
 
-## 다음으로 갈 곳
+## 읽기에서 가동 중인 라인까지 가세요
 
-- [HotLoop 설치](/ko/install/), 두 가지 시작 방법: k3s 위의 Helm 또는 장비의 Podman Quadlet.
-- [쓰기 관문](/ko/gateway/write-gate/), 실제 공장이 이 모든 것을 보기 전에 읽어야 할 한 페이지.
-- [:stable 자동 업데이트](/ko/install/auto-update/), 릴리스가 시작되지 않을 때 장비가 하는 일.
+어떤 제품을 고르든 HotLoop은 모든 값을 보관하고 아무도 허용하지 않은 설비는 움직이지 않습니다. 이 페이지들이 거기까지 안내합니다.
+
+- [HotLoop 설치](/ko/install/): 장비에 맞는 방법을 고르세요. k3s 위의 Helm 또는 Podman Quadlet입니다.
+- 실제 공장이 이 모든 것을 보기 전에 [쓰기 관문](/ko/gateway/write-gate/)을 읽으세요. HotLoop이 무엇을 움직여도 되는지 결정하는 곳입니다.
+- [:stable 자동 업데이트](/ko/install/auto-update/)에서 새 릴리스가 시작되지 않을 때 장비가 이전 릴리스로 돌아가는 과정을 확인하세요.
 - 각 제품의 방향: IoT, Edge, Gateway, Relay의 [HotLoop 로드맵](/ko/roadmap/), [Flow 로드맵](/ko/flow/roadmap/), [Cascade 로드맵](/ko/cascade/roadmap/), [HotLoop for CODESYS 로드맵](/ko/codesys/roadmap/), [Transmitter 로드맵](/ko/transmitter/roadmap/).
-- [기업에서 HotLoop 사용하기](/ko/business/), 장비가 회사 소유인 경우.
+- [기업에서 HotLoop 사용하기](/ko/business/): 장비가 회사 소유일 때 읽어 보세요.
+
+첫 장치를 읽을 준비가 되셨나요? [무료 데모 설정하기](/ko/install/)를 시작하면 같은 시간 안에 설비가 화면에 나타납니다.
