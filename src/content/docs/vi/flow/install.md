@@ -119,7 +119,7 @@ Chart có ba chế độ mạng:
 `macvlan` là lý do các chế độ tồn tại, vì quét một mạng PLC từ một pod chỉ thấy những gì cụm định tuyến cho nó là vô nghĩa. Nó an toàn khi có nhiều thể hiện và nằm ngay trên phân đoạn đó, không đụng cổng vì mỗi thể hiện mang địa chỉ riêng. [README của Flow](https://github.com/HotLoop-io/hotloop-flow#deploying-on-kubernetes) mô tả đầy đủ các chế độ và các cấu hình tài nguyên đặt sẵn.
 
 :::note[Chart đã được chạy ở đâu]
-Chart đã được cài và thử trên một cụm k3s bốn nút, ở chế độ mạng `cluster` mặc định: đăng nhập, một luồng được triển khai qua API, luồng đó còn nguyên sau khi pod khởi động lại, nâng cấp, và một lần triển khai từ App Store của EmberNet qua Fleet. Các chế độ `host` và `macvlan` hiển thị được, qua lint và bị từ chối khi cấu hình sai, và đã chạy trên phần cứng thật (2026-11-17).
+Chart đã được cài và thử trên một cụm k3s bốn nút, ở chế độ mạng `cluster` mặc định: đăng nhập, một luồng được triển khai qua API, luồng đó còn nguyên sau khi pod khởi động lại, nâng cấp, và một lần triển khai từ App Store của EmberNET qua Fleet. Các chế độ `host` và `macvlan` hiển thị được, qua lint và bị từ chối khi cấu hình sai, và đã chạy trên phần cứng thật (2026-11-17).
 :::
 
 ## Một VLAN cho mỗi tab
@@ -128,9 +128,9 @@ Chart đã được cài và thử trên một cụm k3s bốn nút, ở chế �
 
 Pod phải thấy giao diện VLAN, nên hãy chạy nó với mạng của máy chủ: `network.mode: host` trong chart, hoặc `Network=host` trong một đơn vị Quadlet. Gắn socket vào giao diện không cần capability nào trên Linux 5.7 trở lên. Trên nhân cũ hơn thì cần `CAP_NET_RAW`, và giá trị chart `bindToInterface.netRaw` (mặc định `false`) thêm đúng capability đó và không gì khác. Việc này đã được chứng minh trong một phòng thí nghiệm gồm hai không gian tên mạng dùng chung `192.168.1.0/24`, và không có gì chạy trên mạng của nhà máy.
 
-## Từ App Store của EmberNet
+## Từ App Store của EmberNET
 
-Bạn không cần điều này, và không có bước EmberNet nào ở bất cứ đâu để chạy Flow. Nhưng chart mang các nhãn mà App Store của EmberNet tìm, nên nếu bạn đã chạy EmberCORE, Flow có trong danh mục của nó và hiện ra thành một ô.
+Bạn không cần điều này, và không có bước EmberNET nào ở bất cứ đâu để chạy Flow. Nhưng chart mang các nhãn mà App Store của EmberNET tìm, nên nếu bạn đã chạy EmberCORE, Flow có trong danh mục của nó và hiện ra thành một ô.
 
 Với một tenant trên cụm riêng, EmberCORE triển khai nó qua Fleet, cần EmberCORE 4.9.37 trở lên. Các phiên bản trước tạo ra một Fleet bundle không cài gì cả. Từ Flow 2.0.3, chart đặt các nhãn tenant của EmberCORE lên mọi thứ nó tạo.
 

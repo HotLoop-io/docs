@@ -13,7 +13,7 @@ HotLoop Flow 2.2.0 er utgivelsen der Flow snakker med PLS-ene, husker hva den vi
 
 - Bruk hjemme er gratis.
 - Akkrediterte skoler og utdanningsinstitusjoner, ideelle organisasjoner og offentlige organer bruker den gratis til sin egen drift og sitt oppdrag.
-- Forretningsbruk er gratis når den går gjennom [EmberNet](https://embernet.ai). Det er den eneste forretningsveien.
+- Forretningsbruk er gratis når den går gjennom [EmberNET](https://embernet.ai). Det er den eneste forretningsveien.
 - Å drifte Flow som en tjeneste, videreselge den og bygge den inn i et produkt du selger er ikke tillatt.
 - Hver versjon går over til GPL-3.0 eller nyere fire år etter at den først ble offentliggjort.
 

@@ -102,7 +102,7 @@ API 无法归类的一切都是 500，绝不是 400。数据库故障若以 400 
 
 ### camelCase，snake_case 处除外
 
-API 的大部分是 camelCase（`deviceId`、`pollIntervalMs`、`createdAt`），从第一个版本起就是如此，EmberNet 仪表板的 `TagValue` 约定也这样要求。
+API 的大部分是 camelCase（`deviceId`、`pollIntervalMs`、`createdAt`），从第一个版本起就是如此，EmberNET 仪表板的 `TagValue` 约定也这样要求。
 
 实体、状态、服务、设备树和标签的端点是 snake_case（`entity_id`、`last_changed`、`parent_id`、`label_id`）。实体 API 使用通行的实体、状态和服务形式，因此凡是已经会说这种形式的东西也会说这个 API，而设备树就是实体模型的区域注册表，形状是为同样的使用方准备的。两者交汇的地方，各自保留自己的写法：设备有 `equipmentId`，实体有 `equipment_id`。
 
@@ -733,11 +733,11 @@ Gateway 知道的每一种协议，以及本构建是否带有它的驱动。
 
 ### `GET /api/protocols/defs/{id}/bundle`
 
-把定义作为捆绑包文件（`hotloop-protocol/1`）导出，附带安装时的签名，供另一个节点使用或供 EmberNet App Store 审核。旧版本用 `?version=`。
+把定义作为捆绑包文件（`hotloop-protocol/1`）导出，附带安装时的签名，供另一个节点使用或供 EmberNET App Store 审核。旧版本用 `?version=`。
 
 ### `GET /api/protocols/catalogue`
 
-EmberNet App Store 的协议库：`{"url", "signer", "generated", "entries": [...]}`。每个条目有 `id`、`version`、`label`、`description`、`transport`、`port`、`vectors`、`script`、`docs` 和 `state`。`state` 为 `included`、`installed`、`update` 或 `available`。`included` 表示随本 HotLoop 提供。`update` 表示商店里有比本节点更新的版本。`have` 和 `haveOrigin` 字段说明本节点已有什么。节点读取 `https://hotloop.io/protocols/index.json`，或 `HOTLOOP_PROTOCOL_CATALOGUE` 中的地址。无法访问时返回 `503`。
+EmberNET App Store 的协议库：`{"url", "signer", "generated", "entries": [...]}`。每个条目有 `id`、`version`、`label`、`description`、`transport`、`port`、`vectors`、`script`、`docs` 和 `state`。`state` 为 `included`、`installed`、`update` 或 `available`。`included` 表示随本 HotLoop 提供。`update` 表示商店里有比本节点更新的版本。`have` 和 `haveOrigin` 字段说明本节点已有什么。节点读取 `https://hotloop.io/protocols/index.json`，或 `HOTLOOP_PROTOCOL_CATALOGUE` 中的地址。无法访问时返回 `503`。
 
 ### `POST /api/protocols/catalogue/install`
 
@@ -1431,7 +1431,7 @@ ONVIF 摄像机的画面以片段形式保存在节点自己的磁盘上，带�
 [{"deviceId":"extruder-1","protocol":"opcua","tagName":"Temperature","tagValue":20.645294745260895,"unit":"C","quality":"good","timestamp":"2026-09-27T20:21:58.255722Z"}]
 ```
 
-这个格式就是 EmberNet 仪表板的 `TagValue`，是一项约定。`quality` 是 `good`、`uncertain` 或 `bad`；**坏的读数表示值未知，而不是零**。字符串读数带有 `stringVal`，它的 `tagValue` 没有意义。
+这个格式就是 EmberNET 仪表板的 `TagValue`，是一项约定。`quality` 是 `good`、`uncertain` 或 `bad`；**坏的读数表示值未知，而不是零**。字符串读数带有 `stringVal`，它的 `tagValue` 没有意义。
 
 不好的读数在驱动知道原因时带有 `reason`，这样界面能说出比“坏”更多的内容：
 
@@ -2906,4 +2906,4 @@ Service worker,位于 HotLoop 挂载位置的根部,因此它的范围覆盖整�
 
 ### `/`
 
-Web 界面,从 `web/` 构建进二进制文件:一个页面,它的脚本、样式和字体,一个 service worker,以及可安装应用的图标,其中每个 URL 都相对于页面,因此它能运行在主机的根上、某个路径下、代理之后,或 EmberNet 仪表板的 iframe 内。服务器填入标题和一个数据块 `<script type="application/json" id="iiot">`,内容是只有它知道的:工厂、站点、产品、功能、写入策略和时区。只支持 `GET` 和 `HEAD`;任何其他方法返回 `405`。不属于它的文件的路径返回 `404`,因为为一个拼写错误提供该页面会让它看起来像一个正常工作的屏幕,而不带界面构建的二进制文件会用纯文本说明这一点以及如何构建。没有会话:在你登录之前,页面就是登录表单。
+Web 界面,从 `web/` 构建进二进制文件:一个页面,它的脚本、样式和字体,一个 service worker,以及可安装应用的图标,其中每个 URL 都相对于页面,因此它能运行在主机的根上、某个路径下、代理之后,或 EmberNET 仪表板的 iframe 内。服务器填入标题和一个数据块 `<script type="application/json" id="iiot">`,内容是只有它知道的:工厂、站点、产品、功能、写入策略和时区。只支持 `GET` 和 `HEAD`;任何其他方法返回 `405`。不属于它的文件的路径返回 `404`,因为为一个拼写错误提供该页面会让它看起来像一个正常工作的屏幕,而不带界面构建的二进制文件会用纯文本说明这一点以及如何构建。没有会话:在你登录之前,页面就是登录表单。

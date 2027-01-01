@@ -117,7 +117,7 @@ Charten har tre nettverksmodi:
 `macvlan` er grunnen til at modusene finnes, fordi det er meningsløst å skanne et PLS-nettverk fra en pod som bare ser det klyngen ruter til den. Den er trygg med flere instanser og sitter rett på det segmentet, uten portkollisjoner fordi hver instans har sin egen adresse. [Flow-README-en](https://github.com/HotLoop-io/hotloop-flow#deploying-on-kubernetes) dekker modusene og ressursforhåndsvalgene i sin helhet.
 
 :::note[Hvor charten er kjørt]
-Charten er installert og utprøvd på en k3s-klynge med fire noder, i standard nettverksmodus `cluster`: pålogging, en flyt rullet ut gjennom API-et, den flyten som overlever en pod-omstart, oppgraderinger og en utrulling fra EmberNet App Store gjennom Fleet. Modusene `host` og `macvlan` rendres, består lint og avvises når de er feilkonfigurert, og er kjørt på ekte maskinvare (2026-11-17).
+Charten er installert og utprøvd på en k3s-klynge med fire noder, i standard nettverksmodus `cluster`: pålogging, en flyt rullet ut gjennom API-et, den flyten som overlever en pod-omstart, oppgraderinger og en utrulling fra EmberNET App Store gjennom Fleet. Modusene `host` og `macvlan` rendres, består lint og avvises når de er feilkonfigurert, og er kjørt på ekte maskinvare (2026-11-17).
 :::
 
 ## Ett VLAN per fane
@@ -126,9 +126,9 @@ Charten er installert og utprøvd på en k3s-klynge med fire noder, i standard n
 
 Poden må se VLAN-grensesnittet, så kjør den med vertens nettverk: `network.mode: host` i charten, eller `Network=host` i en Quadlet-enhet. Å binde en socket til et grensesnitt trenger ingen capability på Linux 5.7 og nyere. På en eldre kjerne trenger det `CAP_NET_RAW`, og chartverdien `bindToInterface.netRaw` (standard `false`) legger til den ene capabilityen og ingenting annet. Det ble bevist i et laboratorium med to nettverksnavnerom som deler `192.168.1.0/24`, og ingenting kjørte på et anleggs eget nettverk.
 
-## Fra EmberNet App Store
+## Fra EmberNET App Store
 
-Du trenger ikke dette, og det finnes ikke noe EmberNet-trinn noe sted for å kjøre Flow. Men charten bærer etikettene EmberNet App Store ser etter, så hvis du allerede kjører EmberCORE, ligger Flow i katalogen og dukker opp som en flis.
+Du trenger ikke dette, og det finnes ikke noe EmberNET-trinn noe sted for å kjøre Flow. Men charten bærer etikettene EmberNET App Store ser etter, så hvis du allerede kjører EmberCORE, ligger Flow i katalogen og dukker opp som en flis.
 
 For en tenant på sin egen klynge ruller EmberCORE den ut gjennom Fleet, som trenger EmberCORE 4.9.37 eller nyere. Tidligere versjoner lagde en Fleet-bundle som ikke installerte noe. Fra Flow 2.0.3 setter charten EmberCOREs tenant-etiketter på alt den oppretter.
 

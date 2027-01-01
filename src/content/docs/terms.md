@@ -33,7 +33,7 @@ These terms apply to everyone who downloads, installs or uses HotLoop. They expl
 
 3.1 The Software is licensed under the HotLoop Source License Agreement 1.0. Its text is [LICENSE.md](https://github.com/HotLoop-io/HotLoop-io/blob/main/LICENSE.md) in HotLoop-io/HotLoop-io. That file is the only copy that counts. These terms do not add to it or take from it. If these terms and the license disagree about what you may do with the Software, the license wins.
 
-3.2 In plain words, and subject to the license text: HotLoop is free to use, and it is not open source. Home use is free. Use by accredited schools and educational institutions, nonprofit organizations and government bodies is free too, anywhere. Any use that runs through EmberNet, business use included, is free, and hosting HotLoop for your customers is allowed only through EmberNet. A systems integrator may install and operate HotLoop for a customer under either the customer's EmberNet account or its own. Outside EmberNet, hosting HotLoop as a service for other people, reselling it, and embedding it in a product you sell are not granted, and other use needs a commercial license. The HotLoop Source License Agreement is source-available and not OSI open source: you may copy, modify and redistribute what you receive, and production use is allowed in the ways the license lists.
+3.2 In plain words, and subject to the license text: HotLoop is free to use, and it is not open source. Home use is free. Use by accredited schools and educational institutions, nonprofit organizations and government bodies is free too, anywhere. Any use that runs through EmberNET, business use included, is free, and hosting HotLoop for your customers is allowed only through EmberNET. A systems integrator may install and operate HotLoop for a customer under either the customer's EmberNET account or its own. Outside EmberNET, hosting HotLoop as a service for other people, reselling it, and embedding it in a product you sell are not granted, and other use needs a commercial license. The HotLoop Source License Agreement is source-available and not OSI open source: you may copy, modify and redistribute what you receive, and production use is allowed in the ways the license lists.
 
 3.3 Every HotLoop product is under the HotLoop Source License Agreement 1.0. The license applies to each version separately, and a version published before the move to the HotLoop Source License Agreement keeps the license it came with. Under the HotLoop Source License Agreement each version converts to AGPL-3.0 or later four years after that version is first made publicly available. Until then, that license governs it.
 
@@ -103,15 +103,15 @@ These terms apply to everyone who downloads, installs or uses HotLoop. They expl
 
 8.4 If you send us ideas or feedback, we may use them freely and owe you nothing for them.
 
-## 9. EmberNet
+## 9. EmberNET
 
-9.1 EmberNet is a partner platform and the channel business use goes through. It is a separate service with its own terms. Your agreement with EmberNet is between you and EmberNet, and we are not a party to it.
+9.1 EmberNET is a partner platform and the channel business use goes through. It is a separate service with its own terms. Your agreement with EmberNET is between you and EmberNET, and we are not a party to it.
 
-9.2 We do not warrant EmberNet and are not responsible for it.
+9.2 We do not warrant EmberNET and are not responsible for it.
 
 ## 10. Support
 
-10.1 Community support is on GitHub Discussions, at our discretion and without any promise of response time. Support, SLAs and warranties are provided by Fireball, HotLoop's commercial partner. EmberNet, HotLoop's premier deployment platform, packages and deploys HotLoop from the App Store. Write to info@hotloop.io.
+10.1 Community support is on GitHub Discussions, at our discretion and without any promise of response time. Support, SLAs and warranties are provided by Fireball, HotLoop's commercial partner. EmberNET, HotLoop's premier deployment platform, packages and deploys HotLoop from the App Store. Write to info@hotloop.io.
 
 ## 11. No kill switch
 

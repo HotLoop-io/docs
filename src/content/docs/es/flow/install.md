@@ -119,7 +119,7 @@ El chart tiene tres modos de red:
 `macvlan` es la razón de que existan los modos, porque escanear una red de PLC no sirve de nada desde un pod que solo ve lo que el clúster le enruta. Es seguro para varias instancias y está justo en ese segmento, sin colisiones de puertos porque cada instancia lleva su propia dirección. El [README de Flow](https://github.com/HotLoop-io/hotloop-flow#deploying-on-kubernetes) cubre los modos y los preajustes de recursos por completo.
 
 :::note[Dónde se ha ejecutado el chart]
-El chart se ha instalado y ejercitado en un clúster k3s de cuatro nodos, en el modo de red `cluster` por defecto: inicio de sesión, un flujo desplegado a través de la API, ese flujo sobreviviendo al reinicio de un pod, actualizaciones y un despliegue desde la App Store de EmberNet a través de Fleet. Los modos `host` y `macvlan` se renderizan, pasan lint y se rechazan cuando están mal configurados, y se han ejecutado en hardware real (2026-11-17).
+El chart se ha instalado y ejercitado en un clúster k3s de cuatro nodos, en el modo de red `cluster` por defecto: inicio de sesión, un flujo desplegado a través de la API, ese flujo sobreviviendo al reinicio de un pod, actualizaciones y un despliegue desde la App Store de EmberNET a través de Fleet. Los modos `host` y `macvlan` se renderizan, pasan lint y se rechazan cuando están mal configurados, y se han ejecutado en hardware real (2026-11-17).
 :::
 
 ## Una VLAN por pestaña
@@ -128,9 +128,9 @@ El chart se ha instalado y ejercitado en un clúster k3s de cuatro nodos, en el 
 
 El pod tiene que ver la interfaz de la VLAN, así que ejecútelo con la red del host: `network.mode: host` en el chart, o `Network=host` en una unidad Quadlet. Vincular un socket a una interfaz no necesita ninguna capacidad en Linux 5.7 y posteriores. En un kernel más antiguo necesita `CAP_NET_RAW`, y el valor del chart `bindToInterface.netRaw` (por defecto `false`) añade esa única capacidad y nada más. Se probó en un laboratorio de dos espacios de nombres de red que comparten `192.168.1.0/24`, y no se ejecutó nada en la red de una planta.
 
-## Desde la App Store de EmberNet
+## Desde la App Store de EmberNET
 
-No lo necesita, y no hay ningún paso de EmberNet en ninguna parte para ejecutar Flow. Pero el chart lleva las etiquetas que busca la App Store de EmberNet, así que si ya ejecuta EmberCORE, Flow está en su catálogo y aparece como un icono.
+No lo necesita, y no hay ningún paso de EmberNET en ninguna parte para ejecutar Flow. Pero el chart lleva las etiquetas que busca la App Store de EmberNET, así que si ya ejecuta EmberCORE, Flow está en su catálogo y aparece como un icono.
 
 Para un tenant en su propio clúster, EmberCORE lo despliega a través de Fleet, que requiere EmberCORE 4.9.37 o posterior. Las versiones anteriores creaban un bundle de Fleet que no instalaba nada. Desde Flow 2.0.3 el chart pone las etiquetas de tenant de EmberCORE en todo lo que crea.
 

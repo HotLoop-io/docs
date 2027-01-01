@@ -7,7 +7,7 @@ sidebar:
 
 ## Worum es geht
 
-1.9.6 öffnet Cascade im EmberNet-Dashboard mit Ihrer bestehenden Anmeldung. Das Dashboard bürgt bei jeder Anfrage für Sie, sodass niemand ein Passwort zweimal eingibt.
+1.9.6 öffnet Cascade im EmberNET-Dashboard mit Ihrer bestehenden Anmeldung. Das Dashboard bürgt bei jeder Anfrage für Sie, sodass niemand ein Passwort zweimal eingibt.
 
 ## Was sich geändert hat
 

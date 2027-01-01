@@ -31,5 +31,5 @@ sidebar:
 
 - الصورة `ghcr.io/hotloop-io/hotloop` (كانت `ghcr.io/embernet-ai/industrial-iot`)، ومستودع chart `https://hotloop.io/hotloop`، وchart `hotloop` (كان `industrial-iot`)، وكل متغير `IIOT_` يصبح `HOTLOOP_`.
 - اسم chart موجود في selectors الخاصة بأحمال العمل، ولا يغيّرها Kubernetes في مكانها. احتفظ باسم release وبالـ namespace، ثم: خذ `pg_dump` لقاعدة البيانات؛ احذف Deployment القديم (`<release>`) وStatefulSet (`<release>-postgresql`)، وهذا يترك وحدة تخزين قاعدة البيانات حيث هي؛ ثم نفّذ `helm upgrade <release> hotloop/hotloop -f your-4.3.1-values.yaml`. لا تستخدم `--reuse-values`. غيّر اسم كل `IIOT_` في `extraEnv` وأزل أي تجاوز لـ `image.repository`. يركّب pod قاعدة البيانات الجديد وحدة التخزين القديمة، ويرحّلها Gateway إلى الصيغة الجديدة عند البدء.
-- الترخيص: شروط HotLoop الخاصة بها، وليست الشروط التي جاءت مع 4.3.1. مجاني للاستخدام المنزلي والمخبري؛ وتسجّل الشركات مجانًا عبر EmberNet. الشروط الحالية في LICENSE.
+- الترخيص: شروط HotLoop الخاصة بها، وليست الشروط التي جاءت مع 4.3.1. مجاني للاستخدام المنزلي والمخبري؛ وتسجّل الشركات مجانًا عبر EmberNET. الشروط الحالية في LICENSE.
 - هناك تسجيل دخول الآن، والكتابة معطّلة افتراضيًا، والمنطقة الزمنية التي لا يمكن تحميلها توقف البدء بدلًا من المتابعة على UTC.

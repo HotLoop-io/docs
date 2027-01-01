@@ -53,4 +53,4 @@ Mỗi lần vùng của một người thay đổi là một thay đổi trạng
 
 Người, vùng và các vị trí cuối được lưu trong cài đặt của cơ sở dữ liệu. Nhờ vậy Gateway và một tiến trình tác tử bên cạnh thấy cùng một hộ gia đình. Gateway nhận các báo cáo; mỗi tiến trình đọc lại sau mỗi ba giây.
 
-Việc dùng từ xa chỉ qua mạng lưới EmberNet. Một điện thoại ở xa nhà tới HotLoop bằng danh tính mesh riêng của nó. Không có cổng nào mở trên ngôi nhà.
+Việc dùng từ xa chỉ qua mạng lưới EmberNET. Một điện thoại ở xa nhà tới HotLoop bằng danh tính mesh riêng của nó. Không có cổng nào mở trên ngôi nhà.

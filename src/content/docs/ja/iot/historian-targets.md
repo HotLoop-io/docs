@@ -192,7 +192,7 @@ CREATE TABLE hotloop_history (
 
 ### チャートから
 
-デプロイは自分の InfluxDB を名前で指定して、誰も設定で追加しなくて済むようにできます。チャートでは `historian.influx` で、`address`(host:port)、`database`(バケット)、`org`、API トークンを保持する `existingSecret` から成ります。既定でオンで、エッジパブリッシャーがブローカーを待つのと同じように、アドレスを待ちます。起動時に HotLoop は `historian.influx.id` の名前でターゲットを作ります。変更しなければ `influxdb` です。ターゲットがすでにあれば、HotLoop が更新します。チャートが指定するアドレス、バケット、組織、トークンはチャートが管理します。設定で誰かがオフにしたターゲットはオフのままです。EmberNet App Store の Unified namespace スターターがこれらを入力します。HotLoop と Grafana の隣にインストールする InfluxDB を使います。そのため、履歴は Grafana が読む場所に蓄積されます。
+デプロイは自分の InfluxDB を名前で指定して、誰も設定で追加しなくて済むようにできます。チャートでは `historian.influx` で、`address`(host:port)、`database`(バケット)、`org`、API トークンを保持する `existingSecret` から成ります。既定でオンで、エッジパブリッシャーがブローカーを待つのと同じように、アドレスを待ちます。起動時に HotLoop は `historian.influx.id` の名前でターゲットを作ります。変更しなければ `influxdb` です。ターゲットがすでにあれば、HotLoop が更新します。チャートが指定するアドレス、バケット、組織、トークンはチャートが管理します。設定で誰かがオフにしたターゲットはオフのままです。EmberNET App Store の Unified namespace スターターがこれらを入力します。HotLoop と Grafana の隣にインストールする InfluxDB を使います。そのため、履歴は Grafana が読む場所に蓄積されます。
 
 ## Kafka API(イベントストリーム)
 
@@ -299,7 +299,7 @@ Azure Event Hubs へ、またカスタムエンドポイント経由で Microsof
 
 ## Amazon S3 と S3 互換ストア
 
-読み取り値を、Amazon S3 またはその API を話すものにオブジェクトとして書き込みます。EmberNet が自前で運用するストアの Garage、MinIO、Ceph、Wasabi、Cloudflare R2 が対象です。バッチごとに 1 オブジェクト、改行区切りの JSON で、1 行に 1 件の読み取り値です。Kafka の種類がトピックに載せるものと同じ JSON です(上を参照)。そのため、一方を読めるものは他方も読めます。Athena、Fabric、Spark、DuckDB は、そのまま読み取れます。
+読み取り値を、Amazon S3 またはその API を話すものにオブジェクトとして書き込みます。EmberNET が自前で運用するストアの Garage、MinIO、Ceph、Wasabi、Cloudflare R2 が対象です。バッチごとに 1 オブジェクト、改行区切りの JSON で、1 行に 1 件の読み取り値です。Kafka の種類がトピックに載せるものと同じ JSON です(上を参照)。そのため、一方を読めるものは他方も読めます。Athena、Fabric、Spark、DuckDB は、そのまま読み取れます。
 
 ```json
 {"id":"archive","name":"Plant archive","kind":"s3","address":"","database":"plant-archive","table":"hotloop",

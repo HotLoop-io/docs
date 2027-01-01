@@ -1,17 +1,17 @@
 ---
-title: "EmberNet の Transmitter"
+title: "EmberNET の Transmitter"
 description: "OPC UA PubSub を発行する CODESYS ライブラリ HotLoop Transmitter に触れている docs.embernet.ai のページ。"
 sidebar:
-  label: "EmberNet ドキュメントで"
+  label: "EmberNET ドキュメントで"
 editUrl: false
 ---
 
-HotLoop Transmitter は、PLC の値を UDP 上の OPC UA PubSub として発行する CODESYS ライブラリです。App Store のアプリではありませんが、EmberNet のドキュメントで取り上げており、EmberNet のユーザーはそこで出会うことになります。
+HotLoop Transmitter は、PLC の値を UDP 上の OPC UA PubSub として発行する CODESYS ライブラリです。App Store のアプリではありませんが、EmberNET のドキュメントで取り上げており、EmberNET のユーザーはそこで出会うことになります。
 
-このライブラリに触れている EmberNet のページ:
+このライブラリに触れている EmberNET のページ:
 
-- [EmberNet 上の HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
-- [EmberNet 上の HotLoop for CODESYS](https://embernet.ai/docs/app-store/hotloop-codesys)
+- [EmberNET 上の HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [EmberNET 上の HotLoop for CODESYS](https://embernet.ai/docs/app-store/hotloop-codesys)
 
 [ビジネスでの HotLoop の利用](/ja/business/)で、ライセンスと連絡方法を説明しています。
 

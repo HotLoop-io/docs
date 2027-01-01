@@ -91,7 +91,7 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 Наречете изданието `hotloop`, независимо от продукта. По името на изданието са наречени томът на базата данни, Secrets и Service, и запазването му е това, което позволява на един обект по-късно да мине на по-голям продукт (по-долу).
 
-В EmberNet всеки от тях е отделна карта в App Store: „HotLoop IoT“, „HotLoop Edge“, „HotLoop Gateway“ и „HotLoop Relay“. Разгръщане от магазина вмъква етикетите на наемателя от таблото във всичко, което чартът генерира, а Running Apps ги показва като `HotLoop-IoT`, `HotLoop-Edge`, `HotLoop-Gateway` и `HotLoop-Edge-Relay`.
+В EmberNET всеки от тях е отделна карта в App Store: „HotLoop IoT“, „HotLoop Edge“, „HotLoop Gateway“ и „HotLoop Relay“. Разгръщане от магазина вмъква етикетите на наемателя от таблото във всичко, което чартът генерира, а Running Apps ги показва като `HotLoop-IoT`, `HotLoop-Edge`, `HotLoop-Gateway` и `HotLoop-Edge-Relay`.
 
 ### Podman Quadlet
 

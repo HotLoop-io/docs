@@ -53,4 +53,4 @@ Hvert sonebytte for en person er en tilstandsendring. Det står i loggboken («p
 
 Personer, soner og de siste posisjonene lagres i databasens innstillinger. Slik ser Gateway og en agentprosess ved siden av den samme husholdningen. Gateway tar imot rapportene; hver prosess leser på nytt hvert tredje sekund.
 
-Fjernbruk går bare over EmberNet-meshen. En telefon borte fra hjemmet når HotLoop med sin egen mesh-identitet. Ingen port er åpen på hjemmet.
+Fjernbruk går bare over EmberNET-meshen. En telefon borte fra hjemmet når HotLoop med sin egen mesh-identitet. Ingen port er åpen på hjemmet.

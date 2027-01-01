@@ -192,7 +192,7 @@ Det samme målet snakker med InfluxDB 2 og med InfluxDB 3, over vanlig HTTP (`/a
 
 ### Fra chartet
 
-En utrulling kan navngi sin InfluxDB slik at ingen legger den til i Innstillinger. I chartet er det `historian.influx`: `address` (vert:port), `database` (bøtta), `org` og `existingSecret`, som holder API-tokenet. Den er på som standard og venter på en adresse, slik kantpublisereren venter på en megler. Ved start oppretter HotLoop et mål med navnet fra `historian.influx.id`. Det er `influxdb` med mindre du endrer det. Finnes målet allerede, oppdaterer HotLoop det. Det chartet navngir, adresse, bøtte, organisasjon og token, eier chartet. Et mål noen har slått av i Innstillinger, forblir av. Unified namespace-starteren i EmberNet App Store fyller dette ut. Den bruker InfluxDB-en den installerer ved siden av HotLoop og Grafana. Slik havner historikken der Grafana leser den.
+En utrulling kan navngi sin InfluxDB slik at ingen legger den til i Innstillinger. I chartet er det `historian.influx`: `address` (vert:port), `database` (bøtta), `org` og `existingSecret`, som holder API-tokenet. Den er på som standard og venter på en adresse, slik kantpublisereren venter på en megler. Ved start oppretter HotLoop et mål med navnet fra `historian.influx.id`. Det er `influxdb` med mindre du endrer det. Finnes målet allerede, oppdaterer HotLoop det. Det chartet navngir, adresse, bøtte, organisasjon og token, eier chartet. Et mål noen har slått av i Innstillinger, forblir av. Unified namespace-starteren i EmberNET App Store fyller dette ut. Den bruker InfluxDB-en den installerer ved siden av HotLoop og Grafana. Slik havner historikken der Grafana leser den.
 
 ## Kafka-API (hendelsesstrøm)
 
@@ -299,7 +299,7 @@ Avlesninger til Azure Event Hubs, og til en Microsoft Fabric Eventstream gjennom
 
 ## Amazon S3 og S3-kompatible lagre
 
-Avlesninger skrevet som objekter til Amazon S3, eller til alt som snakker API-et. Det er Garage (lageret EmberNet driver selv), MinIO, Ceph, Wasabi og Cloudflare R2. Ett objekt for hver batch, linjeskilt JSON, én avlesning per linje. Det er den samme JSON-en som Kafka-typen legger på en topic (se ovenfor). Så det som leser det ene, leser det andre. Athena, Fabric, Spark og DuckDB leser det slik det ligger.
+Avlesninger skrevet som objekter til Amazon S3, eller til alt som snakker API-et. Det er Garage (lageret EmberNET driver selv), MinIO, Ceph, Wasabi og Cloudflare R2. Ett objekt for hver batch, linjeskilt JSON, én avlesning per linje. Det er den samme JSON-en som Kafka-typen legger på en topic (se ovenfor). Så det som leser det ene, leser det andre. Athena, Fabric, Spark og DuckDB leser det slik det ligger.
 
 ```json
 {"id":"archive","name":"Plant archive","kind":"s3","address":"","database":"plant-archive","table":"hotloop",

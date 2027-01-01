@@ -19,7 +19,7 @@ Es sind sechs, und das ist die Liste (siehe "Benachrichtigungen" in der [HotLoop
 
 - **ntfy**: eine Push-Nachricht aufs Handy, mit einer Schaltfläche **Quittieren**, die den Alarm direkt in HotLoop quittiert. Kostenlos, und den Server können Sie im Anlagennetz ganz ohne Internet betreiben. Siehe "ntfy einrichten".
 - **Gotify**: eine Push-Nachricht aufs Handy. Kostenlos, selbst gehostet, funktioniert ohne Internet. Keine Schaltflächen und keine iPhone-App, also ein Pager, kein Zweiwegekanal. Siehe "Gotify einrichten".
-- **Textnachricht**: eine SMS an ein Telefon, gesendet über Ihr EmberNet-Telefonsystem (Rung). Eine kurze Nachricht an jede Nummer, die Sie auflisten, mit Priorität, Name, Meldung und Quelle des Alarms. Keine Schaltflächen, es ist also ein Pager. Siehe "Textnachrichten".
+- **Textnachricht**: eine SMS an ein Telefon, gesendet über Ihr EmberNET-Telefonsystem (Rung). Eine kurze Nachricht an jede Nummer, die Sie auflisten, mit Priorität, Name, Meldung und Quelle des Alarms. Keine Schaltflächen, es ist also ein Pager. Siehe "Textnachrichten".
 - **Discord-Webhook**: eine Einbettung in einem Discord-Kanal, nach Priorität eingefärbt, mit Tag, Wert, Grenzwert, Bereich und Linie. URL einfügen, und es funktioniert. Kritische Alarme können eine Rolle erwähnen. Keine Schaltflächen. Siehe "Discord".
 - **Discord-Bot**: dieselbe Nachricht, mit den Schaltflächen **Quittieren** und **Ausblenden**, die auf den Alarm wirken und festhalten, wer sie gedrückt hat. Die Klicks kommen über eine Verbindung zurück, die HotLoop zu Discord öffnet, die Anlage braucht also keine öffentliche Adresse. Siehe "Discord".
 

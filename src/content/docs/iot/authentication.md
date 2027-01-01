@@ -523,7 +523,7 @@ exactly as every version before 4.4.0 did: no session required, the actor
 recorded against a write comes from `X-EmberNET-User` or similar proxy
 headers, and falls back to `"operator"` if none is set.
 
-This is a real, defensible choice for a deployment where the EmberNet
+This is a real, defensible choice for a deployment where the EmberNET
 dashboard's own NetworkPolicy is the actual perimeter and nothing else can
 reach the pod. It is no longer the default because that condition is easy to
 believe is true and hard to verify from inside the pod itself, the whole
@@ -536,9 +536,9 @@ acknowledged this way, specifically so "no auth" is always a decision someone
 made, written down in the deployment's own configuration, rather
 than a default nobody chose.
 
-## Signing in from the EmberNet dashboard
+## Signing in from the EmberNET dashboard
 
-A tenant who installs HotLoop from the EmberNet App Store goes from LAUNCH into
+A tenant who installs HotLoop from the EmberNET App Store goes from LAUNCH into
 the app already signed in as themselves, with no password handed out. The
 dashboard's app host puts `X-Embernet-Assertion` on every request it carries to
 this pod: an ES256 token, good for about a minute, signed with a private key

@@ -7,7 +7,7 @@ sidebar:
 
 ## Hva dette er
 
-1.9.7 er 1.9.6 også på arm64. Hver arm-boks får nå det amd64-boksene allerede har. Cascade åpnes i EmberNet-dashbordet med innloggingen du allerede har, og ingen skriver et passord to ganger.
+1.9.7 er 1.9.6 også på arm64. Hver arm-boks får nå det amd64-boksene allerede har. Cascade åpnes i EmberNET-dashbordet med innloggingen du allerede har, og ingen skriver et passord to ganger.
 
 ## Oppgradere, og gå tilbake
 

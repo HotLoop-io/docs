@@ -15,7 +15,7 @@ Vi la det til fordi en forbindelse som forkaster eldste, én gang på noen tusen
 
 ## Hva som er endret
 
-- Lisensteksten som følger med imaget staver EmberNet slik den kanoniske kopien gjør. Tre linjer, bare skrivemåte.
+- Lisensteksten som følger med imaget staver EmberNET slik den kanoniske kopien gjør. Tre linjer, bare skrivemåte.
 - Bildene i README-en er vanlige bilder, lyse så mørke, så de vises på hotloop.io/docs.
 
 ## Nye innstillinger

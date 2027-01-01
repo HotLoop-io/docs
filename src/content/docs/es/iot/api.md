@@ -102,7 +102,7 @@ Al guardar el dispositivo, envíe el marcador (o deje fuera la clave) para conse
 
 ### camelCase, salvo donde es snake_case
 
-La mayor parte de la API es camelCase (`deviceId`, `pollIntervalMs`, `createdAt`), como desde la primera versión y como exige el contrato `TagValue` del panel de EmberNet.
+La mayor parte de la API es camelCase (`deviceId`, `pollIntervalMs`, `createdAt`), como desde la primera versión y como exige el contrato `TagValue` del panel de EmberNET.
 
 Los endpoints de entidades, estados, servicios, equipos y etiquetas son snake_case (`entity_id`, `last_changed`, `parent_id`, `label_id`). La API de entidades usa la forma habitual de entidad, estado y servicio, de modo que todo lo que ya la habla habla también esta, y el árbol de equipos es el registro de áreas del modelo de entidades, con la forma que esperan los mismos consumidores. Donde ambos se encuentran, cada lado conserva su estilo: un dispositivo tiene `equipmentId`, una entidad tiene `equipment_id`.
 
@@ -733,11 +733,11 @@ Borra la definición de la planta, todas sus versiones. Solo para administradore
 
 ### `GET /api/protocols/defs/{id}/bundle`
 
-La definición como archivo de paquete (`hotloop-protocol/1`), con la firma con la que se instaló, para otro nodo o para la revisión de la App Store de EmberNet. `?version=` para una versión anterior.
+La definición como archivo de paquete (`hotloop-protocol/1`), con la firma con la que se instaló, para otro nodo o para la revisión de la App Store de EmberNET. `?version=` para una versión anterior.
 
 ### `GET /api/protocols/catalogue`
 
-La biblioteca de protocolos del App Store de EmberNet: `{"url", "signer", "generated", "entries": [...]}`. Cada entrada tiene `id`, `version`, `label`, `description`, `transport`, `port`, `vectors`, `script`, `docs` y `state`. El `state` es `included`, `installed`, `update` o `available`. `included` significa que viene con este HotLoop. `update` significa que la tienda tiene una versión más nueva que este nodo. Los campos `have` y `haveOrigin` dicen lo que tiene este nodo. El nodo lee `https://hotloop.io/protocols/index.json`, o la dirección de `HOTLOOP_PROTOCOL_CATALOGUE`. `503` cuando no se puede alcanzar.
+La biblioteca de protocolos del App Store de EmberNET: `{"url", "signer", "generated", "entries": [...]}`. Cada entrada tiene `id`, `version`, `label`, `description`, `transport`, `port`, `vectors`, `script`, `docs` y `state`. El `state` es `included`, `installed`, `update` o `available`. `included` significa que viene con este HotLoop. `update` significa que la tienda tiene una versión más nueva que este nodo. Los campos `have` y `haveOrigin` dicen lo que tiene este nodo. El nodo lee `https://hotloop.io/protocols/index.json`, o la dirección de `HOTLOOP_PROTOCOL_CATALOGUE`. `503` cuando no se puede alcanzar.
 
 ### `POST /api/protocols/catalogue/install`
 
@@ -1431,7 +1431,7 @@ La última lectura de cada tag, desde memoria. `?device=` lo reduce a un disposi
 [{"deviceId":"extruder-1","protocol":"opcua","tagName":"Temperature","tagValue":20.645294745260895,"unit":"C","quality":"good","timestamp":"2026-09-27T20:21:58.255722Z"}]
 ```
 
-Esta forma es el `TagValue` del panel de EmberNet y es un contrato. `quality` es `good`, `uncertain` o `bad`; **una lectura mala significa que el valor no se conoce, no que sea cero**. Una lectura de texto lleva `stringVal`, y su `tagValue` no significa nada.
+Esta forma es el `TagValue` del panel de EmberNET y es un contrato. `quality` es `good`, `uncertain` o `bad`; **una lectura mala significa que el valor no se conoce, no que sea cero**. Una lectura de texto lleva `stringVal`, y su `tagValue` no significa nada.
 
 Una lectura que no es buena lleva `reason` cuando el controlador sabe por qué, para que una pantalla pueda decir más que «mala»:
 
@@ -2906,4 +2906,4 @@ Donde vivía la interfaz mientras la antigua era la predeterminada. Ambos son un
 
 ### `/`
 
-La interfaz web, compilada desde `web/` dentro del binario: una página, sus scripts, estilos y fuentes, un service worker y los iconos de la aplicación instalable, con cada URL relativa a la página para que funcione en la raíz de un host, bajo una ruta, detrás de un proxy o dentro del iframe del dashboard de EmberNet. El servidor rellena el título y un bloque de datos, `<script type="application/json" id="iiot">`, con lo que solo él sabe: la planta, el sitio, el producto, las funciones, la política de escritura y la zona horaria. Solo `GET` y `HEAD`; cualquier otro método es `405`. Una ruta que no es uno de sus archivos es un `404`, porque servir la página ante un error de tecleo la haría parecer una pantalla que funciona, y un binario compilado sin la interfaz lo dice en texto plano y cómo compilarla. Sin sesión: la página es el formulario de inicio de sesión hasta que inicia sesión.
+La interfaz web, compilada desde `web/` dentro del binario: una página, sus scripts, estilos y fuentes, un service worker y los iconos de la aplicación instalable, con cada URL relativa a la página para que funcione en la raíz de un host, bajo una ruta, detrás de un proxy o dentro del iframe del dashboard de EmberNET. El servidor rellena el título y un bloque de datos, `<script type="application/json" id="iiot">`, con lo que solo él sabe: la planta, el sitio, el producto, las funciones, la política de escritura y la zona horaria. Solo `GET` y `HEAD`; cualquier otro método es `405`. Una ruta que no es uno de sus archivos es un `404`, porque servir la página ante un error de tecleo la haría parecer una pantalla que funciona, y un binario compilado sin la interfaz lo dice en texto plano y cómo compilarla. Sin sesión: la página es el formulario de inicio de sesión hasta que inicia sesión.

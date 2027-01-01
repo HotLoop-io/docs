@@ -19,7 +19,7 @@ Trên k3s, `charts/hotloop-cascade` là Helm chart:
 helm install cascade oci://ghcr.io/hotloop-io/charts/hotloop-cascade --version 1.5.1
 ```
 
-Chart mang các nhãn mà bảng điều khiển EmberNet đọc, trên Service và trên các pod phục vụ trình soạn thảo, nên một Cascade triển khai từ App Store hiện trong Running Apps cùng nút LAUNCH. `gui.appName`, `gui.port` và `gui.displayName` thay đổi những gì nó hiển thị.
+Chart mang các nhãn mà bảng điều khiển EmberNET đọc, trên Service và trên các pod phục vụ trình soạn thảo, nên một Cascade triển khai từ App Store hiện trong Running Apps cùng nút LAUNCH. `gui.appName`, `gui.port` và `gui.displayName` thay đổi những gì nó hiển thị.
 
 Đó là một pod trên SQLite với một volume. `--set split=true` cùng PostgreSQL (`--set postgresql.enabled=true` cho PostgreSQL do chart chạy, hoặc `externalDatabase.existingSecret` cho PostgreSQL của bạn) sẽ tách nó thành các pod API, webhook và worker mà bạn mở rộng riêng từng loại. Khóa niêm phong các thông tin đăng nhập đã lưu được tạo ở lần cài đặt đầu tiên và được giữ lại khi gỡ release, vì một khóa đi cùng release sẽ cuốn theo mọi thông tin đăng nhập trong cơ sở dữ liệu được giữ lại. Hãy sao lưu nó.
 

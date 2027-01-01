@@ -7,7 +7,7 @@ sidebar:
 
 ## Qué es esto
 
-1.9.7 es 1.9.6 también en arm64. Cada equipo arm recibe ahora lo que los equipos amd64 ya tienen. Cascade se abre dentro del panel de EmberNet con tu sesión ya iniciada, y nadie escribe una contraseña dos veces.
+1.9.7 es 1.9.6 también en arm64. Cada equipo arm recibe ahora lo que los equipos amd64 ya tienen. Cascade se abre dentro del panel de EmberNET con tu sesión ya iniciada, y nadie escribe una contraseña dos veces.
 
 ## Actualizar y volver atrás
 

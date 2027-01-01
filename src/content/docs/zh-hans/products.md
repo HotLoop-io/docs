@@ -91,7 +91,7 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 无论是哪款产品，都把发行版本命名为 `hotloop`。数据库的卷、Secret 和 Service 都以发行版本名命名，保持这个名字，站点日后才能升级到更高一级的产品（见下文）。
 
-在 EmberNet 上，每款产品都是 App Store 里单独的一张卡片：“HotLoop IoT”“HotLoop Edge”“HotLoop Gateway”和“HotLoop Relay”。从商店部署时，仪表板的租户标签会写入图表生成的所有资源，Running Apps 将它们显示为 `HotLoop-IoT`、`HotLoop-Edge`、`HotLoop-Gateway` 和 `HotLoop-Edge-Relay`。
+在 EmberNET 上，每款产品都是 App Store 里单独的一张卡片：“HotLoop IoT”“HotLoop Edge”“HotLoop Gateway”和“HotLoop Relay”。从商店部署时，仪表板的租户标签会写入图表生成的所有资源，Running Apps 将它们显示为 `HotLoop-IoT`、`HotLoop-Edge`、`HotLoop-Gateway` 和 `HotLoop-Edge-Relay`。
 
 ### Podman Quadlet
 

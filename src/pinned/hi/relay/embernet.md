@@ -1,20 +1,20 @@
 ---
-title: "EmberNet पर HotLoop Relay"
+title: "EmberNET पर HotLoop Relay"
 description: "docs.embernet.ai के वे पृष्ठ जो HotLoop Relay के बारे में हैं: App Store में उसकी लिस्टिंग और हर वह पृष्ठ जिसमें उसका ज़िक्र है।"
 sidebar:
-  label: "EmberNet दस्तावेज़ों में"
+  label: "EmberNET दस्तावेज़ों में"
 ---
 
-HotLoop Relay बिना इंटरफ़ेस वाला Sparkplug B एज नोड है जो पोल करता और आगे भेजता है। EmberNet इसे App Store से पैकेज करके तैनात करता है, और EmberNet दस्तावेज़ उस पक्ष को कवर करते हैं।
+HotLoop Relay बिना इंटरफ़ेस वाला Sparkplug B एज नोड है जो पोल करता और आगे भेजता है। EmberNET इसे App Store से पैकेज करके तैनात करता है, और EmberNET दस्तावेज़ उस पक्ष को कवर करते हैं।
 
-EmberNet दस्तावेज़ों में यह कहाँ है:
+EmberNET दस्तावेज़ों में यह कहाँ है:
 
-- [EmberNet पर HotLoop Relay](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNET पर HotLoop Relay](https://embernet.ai/docs/app-store/hotloop-edge-relay)
 - [App Store का सारांश](https://embernet.ai/docs/app-store/overview)
-- [EmberNet पर HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
-- [EmberNet पर HotLoop Edge](https://embernet.ai/docs/app-store/hotloop-edge)
-- [EmberNet पर HotLoop IoT](https://embernet.ai/docs/app-store/hotloop-iot)
-- [EmberNet पर HotLoop Flow](https://embernet.ai/docs/app-store/hotloop-flow)
+- [EmberNET पर HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [EmberNET पर HotLoop Edge](https://embernet.ai/docs/app-store/hotloop-edge)
+- [EmberNET पर HotLoop IoT](https://embernet.ai/docs/app-store/hotloop-iot)
+- [EmberNET पर HotLoop Flow](https://embernet.ai/docs/app-store/hotloop-flow)
 
 [व्यवसाय में HotLoop का उपयोग](/hi/business/) लाइसेंस और हमसे संपर्क करने का तरीका बताता है।
 

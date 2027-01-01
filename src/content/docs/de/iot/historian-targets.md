@@ -192,7 +192,7 @@ Dasselbe Ziel spricht mit InfluxDB 2 und mit InfluxDB 3, über einfaches HTTP (`
 
 ### Aus dem Chart
 
-Ein Deployment kann seine InfluxDB benennen, damit sie niemand in den Einstellungen hinzufügen muss. Im Chart ist das `historian.influx`: `address` (Host:Port), `database` (der Bucket), `org` und `existingSecret`, das den API-Token enthält. Es ist standardmäßig an und wartet auf eine Adresse, so wie der Edge-Publisher auf einen Broker wartet. Beim Start legt HotLoop ein Ziel mit dem Namen aus `historian.influx.id` an. Das ist `influxdb`, wenn Sie es nicht ändern. Existiert das Ziel schon, aktualisiert HotLoop es. Was das Chart benennt, Adresse, Bucket, Organisation und Token, gehört dem Chart. Ein Ziel, das jemand in den Einstellungen abgeschaltet hat, bleibt aus. Der Unified-namespace-Starter im EmberNet App Store füllt dies aus. Er nutzt die InfluxDB, die er neben HotLoop und Grafana installiert. So landet die Historie dort, wo Grafana sie liest.
+Ein Deployment kann seine InfluxDB benennen, damit sie niemand in den Einstellungen hinzufügen muss. Im Chart ist das `historian.influx`: `address` (Host:Port), `database` (der Bucket), `org` und `existingSecret`, das den API-Token enthält. Es ist standardmäßig an und wartet auf eine Adresse, so wie der Edge-Publisher auf einen Broker wartet. Beim Start legt HotLoop ein Ziel mit dem Namen aus `historian.influx.id` an. Das ist `influxdb`, wenn Sie es nicht ändern. Existiert das Ziel schon, aktualisiert HotLoop es. Was das Chart benennt, Adresse, Bucket, Organisation und Token, gehört dem Chart. Ein Ziel, das jemand in den Einstellungen abgeschaltet hat, bleibt aus. Der Unified-namespace-Starter im EmberNET App Store füllt dies aus. Er nutzt die InfluxDB, die er neben HotLoop und Grafana installiert. So landet die Historie dort, wo Grafana sie liest.
 
 ## Kafka-API (Ereignisstrom)
 
@@ -299,7 +299,7 @@ Messwerte an Azure Event Hubs und über seinen benutzerdefinierten Endpunkt an e
 
 ## Amazon S3 und S3-kompatible Speicher
 
-Messwerte, die als Objekte in Amazon S3 geschrieben werden, oder in alles, was dessen API spricht. Das sind Garage (der Speicher, den EmberNet selbst betreibt), MinIO, Ceph, Wasabi und Cloudflare R2. Ein Objekt je Batch, zeilenweise getrenntes JSON, eine Messung pro Zeile. Es ist dasselbe JSON, das die Kafka-Art auf ein Topic legt (siehe oben). Was die eine liest, liest also auch die andere. Athena, Fabric, Spark und DuckDB lesen es, wie es liegt.
+Messwerte, die als Objekte in Amazon S3 geschrieben werden, oder in alles, was dessen API spricht. Das sind Garage (der Speicher, den EmberNET selbst betreibt), MinIO, Ceph, Wasabi und Cloudflare R2. Ein Objekt je Batch, zeilenweise getrenntes JSON, eine Messung pro Zeile. Es ist dasselbe JSON, das die Kafka-Art auf ein Topic legt (siehe oben). Was die eine liest, liest also auch die andere. Athena, Fabric, Spark und DuckDB lesen es, wie es liegt.
 
 ```json
 {"id":"archive","name":"Plant archive","kind":"s3","address":"","database":"plant-archive","table":"hotloop",

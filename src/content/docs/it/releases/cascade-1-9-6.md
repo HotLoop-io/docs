@@ -7,7 +7,7 @@ sidebar:
 
 ## Di cosa si tratta
 
-1.9.6 apre Cascade dentro la dashboard EmberNet con la tua sessione già attiva. La dashboard garantisce per te a ogni richiesta, così nessuno digita una password due volte.
+1.9.6 apre Cascade dentro la dashboard EmberNET con la tua sessione già attiva. La dashboard garantisce per te a ogni richiesta, così nessuno digita una password due volte.
 
 ## Cosa è cambiato
 

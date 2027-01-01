@@ -18,7 +18,7 @@ description: "Flow が備えるすべてのノード種別を、完全、一部�
 | 設定 | hotloop-flow-ntfy, hotloop-flow-gotify, hotloop-flow-discord-bot, hotloop-flow-kafka, mqtt-broker, websocket-listener, websocket-client, influxdb, postgres, modbus, s7, ethernetip, opcua, sparkplug, hotloop, mcp-server, modbus-client, postgreSQLConfig |
 | FlowLab | constant, math, compare, logic, wait, bundle, field, build array, while loop, for loop, body in, body out, serial port, serial read, serial write, parse reading, stable value, log to text file, log to TDMS file, statistics, integral, derivative, filter, read DAQ task, mqtt out, postgres out, control, indicator, chart |
 
-FlowLab の行は別の種類のノードです。ダイアグラムであるタブ上で動作し、ノードはすべての入力に値が揃ったときに一度だけ実行され、メッセージを受け取ることはありません。FlowLab とは何か、ループ、エラーワイヤー、パネル、デバッガーがどう動くかは [FlowLab](/ja/flow/flowlab/) にあります。1 つのフローファイル、つまり 1 組のダイアグラムを、テナントが EmberNet で動かしているすべての Flow インストールにプッシュでき、それぞれが検査され、失敗したものは元に戻されます。[テナントのステーションへのプッシュ](/ja/flow/stations/)をご覧ください。2 つのインストールで 1 つの仕事を分担することもでき、機器へのすべての書き込みにリースとフェンスを設けて、書き込むのは 1 つだけにします。[リースを使うウォームスタンバイ](/ja/flow/failover/)をご覧ください。
+FlowLab の行は別の種類のノードです。ダイアグラムであるタブ上で動作し、ノードはすべての入力に値が揃ったときに一度だけ実行され、メッセージを受け取ることはありません。FlowLab とは何か、ループ、エラーワイヤー、パネル、デバッガーがどう動くかは [FlowLab](/ja/flow/flowlab/) にあります。1 つのフローファイル、つまり 1 組のダイアグラムを、テナントが EmberNET で動かしているすべての Flow インストールにプッシュでき、それぞれが検査され、失敗したものは元に戻されます。[テナントのステーションへのプッシュ](/ja/flow/stations/)をご覧ください。2 つのインストールで 1 つの仕事を分担することもでき、機器へのすべての書き込みにリースとフェンスを設けて、書き込むのは 1 つだけにします。[リースを使うウォームスタンバイ](/ja/flow/failover/)をご覧ください。
 
 ## 人への通知と Kafka
 

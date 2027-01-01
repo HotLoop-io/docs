@@ -7,7 +7,7 @@ sidebar:
 
 ## Ce dont il s'agit
 
-1.9.7 est 1.9.6 aussi sur arm64. Chaque boîtier arm reçoit désormais ce que les boîtiers amd64 ont déjà. Cascade s'ouvre dans le tableau de bord EmberNet avec votre session déjà ouverte, et personne ne saisit un mot de passe deux fois.
+1.9.7 est 1.9.6 aussi sur arm64. Chaque boîtier arm reçoit désormais ce que les boîtiers amd64 ont déjà. Cascade s'ouvre dans le tableau de bord EmberNET avec votre session déjà ouverte, et personne ne saisit un mot de passe deux fois.
 
 ## Mise à jour et retour arrière
 

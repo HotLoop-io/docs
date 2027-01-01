@@ -30,7 +30,7 @@ helm install hotloop hotloop/hotloop --version 4.33.1 \
 
 따라서 클러스터의 다른 비밀을 백업하듯 이 Secret도 백업하고, 백업 옆이 아닌 다른 곳에 보관하세요. 지키려는 백업 옆에 놓인 키는 아무것도 지키지 못합니다.
 
-**설치하지 않고 차트를 렌더링만 하시나요? 직접 만든 키를 가져오세요.** 키는 실제 `helm install`이나 `helm upgrade`만 할 수 있는 `lookup`으로 생성됩니다. `helm template`을 실행하고 그 결과를 적용하는 방식은 렌더링할 때마다 새 키를 받고, 다음 동기화 때 봉인된 모든 비밀번호가 잠겨 버립니다. `hotloop gen-secret-key`로 키를 만들어 직접 관리하는 Secret의 `secret.key` 항목에 넣고, 그 Secret을 `secretKey.existingSecret`에 지정하세요. Helm, Fleet, EmberNet App Store는 모두 실제로 설치하므로 이 작업이 필요 없습니다.
+**설치하지 않고 차트를 렌더링만 하시나요? 직접 만든 키를 가져오세요.** 키는 실제 `helm install`이나 `helm upgrade`만 할 수 있는 `lookup`으로 생성됩니다. `helm template`을 실행하고 그 결과를 적용하는 방식은 렌더링할 때마다 새 키를 받고, 다음 동기화 때 봉인된 모든 비밀번호가 잠겨 버립니다. `hotloop gen-secret-key`로 키를 만들어 직접 관리하는 Secret의 `secret.key` 항목에 넣고, 그 Secret을 `secretKey.existingSecret`에 지정하세요. Helm, Fleet, EmberNET App Store는 모두 실제로 설치하므로 이 작업이 필요 없습니다.
 
 URL(`mqtt://user:pass@host`)이나 자유 텍스트에 적은 자격 증명은 평문으로 남습니다. `password`에 넣으세요. 무엇이 암호화되는지는 [장치 자격 증명](/ko/iot/protocols/#장치-자격-증명)에 전체 목록이 있습니다.
 
@@ -50,7 +50,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 
 ## 박스 상태와 호스트 마운트
 
-차트의 OPC UA 서버는 이 박스 자신의 상태(CPU, 메모리, 디스크, 에이전트가 파일을 쓸 때의 실시간 지터)도 EmberNet 대시보드에 제공하며, 태그와 값만 읽을 수 있는 대시보드용 로그인을 만들고 그 비밀번호는 업그레이드 사이에 Secret `<release>-opcua-dashboard`에 보관합니다. 마운트는 기본으로 켜져 있습니다. 차트는 호스트의 루트를 `/host`에, `/proc`을 `/host/proc`에 모두 읽기 전용으로 마운트하며 권한을 더하지 않습니다. 제한된 Pod Security 프로필을 적용하는 클러스터는 hostPath를 거부하므로, 그런 곳에서는 장치와 마운트를 모두 없애려면 `opcuaServer.dashboard.boxHealth.enabled: false`를, 장치는 유지하되 디스크와 CPU를 유효하지 않음으로 표시하고 무엇을 마운트해야 하는지 알려 주게 하려면 `opcuaServer.dashboard.boxHealth.hostMount: false`를 설정하세요. Quadlet 드롭인은 `deploy/quadlet/opcua-dashboard.conf`입니다.
+차트의 OPC UA 서버는 이 박스 자신의 상태(CPU, 메모리, 디스크, 에이전트가 파일을 쓸 때의 실시간 지터)도 EmberNET 대시보드에 제공하며, 태그와 값만 읽을 수 있는 대시보드용 로그인을 만들고 그 비밀번호는 업그레이드 사이에 Secret `<release>-opcua-dashboard`에 보관합니다. 마운트는 기본으로 켜져 있습니다. 차트는 호스트의 루트를 `/host`에, `/proc`을 `/host/proc`에 모두 읽기 전용으로 마운트하며 권한을 더하지 않습니다. 제한된 Pod Security 프로필을 적용하는 클러스터는 hostPath를 거부하므로, 그런 곳에서는 장치와 마운트를 모두 없애려면 `opcuaServer.dashboard.boxHealth.enabled: false`를, 장치는 유지하되 디스크와 CPU를 유효하지 않음으로 표시하고 무엇을 마운트해야 하는지 알려 주게 하려면 `opcuaServer.dashboard.boxHealth.hostMount: false`를 설정하세요. Quadlet 드롭인은 `deploy/quadlet/opcua-dashboard.conf`입니다.
 
 ## 실제 공장에 보이기 전에 설정할 것
 

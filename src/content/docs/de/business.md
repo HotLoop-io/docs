@@ -17,11 +17,11 @@ Mehr, als die Leute erwarten, damit die Grenze für alle klar ist. Wenn ein Unte
 
 ## Einrichtung
 
-EmberNet, die führende Bereitstellungsplattform von HotLoop, paketiert HotLoop und richtet Ihre Lizenz ein. Schreiben Sie an [info@hotloop.io](mailto:info@hotloop.io). Sagen Sie uns, was Sie betreiben wollen, auf wie vielen Maschinen und wo, und wir richten Sie mit der passenden Lizenz ein.
+EmberNET, die führende Bereitstellungsplattform von HotLoop, paketiert HotLoop und richtet Ihre Lizenz ein. Schreiben Sie an [info@hotloop.io](mailto:info@hotloop.io). Sagen Sie uns, was Sie betreiben wollen, auf wie vielen Maschinen und wo, und wir richten Sie mit der passenden Lizenz ein.
 
 ## Partnerplattformen
 
-HotLoop läuft auf Partnerplattformen, und EmberNet ist eine davon. Die Dokumentation jedes Produkts hat eine Seite dazu, wie es dort läuft.
+HotLoop läuft auf Partnerplattformen, und EmberNET ist eine davon. Die Dokumentation jedes Produkts hat eine Seite dazu, wie es dort läuft.
 
 ## Support
 

@@ -3,13 +3,13 @@ title: "Invio alle stazioni di un tenant"
 description: "Un file di flussi e i suoi diagrammi FlowLab su ogni installazione Flow di un tenant, una alla volta, con verifica e ripristino in caso di errore."
 ---
 
-Un tenant EmberNet può eseguire più installazioni di HotLoop Flow, una per ogni stabilimento o linea. Ognuna la chiamiamo stazione. Questa pagina spiega come mettere un file di flussi, e quindi un insieme di diagrammi FlowLab, su tutte, verificare ciascuna e riportare una stazione allo stato precedente se fallisce.
+Un tenant EmberNET può eseguire più installazioni di HotLoop Flow, una per ogni stabilimento o linea. Ognuna la chiamiamo stazione. Questa pagina spiega come mettere un file di flussi, e quindi un insieme di diagrammi FlowLab, su tutte, verificare ciascuna e riportare una stazione allo stato precedente se fallisce.
 
-La versione breve: `hotloop-flow stations push -tenant acme -file flows.json` invia alle stazioni che EmberNet mostra in esecuzione per `acme`, una alla volta. Se dopo una stazione non è a posto, quella stazione torna a ciò che aveva e l'invio si ferma. Se il file riavviasse un logger in esecuzione, non succede nulla finché non dite che si può.
+La versione breve: `hotloop-flow stations push -tenant acme -file flows.json` invia alle stazioni che EmberNET mostra in esecuzione per `acme`, una alla volta. Se dopo una stazione non è a posto, quella stazione torna a ciò che aveva e l'invio si ferma. Se il file riavviasse un logger in esecuzione, non succede nulla finché non dite che si può.
 
 ## Da dove arrivano le stazioni
 
-Nessuno digita una stazione. L'elenco è ciò che la dashboard EmberNet mostra in esecuzione per il tenant, lo stesso elenco della sua pagina Running Apps: ogni app con l'etichetta `hotloop-flow` che è in esecuzione e appartiene al tenant. Una stazione si raggiunge al suo indirizzo Flux quando la dashboard ne riporta uno, e altrimenti al suo indirizzo di cluster, quindi eseguite l'invio da un luogo in cui quell'indirizzo si risolve.
+Nessuno digita una stazione. L'elenco è ciò che la dashboard EmberNET mostra in esecuzione per il tenant, lo stesso elenco della sua pagina Running Apps: ogni app con l'etichetta `hotloop-flow` che è in esecuzione e appartiene al tenant. Una stazione si raggiunge al suo indirizzo Flux quando la dashboard ne riporta uno, e altrimenti al suo indirizzo di cluster, quindi eseguite l'invio da un luogo in cui quell'indirizzo si risolve.
 
 Il tenant è sempre indicato, e un invio riguarda sempre quell'unico tenant. La dashboard viene interrogata con il vostro token della dashboard, che vi limita ai tenant che potete vedere, e controlliamo di nuovo la risposta: una riga che arriva per un altro tenant viene scartata e contata, mai usata. Un tenant senza Flow in esecuzione risponde con un errore.
 
@@ -71,7 +71,7 @@ Un'istanza può inviare alle stazioni del proprio tenant tramite la sua API di a
 
 | Impostazione | Ambiente | Cos'è |
 |---|---|---|
-| `stations.dashboardUrl` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_URL` | La dashboard EmberNet che conosce le installazioni del tenant. |
+| `stations.dashboardUrl` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_URL` | La dashboard EmberNET che conosce le installazioni del tenant. |
 | `stations.tenant` | `HOTLOOP_FLOW_STATIONS_TENANT` | L'unico tenant per cui questa istanza invia. Una richiesta non può nominarne un altro. |
 | `stations.dashboardTokenFile` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_TOKEN_FILE` | Un file che contiene il token della dashboard. |
 | `stations.deployTokenFile` | `HOTLOOP_FLOW_STATIONS_DEPLOY_TOKEN_FILE` | Un file che contiene il token di deploy che le stazioni accettano. |

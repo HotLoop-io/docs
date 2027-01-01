@@ -91,7 +91,7 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 Kall releasen `hotloop`, uansett produkt. Release-navnet er det databasens volum, Secrets og Service er oppkalt etter, og å beholde det er det som lar en lokasjon gå opp et produkt senere (under).
 
-På EmberNet er hvert av dem sitt eget kort i App Store: «HotLoop IoT», «HotLoop Edge», «HotLoop Gateway» og «HotLoop Relay». En utrulling fra butikken legger dashbordets tenant-etiketter inn i alt chartet genererer, og Running Apps viser dem som `HotLoop-IoT`, `HotLoop-Edge`, `HotLoop-Gateway` og `HotLoop-Edge-Relay`.
+På EmberNET er hvert av dem sitt eget kort i App Store: «HotLoop IoT», «HotLoop Edge», «HotLoop Gateway» og «HotLoop Relay». En utrulling fra butikken legger dashbordets tenant-etiketter inn i alt chartet genererer, og Running Apps viser dem som `HotLoop-IoT`, `HotLoop-Edge`, `HotLoop-Gateway` og `HotLoop-Edge-Relay`.
 
 ### Podman Quadlet
 

@@ -192,7 +192,7 @@ La stessa destinazione parla con InfluxDB 2 e con InfluxDB 3, su semplice HTTP (
 
 ### Dal chart
 
-Un deployment può nominare il proprio InfluxDB perché nessuno lo aggiunga in Impostazioni. Nel chart è `historian.influx`: `address` (host:porta), `database` (il bucket), `org` ed `existingSecret`, che contiene il token API. È attivo di default e attende un indirizzo, come l'editore edge attende un broker. All'avvio HotLoop crea un target con il nome di `historian.influx.id`. È `influxdb` a meno che tu non lo cambi. Se il target esiste già, HotLoop lo aggiorna. Ciò che il chart nomina, indirizzo, bucket, organizzazione e token, è del chart. Un target disattivato in Impostazioni resta disattivato. Lo starter Unified namespace dell'App Store EmberNet li compila. Usa l'InfluxDB che installa accanto a HotLoop e Grafana. Così la storia arriva dove la legge Grafana.
+Un deployment può nominare il proprio InfluxDB perché nessuno lo aggiunga in Impostazioni. Nel chart è `historian.influx`: `address` (host:porta), `database` (il bucket), `org` ed `existingSecret`, che contiene il token API. È attivo di default e attende un indirizzo, come l'editore edge attende un broker. All'avvio HotLoop crea un target con il nome di `historian.influx.id`. È `influxdb` a meno che tu non lo cambi. Se il target esiste già, HotLoop lo aggiorna. Ciò che il chart nomina, indirizzo, bucket, organizzazione e token, è del chart. Un target disattivato in Impostazioni resta disattivato. Lo starter Unified namespace dell'App Store EmberNET li compila. Usa l'InfluxDB che installa accanto a HotLoop e Grafana. Così la storia arriva dove la legge Grafana.
 
 ## API Kafka (flusso di eventi)
 
@@ -299,7 +299,7 @@ Letture verso Azure Event Hubs, e verso un Microsoft Fabric Eventstream tramite 
 
 ## Amazon S3 e store compatibili con S3
 
-Letture scritte come oggetti su Amazon S3, o su qualsiasi cosa parli la sua API. Sono Garage (lo store che EmberNet gestisce da sé), MinIO, Ceph, Wasabi e Cloudflare R2. Un oggetto per ogni batch, JSON delimitato da a capo, una lettura per riga. È lo stesso JSON che il tipo Kafka mette su un topic (vedi sopra). Così ciò che legge l'uno legge l'altro. Athena, Fabric, Spark e DuckDB lo leggono così com'è.
+Letture scritte come oggetti su Amazon S3, o su qualsiasi cosa parli la sua API. Sono Garage (lo store che EmberNET gestisce da sé), MinIO, Ceph, Wasabi e Cloudflare R2. Un oggetto per ogni batch, JSON delimitato da a capo, una lettura per riga. È lo stesso JSON che il tipo Kafka mette su un topic (vedi sopra). Così ciò che legge l'uno legge l'altro. Athena, Fabric, Spark e DuckDB lo leggono così com'è.
 
 ```json
 {"id":"archive","name":"Plant archive","kind":"s3","address":"","database":"plant-archive","table":"hotloop",

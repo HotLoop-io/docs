@@ -21,7 +21,7 @@ På k3s er `charts/hotloop-cascade` Helm-charten:
 helm install cascade oci://ghcr.io/hotloop-io/charts/hotloop-cascade --version 1.5.1
 ```
 
-Charten har med etikettene som EmberNet-dashbordet leser, på Service og på podene som serverer editoren, så en Cascade som er installert fra App Store vises under Running Apps med en LAUNCH-knapp. `gui.appName`, `gui.port` og `gui.displayName` endrer det som vises.
+Charten har med etikettene som EmberNET-dashbordet leser, på Service og på podene som serverer editoren, så en Cascade som er installert fra App Store vises under Running Apps med en LAUNCH-knapp. `gui.appName`, `gui.port` og `gui.displayName` endrer det som vises.
 
 Det er én pod på SQLite med et volum. `--set split=true` med PostgreSQL (`--set postgresql.enabled=true` for en charten kjører, eller `externalDatabase.existingSecret` for din egen) deler den i API-, webhook- og worker-podder som du skalerer hver for seg. Nøkkelen som forsegler lagret legitimasjon lages ved første installasjon og beholdes når releasen avinstalleres, fordi en nøkkel som følger med releasen tar med seg all legitimasjon i en database som blir beholdt. Ta sikkerhetskopi av den.
 

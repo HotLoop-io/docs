@@ -30,12 +30,12 @@ Có hai cách để chạy một sản phẩm HotLoop cho thật: Helm trên k3s
 
 HotLoop IoT, Edge, Gateway và Relay ra từ cùng một tag, đồng bộ, nên chung một số phiên bản. Flow, Cascade, HotLoop for CODESYS và Transmitter có số riêng. Các đơn vị Quadlet của IoT, Edge và Gateway cần Podman 5.0 trở lên, còn đơn vị của relay đã được chạy trên Podman 4.9.3. Debian Bookworm đi kèm bản 4.3, hoàn toàn không có Quadlet, nên một bo mạch cần Debian Trixie trở lên.
 
-## Cài đặt từ EmberNet App Store
+## Cài đặt từ EmberNET App Store
 
-Trên EmberNet, cài đặt chính là App Store. Nó chạy giúp bạn cùng một biểu đồ Helm trên nút bạn chọn, nên không cần thêm biểu đồ, không cần tệp giá trị và không cần dòng lệnh. Chúng tôi đã bấm giờ trên một nút thật: 1 phút 7 giây từ lúc mở App Store đến khi bảng hiện số đọc trực tiếp.
+Trên EmberNET, cài đặt chính là App Store. Nó chạy giúp bạn cùng một biểu đồ Helm trên nút bạn chọn, nên không cần thêm biểu đồ, không cần tệp giá trị và không cần dòng lệnh. Chúng tôi đã bấm giờ trên một nút thật: 1 phút 7 giây từ lúc mở App Store đến khi bảng hiện số đọc trực tiếp.
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Cài đặt HotLoop Gateway từ EmberNet App Store, từ lúc bắt đầu đến dữ liệu trực tiếp trong 1 phút 7 giây" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Cài đặt HotLoop Gateway từ EmberNET App Store, từ lúc bắt đầu đến dữ liệu trực tiếp trong 1 phút 7 giây" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 Trình duyệt của bạn không phát được video này. <a href="/embernet-install/install-hotloop-on-embernet.mp4">Tải xuống</a>.
@@ -71,7 +71,7 @@ Trình duyệt của bạn không phát được video này. <a href="/embernet-
 
    ![Bảng HotLoop với đồng hồ trực tiếp cho mức dùng CPU, bộ nhớ và ổ đĩa của nút, với Glass trong menu](/embernet-install/hotloop-install-08-board-live.webp)
 
-Tài liệu EmberNet cũng hướng dẫn cùng cách cài đặt này theo từng trang: [HotLoop Gateway trên EmberNet](https://embernet.ai/docs/app-store/hotloop).
+Tài liệu EmberNET cũng hướng dẫn cùng cách cài đặt này theo từng trang: [HotLoop Gateway trên EmberNET](https://embernet.ai/docs/app-store/hotloop).
 
 ## Trước khi đưa một sản phẩm vào nhà máy thật
 

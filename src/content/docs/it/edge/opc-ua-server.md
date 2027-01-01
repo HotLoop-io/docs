@@ -134,7 +134,7 @@ Ogni nodo tag è storicizzato e porta il livello di accesso HistoryRead. Il serv
 
 Lo storico conserva una lettura quando supera la banda morta, non a ogni polling, quindi un tag tranquillo ha poche righe: leggi At time, o una finestra Processed attorno all'ultima lettura di un tag, quando ti serve ciò che valeva e non solo quando è cambiato. `HistoryServerCapabilities` dice che lo storico può essere letto e che una chiamata restituisce al massimo 10.000 valori.
 
-## Stato di salute della macchina, per la dashboard EmberNet
+## Stato di salute della macchina, per la dashboard EmberNET
 
 Il Task Manager della dashboard legge CPU, memoria, disco e jitter in tempo reale di una macchina dalla macchina stessa: HotLoop li pubblica come dispositivo e il server ne serve lo storico ([Storico](#storico)), così la dashboard non legge mai il proprio database per questi dati. Che cosa è costruito, e come si attiva:
 

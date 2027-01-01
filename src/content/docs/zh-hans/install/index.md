@@ -32,12 +32,12 @@ editUrl: false
 
 HotLoop IoT、Edge、Gateway 和 Relay 出自同一个标签，同步发布，所以共用一个版本号。Flow、Cascade、HotLoop for CODESYS 和 Transmitter 各有自己的版本号。IoT、Edge 和 Gateway 的 Quadlet 单元需要 Podman 5.0 或更高，Relay 的单元在 Podman 4.9.3 上运行过。Debian Bookworm 自带 4.3，完全没有 Quadlet，所以低成本 ARM 开发板需要 Debian Trixie 或更新的系统。
 
-## 从 EmberNet App Store 安装
+## 从 EmberNET App Store 安装
 
-在 EmberNet 上，安装就是 App Store。它会替你在所选节点上运行同一个 Helm 图表，所以不用添加图表，不用值文件，也不用命令行。我们在一台真实节点上计了时：从打开 App Store 到看板上出现实时读数，用了 1 分 7 秒。
+在 EmberNET 上，安装就是 App Store。它会替你在所选节点上运行同一个 Helm 图表，所以不用添加图表，不用值文件，也不用命令行。我们在一台真实节点上计了时：从打开 App Store 到看板上出现实时读数，用了 1 分 7 秒。
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="从 EmberNet App Store 安装 HotLoop Gateway，从开始到实时数据用时 1 分 7 秒" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="从 EmberNET App Store 安装 HotLoop Gateway，从开始到实时数据用时 1 分 7 秒" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 您的浏览器无法播放此视频。 <a href="/embernet-install/install-hotloop-on-embernet.mp4">下载视频</a>.
@@ -73,7 +73,7 @@ HotLoop IoT、Edge、Gateway 和 Relay 出自同一个标签，同步发布，�
 
    ![HotLoop 看板，用实时仪表显示节点的 CPU、内存和磁盘使用率，菜单中有 Glass](/embernet-install/hotloop-install-08-board-live.webp)
 
-EmberNet 文档也逐页讲解同样的安装过程：[EmberNet 上的 HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)。
+EmberNET 文档也逐页讲解同样的安装过程：[EmberNET 上的 HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)。
 
 ## 在把它放进真实工厂之前
 

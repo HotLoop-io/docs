@@ -21,7 +21,7 @@ k3s에서는 `charts/hotloop-cascade`가 Helm 차트입니다.
 helm install cascade oci://ghcr.io/hotloop-io/charts/hotloop-cascade --version 1.5.1
 ```
 
-차트에는 EmberNet 대시보드가 읽는 레이블이 Service와 편집기를 제공하는 파드에 붙어 있어, App Store에서 배포한 Cascade가 Running Apps에 LAUNCH 버튼과 함께 표시됩니다. `gui.appName`, `gui.port`, `gui.displayName`으로 표시 내용을 바꿀 수 있습니다.
+차트에는 EmberNET 대시보드가 읽는 레이블이 Service와 편집기를 제공하는 파드에 붙어 있어, App Store에서 배포한 Cascade가 Running Apps에 LAUNCH 버튼과 함께 표시됩니다. `gui.appName`, `gui.port`, `gui.displayName`으로 표시 내용을 바꿀 수 있습니다.
 
 이것은 볼륨이 있는 SQLite 기반의 파드 하나입니다. PostgreSQL과 함께 `--set split=true`를 지정하면(차트가 실행하는 PostgreSQL은 `--set postgresql.enabled=true`, 직접 운영하는 것은 `externalDatabase.existingSecret`) API, 웹훅, 워커 파드로 나뉘며 각각 따로 확장할 수 있습니다. 저장된 자격 증명을 봉인하는 키는 첫 설치 때 만들어지고 릴리스를 제거해도 남습니다. 릴리스와 함께 키가 사라지면 보존된 데이터베이스의 모든 자격 증명도 함께 사라지기 때문입니다. 이 키는 백업해 두십시오.
 

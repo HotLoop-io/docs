@@ -3,13 +3,13 @@ title: "推送到租户的工作站"
 description: "把一个流程文件及其 FlowLab 图表依次放到租户运行的每个 Flow 上，每台都做检查，失败的会被还原。"
 ---
 
-EmberNet 中的一个租户可以运行多个 HotLoop Flow 安装，每个工厂或产线一个。我们把每个安装称为一个工作站。本页讲的是把一个流程文件，也就是一套 FlowLab 图表，放到所有工作站上，检查每一台，并在某台失败时将它还原。
+EmberNET 中的一个租户可以运行多个 HotLoop Flow 安装，每个工厂或产线一个。我们把每个安装称为一个工作站。本页讲的是把一个流程文件，也就是一套 FlowLab 图表，放到所有工作站上，检查每一台，并在某台失败时将它还原。
 
-简短来说：`hotloop-flow stations push -tenant acme -file flows.json` 会逐台推送到 EmberNet 显示为 `acme` 运行中的工作站。如果之后某台工作站不正常，该工作站会退回原有状态，推送随即停止。如果该文件会重启正在运行的记录器，在您表示允许之前什么都不会发生。
+简短来说：`hotloop-flow stations push -tenant acme -file flows.json` 会逐台推送到 EmberNET 显示为 `acme` 运行中的工作站。如果之后某台工作站不正常，该工作站会退回原有状态，推送随即停止。如果该文件会重启正在运行的记录器，在您表示允许之前什么都不会发生。
 
 ## 工作站从哪里来
 
-没有人手动输入工作站。列表就是 EmberNet 仪表板为该租户显示为运行中的内容，与其“Running Apps”页面是同一份列表：每个带有 `hotloop-flow` 标签、正在运行且属于该租户的应用。当仪表板报告了 Flux 地址时，通过该地址访问工作站，否则通过其集群地址访问，所以请在能解析该地址的地方运行推送。
+没有人手动输入工作站。列表就是 EmberNET 仪表板为该租户显示为运行中的内容，与其“Running Apps”页面是同一份列表：每个带有 `hotloop-flow` 标签、正在运行且属于该租户的应用。当仪表板报告了 Flux 地址时，通过该地址访问工作站，否则通过其集群地址访问，所以请在能解析该地址的地方运行推送。
 
 租户必须指明，一次推送永远只针对那一个租户。仪表板用您的仪表板令牌查询，并把您限制在您有权查看的租户内，我们还会再次核对返回结果：为其他任何租户送来的行会被丢弃并计数，绝不使用。没有运行中 Flow 的租户会返回错误。
 
@@ -71,7 +71,7 @@ hotloop-flow stations push -tenant acme -file flows.json -note "new line 3 logge
 
 | 设置 | 环境变量 | 说明 |
 |---|---|---|
-| `stations.dashboardUrl` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_URL` | 了解该租户各安装的 EmberNet 仪表板。 |
+| `stations.dashboardUrl` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_URL` | 了解该租户各安装的 EmberNET 仪表板。 |
 | `stations.tenant` | `HOTLOOP_FLOW_STATIONS_TENANT` | 该实例为其推送的唯一租户。请求不能指定其他租户。 |
 | `stations.dashboardTokenFile` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_TOKEN_FILE` | 存放仪表板令牌的文件。 |
 | `stations.deployTokenFile` | `HOTLOOP_FLOW_STATIONS_DEPLOY_TOKEN_FILE` | 存放工作站所接受的部署令牌的文件。 |

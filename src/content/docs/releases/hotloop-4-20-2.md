@@ -7,7 +7,7 @@ sidebar:
   label: "4.20.2"
 ---
 
-Two fixes on top of [4.20.1](/releases/hotloop-4-20-1/), and the license. This is the first core release under the EmberNet Source License 1.0 (`LicenseRef-EmberNet-Source-1.0`): the LICENSE, the NOTICE, the README, the chart annotations and the image labels all say it.
+Two fixes on top of [4.20.1](/releases/hotloop-4-20-1/), and the license. This is the first core release under the EmberNET Source License 1.0 (`LicenseRef-EmberNet-Source-1.0`): the LICENSE, the NOTICE, the README, the chart annotations and the image labels all say it.
 
 - **EtherNet/IP with more than one tag in a batch.** The driver asked the library's `ReadMulti` for a batch, which takes a struct of tagged fields or a map, and a plain tag name makes it panic in reflect before a byte goes out. So any EtherNet/IP device with two or more tags in a batch (batches are twenty by default) panicked its poll. Nobody saw it in a test because no test ever put a batch against a server. Now the tests run an EtherNet/IP server and an S7 server in the process, the drivers read them over TCP, and the batch goes through `ReadList`. A controller that goes quiet with its socket open is down within a poll plus its timeout, as it was meant to be, and is no longer asked again tag by tag, which held the poll for one timeout per tag. S7comm and EtherNet/IP are still not proven against a physical PLC.
 - **`version` is a word.** `podman run ghcr.io/hotloop-io/hotloop:4.20.1 version` died with "database password is not set", because only `--version` was handled before the configuration was read. `version` prints the version with an empty environment now, for the Gateway, Edge and IoT, and for the Relay.

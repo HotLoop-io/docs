@@ -25,7 +25,7 @@ On k3s, `charts/hotloop-cascade` is the Helm chart:
 helm install cascade oci://ghcr.io/hotloop-io/charts/hotloop-cascade --version 1.9.5
 ```
 
-The chart carries the labels the EmberNet dashboard reads, on the Service and on
+The chart carries the labels the EmberNET dashboard reads, on the Service and on
 the pods that serve the editor, so a store-deployed Cascade shows under Running
 Apps with a LAUNCH button. `gui.appName`, `gui.port` and `gui.displayName` change
 what it shows.

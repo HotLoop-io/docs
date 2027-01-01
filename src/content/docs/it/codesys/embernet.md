@@ -1,19 +1,19 @@
 ---
-title: "HotLoop for CODESYS in EmberNet"
+title: "HotLoop for CODESYS in EmberNET"
 description: "Le pagine di docs.embernet.ai che trattano HotLoop for CODESYS: la sua scheda nell'App Store e ogni pagina che lo cita."
 sidebar:
-  label: "Nella documentazione EmberNet"
+  label: "Nella documentazione EmberNET"
 editUrl: false
 ---
 
-HotLoop for CODESYS è HotLoop accanto a un runtime CODESYS. EmberNet lo impacchetta e lo distribuisce dall'App Store, e la documentazione EmberNet tratta quel lato.
+HotLoop for CODESYS è HotLoop accanto a un runtime CODESYS. EmberNET lo impacchetta e lo distribuisce dall'App Store, e la documentazione EmberNET tratta quel lato.
 
-Dove si trova nella documentazione EmberNet:
+Dove si trova nella documentazione EmberNET:
 
-- [HotLoop for CODESYS su EmberNet](https://embernet.ai/docs/app-store/hotloop-codesys)
+- [HotLoop for CODESYS su EmberNET](https://embernet.ai/docs/app-store/hotloop-codesys)
 - [Panoramica dell'App Store](https://embernet.ai/docs/app-store/overview)
-- [HotLoop Gateway su EmberNet](https://embernet.ai/docs/app-store/hotloop)
-- [HotLoop Edge su EmberNet](https://embernet.ai/docs/app-store/hotloop-edge)
+- [HotLoop Gateway su EmberNET](https://embernet.ai/docs/app-store/hotloop)
+- [HotLoop Edge su EmberNET](https://embernet.ai/docs/app-store/hotloop-edge)
 
 La pagina del Gateway tratta anche HotLoop Transmitter, la libreria CODESYS che pubblica in OPC UA PubSub.
 

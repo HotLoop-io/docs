@@ -7,6 +7,6 @@ sidebar:
   label: "4.32.17"
 ---
 
-The Flux tunnel beside HotLoop now starts on every install, so text alerts reach your phone system through it. It runs with the same permissions and settings as EmberNet's own tunneler.
+The Flux tunnel beside HotLoop now starts on every install, so text alerts reach your phone system through it. It runs with the same permissions and settings as EmberNET's own tunneler.
 
 Upgrade in one command with `helm upgrade`, and every setting and reading carries over.

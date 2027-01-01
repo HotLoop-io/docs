@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-配置文件是安装所在命名空间的一个 Secret 中、键为 `profile.json` 的一个 JSON 文件。它不在 Chart 里，也不在配置器镜像里，所以两者都是通用且公开的，其中任何一个都不会写出任何人的变量名。由安装应用的人提供。在 EmberNet 上，Store 会把它写成 `<release>-profile`。
+配置文件是安装所在命名空间的一个 Secret 中、键为 `profile.json` 的一个 JSON 文件。它不在 Chart 里，也不在配置器镜像里，所以两者都是通用且公开的，其中任何一个都不会写出任何人的变量名。由安装应用的人提供。在 EmberNET 上，Store 会把它写成 `<release>-profile`。
 
 配置器在每一遍都会重新读取它，所以较新的配置文件无需重启即可到达正在运行的安装。
 

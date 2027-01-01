@@ -53,4 +53,4 @@ Cada cambio de zona de una persona es un cambio de estado. Está en el libro de 
 
 Las personas, las zonas y las últimas posiciones se guardan en los ajustes de la base de datos. Así el Gateway y un proceso de agente a su lado ven el mismo hogar. El Gateway recibe los informes; cada proceso vuelve a leer cada tres segundos.
 
-El uso remoto es solo por la malla de EmberNet. Un teléfono fuera de casa llega a HotLoop con su propia identidad de malla. No hay ningún puerto abierto en la casa.
+El uso remoto es solo por la malla de EmberNET. Un teléfono fuera de casa llega a HotLoop con su propia identidad de malla. No hay ningún puerto abierto en la casa.

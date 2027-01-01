@@ -9,7 +9,7 @@ sidebar:
 
 ## What this is
 
-1.9.7 is 1.9.6 on arm64 too. Every arm box now gets what amd64 boxes already have. Cascade opens inside the EmberNet dashboard with you already signed in, and nobody types a password twice.
+1.9.7 is 1.9.6 on arm64 too. Every arm box now gets what amd64 boxes already have. Cascade opens inside the EmberNET dashboard with you already signed in, and nobody types a password twice.
 
 ## Upgrading, and going back
 

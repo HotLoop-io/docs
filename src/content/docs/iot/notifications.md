@@ -48,7 +48,7 @@ to run.
 - **Gotify**: a push to a phone. Free, self-hosted, works with no internet.
   No buttons and no iPhone app, so it's a pager, not a two-way. See "Setting
   up Gotify".
-- **Text message**: an SMS to a phone, sent through your EmberNet phone system
+- **Text message**: an SMS to a phone, sent through your EmberNET phone system
   (Rung). One short text to each number you list, with the alarm's priority,
   name, message and source. No buttons, so it's a pager. See "Text messages".
 - **Discord webhook**: an embed in a Discord channel, colored by priority,

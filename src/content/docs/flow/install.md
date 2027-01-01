@@ -119,7 +119,7 @@ The chart has three network modes:
 `macvlan` is why the modes exist, because scanning a PLC network is pointless from a pod that only sees what the cluster routes to it. It's multi-instance safe and sitting right on that segment, with no port collisions because every instance carries its own address. The [Flow README](https://github.com/HotLoop-io/hotloop-flow#deploying-on-kubernetes) covers the modes and the resource presets in full.
 
 :::note[Where the chart has been run]
-The chart has been installed and exercised on a four-node k3s cluster, in the default `cluster` network mode: login, a flow deployed through the API, that flow surviving a pod restart, upgrades, and a deploy from the EmberNet App Store through Fleet. The `host` and `macvlan` modes render, lint, and are rejected when misconfigured, and have been run on bare metal (2026-11-17).
+The chart has been installed and exercised on a four-node k3s cluster, in the default `cluster` network mode: login, a flow deployed through the API, that flow surviving a pod restart, upgrades, and a deploy from the EmberNET App Store through Fleet. The `host` and `macvlan` modes render, lint, and are rejected when misconfigured, and have been run on bare metal (2026-11-17).
 :::
 
 ## One VLAN per tab
@@ -128,9 +128,9 @@ The chart has been installed and exercised on a four-node k3s cluster, in the de
 
 The pod has to see the VLAN interface, so run it with the host's network: `network.mode: host` in the chart, or `Network=host` in a Quadlet unit. Binding a socket to an interface needs no capability on Linux 5.7 and later. On an older kernel it needs `CAP_NET_RAW`, and the chart value `bindToInterface.netRaw` (default `false`) adds that one capability and nothing else. It was proven in a lab of two network namespaces that share `192.168.1.0/24`, and nothing ran on a plant's own network.
 
-## From the EmberNet App Store
+## From the EmberNET App Store
 
-You don't need this, and there's no EmberNet step anywhere in running Flow. But the chart carries the labels the EmberNet App Store looks for, so if you already run EmberCORE, Flow is in its catalog and shows up as a tile.
+You don't need this, and there's no EmberNET step anywhere in running Flow. But the chart carries the labels the EmberNET App Store looks for, so if you already run EmberCORE, Flow is in its catalog and shows up as a tile.
 
 For a tenant on its own cluster, EmberCORE deploys it through Fleet, which needs EmberCORE 4.9.37 or later. Earlier versions created a Fleet bundle that installed nothing. From Flow 2.0.3 the chart puts EmberCORE's tenant labels on everything it creates.
 

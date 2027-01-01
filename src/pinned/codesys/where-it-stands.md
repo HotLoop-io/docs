@@ -11,7 +11,7 @@ This page is what is published, and what HotLoop for CODESYS has been run agains
 
 - **The chart.** `hotloop-codesys` {{codesys}} is in the index at `{{codesysChartRepo}}`, published on 2026-12-20, with every earlier version still there beside it. It wraps HotLoop {{codesysNeeds}}. Install {{codesys}}: [the release notes](/releases/codesys-0-3-5/) say what each chart changed.
 - **The provisioner image.** `ghcr.io/hotloop-io/hotloop-provision` at 0.3.3 pulls with no login, for amd64 and for arm64, and the chart runs it.
-- **The App Store listing.** It is in the EmberCORE App Store, and EmberNet installs it onto your tenant.
+- **The App Store listing.** It is in the EmberCORE App Store, and EmberNET installs it onto your tenant.
 
 ## What it has been run against
 

@@ -276,7 +276,7 @@ Ein emptyDir lebt so lange wie der Pod. Ein Container-Neustart im selben Pod beh
 
 Eine Warteschlange ohne Grenze (`queueMaxBytes: 0`; der Standard ist 64 MiB) füllt die Obergrenze in einem langen genug Ausfall, und dann wird der Pod evictet und alle drei gehen auf einmal verloren. Das ist immer noch besser, als die Platte des Nodes unter allem anderen darauf vollzuschreiben. Die Installationshinweise geben eine Warnung aus, wenn Persistenz aus ist. Für einen Test ist es in Ordnung. Für ein Relay, dessen Messwerte zählen, geben Sie ihm das PVC.
 
-### Aus dem EmberNet App Store
+### Aus dem EmberNET App Store
 
 Der Store listet das Relay als HotLoop Relay, eines pro Node. Ein Store-Deploy übergibt dem Chart drei Dinge: den Anzeigenamen (der Release-Name), einen Node-Selector und die Tenant-Labels. Er hat kein Formular für sonst etwas, und das Relay kann ohne Broker und Sparkplug-Gruppe nicht laufen. Deshalb bleibt ein Store-Deploy des Relays beim Rendern stehen, mit einem Fehler im Log des helm-install-Jobs, der nennt, was fehlt, und den genauen Befehl zur Behebung ausgibt.
 

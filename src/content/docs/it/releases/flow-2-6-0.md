@@ -15,7 +15,7 @@ L'abbiamo aggiunto perché un collegamento che scarta il più vecchio non è riu
 
 ## Cosa è cambiato
 
-- Il testo di licenza distribuito nell'immagine scrive EmberNet come fa la copia canonica. Tre righe, solo ortografia.
+- Il testo di licenza distribuito nell'immagine scrive EmberNET come fa la copia canonica. Tre righe, solo ortografia.
 - Le immagini del README sono immagini semplici, prima chiare poi scure, così si vedono su hotloop.io/docs.
 
 ## Nuove impostazioni

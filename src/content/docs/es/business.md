@@ -17,11 +17,11 @@ Más de lo que la gente espera, para que la línea quede clara para todos. Si lo
 
 ## Cómo prepararse
 
-EmberNet, la plataforma de despliegue líder de HotLoop, empaqueta HotLoop y prepara su licencia. Escriba a [info@hotloop.io](mailto:info@hotloop.io). Cuéntenos qué quiere ejecutar, en cuántas máquinas y dónde, y le prepararemos con la licencia adecuada.
+EmberNET, la plataforma de despliegue líder de HotLoop, empaqueta HotLoop y prepara su licencia. Escriba a [info@hotloop.io](mailto:info@hotloop.io). Cuéntenos qué quiere ejecutar, en cuántas máquinas y dónde, y le prepararemos con la licencia adecuada.
 
 ## Plataformas asociadas
 
-HotLoop funciona en plataformas asociadas, y EmberNet es una de ellas. La documentación de cada producto tiene una página sobre cómo ejecutarlo allí.
+HotLoop funciona en plataformas asociadas, y EmberNET es una de ellas. La documentación de cada producto tiene una página sobre cómo ejecutarlo allí.
 
 ## Soporte
 

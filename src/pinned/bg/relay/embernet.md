@@ -1,20 +1,20 @@
 ---
-title: "HotLoop Relay в EmberNet"
+title: "HotLoop Relay в EmberNET"
 description: "Страниците на docs.embernet.ai за HotLoop Relay: описанието му в App Store и всяка страница, която го споменава."
 sidebar:
-  label: "В документацията на EmberNet"
+  label: "В документацията на EmberNET"
 ---
 
-HotLoop Relay е Sparkplug B периферен възел без интерфейс, който опитва и препраща. EmberNet го пакетира и внедрява от App Store, а документацията на EmberNet покрива тази страна.
+HotLoop Relay е Sparkplug B периферен възел без интерфейс, който опитва и препраща. EmberNET го пакетира и внедрява от App Store, а документацията на EmberNET покрива тази страна.
 
-Къде се намира в документацията на EmberNet:
+Къде се намира в документацията на EmberNET:
 
-- [HotLoop Relay в EmberNet](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [HotLoop Relay в EmberNET](https://embernet.ai/docs/app-store/hotloop-edge-relay)
 - [Общ преглед на App Store](https://embernet.ai/docs/app-store/overview)
-- [HotLoop Gateway в EmberNet](https://embernet.ai/docs/app-store/hotloop)
-- [HotLoop Edge в EmberNet](https://embernet.ai/docs/app-store/hotloop-edge)
-- [HotLoop IoT в EmberNet](https://embernet.ai/docs/app-store/hotloop-iot)
-- [HotLoop Flow в EmberNet](https://embernet.ai/docs/app-store/hotloop-flow)
+- [HotLoop Gateway в EmberNET](https://embernet.ai/docs/app-store/hotloop)
+- [HotLoop Edge в EmberNET](https://embernet.ai/docs/app-store/hotloop-edge)
+- [HotLoop IoT в EmberNET](https://embernet.ai/docs/app-store/hotloop-iot)
+- [HotLoop Flow в EmberNET](https://embernet.ai/docs/app-store/hotloop-flow)
 
 [HotLoop в бизнеса](/bg/business/) обяснява лиценза и как да се свържете с нас.
 

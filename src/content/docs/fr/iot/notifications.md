@@ -19,7 +19,7 @@ Six, et c'est la liste (voir « Notifications » dans la [feuille de route de Ho
 
 - **ntfy** : une notification push sur un téléphone, avec un bouton **Acquitter** qui acquitte l'alarme directement dans HotLoop. Gratuit, et vous pouvez exécuter le serveur sur le réseau de l'usine sans aucun accès à internet. Voir « Configurer ntfy ».
 - **Gotify** : une notification push sur un téléphone. Gratuit, auto-hébergé, fonctionne sans internet. Pas de boutons et pas d'application iPhone : c'est un bipeur, pas une voie à double sens. Voir « Configurer Gotify ».
-- **SMS** : un SMS vers un téléphone, envoyé par votre système téléphonique EmberNet (Rung). Un court texto à chaque numéro de votre liste, avec la priorité, le nom, le message et la source de l'alarme. Pas de boutons, c'est donc un bipeur. Voir « Messages texte ».
+- **SMS** : un SMS vers un téléphone, envoyé par votre système téléphonique EmberNET (Rung). Un court texto à chaque numéro de votre liste, avec la priorité, le nom, le message et la source de l'alarme. Pas de boutons, c'est donc un bipeur. Voir « Messages texte ».
 - **Webhook Discord** : un message intégré dans un canal Discord, coloré selon la priorité, avec le tag, la valeur, la limite, la zone et la ligne. Collez une URL et ça marche. Les alarmes critiques peuvent mentionner un rôle. Pas de boutons. Voir « Discord ».
 - **Bot Discord** : le même message, avec des boutons **Acquitter** et **Mettre en attente** qui agissent sur l'alarme et enregistrent qui les a pressés. Les appuis reviennent par une connexion que HotLoop ouvre vers Discord, donc l'usine n'a besoin d'aucune adresse publique. Voir « Discord ».
 

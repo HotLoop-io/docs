@@ -13,7 +13,7 @@ HotLoop Flow 2.2.0 là bản phát hành mà Flow nói chuyện với các PLC, 
 
 - Dùng tại nhà là miễn phí.
 - Trường học và cơ sở giáo dục được công nhận, tổ chức phi lợi nhuận và cơ quan nhà nước dùng miễn phí cho hoạt động và sứ mệnh của chính họ.
-- Dùng cho kinh doanh là miễn phí khi chạy qua [EmberNet](https://embernet.ai). Đó là con đường kinh doanh duy nhất.
+- Dùng cho kinh doanh là miễn phí khi chạy qua [EmberNET](https://embernet.ai). Đó là con đường kinh doanh duy nhất.
 - Việc lưu trữ Flow như một dịch vụ, bán lại và nhúng vào sản phẩm bạn bán không được cấp phép.
 - Mỗi phiên bản chuyển sang GPL-3.0 trở lên bốn năm sau khi được công bố lần đầu.
 

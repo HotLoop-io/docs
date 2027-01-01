@@ -65,4 +65,4 @@ last one.
 Persons, zones and the last positions are kept in the database's settings. So the Gateway and an agent process beside it see the same household. The Gateway takes the
 reports; every process re-reads every three seconds.
 
-Remote use is over the EmberNet mesh only. A phone away from home reaches HotLoop through its own mesh identity. No port is open on the home.
+Remote use is over the EmberNET mesh only. A phone away from home reaches HotLoop through its own mesh identity. No port is open on the home.

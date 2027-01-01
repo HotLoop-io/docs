@@ -7,7 +7,7 @@ Le chart déploie deux charges de travail : le gateway (un Deployment, qui ne ga
 
 ## Installation
 
-Par l'App Store du tableau de bord EmberNet, ou directement :
+Par l'App Store du tableau de bord EmberNET, ou directement :
 
 ```bash
 helm install hotloop ./charts/hotloop \

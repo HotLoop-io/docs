@@ -7,7 +7,7 @@ sidebar:
 
 ## Đây là gì
 
-1.9.7 là 1.9.6 chạy cả trên arm64. Giờ mọi hộp arm nhận được những gì hộp amd64 đã có. Cascade mở trong bảng điều khiển EmberNet với phiên đăng nhập sẵn có, nên không ai phải nhập mật khẩu hai lần.
+1.9.7 là 1.9.6 chạy cả trên arm64. Giờ mọi hộp arm nhận được những gì hộp amd64 đã có. Cascade mở trong bảng điều khiển EmberNET với phiên đăng nhập sẵn có, nên không ai phải nhập mật khẩu hai lần.
 
 ## Nâng cấp, và quay lại
 

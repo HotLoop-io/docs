@@ -3,13 +3,13 @@ title: "Senden an die Stationen eines Tenants"
 description: "Eine Flow-Datei und ihre FlowLab-Diagramme auf jede Flow-Installation eines Tenants, eine nach der anderen, jeweils geprüft und bei Fehlern zurückgesetzt."
 ---
 
-Ein Tenant in EmberNet kann mehrere HotLoop-Flow-Installationen betreiben, eine je Werk oder Linie. Jede nennen wir eine Station. Diese Seite beschreibt, wie man eine Flow-Datei und damit einen Satz FlowLab-Diagramme auf alle bringt, jede prüft und eine Station zurücksetzt, wenn sie fehlschlägt.
+Ein Tenant in EmberNET kann mehrere HotLoop-Flow-Installationen betreiben, eine je Werk oder Linie. Jede nennen wir eine Station. Diese Seite beschreibt, wie man eine Flow-Datei und damit einen Satz FlowLab-Diagramme auf alle bringt, jede prüft und eine Station zurücksetzt, wenn sie fehlschlägt.
 
-Die Kurzfassung: `hotloop-flow stations push -tenant acme -file flows.json` sendet an die Stationen, die EmberNet für `acme` als laufend anzeigt, eine nach der anderen. Ist eine Station danach nicht in Ordnung, geht diese Station auf den vorherigen Stand zurück, und das Senden stoppt. Würde die Datei einen laufenden Logger neu starten, passiert nichts, bis Sie sagen, dass das erlaubt ist.
+Die Kurzfassung: `hotloop-flow stations push -tenant acme -file flows.json` sendet an die Stationen, die EmberNET für `acme` als laufend anzeigt, eine nach der anderen. Ist eine Station danach nicht in Ordnung, geht diese Station auf den vorherigen Stand zurück, und das Senden stoppt. Würde die Datei einen laufenden Logger neu starten, passiert nichts, bis Sie sagen, dass das erlaubt ist.
 
 ## Woher die Stationen kommen
 
-Niemand tippt eine Station ein. Die Liste ist das, was das EmberNet-Dashboard für den Tenant als laufend anzeigt, dieselbe Liste wie auf seiner Seite Running Apps: jede App mit dem Label `hotloop-flow`, die läuft und zum Tenant gehört. Eine Station wird unter ihrer Flux-Adresse erreicht, wenn das Dashboard eine meldet, sonst unter ihrer Cluster-Adresse. Führen Sie das Senden daher von einem Ort aus, an dem sich diese Adresse auflösen lässt.
+Niemand tippt eine Station ein. Die Liste ist das, was das EmberNET-Dashboard für den Tenant als laufend anzeigt, dieselbe Liste wie auf seiner Seite Running Apps: jede App mit dem Label `hotloop-flow`, die läuft und zum Tenant gehört. Eine Station wird unter ihrer Flux-Adresse erreicht, wenn das Dashboard eine meldet, sonst unter ihrer Cluster-Adresse. Führen Sie das Senden daher von einem Ort aus, an dem sich diese Adresse auflösen lässt.
 
 Der Tenant wird immer genannt, und ein Senden gilt immer nur für diesen einen Tenant. Das Dashboard wird mit Ihrem Dashboard-Token gefragt und beschränkt Sie auf die Tenants, die Sie sehen dürfen, und wir prüfen die Antwort noch einmal: Eine Zeile, die für einen anderen Tenant ankommt, wird verworfen und gezählt, nie verwendet. Ein Tenant ohne laufendes Flow antwortet mit einem Fehler.
 
@@ -71,7 +71,7 @@ Eine Instanz kann über ihre Admin-API an die Stationen ihres eigenen Tenants se
 
 | Einstellung | Umgebung | Was es ist |
 |---|---|---|
-| `stations.dashboardUrl` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_URL` | Das EmberNet-Dashboard, das die Installationen des Tenants kennt. |
+| `stations.dashboardUrl` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_URL` | Das EmberNET-Dashboard, das die Installationen des Tenants kennt. |
 | `stations.tenant` | `HOTLOOP_FLOW_STATIONS_TENANT` | Der eine Tenant, für den diese Instanz sendet. Eine Anfrage kann keinen anderen nennen. |
 | `stations.dashboardTokenFile` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_TOKEN_FILE` | Eine Datei mit dem Dashboard-Token. |
 | `stations.deployTokenFile` | `HOTLOOP_FLOW_STATIONS_DEPLOY_TOKEN_FILE` | Eine Datei mit dem Deploy-Token, das die Stationen akzeptieren. |

@@ -15,11 +15,11 @@ Mer enn folk venter, slik at grensen er tydelig for alle. Hvis en bedrift eller 
 
 ## Komme i gang
 
-EmberNet, HotLoops ledende plattform for distribusjon, pakker HotLoop og setter opp lisensen din. Send e-post til [info@hotloop.io](mailto:info@hotloop.io). Fortell oss hva du vil kjøre, på hvor mange maskiner og hvor, så setter vi deg opp med riktig lisens.
+EmberNET, HotLoops ledende plattform for distribusjon, pakker HotLoop og setter opp lisensen din. Send e-post til [info@hotloop.io](mailto:info@hotloop.io). Fortell oss hva du vil kjøre, på hvor mange maskiner og hvor, så setter vi deg opp med riktig lisens.
 
 ## Partnerplattformer
 
-HotLoop kjører på partnerplattformer, og EmberNet er en av dem. Hvert produkts dokumentasjon har en side om å kjøre det der.
+HotLoop kjører på partnerplattformer, og EmberNET er en av dem. Hvert produkts dokumentasjon har en side om å kjøre det der.
 
 ## Support
 

@@ -17,11 +17,11 @@ More than people expect, so the line is clear for everyone. If a business or any
 
 ## Getting set up
 
-EmberNet, HotLoop's premier deployment platform, packages HotLoop and sets up your license. Email [info@hotloop.io](mailto:info@hotloop.io). Tell us what you want to run, on how many machines, and where, and we'll set you up with the right license for it.
+EmberNET, HotLoop's premier deployment platform, packages HotLoop and sets up your license. Email [info@hotloop.io](mailto:info@hotloop.io). Tell us what you want to run, on how many machines, and where, and we'll set you up with the right license for it.
 
 ## Partner platforms
 
-HotLoop runs on partner platforms, and EmberNet is one of them. Each product's docs have a page on running it there.
+HotLoop runs on partner platforms, and EmberNET is one of them. Each product's docs have a page on running it there.
 
 ## Support
 

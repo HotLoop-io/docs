@@ -12,7 +12,7 @@ editUrl: false
 
 - **チャート。** `hotloop-codesys` 0.3.8 は `https://hotloop.io/hotloop-codesys/` のインデックスに 2026-12-20 に公開され、以前のバージョンもすべて並んでいます。HotLoop 4.22.0 を包んでいます。0.3.8 のインストール: 各チャートの変更点は[リリースノート](/ja/releases/codesys-0-3-5/)にあります。
 - **プロビジョナーイメージ。** 0.3.3 の `ghcr.io/hotloop-io/hotloop-provision` は、amd64 と arm64 のどちらもログインなしで取得でき、チャートがこれを実行します。
-- **App Store の掲載。** EmberCORE App Store にあり、EmberNet がテナントにインストールします。
+- **App Store の掲載。** EmberCORE App Store にあり、EmberNET がテナントにインストールします。
 
 ## 動かした相手
 

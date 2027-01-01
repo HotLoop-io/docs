@@ -267,13 +267,13 @@ registrerer `j.smith`, brukernavnet på økten som gjorde kallet, ikke det `X-Fo
 
 Sett `HOTLOOP_AUTH_INSECURE=true` (eller chartets `auth.insecure: true`) for å kjøre nøyaktig som hver versjon før 4.4.0: ingen økt kreves, aktøren som registreres for en skriving kommer fra `X-EmberNET-User` eller lignende proxy-topptekster, og faller tilbake til `"operator"` hvis ingen er satt.
 
-Dette er et reelt og forsvarlig valg for en installasjon der EmberNet-dashbordets egen NetworkPolicy er den faktiske perimeteren og ingenting annet kan nå poden. Det er ikke lenger standard fordi det er lett å tro at den betingelsen stemmer og vanskelig å bekrefte innenfra selve poden: hele poenget med 4.4.0 er at en feil i en NetworkPolicy, eller en installasjon som viser seg ikke å være bak dashbordet likevel, ikke også skal bety at `actor(r)` returnerer noe en angriper har valgt.
+Dette er et reelt og forsvarlig valg for en installasjon der EmberNET-dashbordets egen NetworkPolicy er den faktiske perimeteren og ingenting annet kan nå poden. Det er ikke lenger standard fordi det er lett å tro at den betingelsen stemmer og vanskelig å bekrefte innenfra selve poden: hele poenget med 4.4.0 er at en feil i en NetworkPolicy, eller en installasjon som viser seg ikke å være bak dashbordet likevel, ikke også skal bety at `actor(r)` returnerer noe en angriper har valgt.
 
 `config.Validate` nekter å starte når autentisering verken er slått på eller bekreftet på denne måten, nettopp for at «ingen autentisering» alltid skal være en beslutning noen har tatt skrevet ned i installasjonens egen konfigurasjon, og ikke en standard ingen valgte.
 
-## Innlogging fra EmberNet-dashbordet
+## Innlogging fra EmberNET-dashbordet
 
-En tenant som installerer HotLoop fra EmberNet App Store går fra LAUNCH inn i appen allerede innlogget som seg selv, uten at noe passord deles ut. Dashbordets apptjener setter `X-Embernet-Assertion` på hver forespørsel den bærer til denne poden: et ES256-token, gyldig i omtrent ett minutt, signert med en privat nøkkel bare dashbordet har. Det nevner personen (`email`), tenanten, den ene appen det ble laget for (`aud`, `<tenant>/<Service name>`) og HotLoop-rollen tenanten kobler den personens dashbordrolle til (`role`: `admin`, `operator` eller `viewer`).
+En tenant som installerer HotLoop fra EmberNET App Store går fra LAUNCH inn i appen allerede innlogget som seg selv, uten at noe passord deles ut. Dashbordets apptjener setter `X-Embernet-Assertion` på hver forespørsel den bærer til denne poden: et ES256-token, gyldig i omtrent ett minutt, signert med en privat nøkkel bare dashbordet har. Det nevner personen (`email`), tenanten, den ene appen det ble laget for (`aud`, `<tenant>/<Service name>`) og HotLoop-rollen tenanten kobler den personens dashbordrolle til (`role`: `admin`, `operator` eller `viewer`).
 
 Det er av med mindre en offentlig nøkkel er konfigurert, og da fungerer alt annet som før: lokale kontoer, cookien, bearer-tokenet, kioskpanelet.
 

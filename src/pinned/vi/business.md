@@ -15,11 +15,11 @@ Rộng hơn người ta nghĩ, để ranh giới rõ ràng với mọi người.
 
 ## Chuẩn bị
 
-EmberNet, nền tảng triển khai hàng đầu của HotLoop, đóng gói HotLoop và thiết lập giấy phép cho bạn. Hãy gửi email tới [info@hotloop.io](mailto:info@hotloop.io). Cho chúng tôi biết bạn muốn chạy gì, trên bao nhiêu máy và ở đâu, chúng tôi sẽ chuẩn bị giấy phép phù hợp.
+EmberNET, nền tảng triển khai hàng đầu của HotLoop, đóng gói HotLoop và thiết lập giấy phép cho bạn. Hãy gửi email tới [info@hotloop.io](mailto:info@hotloop.io). Cho chúng tôi biết bạn muốn chạy gì, trên bao nhiêu máy và ở đâu, chúng tôi sẽ chuẩn bị giấy phép phù hợp.
 
 ## Nền tảng đối tác
 
-HotLoop chạy trên các nền tảng đối tác, và EmberNet là một trong số đó. Tài liệu của mỗi sản phẩm có một trang về cách chạy nó ở đó.
+HotLoop chạy trên các nền tảng đối tác, và EmberNET là một trong số đó. Tài liệu của mỗi sản phẩm có một trang về cách chạy nó ở đó.
 
 ## Hỗ trợ
 

@@ -3,17 +3,17 @@
 title: "HotLoop Cascade の掲載先"
 description: "HotLoop Cascade を扱う docs.embernet.ai のページです。App Store の掲載情報と、その周辺のページを載せています。"
 sidebar:
-  label: "EmberNet ドキュメントで"
+  label: "EmberNET ドキュメントで"
 editUrl: false
 ---
 
-HotLoop Cascade は、すべてのステップにチェックポイントがあるワークフロー自動化です。EmberNet が App Store からパッケージ化して展開し、その部分は EmberNet ドキュメントで説明しています。
+HotLoop Cascade は、すべてのステップにチェックポイントがあるワークフロー自動化です。EmberNET が App Store からパッケージ化して展開し、その部分は EmberNET ドキュメントで説明しています。
 
-EmberNet ドキュメントでの掲載場所です。
+EmberNET ドキュメントでの掲載場所です。
 
-- [EmberNet の HotLoop Cascade](https://embernet.ai/docs/app-store/hotloop-cascade)
+- [EmberNET の HotLoop Cascade](https://embernet.ai/docs/app-store/hotloop-cascade)
 - [App Store 概要](https://embernet.ai/docs/app-store/overview)
-- [EmberNet の HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [EmberNET の HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
 
 [企業での HotLoop の利用](/ja/business/)では、ライセンスと連絡方法を説明しています。
 

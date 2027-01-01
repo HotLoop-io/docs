@@ -102,7 +102,7 @@ Når du lagrer enheten, send plassholderen (eller utelat nøkkelen) for å behol
 
 ### camelCase, unntatt der det er snake_case
 
-Det meste av API-et er camelCase (`deviceId`, `pollIntervalMs`, `createdAt`), slik det har vært siden første versjon og slik `TagValue`-kontrakten til EmberNet-dashbordet krever.
+Det meste av API-et er camelCase (`deviceId`, `pollIntervalMs`, `createdAt`), slik det har vært siden første versjon og slik `TagValue`-kontrakten til EmberNET-dashbordet krever.
 
 Endepunktene for entiteter, tilstander, tjenester, utstyr og etiketter er snake_case (`entity_id`, `last_changed`, `parent_id`, `label_id`). Entitets-API-et bruker den vanlige formen for entitet, tilstand og tjeneste, slik at alt som allerede snakker den, snakker dette også, og utstyrstreet er områderegisteret i entitetsmodellen, formet for de samme brukerne. Der de to møtes, beholder hver side sin egen skrivemåte: en enhet har `equipmentId`, en entitet har `equipment_id`.
 
@@ -733,11 +733,11 @@ Sletter anleggets definisjon, hver versjon. Bare administrator. `409` mens en en
 
 ### `GET /api/protocols/defs/{id}/bundle`
 
-Definisjonen som en bundle-fil (`hotloop-protocol/1`), med signaturen den ble installert med, for en annen node eller for EmberNet App Stores gjennomgang. `?version=` for en eldre versjon.
+Definisjonen som en bundle-fil (`hotloop-protocol/1`), med signaturen den ble installert med, for en annen node eller for EmberNET App Stores gjennomgang. `?version=` for en eldre versjon.
 
 ### `GET /api/protocols/catalogue`
 
-Protokollbiblioteket i EmberNet App Store: `{"url", "signer", "generated", "entries": [...]}`. Hver oppføring har `id`, `version`, `label`, `description`, `transport`, `port`, `vectors`, `script`, `docs` og `state`. `state` er `included`, `installed`, `update` eller `available`. `included` betyr at den følger med denne HotLoop. `update` betyr at butikken har en nyere versjon enn denne noden. Feltene `have` og `haveOrigin` sier hva denne noden har. Noden leser `https://hotloop.io/protocols/index.json`, eller adressen i `HOTLOOP_PROTOCOL_CATALOGUE`. `503` når den ikke kan nås.
+Protokollbiblioteket i EmberNET App Store: `{"url", "signer", "generated", "entries": [...]}`. Hver oppføring har `id`, `version`, `label`, `description`, `transport`, `port`, `vectors`, `script`, `docs` og `state`. `state` er `included`, `installed`, `update` eller `available`. `included` betyr at den følger med denne HotLoop. `update` betyr at butikken har en nyere versjon enn denne noden. Feltene `have` og `haveOrigin` sier hva denne noden har. Noden leser `https://hotloop.io/protocols/index.json`, eller adressen i `HOTLOOP_PROTOCOL_CATALOGUE`. `503` når den ikke kan nås.
 
 ### `POST /api/protocols/catalogue/install`
 
@@ -1431,7 +1431,7 @@ Siste avlesning av hver tag, fra minnet. `?device=` snevrer inn til én enhet.
 [{"deviceId":"extruder-1","protocol":"opcua","tagName":"Temperature","tagValue":20.645294745260895,"unit":"C","quality":"good","timestamp":"2026-09-27T20:21:58.255722Z"}]
 ```
 
-Denne formen er `TagValue` til EmberNet-dashbordet og er en kontrakt. `quality` er `good`, `uncertain` eller `bad`; **en dårlig avlesning betyr at verdien ikke er kjent, ikke at den er null**. En strengavlesning bærer `stringVal`, og dens `tagValue` betyr ingenting.
+Denne formen er `TagValue` til EmberNET-dashbordet og er en kontrakt. `quality` er `good`, `uncertain` eller `bad`; **en dårlig avlesning betyr at verdien ikke er kjent, ikke at den er null**. En strengavlesning bærer `stringVal`, og dens `tagValue` betyr ingenting.
 
 En avlesning som ikke er god, bærer `reason` når driveren vet hvorfor, så en skjerm kan si mer enn «dårlig»:
 
@@ -2906,4 +2906,4 @@ Der grensesnittet bodde mens det gamle var standard. Begge er en `301` til roten
 
 ### `/`
 
-Nettgrensesnittet, bygd fra `web/` inn i binærfilen: en side, skriptene, stilene og skriftene, en service worker og ikonene til den installerbare appen, hver URL i dem relativ til siden slik at det kjører i roten av en vert, under en sti, bak en proxy eller inne i iframen til EmberNet-dashbordet. Serveren fyller inn tittelen og én datablokk, `<script type="application/json" id="iiot">`, med det bare den vet: anlegget, lokasjonen, produktet, funksjonene, skrivepolicyen og tidssonen. Bare `GET` og `HEAD`; enhver annen metode er `405`. En sti som ikke er en av filene er en `404`, fordi å servere siden for en skrivefeil ville fått den til å se ut som en skjerm som virker, og en binærfil bygd uten grensesnittet sier det i ren tekst og hvordan man bygger det. Ingen sesjon: siden er påloggingsskjemaet til du logger inn.
+Nettgrensesnittet, bygd fra `web/` inn i binærfilen: en side, skriptene, stilene og skriftene, en service worker og ikonene til den installerbare appen, hver URL i dem relativ til siden slik at det kjører i roten av en vert, under en sti, bak en proxy eller inne i iframen til EmberNET-dashbordet. Serveren fyller inn tittelen og én datablokk, `<script type="application/json" id="iiot">`, med det bare den vet: anlegget, lokasjonen, produktet, funksjonene, skrivepolicyen og tidssonen. Bare `GET` og `HEAD`; enhver annen metode er `405`. En sti som ikke er en av filene er en `404`, fordi å servere siden for en skrivefeil ville fått den til å se ut som en skjerm som virker, og en binærfil bygd uten grensesnittet sier det i ren tekst og hvordan man bygger det. Ingen sesjon: siden er påloggingsskjemaet til du logger inn.

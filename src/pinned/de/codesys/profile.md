@@ -5,7 +5,7 @@ sidebar:
   label: "Das Profil"
 ---
 
-Ein Profil ist eine JSON-Datei in einem Secret im Namespace der Installation, unter dem Schlüssel `profile.json`. Es steckt weder im Chart noch im Provisioner-Image, daher sind beide generisch und öffentlich, und in keinem von beiden steht, wie irgendjemandes Variablen heißen. Wer die App installiert, liefert es. Auf EmberNet schreibt der Store es als `<release>-profile`.
+Ein Profil ist eine JSON-Datei in einem Secret im Namespace der Installation, unter dem Schlüssel `profile.json`. Es steckt weder im Chart noch im Provisioner-Image, daher sind beide generisch und öffentlich, und in keinem von beiden steht, wie irgendjemandes Variablen heißen. Wer die App installiert, liefert es. Auf EmberNET schreibt der Store es als `<release>-profile`.
 
 Der Provisioner liest es bei jedem Durchlauf neu, sodass ein neueres Profil ohne Neustart eine laufende Installation erreicht.
 

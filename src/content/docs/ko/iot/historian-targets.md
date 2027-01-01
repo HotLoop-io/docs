@@ -192,7 +192,7 @@ CREATE TABLE hotloop_history (
 
 ### 차트에서
 
-배포는 자신의 InfluxDB를 이름으로 지정해, 아무도 설정에서 추가하지 않아도 되게 할 수 있습니다. 차트에서는 `historian.influx`이며, `address`(host:port), `database`(버킷), `org`, API 토큰을 담은 `existingSecret`으로 이루어집니다. 기본으로 켜져 있고, 엣지 퍼블리셔가 브로커를 기다리듯 주소를 기다립니다. 시작할 때 HotLoop은 `historian.influx.id`의 이름으로 대상을 만듭니다. 바꾸지 않으면 `influxdb`입니다. 대상이 이미 있으면 HotLoop이 갱신합니다. 차트가 지정하는 주소, 버킷, 조직, 토큰은 차트가 소유합니다. 설정에서 누군가 꺼 둔 대상은 계속 꺼져 있습니다. EmberNet App Store의 Unified namespace 스타터가 이 값을 채웁니다. HotLoop과 Grafana 옆에 설치하는 InfluxDB를 사용합니다. 그래서 이력이 Grafana가 읽는 곳에 쌓입니다.
+배포는 자신의 InfluxDB를 이름으로 지정해, 아무도 설정에서 추가하지 않아도 되게 할 수 있습니다. 차트에서는 `historian.influx`이며, `address`(host:port), `database`(버킷), `org`, API 토큰을 담은 `existingSecret`으로 이루어집니다. 기본으로 켜져 있고, 엣지 퍼블리셔가 브로커를 기다리듯 주소를 기다립니다. 시작할 때 HotLoop은 `historian.influx.id`의 이름으로 대상을 만듭니다. 바꾸지 않으면 `influxdb`입니다. 대상이 이미 있으면 HotLoop이 갱신합니다. 차트가 지정하는 주소, 버킷, 조직, 토큰은 차트가 소유합니다. 설정에서 누군가 꺼 둔 대상은 계속 꺼져 있습니다. EmberNET App Store의 Unified namespace 스타터가 이 값을 채웁니다. HotLoop과 Grafana 옆에 설치하는 InfluxDB를 사용합니다. 그래서 이력이 Grafana가 읽는 곳에 쌓입니다.
 
 ## Kafka API (이벤트 스트림)
 

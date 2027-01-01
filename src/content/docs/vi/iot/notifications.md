@@ -19,7 +19,7 @@ Có sáu kênh, và đó là toàn bộ danh sách (xem "Thông báo" trong [l�
 
 - **ntfy**: thông báo đẩy tới điện thoại, kèm nút **Xác nhận** xác nhận báo động ngay trong HotLoop. Miễn phí, và bạn có thể chạy máy chủ trong mạng nhà máy mà không cần internet. Xem "Thiết lập ntfy".
 - **Gotify**: thông báo đẩy tới điện thoại. Miễn phí, tự lưu trữ, chạy được khi không có internet. Không có nút bấm và không có ứng dụng iPhone, nên đó là một máy nhắn tin chứ không phải kênh hai chiều. Xem "Thiết lập Gotify".
-- **Tin nhắn văn bản**: một SMS gửi đến điện thoại, qua hệ thống điện thoại EmberNet của bạn (Rung). Một tin ngắn đến mỗi số bạn liệt kê, kèm mức ưu tiên, tên, thông điệp và nguồn của cảnh báo. Không có nút nào, nên nó là một máy nhắn tin. Xem "Tin nhắn văn bản".
+- **Tin nhắn văn bản**: một SMS gửi đến điện thoại, qua hệ thống điện thoại EmberNET của bạn (Rung). Một tin ngắn đến mỗi số bạn liệt kê, kèm mức ưu tiên, tên, thông điệp và nguồn của cảnh báo. Không có nút nào, nên nó là một máy nhắn tin. Xem "Tin nhắn văn bản".
 - **Discord webhook**: một embed trong kênh Discord, tô màu theo mức ưu tiên, kèm tag, giá trị, giới hạn, khu vực và dây chuyền. Dán một URL là chạy. Báo động nghiêm trọng có thể nhắc một vai trò. Không có nút bấm. Xem "Discord".
 - **Discord bot**: cùng nội dung đó, kèm các nút **Xác nhận** và **Hoãn** tác động lên báo động và ghi lại ai đã nhấn. Các lần nhấn quay về qua kết nối HotLoop tự mở tới Discord, nên nhà máy không cần địa chỉ công khai. Xem "Discord".
 

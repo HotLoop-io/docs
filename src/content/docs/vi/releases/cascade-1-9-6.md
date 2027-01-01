@@ -7,7 +7,7 @@ sidebar:
 
 ## Đây là gì
 
-1.9.6 mở Cascade ngay trong bảng điều khiển EmberNet với phiên đăng nhập sẵn có. Bảng điều khiển bảo chứng cho bạn ở mọi yêu cầu, nên không ai phải nhập mật khẩu hai lần.
+1.9.6 mở Cascade ngay trong bảng điều khiển EmberNET với phiên đăng nhập sẵn có. Bảng điều khiển bảo chứng cho bạn ở mọi yêu cầu, nên không ai phải nhập mật khẩu hai lần.
 
 ## Có gì thay đổi
 

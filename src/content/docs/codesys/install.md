@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-HotLoop for CODESYS is a Helm chart, `hotloop-codesys`, that installs HotLoop Edge and a provisioner on the same node as a CODESYS runtime. The chart is published at `https://hotloop.io/hotloop-codesys/`, at 0.3.15 as the newest, and the provisioner image pulls with no login. On EmberNet it is an App Store app. With no EmberNet it is Helm on k3s.
+HotLoop for CODESYS is a Helm chart, `hotloop-codesys`, that installs HotLoop Edge and a provisioner on the same node as a CODESYS runtime. The chart is published at `https://hotloop.io/hotloop-codesys/`, at 0.3.15 as the newest, and the provisioner image pulls with no login. On EmberNET it is an App Store app. With no EmberNET it is Helm on k3s.
 
 ## What the node needs first
 
@@ -18,7 +18,7 @@ HotLoop for CODESYS is a Helm chart, `hotloop-codesys`, that installs HotLoop Ed
 
 ## From the EmberCORE App Store
 
-The chart is marked for staff, so the Store lists it for EmberNet staff, and they install it onto the customer's tenant. It is not a button a tenant presses itself, so ask whoever looks after your tenant. The Store writes the profile into the tenant's namespace as `<release>-profile`, passes the node picked and the tenant's labels into the chart, and passes the dashboard's public key for sign-in. After that there is nothing to do.
+The chart is marked for staff, so the Store lists it for EmberNET staff, and they install it onto the customer's tenant. It is not a button a tenant presses itself, so ask whoever looks after your tenant. The Store writes the profile into the tenant's namespace as `<release>-profile`, passes the node picked and the tenant's labels into the chart, and passes the dashboard's public key for sign-in. After that there is nothing to do.
 
 ## With Helm
 

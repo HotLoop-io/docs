@@ -1,17 +1,17 @@
 ---
-title: "HotLoop Transmitter في EmberNet"
+title: "HotLoop Transmitter في EmberNET"
 description: "صفحات docs.embernet.ai التي تذكر HotLoop Transmitter، مكتبة CODESYS التي تنشر OPC UA PubSub."
 sidebar:
-  label: "في وثائق EmberNet"
+  label: "في وثائق EmberNET"
 editUrl: false
 ---
 
-HotLoop Transmitter مكتبة CODESYS تنشر قيم PLC بصيغة OPC UA PubSub عبر UDP. ليست تطبيقًا من App Store، لكن وثائق EmberNet تذكرها، وهناك يلتقي بها مستخدم EmberNet.
+HotLoop Transmitter مكتبة CODESYS تنشر قيم PLC بصيغة OPC UA PubSub عبر UDP. ليست تطبيقًا من App Store، لكن وثائق EmberNET تذكرها، وهناك يلتقي بها مستخدم EmberNET.
 
-صفحات EmberNet التي تذكرها:
+صفحات EmberNET التي تذكرها:
 
-- [HotLoop Gateway على EmberNet](https://embernet.ai/docs/app-store/hotloop)
-- [HotLoop for CODESYS على EmberNet](https://embernet.ai/docs/app-store/hotloop-codesys)
+- [HotLoop Gateway على EmberNET](https://embernet.ai/docs/app-store/hotloop)
+- [HotLoop for CODESYS على EmberNET](https://embernet.ai/docs/app-store/hotloop-codesys)
 
 تغطي صفحة [استخدام HotLoop في الأعمال](/ar/business/) الترخيص وطريقة التواصل معنا.
 

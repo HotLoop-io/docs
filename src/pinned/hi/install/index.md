@@ -30,12 +30,12 @@ HotLoop उत्पाद को असल में चलाने के द
 
 HotLoop IoT, Edge, Gateway और Relay एक ही टैग से, एक साथ निकलते हैं, इसलिए इनका संस्करण संख्या एक है। Flow, Cascade, HotLoop for CODESYS और Transmitter की अपनी है। IoT, Edge और Gateway की Quadlet यूनिट को Podman 5.0 या नया चाहिए, और रिले की यूनिट Podman 4.9.3 पर चलाई गई थी। Debian Bookworm के साथ 4.3 आता है, जिसमें Quadlet है ही नहीं, इसलिए ARM बोर्ड को Debian Trixie या नया चाहिए।
 
-## EmberNet App Store से इंस्टॉल करें
+## EmberNET App Store से इंस्टॉल करें
 
-EmberNet पर इंस्टॉल का मतलब है App Store। यह आपके चुने हुए नोड पर वही Helm चार्ट आपके लिए चला देता है, इसलिए न कोई चार्ट जोड़ना है, न values फ़ाइल चाहिए, न कमांड लाइन। हमने एक असली नोड पर समय नापा: App Store खोलने से लेकर बोर्ड पर लाइव रीडिंग आने तक 1 मिनट 7 सेकंड।
+EmberNET पर इंस्टॉल का मतलब है App Store। यह आपके चुने हुए नोड पर वही Helm चार्ट आपके लिए चला देता है, इसलिए न कोई चार्ट जोड़ना है, न values फ़ाइल चाहिए, न कमांड लाइन। हमने एक असली नोड पर समय नापा: App Store खोलने से लेकर बोर्ड पर लाइव रीडिंग आने तक 1 मिनट 7 सेकंड।
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="EmberNet App Store से HotLoop Gateway इंस्टॉल करना, शुरू से लाइव डेटा तक 1 मिनट 7 सेकंड में" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="EmberNET App Store से HotLoop Gateway इंस्टॉल करना, शुरू से लाइव डेटा तक 1 मिनट 7 सेकंड में" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 आपका ब्राउज़र यह वीडियो नहीं चला सकता। <a href="/embernet-install/install-hotloop-on-embernet.mp4">डाउनलोड करें</a>.
@@ -71,7 +71,7 @@ EmberNet पर इंस्टॉल का मतलब है App Store। �
 
    ![नोड के CPU, मेमोरी और डिस्क उपयोग के लाइव गेज वाला HotLoop बोर्ड, मेनू में Glass के साथ](/embernet-install/hotloop-install-08-board-live.webp)
 
-EmberNet के दस्तावेज़ भी यही इंस्टॉल पेज दर पेज समझाते हैं: [EmberNet पर HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)।
+EmberNET के दस्तावेज़ भी यही इंस्टॉल पेज दर पेज समझाते हैं: [EmberNET पर HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)।
 
 ## इसे असली प्लांट पर लगाने से पहले
 

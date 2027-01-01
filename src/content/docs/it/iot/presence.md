@@ -53,4 +53,4 @@ Ogni cambio di zona di una persona è un cambio di stato. Compare nel registro (
 
 Le persone, le zone e le ultime posizioni sono conservate nelle impostazioni del database. Così il Gateway e un processo agente accanto vedono la stessa casa. Il Gateway riceve i rapporti; ogni processo rilegge ogni tre secondi.
 
-L'uso remoto avviene solo tramite la mesh di EmberNet. Un telefono fuori casa raggiunge HotLoop con la propria identità mesh. Nessuna porta è aperta sulla casa.
+L'uso remoto avviene solo tramite la mesh di EmberNET. Un telefono fuori casa raggiunge HotLoop con la propria identità mesh. Nessuna porta è aperta sulla casa.

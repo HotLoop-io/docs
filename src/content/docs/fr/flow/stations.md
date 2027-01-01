@@ -3,13 +3,13 @@ title: "Envoi vers les stations d'un tenant"
 description: "Un fichier de flux et ses diagrammes FlowLab sur chaque Flow d'un tenant, une à une, vérifiée à chaque fois, avec retour arrière si échec."
 ---
 
-Un tenant EmberNet peut exécuter plusieurs installations de HotLoop Flow, une par usine ou par ligne. Nous appelons chacune une station. Cette page explique comment placer un fichier de flux, donc un ensemble de diagrammes FlowLab, sur toutes, vérifier chacune et remettre une station en l'état si elle échoue.
+Un tenant EmberNET peut exécuter plusieurs installations de HotLoop Flow, une par usine ou par ligne. Nous appelons chacune une station. Cette page explique comment placer un fichier de flux, donc un ensemble de diagrammes FlowLab, sur toutes, vérifier chacune et remettre une station en l'état si elle échoue.
 
-La version courte : `hotloop-flow stations push -tenant acme -file flows.json` envoie vers les stations qu'EmberNet affiche comme en cours d'exécution pour `acme`, une à une. Si une station n'est pas correcte ensuite, cette station revient à ce qu'elle avait et l'envoi s'arrête. Si le fichier redémarrait un enregistreur en marche, rien ne se passe tant que vous n'avez pas dit que c'est permis.
+La version courte : `hotloop-flow stations push -tenant acme -file flows.json` envoie vers les stations qu'EmberNET affiche comme en cours d'exécution pour `acme`, une à une. Si une station n'est pas correcte ensuite, cette station revient à ce qu'elle avait et l'envoi s'arrête. Si le fichier redémarrait un enregistreur en marche, rien ne se passe tant que vous n'avez pas dit que c'est permis.
 
 ## D'où viennent les stations
 
-Personne ne saisit une station à la main. La liste est ce que le tableau de bord EmberNet affiche comme en cours d'exécution pour le tenant, la même liste que sa page Running Apps : chaque application portant l'étiquette `hotloop-flow` qui est en cours d'exécution et appartient au tenant. On joint une station à son adresse Flux lorsque le tableau de bord en indique une, et à son adresse de cluster sinon : lancez donc l'envoi depuis un endroit où cette adresse se résout.
+Personne ne saisit une station à la main. La liste est ce que le tableau de bord EmberNET affiche comme en cours d'exécution pour le tenant, la même liste que sa page Running Apps : chaque application portant l'étiquette `hotloop-flow` qui est en cours d'exécution et appartient au tenant. On joint une station à son adresse Flux lorsque le tableau de bord en indique une, et à son adresse de cluster sinon : lancez donc l'envoi depuis un endroit où cette adresse se résout.
 
 Le tenant est toujours nommé, et un envoi ne concerne jamais que ce tenant. Le tableau de bord est interrogé avec votre jeton de tableau de bord, qui vous limite aux tenants que vous pouvez voir, et nous revérifions la réponse : une ligne qui arrive pour un autre tenant est écartée et comptée, jamais utilisée. Un tenant sans Flow en cours d'exécution répond par une erreur.
 
@@ -71,7 +71,7 @@ Une instance peut envoyer vers les stations de son propre tenant par son API d'a
 
 | Réglage | Environnement | De quoi il s'agit |
 |---|---|---|
-| `stations.dashboardUrl` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_URL` | Le tableau de bord EmberNet qui connaît les installations du tenant. |
+| `stations.dashboardUrl` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_URL` | Le tableau de bord EmberNET qui connaît les installations du tenant. |
 | `stations.tenant` | `HOTLOOP_FLOW_STATIONS_TENANT` | Le seul tenant pour lequel cette instance envoie. Une requête ne peut pas en nommer un autre. |
 | `stations.dashboardTokenFile` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_TOKEN_FILE` | Un fichier contenant le jeton du tableau de bord. |
 | `stations.deployTokenFile` | `HOTLOOP_FLOW_STATIONS_DEPLOY_TOKEN_FILE` | Un fichier contenant le jeton de déploiement qu'acceptent les stations. |

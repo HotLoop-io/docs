@@ -7,7 +7,7 @@ sidebar:
 
 ## Ce dont il s'agit
 
-1.9.6 ouvre Cascade dans le tableau de bord EmberNet avec votre session déjà ouverte. Le tableau de bord se porte garant de vous à chaque requête, donc personne ne saisit un mot de passe deux fois.
+1.9.6 ouvre Cascade dans le tableau de bord EmberNET avec votre session déjà ouverte. Le tableau de bord se porte garant de vous à chaque requête, donc personne ne saisit un mot de passe deux fois.
 
 ## Ce qui a changé
 

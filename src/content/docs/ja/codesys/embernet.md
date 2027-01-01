@@ -1,19 +1,19 @@
 ---
-title: "EmberNet ドキュメントの CODESYS"
+title: "EmberNET ドキュメントの CODESYS"
 description: "HotLoop for CODESYS を扱う docs.embernet.ai のページ。App Store の掲載情報と、これに触れているすべてのページ。"
 sidebar:
-  label: "EmberNet ドキュメントで"
+  label: "EmberNET ドキュメントで"
 editUrl: false
 ---
 
-HotLoop for CODESYS は、CODESYS ランタイムの隣で動く HotLoop です。EmberNet が App Store からパッケージ化して展開し、EmberNet のドキュメントがその側を扱っています。
+HotLoop for CODESYS は、CODESYS ランタイムの隣で動く HotLoop です。EmberNET が App Store からパッケージ化して展開し、EmberNET のドキュメントがその側を扱っています。
 
-EmberNet ドキュメントでの場所:
+EmberNET ドキュメントでの場所:
 
-- [EmberNet 上の HotLoop for CODESYS](https://embernet.ai/docs/app-store/hotloop-codesys)
+- [EmberNET 上の HotLoop for CODESYS](https://embernet.ai/docs/app-store/hotloop-codesys)
 - [App Store の概要](https://embernet.ai/docs/app-store/overview)
-- [EmberNet 上の HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
-- [EmberNet 上の HotLoop Edge](https://embernet.ai/docs/app-store/hotloop-edge)
+- [EmberNET 上の HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [EmberNET 上の HotLoop Edge](https://embernet.ai/docs/app-store/hotloop-edge)
 
 Gateway のページでは、OPC UA PubSub を発行する CODESYS ライブラリ HotLoop Transmitter も扱っています。
 

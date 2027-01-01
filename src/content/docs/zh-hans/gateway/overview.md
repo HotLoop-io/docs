@@ -85,13 +85,13 @@ HotLoop 是一套代码，作为四个产品发布，全部从同一个标签一
 - [4.24.0](/zh-hans/releases/hotloop-4-24-0/)：界面成为 P&ID，储罐、泵和阀门由管道连接，管道会自己以直角规划路径、承载一种介质，并在符号移动时重新规划路径；CODESYS PLC 自身的报警会显示在报警列表中，确认会回传给 PLC；脚本运行总会结束，设备的数据卷总能读取。此版本仅支持 amd64，下一个版本是构建 arm 镜像的小幅更新。
 - [4.23.6](/zh-hans/releases/hotloop-4-23-6/)：UniFi Protect、Access 和 PDU 插座、Shelly 设备、OPC UA PubSub 的安全和元数据、对每个点都读出坏值的无应答 Modbus 设备，以及从首次启动起就开启的已完成功能，其中报警通道和边缘发布器会在设置里等待目的地。它也包含 4.23.4 和 4.23.5 的更改，因为这两个版本都没有发布。此版本仅支持 amd64，下一个版本是构建 arm 镜像的小幅更新。
 - [4.23.3](/zh-hans/releases/hotloop-4-23-3/)：任何界面上的任何符号都可以由针对某个变量的规则来显示和着色，WebVisu 界面在导入时会保留其隐藏设置和报警颜色。此版本仅支持 amd64。
-- [4.23.2](/zh-hans/releases/hotloop-4-23-2/)：CODESYS 可视化可作为界面导入，设备通过一个只能读取、不能做其他事情的登录账户向 EmberNet 仪表板报告自身健康状况，电能表可以带需量电费。此版本仅支持 amd64，下一个版本是构建 arm 镜像的小幅更新。
+- [4.23.2](/zh-hans/releases/hotloop-4-23-2/)：CODESYS 可视化可作为界面导入，设备通过一个只能读取、不能做其他事情的登录账户向 EmberNET 仪表板报告自身健康状况，电能表可以带需量电费。此版本仅支持 amd64，下一个版本是构建 arm 镜像的小幅更新。
 - [4.23.1](/zh-hans/releases/hotloop-4-23-1/)：气象站和电能表，网页界面再增加十三种语言，仪表板可导出为文件并导入另一套安装，以及发往 UniFi 控制台的首批命令。4.23.0 打了标签但从未发布，所以本版本包含其说明中列出的内容。此构建仅为 amd64。
 - [4.22.1](/zh-hans/releases/hotloop-4-22-1/)：4.22.0 的多架构构建，产品无变化。
 - [4.22.0](/zh-hans/releases/hotloop-4-22-0/)：面板页面在任何尺寸下都铺满整个屏幕，报警屏幕可导入 CODESYS 的 Export Alarms 文件，同一地址和端口上的 OPC UA PubSub 设备共用一个套接字。此构建仅为 amd64，4.22.1 是构建 arm 镜像的小版本。
 - [4.21.1](/zh-hans/releases/hotloop-4-21-1/)：4.21.0 的多架构构建，产品无变化。
 - [4.21.0](/zh-hans/releases/hotloop-4-21-0/)：客户端可以用管理员绑定到用户的 X.509 证书登录 OPC UA 服务器（在 `HOTLOOP_OPCUA_SERVER_ALLOW_X509=true` 之前为关闭），65 到 72 字节的 OPC UA 密码可以登录，已弃用的安全策略 `Basic128Rsa15` 和 `Basic256` 默认关闭，升级时也是（`HOTLOOP_OPCUA_SERVER_ALLOW_DEPRECATED_POLICIES=true` 可为旧客户端重新开启）。CODESYS 报警导入把 Outside range 报警读作一个 lo 和一个 hi。一个迁移 0027，只新增一张表。
-- [4.20.2](/zh-hans/releases/hotloop-4-20-2/)：批次中有两个或更多变量的 EtherNet/IP 设备不再让其轮询 panic，`version` 无需配置即可打印版本。这是 EmberNet Source License 1.0 下的第一个核心版本。
+- [4.20.2](/zh-hans/releases/hotloop-4-20-2/)：批次中有两个或更多变量的 EtherNet/IP 设备不再让其轮询 panic，`version` 无需配置即可打印版本。这是 EmberNET Source License 1.0 下的第一个核心版本。
 - [4.20.1](/zh-hans/releases/hotloop-4-20-1/)：4.20.0 的多架构构建，产品无变化。
 - [4.20.0](/zh-hans/releases/hotloop-4-20-0/)：新的网页界面成为 `/` 处的页面，旧界面不复存在，屏幕和控件不变，采用 HotLoop 的配色，屏幕按运行、工厂、构建和系统分组，手机上是五项的底栏。MCP 能修改它能读取的一切：128 个工具，其中六十四个修改配置，三十七个属于管理员自己的功能，每个都是 API 的一条路由，由自己的处理程序按该路由的权限执行，必须给出理由，审计行中带有智能体，受 `allowMcpWrites` 控制。此构建仅为 amd64，下一个版本构建 arm 镜像。
 - [4.19.11](/zh-hans/releases/hotloop-4-19-11/)：设定值和符号页的仪表板卡片，对 CODESYS 或 OPC UA 变量的写入会从 PLC 读回，CODESYS 设备每秒读取一次，从 CODESYS 项目导入的报警，UniFi 屏幕先画出轨迹再显示旁边的数字，以及会说明代理为何拒绝写入的 Kafka 或 Redpanda 目标。此构建仅为 amd64，下一个版本是构建 arm 镜像的小版本。

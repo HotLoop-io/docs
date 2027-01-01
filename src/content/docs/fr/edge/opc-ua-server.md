@@ -134,7 +134,7 @@ Chaque nœud de tag est historisé et porte le niveau d'accès HistoryRead. Le s
 
 L'historien conserve une lecture quand elle franchit la bande morte, pas à chaque interrogation, donc un tag calme a peu de lignes : lisez At time, ou une fenêtre Processed autour de la dernière lecture d'un tag, quand vous avez besoin de ce qu'il valait et pas seulement du moment où il a changé. `HistoryServerCapabilities` indique que l'historique peut être lu et qu'un appel renvoie au plus 10 000 valeurs.
 
-## Santé de la machine, pour le tableau de bord EmberNet
+## Santé de la machine, pour le tableau de bord EmberNET
 
 Le Gestionnaire des tâches du tableau de bord lit le processeur, la mémoire, le disque et la gigue temps réel d'une machine depuis la machine elle-même : HotLoop les publie comme un appareil et le serveur sert leur historique ([Historique](#historique)), si bien que le tableau de bord ne lit jamais sa propre base de données pour cela. Ce qui est construit, et comment l'activer :
 

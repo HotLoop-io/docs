@@ -7,7 +7,7 @@ sidebar:
 
 ## Qué es esto
 
-1.9.6 abre Cascade dentro del panel de EmberNet con tu sesión ya iniciada. El panel responde por ti en cada petición, así que nadie escribe una contraseña dos veces.
+1.9.6 abre Cascade dentro del panel de EmberNET con tu sesión ya iniciada. El panel responde por ti en cada petición, así que nadie escribe una contraseña dos veces.
 
 ## Qué cambió
 

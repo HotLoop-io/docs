@@ -13,7 +13,7 @@ La 2.2.0 y todas las versiones posteriores están bajo la Business Source Licens
 
 - El uso doméstico es gratuito.
 - Las escuelas e instituciones educativas acreditadas, las organizaciones sin ánimo de lucro y los organismos públicos lo usan gratis para sus propias operaciones y su misión.
-- El uso empresarial es gratuito cuando pasa por [EmberNet](https://embernet.ai). Es la única vía empresarial.
+- El uso empresarial es gratuito cuando pasa por [EmberNET](https://embernet.ai). Es la única vía empresarial.
 - No se concede alojar Flow como servicio, revenderlo ni integrarlo en un producto que usted venda.
 - Cada versión se convierte a GPL-3.0 o posterior cuatro años después de hacerse pública por primera vez.
 

@@ -53,4 +53,4 @@ Chaque changement de zone d'une personne est un changement d'état. Il figure da
 
 Les personnes, les zones et les dernières positions sont conservées dans les réglages de la base de données. Ainsi le Gateway et un processus d'agent à côté voient le même foyer. Le Gateway reçoit les rapports ; chaque processus relit toutes les trois secondes.
 
-L'usage à distance se fait uniquement par le maillage EmberNet. Un téléphone hors de la maison atteint HotLoop avec sa propre identité de maillage. Aucun port n'est ouvert sur la maison.
+L'usage à distance se fait uniquement par le maillage EmberNET. Un téléphone hors de la maison atteint HotLoop avec sa propre identité de maillage. Aucun port n'est ouvert sur la maison.

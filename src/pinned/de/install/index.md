@@ -30,12 +30,12 @@ Ein HotLoop-Produkt läuft auf zwei Arten richtig: mit Helm auf k3s oder jedem K
 
 HotLoop IoT, Edge, Gateway und Relay kommen aus einem Tag, im Gleichschritt, und teilen sich deshalb eine Versionsnummer. Flow, Cascade, HotLoop for CODESYS und Transmitter haben ihre eigene. Die Quadlet-Units von IoT, Edge und Gateway brauchen Podman 5.0 oder neuer, und die des Relays lief auf Podman 4.9.3. Debian Bookworm liefert 4.3 mit, das Quadlet gar nicht kennt, ein Board braucht also Debian Trixie oder neuer.
 
-## Aus dem EmberNet App Store installieren
+## Aus dem EmberNET App Store installieren
 
-Auf EmberNet ist die Installation der App Store. Er führt dasselbe Helm-Chart für Sie aus, auf dem Knoten, den Sie wählen. Sie brauchen also kein Chart hinzuzufügen, keine Values-Datei und keine Kommandozeile. Wir haben es auf einem echten Knoten gestoppt: 1 Minute 7 Sekunden vom Öffnen des App Store bis zu Live-Werten auf dem Board.
+Auf EmberNET ist die Installation der App Store. Er führt dasselbe Helm-Chart für Sie aus, auf dem Knoten, den Sie wählen. Sie brauchen also kein Chart hinzuzufügen, keine Values-Datei und keine Kommandozeile. Wir haben es auf einem echten Knoten gestoppt: 1 Minute 7 Sekunden vom Öffnen des App Store bis zu Live-Werten auf dem Board.
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="HotLoop Gateway wird aus dem EmberNet App Store installiert, vom Start bis zu Live-Daten in 1 Minute 7 Sekunden" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="HotLoop Gateway wird aus dem EmberNET App Store installiert, vom Start bis zu Live-Daten in 1 Minute 7 Sekunden" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 Ihr Browser kann dieses Video nicht abspielen. <a href="/embernet-install/install-hotloop-on-embernet.mp4">Herunterladen</a>.
@@ -71,7 +71,7 @@ Ihr Browser kann dieses Video nicht abspielen. <a href="/embernet-install/instal
 
    ![Das HotLoop-Board mit Live-Anzeigen für CPU-, Speicher- und Datenträgerauslastung des Knotens, mit Glass im Menü](/embernet-install/hotloop-install-08-board-live.webp)
 
-Die EmberNet-Dokumentation führt dieselbe Installation Seite für Seite vor: [HotLoop Gateway auf EmberNet](https://embernet.ai/docs/app-store/hotloop).
+Die EmberNET-Dokumentation führt dieselbe Installation Seite für Seite vor: [HotLoop Gateway auf EmberNET](https://embernet.ai/docs/app-store/hotloop).
 
 ## Bevor Sie eines in ein echtes Werk stellen
 

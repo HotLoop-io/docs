@@ -157,7 +157,7 @@ returns a password hash or a session token except the one login hands you.
 ### camelCase, except where it is snake_case
 
 Most of the API is camelCase (`deviceId`, `pollIntervalMs`, `createdAt`), as it
-has been since the first version and as the EmberNet dashboard's `TagValue`
+has been since the first version and as the EmberNET dashboard's `TagValue`
 contract requires.
 
 The entity, state, service, equipment and label endpoints are snake_case
@@ -940,12 +940,12 @@ and for one that ships with HotLoop. `204`.
 ### `GET /api/protocols/defs/{id}/bundle`
 
 The definition as a bundle file (`hotloop-protocol/1`), with the signature it was
-installed with, for another node or for the EmberNet App Store's review.
+installed with, for another node or for the EmberNET App Store's review.
 `?version=` for an older version.
 
 ### `GET /api/protocols/catalogue`
 
-The EmberNet App Store's protocol library: `{"url", "signer", "generated", "entries": [...]}`. Each entry has `id`, `version`, `label`, `description`, `transport`, `port`, `vectors`, `script`, `docs`, and `state`. The `state` is `included`, `installed`, `update` or `available`. `included` means it ships in this HotLoop. `update` means the store has a newer version than this node. The `have` and `haveOrigin` fields say what this node has. The node
+The EmberNET App Store's protocol library: `{"url", "signer", "generated", "entries": [...]}`. Each entry has `id`, `version`, `label`, `description`, `transport`, `port`, `vectors`, `script`, `docs`, and `state`. The `state` is `included`, `installed`, `update` or `available`. `included` means it ships in this HotLoop. `update` means the store has a newer version than this node. The `have` and `haveOrigin` fields say what this node has. The node
 reads `https://hotloop.io/protocols/index.json`, or the address in `HOTLOOP_PROTOCOL_CATALOGUE`.
 `503` when it cannot be reached.
 
@@ -1905,7 +1905,7 @@ device.
 [{"deviceId":"extruder-1","protocol":"opcua","tagName":"Temperature","tagValue":20.645294745260895,"unit":"C","quality":"good","timestamp":"2026-09-27T20:21:58.255722Z"}]
 ```
 
-This shape is the EmberNet dashboard's `TagValue` and is a contract. `quality`
+This shape is the EmberNET dashboard's `TagValue` and is a contract. `quality`
 is `good`, `uncertain` or `bad`; **a bad reading means the value is not known,
 not that it is zero**. A string reading carries `stringVal`, and its
 `tagValue` means nothing.
@@ -4120,7 +4120,7 @@ so a bookmark made then still lands.
 The web UI, built from `web/` into the binary: a page, its scripts, styles and fonts,
 a service worker and the installable app's icons, every URL in them relative to the
 page so it runs at the root of a host, under a path, behind a proxy or inside the
-EmberNet dashboard's iframe. The server fills in the title and one data block,
+EmberNET dashboard's iframe. The server fills in the title and one data block,
 `<script type="application/json" id="iiot">`, with what only it knows: the plant, the
 site, the product, the features, the write policy and the timezone. `GET` and `HEAD`
 only; any other method is `405`. A path that is not one of its files is a `404`,

@@ -7,7 +7,7 @@ sidebar:
 
 ## Hva som er endret
 
-- OPC UA-serveren er på. Et SCADA, en HMI eller en historiker leser HotLoops tagger, og EmberNet-dashbordet leser boksens helse. Innlogging kreves, uten anonym økt.
+- OPC UA-serveren er på. Et SCADA, en HMI eller en historiker leser HotLoops tagger, og EmberNET-dashbordet leser boksens helse. Innlogging kreves, uten anonym økt.
 
 - Store and forward er på. Gi den en Sparkplug-vert, så beholdes hver avlesning på disk mens verten er borte. Den sendes i rekkefølge når verten er tilbake.
 

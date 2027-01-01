@@ -5,7 +5,7 @@ sidebar:
   label: "Installasjon"
 ---
 
-HotLoop for CODESYS er et Helm-chart, `hotloop-codesys`, som installerer HotLoop Edge og en klargjører på samme node som en CODESYS-kjøretid. Chartet er publisert på `{{codesysChartRepo}}`, med {{codesys}} som den nyeste, og klargjørerens image hentes uten innlogging. På EmberNet er det en App Store-app. Uten EmberNet er det Helm på k3s.
+HotLoop for CODESYS er et Helm-chart, `hotloop-codesys`, som installerer HotLoop Edge og en klargjører på samme node som en CODESYS-kjøretid. Chartet er publisert på `{{codesysChartRepo}}`, med {{codesys}} som den nyeste, og klargjørerens image hentes uten innlogging. På EmberNET er det en App Store-app. Uten EmberNET er det Helm på k3s.
 
 ## Hva noden trenger først
 
@@ -16,7 +16,7 @@ HotLoop for CODESYS er et Helm-chart, `hotloop-codesys`, som installerer HotLoop
 
 ## Fra EmberCORE App Store
 
-Chartet er merket for ansatte, så Store lister det for EmberNet-ansatte, som installerer det på kundens tenant. Det er ikke en knapp en tenant trykker selv, så spør den som tar seg av tenanten din. Store skriver profilen inn i tenantens namespace som `<release>-profile`, sender den valgte noden og tenantens etiketter inn i chartet, og sender dashbordets offentlige nøkkel for innlogging. Etter det er det ingenting å gjøre.
+Chartet er merket for ansatte, så Store lister det for EmberNET-ansatte, som installerer det på kundens tenant. Det er ikke en knapp en tenant trykker selv, så spør den som tar seg av tenanten din. Store skriver profilen inn i tenantens namespace som `<release>-profile`, sender den valgte noden og tenantens etiketter inn i chartet, og sender dashbordets offentlige nøkkel for innlogging. Etter det er det ingenting å gjøre.
 
 ## Med Helm
 

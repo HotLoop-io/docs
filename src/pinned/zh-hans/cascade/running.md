@@ -19,7 +19,7 @@ podman pull ghcr.io/hotloop-io/hotloop-cascade:1.5.1
 helm install cascade oci://ghcr.io/hotloop-io/charts/hotloop-cascade --version 1.5.1
 ```
 
-Chart 在 Service 和提供编辑器的 pod 上带有 EmberNet 仪表板读取的标签，因此从 App Store 部署的 Cascade 会显示在 Running Apps 下，并带有 LAUNCH 按钮。`gui.appName`、`gui.port` 和 `gui.displayName` 可以改变显示的内容。
+Chart 在 Service 和提供编辑器的 pod 上带有 EmberNET 仪表板读取的标签，因此从 App Store 部署的 Cascade 会显示在 Running Apps 下，并带有 LAUNCH 按钮。`gui.appName`、`gui.port` 和 `gui.displayName` 可以改变显示的内容。
 
 这是基于 SQLite、带一个卷的单个 pod。配合 PostgreSQL 使用 `--set split=true`（使用由 Chart 运行的 PostgreSQL 时加 `--set postgresql.enabled=true`，使用您自己的则用 `externalDatabase.existingSecret`），就会把它拆分成 API、Webhook 和 worker 三种 pod，可以分别扩展。用于加密已存储凭据的密钥会在首次安装时生成，并在卸载该 release 后保留，因为密钥若随 release 一起消失，就会让保留下来的数据库中的所有凭据一并失效。请备份这个密钥。
 

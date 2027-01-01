@@ -3,13 +3,13 @@ title: "Đẩy tới các trạm của một tenant"
 description: "Một tệp luồng và các sơ đồ FlowLab của nó tới mọi bản cài Flow của tenant, từng trạm một, kiểm tra sau mỗi trạm và hoàn tác trạm nào hỏng."
 ---
 
-Một tenant trong EmberNet có thể chạy nhiều bản cài HotLoop Flow, mỗi nhà máy hoặc dây chuyền một bản. Chúng tôi gọi mỗi bản là một trạm. Trang này nói về việc đặt một tệp luồng, và do đó một bộ sơ đồ FlowLab, lên tất cả các trạm, kiểm tra từng trạm và đưa một trạm về trạng thái cũ nếu nó hỏng.
+Một tenant trong EmberNET có thể chạy nhiều bản cài HotLoop Flow, mỗi nhà máy hoặc dây chuyền một bản. Chúng tôi gọi mỗi bản là một trạm. Trang này nói về việc đặt một tệp luồng, và do đó một bộ sơ đồ FlowLab, lên tất cả các trạm, kiểm tra từng trạm và đưa một trạm về trạng thái cũ nếu nó hỏng.
 
-Tóm tắt: `hotloop-flow stations push -tenant acme -file flows.json` đẩy tới các trạm mà EmberNet hiển thị là đang chạy cho `acme`, từng trạm một. Nếu sau đó một trạm không ổn, trạm đó quay về những gì nó có và việc đẩy dừng lại. Nếu tệp sẽ khởi động lại một logger đang chạy, sẽ không có gì xảy ra cho đến khi bạn nói rằng được phép.
+Tóm tắt: `hotloop-flow stations push -tenant acme -file flows.json` đẩy tới các trạm mà EmberNET hiển thị là đang chạy cho `acme`, từng trạm một. Nếu sau đó một trạm không ổn, trạm đó quay về những gì nó có và việc đẩy dừng lại. Nếu tệp sẽ khởi động lại một logger đang chạy, sẽ không có gì xảy ra cho đến khi bạn nói rằng được phép.
 
 ## Các trạm đến từ đâu
 
-Không ai gõ vào một trạm. Danh sách là những gì bảng điều khiển EmberNet hiển thị là đang chạy cho tenant, cùng danh sách với trang Running Apps của nó: mọi ứng dụng có nhãn `hotloop-flow` đang chạy và thuộc về tenant. Trạm được truy cập qua địa chỉ Flux khi bảng điều khiển báo có địa chỉ đó, và qua địa chỉ cluster nếu không, nên hãy chạy việc đẩy từ nơi phân giải được địa chỉ này.
+Không ai gõ vào một trạm. Danh sách là những gì bảng điều khiển EmberNET hiển thị là đang chạy cho tenant, cùng danh sách với trang Running Apps của nó: mọi ứng dụng có nhãn `hotloop-flow` đang chạy và thuộc về tenant. Trạm được truy cập qua địa chỉ Flux khi bảng điều khiển báo có địa chỉ đó, và qua địa chỉ cluster nếu không, nên hãy chạy việc đẩy từ nơi phân giải được địa chỉ này.
 
 Tenant luôn được nêu tên, và một lần đẩy luôn chỉ dành cho đúng tenant đó. Bảng điều khiển được hỏi bằng token bảng điều khiển của bạn và giới hạn bạn trong các tenant bạn được xem, và chúng tôi kiểm tra lại câu trả lời: một dòng đến cho tenant khác bị loại bỏ và được đếm, không bao giờ được dùng. Tenant không có Flow nào đang chạy sẽ trả lời bằng một lỗi.
 
@@ -71,7 +71,7 @@ Một instance có thể đẩy tới các trạm của tenant của chính nó 
 
 | Cài đặt | Biến môi trường | Là gì |
 |---|---|---|
-| `stations.dashboardUrl` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_URL` | Bảng điều khiển EmberNet biết các bản cài của tenant. |
+| `stations.dashboardUrl` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_URL` | Bảng điều khiển EmberNET biết các bản cài của tenant. |
 | `stations.tenant` | `HOTLOOP_FLOW_STATIONS_TENANT` | Tenant duy nhất mà instance này đẩy cho. Một yêu cầu không thể nêu tên tenant khác. |
 | `stations.dashboardTokenFile` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_TOKEN_FILE` | Một tệp chứa token bảng điều khiển. |
 | `stations.deployTokenFile` | `HOTLOOP_FLOW_STATIONS_DEPLOY_TOKEN_FILE` | Một tệp chứa token triển khai mà các trạm chấp nhận. |

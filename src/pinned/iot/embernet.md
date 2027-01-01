@@ -1,19 +1,19 @@
 ---
-title: "HotLoop IoT on the EmberNet docs"
+title: "HotLoop IoT on the EmberNET docs"
 description: "The docs.embernet.ai pages that cover HotLoop IoT: its App Store listing and every page that mentions it."
 sidebar:
-  label: "On the EmberNet docs"
+  label: "On the EmberNET docs"
 ---
 
-HotLoop IoT is the automation base, small enough for any low-cost box next to a machine. EmberNet packages and deploys it from the App Store, and the EmberNet docs cover that side.
+HotLoop IoT is the automation base, small enough for any low-cost box next to a machine. EmberNET packages and deploys it from the App Store, and the EmberNET docs cover that side.
 
-Where it is on the EmberNet docs:
+Where it is on the EmberNET docs:
 
-- [HotLoop IoT on EmberNet](https://embernet.ai/docs/app-store/hotloop-iot)
+- [HotLoop IoT on EmberNET](https://embernet.ai/docs/app-store/hotloop-iot)
 - [App Store Overview](https://embernet.ai/docs/app-store/overview)
-- [HotLoop Gateway on EmberNet](https://embernet.ai/docs/app-store/hotloop)
-- [HotLoop Edge on EmberNet](https://embernet.ai/docs/app-store/hotloop-edge)
-- [HotLoop Relay on EmberNet](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [HotLoop Gateway on EmberNET](https://embernet.ai/docs/app-store/hotloop)
+- [HotLoop Edge on EmberNET](https://embernet.ai/docs/app-store/hotloop-edge)
+- [HotLoop Relay on EmberNET](https://embernet.ai/docs/app-store/hotloop-edge-relay)
 
 [Using HotLoop in a business](/business/) covers licensing and how to reach us.
 

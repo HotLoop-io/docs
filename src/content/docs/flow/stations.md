@@ -5,13 +5,13 @@ description: "One flow file and its FlowLab diagrams onto every Flow install a t
 editUrl: false
 ---
 
-A tenant in EmberNet can run several HotLoop Flow installs, one at each plant or line. We call each one a station. This page is about putting one flow file, and so one set of FlowLab diagrams, on all of them, checking each one, and putting a station back if it fails.
+A tenant in EmberNET can run several HotLoop Flow installs, one at each plant or line. We call each one a station. This page is about putting one flow file, and so one set of FlowLab diagrams, on all of them, checking each one, and putting a station back if it fails.
 
-The short version: `hotloop-flow stations push -tenant acme -file flows.json` pushes to the stations EmberNet shows as running for `acme`, one at a time. If a station is not right afterwards, that station goes back to what it had and the push stops. If the file would restart a running logger, nothing happens until you say that may.
+The short version: `hotloop-flow stations push -tenant acme -file flows.json` pushes to the stations EmberNET shows as running for `acme`, one at a time. If a station is not right afterwards, that station goes back to what it had and the push stops. If the file would restart a running logger, nothing happens until you say that may.
 
 ## Where the stations come from
 
-Nobody types a station in. The list is what the EmberNet dashboard shows as running for the tenant, the same list its Running Apps page shows: every app labeled `hotloop-flow` that is running and belongs to the tenant. A station is reached at its Flux address when the dashboard reports one, and at its cluster address otherwise, so run the push from somewhere that address resolves.
+Nobody types a station in. The list is what the EmberNET dashboard shows as running for the tenant, the same list its Running Apps page shows: every app labeled `hotloop-flow` that is running and belongs to the tenant. A station is reached at its Flux address when the dashboard reports one, and at its cluster address otherwise, so run the push from somewhere that address resolves.
 
 The tenant is always named, and a push is only ever for that one tenant. The dashboard is asked with your dashboard token and holds you to the tenants you may see, and we check the answer again: a row that arrives for any other tenant is dropped and counted, never used. A tenant with no running Flow answers an error.
 
@@ -73,7 +73,7 @@ An instance can push to its own tenant's stations over its admin API, which is w
 
 | Setting | Environment | What it is |
 |---|---|---|
-| `stations.dashboardUrl` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_URL` | The EmberNet dashboard that knows the tenant's installs. |
+| `stations.dashboardUrl` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_URL` | The EmberNET dashboard that knows the tenant's installs. |
 | `stations.tenant` | `HOTLOOP_FLOW_STATIONS_TENANT` | The one tenant this instance pushes for. A request cannot name another. |
 | `stations.dashboardTokenFile` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_TOKEN_FILE` | A file holding the dashboard token. |
 | `stations.deployTokenFile` | `HOTLOOP_FLOW_STATIONS_DEPLOY_TOKEN_FILE` | A file holding the deploy token the stations accept. |

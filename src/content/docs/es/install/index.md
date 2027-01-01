@@ -32,12 +32,12 @@ Hay dos maneras de ejecutar un producto HotLoop de verdad: Helm sobre k3s o cual
 
 HotLoop IoT, Edge, Gateway y Relay salen de una misma etiqueta, en bloque, así que comparten número de versión. Flow, Cascade, HotLoop for CODESYS y Transmitter tienen el suyo. Las unidades Quadlet de IoT, Edge y Gateway necesitan Podman 5.0 o superior, y la del relay se ejecutó en Podman 4.9.3. Debian Bookworm trae la 4.3, que no tiene Quadlet, así que una placa necesita Debian Trixie o posterior.
 
-## Instalar desde el App Store de EmberNet
+## Instalar desde el App Store de EmberNET
 
-En EmberNet, la instalación es el App Store. Ejecuta por usted el mismo chart de Helm, en el nodo que elija, así que no hay chart que añadir, ni archivo de valores, ni línea de comandos. Lo cronometramos en un nodo real: 1 minuto y 7 segundos desde que se abre el App Store hasta ver lecturas en vivo en el tablero.
+En EmberNET, la instalación es el App Store. Ejecuta por usted el mismo chart de Helm, en el nodo que elija, así que no hay chart que añadir, ni archivo de valores, ni línea de comandos. Lo cronometramos en un nodo real: 1 minuto y 7 segundos desde que se abre el App Store hasta ver lecturas en vivo en el tablero.
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Instalación de HotLoop Gateway desde el App Store de EmberNet, del inicio a los datos en vivo en 1 minuto y 7 segundos" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Instalación de HotLoop Gateway desde el App Store de EmberNET, del inicio a los datos en vivo en 1 minuto y 7 segundos" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 Su navegador no puede reproducir este vídeo. <a href="/embernet-install/install-hotloop-on-embernet.mp4">Descargarlo</a>.
@@ -73,7 +73,7 @@ Su navegador no puede reproducir este vídeo. <a href="/embernet-install/install
 
    ![El tablero de HotLoop con indicadores en vivo de CPU, memoria y disco del nodo, con Glass en el menú](/embernet-install/hotloop-install-08-board-live.webp)
 
-La documentación de EmberNet recorre la misma instalación página por página: [HotLoop Gateway en EmberNet](https://embernet.ai/docs/app-store/hotloop).
+La documentación de EmberNET recorre la misma instalación página por página: [HotLoop Gateway en EmberNET](https://embernet.ai/docs/app-store/hotloop).
 
 ## Antes de ponerlo en una planta real
 

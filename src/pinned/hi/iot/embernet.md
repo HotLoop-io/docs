@@ -1,19 +1,19 @@
 ---
-title: "EmberNet पर HotLoop IoT"
+title: "EmberNET पर HotLoop IoT"
 description: "docs.embernet.ai के वे पृष्ठ जो HotLoop IoT के बारे में हैं: App Store में उसकी लिस्टिंग और हर वह पृष्ठ जिसमें उसका ज़िक्र है।"
 sidebar:
-  label: "EmberNet दस्तावेज़ों में"
+  label: "EmberNET दस्तावेज़ों में"
 ---
 
-HotLoop IoT ऑटोमेशन का आधार है, इतना छोटा कि मशीन के पास रखे किसी भी कम कीमत वाले बोर्ड पर चल जाए। EmberNet इसे App Store से पैकेज करके तैनात करता है, और EmberNet दस्तावेज़ उस पक्ष को कवर करते हैं।
+HotLoop IoT ऑटोमेशन का आधार है, इतना छोटा कि मशीन के पास रखे किसी भी कम कीमत वाले बोर्ड पर चल जाए। EmberNET इसे App Store से पैकेज करके तैनात करता है, और EmberNET दस्तावेज़ उस पक्ष को कवर करते हैं।
 
-EmberNet दस्तावेज़ों में यह कहाँ है:
+EmberNET दस्तावेज़ों में यह कहाँ है:
 
-- [EmberNet पर HotLoop IoT](https://embernet.ai/docs/app-store/hotloop-iot)
+- [EmberNET पर HotLoop IoT](https://embernet.ai/docs/app-store/hotloop-iot)
 - [App Store का सारांश](https://embernet.ai/docs/app-store/overview)
-- [EmberNet पर HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
-- [EmberNet पर HotLoop Edge](https://embernet.ai/docs/app-store/hotloop-edge)
-- [EmberNet पर HotLoop Relay](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNET पर HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [EmberNET पर HotLoop Edge](https://embernet.ai/docs/app-store/hotloop-edge)
+- [EmberNET पर HotLoop Relay](https://embernet.ai/docs/app-store/hotloop-edge-relay)
 
 [व्यवसाय में HotLoop का उपयोग](/hi/business/) लाइसेंस और हमसे संपर्क करने का तरीका बताता है।
 

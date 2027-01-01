@@ -1,8 +1,7 @@
 {
   "business": {
     "SentenceLength": 3,
-    "GuideChain": 1,
-    "GuideBrand": 2
+    "GuideChain": 1
   },
   "cascade/ai": {
     "GuideBanned": 7
@@ -20,9 +19,6 @@
   "cascade/editor": {
     "Grade": 1,
     "SentenceLength": 17
-  },
-  "cascade/embernet": {
-    "GuideBrand": 6
   },
   "cascade/file-steps": {
     "GuideChain": 1
@@ -66,27 +62,21 @@
     "SentenceLength": 7
   },
   "cascade/running": {
-    "SentenceLength": 4,
-    "GuideBrand": 1
+    "SentenceLength": 4
   },
   "cascade/status": {
     "SentenceLength": 9,
     "GuideBanned": 2,
     "GuideChain": 1
   },
-  "codesys/embernet": {
-    "GuideBrand": 7
-  },
   "codesys/install": {
-    "SentenceLength": 14,
-    "GuideBrand": 3
+    "SentenceLength": 14
   },
   "codesys/overview": {
     "SentenceLength": 9
   },
   "codesys/profile": {
     "SentenceLength": 10,
-    "GuideBrand": 1,
     "GuideBanned": 1
   },
   "codesys/roadmap": {
@@ -94,7 +84,6 @@
   },
   "codesys/where-it-stands": {
     "SentenceLength": 5,
-    "GuideBrand": 1,
     "GuideChain": 1
   },
   "edge/edge-publish": {
@@ -103,19 +92,14 @@
     "GuideBanned": 2,
     "GuideChain": 1
   },
-  "edge/embernet": {
-    "GuideBrand": 10
-  },
   "edge/install": {
     "SentenceLength": 24,
-    "GuideBrand": 1,
     "GuideChain": 1
   },
   "edge/opc-ua-server": {
     "Grade": 1,
     "SentenceLength": 141,
     "GuideBanned": 14,
-    "GuideBrand": 2,
     "GuideChain": 3
   },
   "edge/overview": {
@@ -163,9 +147,6 @@
   "flow/editor": {
     "SentenceLength": 5
   },
-  "flow/embernet": {
-    "GuideBrand": 10
-  },
   "flow/failover": {
     "Grade": 1,
     "SentenceLength": 21,
@@ -179,8 +160,7 @@
     "GuideBanned": 3
   },
   "flow/install": {
-    "SentenceLength": 36,
-    "GuideBrand": 5
+    "SentenceLength": 36
   },
   "flow/mcp": {
     "Grade": 1,
@@ -199,13 +179,11 @@
   "flow/overview": {
     "SentenceLength": 11,
     "GuideChain": 1,
-    "GuideBrand": 1,
     "GuideClarity": 1
   },
   "flow/palette": {
     "Grade": 1,
-    "SentenceLength": 18,
-    "GuideBrand": 1
+    "SentenceLength": 18
   },
   "flow/plant-floor": {
     "Grade": 1,
@@ -222,8 +200,7 @@
     "SentenceLength": 4
   },
   "flow/roadmap": {
-    "SentenceLength": 6,
-    "GuideBrand": 1
+    "SentenceLength": 6
   },
   "flow/sandboxes": {
     "Grade": 1,
@@ -235,7 +212,6 @@
     "GuideBanned": 2
   },
   "flow/stations": {
-    "GuideBrand": 3,
     "SentenceLength": 20,
     "GuideBanned": 4
   },
@@ -269,16 +245,12 @@
     "Grade": 1,
     "SentenceLength": 7
   },
-  "gateway/embernet": {
-    "GuideBrand": 11
-  },
   "gateway/fleet": {
     "Grade": 1,
     "SentenceLength": 33
   },
   "gateway/install": {
-    "SentenceLength": 30,
-    "GuideBrand": 2
+    "SentenceLength": 30
   },
   "gateway/overview": {
     "SentenceLength": 31,
@@ -302,8 +274,7 @@
   },
   "guides/labview-vi-import": {
     "SentenceLength": 16,
-    "GuideBanned": 1,
-    "GuideBrand": 1
+    "GuideBanned": 1
   },
   "guides/modbus-to-mqtt": {
     "SentenceLength": 14,
@@ -329,8 +300,7 @@
     "SentenceLength": 5
   },
   "install": {
-    "SentenceLength": 8,
-    "GuideBrand": 6
+    "SentenceLength": 8
   },
   "install/auto-update": {
     "Grade": 1,
@@ -342,7 +312,6 @@
     "Grade": 1,
     "SentenceLength": 92,
     "GuideClarity": 5,
-    "GuideBrand": 1,
     "GuideChain": 3,
     "GuideBanned": 1
   },
@@ -355,7 +324,6 @@
     "SentenceLength": 337,
     "GuideBanned": 21,
     "GuideChain": 61,
-    "GuideBrand": 5,
     "GuideClarity": 3
   },
   "iot/authentication": {
@@ -363,8 +331,7 @@
     "SentenceLength": 92,
     "GuideBanned": 11,
     "GuideChain": 2,
-    "GuideClarity": 1,
-    "GuideBrand": 4
+    "GuideClarity": 1
   },
   "iot/automations": {
     "SentenceLength": 78,
@@ -401,9 +368,6 @@
     "GuideBanned": 5,
     "GuideClarity": 3
   },
-  "iot/embernet": {
-    "GuideBrand": 8
-  },
   "iot/energy": {
     "SentenceLength": 31,
     "GuideChain": 2,
@@ -431,8 +395,7 @@
   "iot/historian-targets": {
     "SentenceLength": 52,
     "GuideChain": 7,
-    "GuideBanned": 3,
-    "GuideBrand": 2
+    "GuideBanned": 3
   },
   "iot/home-assistant-import": {
     "GuideChain": 6,
@@ -483,7 +446,6 @@
     "Grade": 1,
     "SentenceLength": 138,
     "GuideBanned": 11,
-    "GuideBrand": 2,
     "GuideChain": 6,
     "GuideClarity": 1
   },
@@ -499,8 +461,7 @@
   },
   "iot/presence": {
     "GuideChain": 3,
-    "GuideBanned": 2,
-    "GuideBrand": 1
+    "GuideBanned": 2
   },
   "iot/protocols": {
     "Grade": 1,
@@ -525,8 +486,7 @@
   },
   "iot/serial-protocols": {
     "GuideChain": 8,
-    "GuideBanned": 2,
-    "GuideBrand": 1
+    "GuideBanned": 2
   },
   "iot/shelly": {
     "GuideClarity": 1
@@ -545,11 +505,7 @@
   "products": {
     "SentenceLength": 24,
     "GuideChain": 1,
-    "GuideBrand": 1,
     "GuideClarity": 1
-  },
-  "relay/embernet": {
-    "GuideBrand": 9
   },
   "relay/install": {
     "GuideChain": 3,
@@ -566,22 +522,19 @@
     "SentenceLength": 105,
     "GuideBanned": 4,
     "GuideClarity": 5,
-    "GuideChain": 1,
-    "GuideBrand": 2
+    "GuideChain": 1
   },
   "releases": {
     "SentenceLength": 2
   },
   "releases/cascade-0-1-1": {
-    "SentenceLength": 7,
-    "GuideBrand": 1
+    "SentenceLength": 7
   },
   "releases/cascade-0-1-2": {
     "SentenceLength": 1
   },
   "releases/cascade-1-0-0": {
-    "SentenceLength": 20,
-    "GuideBrand": 1
+    "SentenceLength": 20
   },
   "releases/cascade-1-0-1": {
     "SentenceLength": 3
@@ -667,12 +620,6 @@
   "releases/cascade-1-9-4": {
     "SentenceLength": 1
   },
-  "releases/cascade-1-9-6": {
-    "GuideBrand": 1
-  },
-  "releases/cascade-1-9-7": {
-    "GuideBrand": 1
-  },
   "releases/codesys-0-3-0": {
     "SentenceLength": 6
   },
@@ -681,9 +628,6 @@
   },
   "releases/codesys-0-3-10": {
     "SentenceLength": 5
-  },
-  "releases/codesys-0-3-11": {
-    "GuideBrand": 2
   },
   "releases/codesys-0-3-12": {
     "SentenceLength": 2,
@@ -746,7 +690,7 @@
   "releases/flow-2-12-0": {
     "SentenceLength": 28,
     "GuideBanned": 3,
-    "GuideBrand": 2
+    "GuideBrand": 1
   },
   "releases/flow-2-12-1": {
     "SentenceLength": 2,
@@ -770,8 +714,7 @@
     "GuideBanned": 1
   },
   "releases/flow-2-15-0": {
-    "SentenceLength": 16,
-    "GuideBrand": 1
+    "SentenceLength": 16
   },
   "releases/flow-2-15-1": {
     "SentenceLength": 2,
@@ -780,7 +723,6 @@
   "releases/flow-2-16-0": {
     "Grade": 1,
     "SentenceLength": 22,
-    "GuideBrand": 3,
     "GuideBanned": 1
   },
   "releases/flow-2-16-1": {
@@ -851,7 +793,6 @@
   },
   "releases/flow-2-2-0": {
     "SentenceLength": 18,
-    "GuideBrand": 1,
     "GuideBanned": 1
   },
   "releases/flow-2-20-0": {
@@ -877,8 +818,7 @@
   },
   "releases/flow-2-6-0": {
     "SentenceLength": 5,
-    "GuideBanned": 1,
-    "GuideBrand": 1
+    "GuideBanned": 1
   },
   "releases/flow-2-7-0": {
     "SentenceLength": 19,
@@ -906,8 +846,7 @@
     "SentenceLength": 9,
     "GuideBanned": 2,
     "GuideClarity": 1,
-    "GuideChain": 1,
-    "GuideBrand": 1
+    "GuideChain": 1
   },
   "releases/hotloop-4-17-0": {
     "Grade": 1,
@@ -917,8 +856,7 @@
   },
   "releases/hotloop-4-18-10": {
     "SentenceLength": 25,
-    "GuideBanned": 4,
-    "GuideBrand": 1
+    "GuideBanned": 4
   },
   "releases/hotloop-4-18-11": {
     "SentenceLength": 67,
@@ -958,7 +896,7 @@
   "releases/hotloop-4-20-2": {
     "Grade": 1,
     "SentenceLength": 10,
-    "GuideBrand": 2
+    "GuideBrand": 1
   },
   "releases/hotloop-4-21-0": {
     "Grade": 1,
@@ -981,7 +919,6 @@
   },
   "releases/hotloop-4-23-2": {
     "SentenceLength": 16,
-    "GuideBrand": 2,
     "GuideBanned": 1
   },
   "releases/hotloop-4-23-3": {
@@ -1080,8 +1017,7 @@
     "SentenceLength": 1
   },
   "releases/hotloop-4-32-10": {
-    "SentenceLength": 1,
-    "GuideBrand": 2
+    "SentenceLength": 1
   },
   "releases/hotloop-4-32-14": {
     "SentenceLength": 5
@@ -1094,8 +1030,7 @@
     "SentenceLength": 1
   },
   "releases/hotloop-4-32-17": {
-    "Grade": 1,
-    "GuideBrand": 1
+    "Grade": 1
   },
   "releases/hotloop-4-32-18": {
     "SentenceLength": 1
@@ -1130,8 +1065,7 @@
     "SentenceLength": 5
   },
   "releases/hotloop-4-32-8": {
-    "SentenceLength": 2,
-    "GuideBrand": 1
+    "SentenceLength": 2
   },
   "releases/transmitter-1-0-0": {
     "Grade": 1,
@@ -1160,7 +1094,6 @@
     "GuideChain": 2
   },
   "transmitter/embernet": {
-    "GuideBrand": 6,
     "SentenceLength": 1
   },
   "transmitter/install": {

@@ -5,7 +5,7 @@ sidebar:
   label: "Hồ sơ"
 ---
 
-Hồ sơ là một tệp JSON trong một Secret ở namespace của bản cài đặt, dưới khóa `profile.json`. Nó không nằm trong chart hay trong image của bộ cấp phát, nên cả hai đều chung và công khai, và không thứ nào nêu tên biến của bất kỳ ai. Người cài ứng dụng cung cấp nó. Trên EmberNet, Store ghi nó dưới tên `<release>-profile`.
+Hồ sơ là một tệp JSON trong một Secret ở namespace của bản cài đặt, dưới khóa `profile.json`. Nó không nằm trong chart hay trong image của bộ cấp phát, nên cả hai đều chung và công khai, và không thứ nào nêu tên biến của bất kỳ ai. Người cài ứng dụng cung cấp nó. Trên EmberNET, Store ghi nó dưới tên `<release>-profile`.
 
 Bộ cấp phát đọc lại nó ở mỗi lượt, nên hồ sơ mới hơn đến được một bản cài đang chạy mà không cần khởi động lại.
 

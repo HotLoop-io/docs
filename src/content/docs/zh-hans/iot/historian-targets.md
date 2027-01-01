@@ -192,7 +192,7 @@ CREATE TABLE hotloop_history (
 
 ### 通过 chart
 
-部署可以指定自己的 InfluxDB，这样就不用有人去设置里添加。在 chart 中是 `historian.influx`：`address`（host:port）、`database`（bucket）、`org`，以及保存 API 令牌的 `existingSecret`。它默认开启，并像边缘发布器等待 broker 一样等待一个地址。启动时，HotLoop 会创建一个以 `historian.influx.id` 命名的目标。除非您修改，它就是 `influxdb`。如果目标已存在，HotLoop 会更新它。chart 所指定的地址、bucket、组织和令牌归 chart 所有。在设置中被人关闭的目标保持关闭。EmberNet App Store 的 Unified namespace 启动器会填入这些内容。它使用安装在 HotLoop 和 Grafana 旁边的 InfluxDB。这样历史数据就落在 Grafana 读取的地方。
+部署可以指定自己的 InfluxDB，这样就不用有人去设置里添加。在 chart 中是 `historian.influx`：`address`（host:port）、`database`（bucket）、`org`，以及保存 API 令牌的 `existingSecret`。它默认开启，并像边缘发布器等待 broker 一样等待一个地址。启动时，HotLoop 会创建一个以 `historian.influx.id` 命名的目标。除非您修改，它就是 `influxdb`。如果目标已存在，HotLoop 会更新它。chart 所指定的地址、bucket、组织和令牌归 chart 所有。在设置中被人关闭的目标保持关闭。EmberNET App Store 的 Unified namespace 启动器会填入这些内容。它使用安装在 HotLoop 和 Grafana 旁边的 InfluxDB。这样历史数据就落在 Grafana 读取的地方。
 
 ## Kafka API（事件流）
 
@@ -299,7 +299,7 @@ Avro 是 HotLoop 在 [hamba/avro](https://github.com/hamba/avro)（MIT）之上�
 
 ## Amazon S3 和兼容 S3 的存储
 
-读数以对象形式写入 Amazon S3，或任何兼容其 API 的存储。这包括 Garage（EmberNet 自己运行的存储）、MinIO、Ceph、Wasabi 和 Cloudflare R2。每个批次一个对象，按换行分隔的 JSON，每行一条读数。它与 Kafka 类型放到主题上的 JSON 相同（见上文）。所以能读其中一个的工具也能读另一个。Athena、Fabric、Spark 和 DuckDB 都能原样读取。
+读数以对象形式写入 Amazon S3，或任何兼容其 API 的存储。这包括 Garage（EmberNET 自己运行的存储）、MinIO、Ceph、Wasabi 和 Cloudflare R2。每个批次一个对象，按换行分隔的 JSON，每行一条读数。它与 Kafka 类型放到主题上的 JSON 相同（见上文）。所以能读其中一个的工具也能读另一个。Athena、Fabric、Spark 和 DuckDB 都能原样读取。
 
 ```json
 {"id":"archive","name":"Plant archive","kind":"s3","address":"","database":"plant-archive","table":"hotloop",

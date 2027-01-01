@@ -1,19 +1,19 @@
 ---
-title: "HotLoop IoT على EmberNet"
+title: "HotLoop IoT على EmberNET"
 description: "صفحات docs.embernet.ai التي تتناول HotLoop IoT: إدراجه في App Store وكل صفحة تذكره."
 sidebar:
-  label: "في وثائق EmberNet"
+  label: "في وثائق EmberNET"
 ---
 
-HotLoop IoT هو أساس الأتمتة، صغير بما يكفي لأي لوحة منخفضة التكلفة بجوار آلة. تقوم EmberNet بتجميعه ونشره من App Store، وتغطي وثائق EmberNet هذا الجانب.
+HotLoop IoT هو أساس الأتمتة، صغير بما يكفي لأي لوحة منخفضة التكلفة بجوار آلة. تقوم EmberNET بتجميعه ونشره من App Store، وتغطي وثائق EmberNET هذا الجانب.
 
-مكانه في وثائق EmberNet:
+مكانه في وثائق EmberNET:
 
-- [HotLoop IoT على EmberNet](https://embernet.ai/docs/app-store/hotloop-iot)
+- [HotLoop IoT على EmberNET](https://embernet.ai/docs/app-store/hotloop-iot)
 - [نظرة عامة على App Store](https://embernet.ai/docs/app-store/overview)
-- [HotLoop Gateway على EmberNet](https://embernet.ai/docs/app-store/hotloop)
-- [HotLoop Edge على EmberNet](https://embernet.ai/docs/app-store/hotloop-edge)
-- [HotLoop Relay على EmberNet](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [HotLoop Gateway على EmberNET](https://embernet.ai/docs/app-store/hotloop)
+- [HotLoop Edge على EmberNET](https://embernet.ai/docs/app-store/hotloop-edge)
+- [HotLoop Relay على EmberNET](https://embernet.ai/docs/app-store/hotloop-edge-relay)
 
 تغطي صفحة [استخدام HotLoop في الأعمال](/ar/business/) الترخيص وطريقة التواصل معنا.
 

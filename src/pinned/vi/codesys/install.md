@@ -5,7 +5,7 @@ sidebar:
   label: "Cài đặt"
 ---
 
-HotLoop for CODESYS là một chart Helm, `hotloop-codesys`, cài HotLoop Edge và một bộ cấp phát hồ sơ trên cùng nút với một runtime CODESYS. Chart được công bố tại `{{codesysChartRepo}}`, với {{codesys}} là mới nhất, và image của bộ cấp phát tải về không cần đăng nhập. Trên EmberNet đây là một ứng dụng App Store. Không có EmberNet thì là Helm trên k3s.
+HotLoop for CODESYS là một chart Helm, `hotloop-codesys`, cài HotLoop Edge và một bộ cấp phát hồ sơ trên cùng nút với một runtime CODESYS. Chart được công bố tại `{{codesysChartRepo}}`, với {{codesys}} là mới nhất, và image của bộ cấp phát tải về không cần đăng nhập. Trên EmberNET đây là một ứng dụng App Store. Không có EmberNET thì là Helm trên k3s.
 
 ## Nút cần gì trước tiên
 
@@ -16,7 +16,7 @@ HotLoop for CODESYS là một chart Helm, `hotloop-codesys`, cài HotLoop Edge v
 
 ## Từ App Store của EmberCORE
 
-Chart được đánh dấu cho nhân viên, nên Store liệt kê nó cho nhân viên EmberNet, họ cài lên tenant của khách hàng. Đây không phải nút mà tenant tự bấm, nên hãy hỏi người phụ trách tenant của bạn. Store ghi hồ sơ vào namespace của tenant dưới tên `<release>-profile`, chuyển nút đã chọn và các nhãn của tenant vào chart, và chuyển khóa công khai của dashboard để đăng nhập. Sau đó không còn gì phải làm.
+Chart được đánh dấu cho nhân viên, nên Store liệt kê nó cho nhân viên EmberNET, họ cài lên tenant của khách hàng. Đây không phải nút mà tenant tự bấm, nên hãy hỏi người phụ trách tenant của bạn. Store ghi hồ sơ vào namespace của tenant dưới tên `<release>-profile`, chuyển nút đã chọn và các nhãn của tenant vào chart, và chuyển khóa công khai của dashboard để đăng nhập. Sau đó không còn gì phải làm.
 
 ## Với Helm
 

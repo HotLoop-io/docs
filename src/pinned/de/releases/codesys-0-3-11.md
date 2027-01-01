@@ -7,7 +7,7 @@ sidebar:
 
 ## Was sich geändert hat
 
-- Der OPC-UA-Server ist an. Ein SCADA, ein HMI oder ein Historian liest die Tags von HotLoop, und das EmberNet-Dashboard liest die Gesundheit der Box. Anmeldung ist Pflicht, ohne anonyme Sitzung.
+- Der OPC-UA-Server ist an. Ein SCADA, ein HMI oder ein Historian liest die Tags von HotLoop, und das EmberNET-Dashboard liest die Gesundheit der Box. Anmeldung ist Pflicht, ohne anonyme Sitzung.
 
 - Store and forward ist an. Geben Sie ihm einen Sparkplug-Host, und jeder Messwert wird auf Platte gehalten, solange der Host fehlt. Er wird der Reihe nach gesendet, wenn der Host zurück ist.
 
