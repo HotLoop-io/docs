@@ -7,27 +7,22 @@ sidebar:
   label: "Entities"
 ---
 
-The entity registry and the engine that computes entity state are the
-foundation every automation, helper, script and screen in HotLoop is built on.
+:::note[Covers what is coming]
+This page also covers a few things that are newer than HotLoop core 4.33.1, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
+:::
+
+Your team talks about the zone 1 temperature and the conveyor run switch, while a driver talks about registers. The entity registry gives every point and every machine a name that never changes. The engine behind it computes the state that every automation, helper, script and screen in HotLoop reads.
 
 ## Why entities, when we already have tags
 
 A tag is what a driver talks about: a holding register, a NodeId, an S7 DB
-offset. It is keyed by device and tag name, it cannot be renamed, and it
-means exactly one point on one wire.
+offset. It is keyed by device and tag name, it cannot be renamed, and it means one point on one wire.
 
 An entity is what people and rules talk about: "the zone 1 temperature", "the
-conveyor run switch". It has a stable name of its own (`sensor.zone_1_temperature`),
-a type that says how to show it and what you can do to it, and a set of
-bindings to the tags it is made of.
+conveyor run switch". It has a stable name of its own (`sensor.zone_1_temperature`). Its type says how to show it and what you can do to it. It also has a set of bindings to the tags it is made of.
 
 Entities wrap tags. They do not replace them, and nothing about tags changed
-to make room for them. There is no second value pipeline and no second
-historian: an entity's state is computed from the same live cache that
-`/api/values`, the alarm engine and the OPC UA server already read. Every
-existing tag endpoint, the board, `/api/write`, the MCP tools and automation
-rules that existed before entities behave exactly as they did; entities are
-added next to them, not in place of them.
+to make room for them. There is no second value pipeline and no second historian. An entity's state comes from the same live cache that `/api/values`, the alarm engine and the OPC UA server read. Every tag endpoint, the board, `/api/write`, the MCP tools and the older automation rules behave exactly as before. Entities sit next to them, not in place of them.
 
 ## What you get without lifting a finger
 
@@ -46,38 +41,24 @@ The first time a tag is made writable it also gets a **control entity**:
 | int and float families | `number` |
 | `string`, `text`, `char` | `text` |
 
-A control entity is never removed because its tag was disarmed. Safe writes
-refuses writes to a disarmed tag the way it always has, and the entity's
-`armed` attribute goes `false` so a screen can gray the control out. Keeping the
-entity is the point: an automation or a Glass screen that names
-`switch.press_01_pump` should not break because somebody disarmed the pump for
-a shift.
+A control entity is never removed because its tag was disarmed. Safe writes refuses writes to a disarmed tag the way it always has. The entity's `armed` attribute goes `false`, so a screen can gray the control out. Keeping the entity means an automation or Glass screen naming `switch.press_01_pump` keeps working while the pump is disarmed.
 
-Existing tags get their entities in the upgrade itself: migration
-`0005_entities.sql` backfills a read entity for every tag and a control entity
-for every tag that is already writable, in the same transaction that creates
-the tables. Either every tag has its entity when the new version serves its
+Existing tags get their entities in the upgrade itself. Migration `0005_entities.sql` backfills a read entity for every tag and a control entity for every writable tag. It runs in the same transaction that creates the tables. Either every tag has its entity when the new version serves its
 first request, or nothing changed.
 
 Every alarm definition gets an **alarm entity** too, the same way: see
 [Alarm entities](#alarm-entities).
 
-Commanding a control entity (turning a switch on, setting a number) is a
-service call, and a service call is tag writes through `runtime.Manager.Write`
-and Safe writes like every other write. There is no other door. See
+Commanding a control entity (turning a switch on, setting a number) is a service call. A service call is tag writes through `runtime.Manager.Write` and Safe writes, like every other write. There is no other door. See
 [Services](#services).
 
-Equipment that is more than one tag (a pump with a run command, a running
-contact and a fault; a valve with limit switches; a PID loop) is a
-**composite** you build out of the tags it is made of. See
+Equipment made of more than one tag is a **composite** that you build out of those tags. A pump has a run command, a running contact and a fault, and a valve has limit switches. Build both as described in
 [Composite equipment](#composite-equipment).
 
 ## Entity ids never change
 
 An `entity_id` is `<domain>.<object_id>`: lowercase letters, digits and
-underscores, at most 255 characters. The automatic one for a tag is
-`<domain>.<device>_<tag>`, where both halves are lowercased and every run of
-anything that is not an ASCII letter or digit becomes one underscore:
+underscores, at most 255 characters. The automatic one for a tag is `<domain>.<device>_<tag>`. Both halves are lowercased, and every run of anything that is not an ASCII letter or digit becomes one underscore:
 
 | Device | Tag | Read entity |
 |---|---|---|
@@ -91,10 +72,7 @@ never through it.
 
 **An `entity_id` is generated once, stored, and never regenerated.** Renaming
 a tag's description, changing its data type, moving it to a different
-register: none of that touches the entity_id. The only thing that changes it
-is an explicit rename through `PUT /api/entities/{entity_id}`, which is an admin
-action and lands in the system log (category `config`, subject the new id, the
-old id in the message and the detail).
+register: none of that touches the entity_id. Only an explicit rename through `PUT /api/entities/{entity_id}` changes it. That is an admin action. It lands in the system log under category `config`, with the new id as subject.
 
 A rename keeps the domain. An entity's identity is its database `id` and its
 `unique_id`, and neither ever moves:
@@ -106,65 +84,38 @@ A rename keeps the domain. An entity's identity is its database `id` and its
 | an alarm entity | `alarm:<definition id>` |
 | a composite | `composite:<32 random hex digits>` |
 
-The first three are derived from what the entity wraps, which is what lets a
-deleted tag or alarm definition that comes back re-adopt its entity. A
-composite has nothing like that to derive one from: two identical pumps on one
-PLC are bound to different tags, and the same tags can back two composites on
-purpose. So its `unique_id` is random, made once when it is created. It can
-never collide with anything else's, including a composite that was deleted and
-built again, which is a new entity and should be.
+The first three come from what the entity wraps. So a deleted tag or alarm definition that returns re-adopts its entity. A composite has nothing to derive one from. Two identical pumps on one PLC use different tags, and the same tags can back two composites. So its `unique_id` is random and made once, and it never collides with anything else's. A composite that was deleted and built again is a new entity, as it should be.
 
 ## Deleted tags, orphans, and re-adoption
 
 Delete a tag and its entities are **orphaned**, not deleted: `orphaned_at` is
-set and the state goes `unavailable`. Bring the same tag back, by the tag
-editor or by a browse re-import, and the registry finds the orphan by
-`unique_id` and re-adopts it. Its entity_id, name, device class, icon and every
+set and the state goes `unavailable`. Bring the same tag back through the tag editor or a browse re-import. The registry finds the orphan by `unique_id` and re-adopts it. Its entity_id, name, device class, icon and every
 other customization come back with it.
 
-That is deliberate. On a plant floor a tag gets deleted and re-imported far
-more often than anybody means "forget everything about this point", and an
-automation naming `sensor.oven_temperature` should keep working across it.
+That is deliberate. A plant deletes and re-imports tags far more often than anybody means "forget everything about this point". So an automation naming `sensor.oven_temperature` keeps working across it.
 
 Deleting a whole device is different: its entities go with it, the same way
 its tags do. That includes a composite whose tags are all on that device. A
 composite spanning several devices belongs to none of them, and loses nothing
 but its state when one goes.
 
-Alarm entities follow their alarm definitions by the same rules: delete the
-definition and its entity is orphaned, save a definition with the same id and
-it is re-adopted.
+Alarm entities follow their alarm definitions by the same rules. Delete the definition and its entity is orphaned, and save a definition with the same id to re-adopt it.
 
-A composite is never orphaned. It was built, so it stays until
-somebody deletes it; while one of its tags is gone it is `unavailable`.
+A composite is never orphaned, because you built it. It stays until somebody deletes it, and it is `unavailable` while one of its tags is gone.
 
-`DELETE /api/entities/{entity_id}` deletes a composite, or an orphan. It
-refuses (409) a tag's or an alarm definition's entity that still has what it
-wraps, and says how it goes away: delete the tag or the definition, then the
-orphan. Deleting a live one would only have the next sync put it back under a
-new id, and break everything naming it in between. To take one off screens,
+`DELETE /api/entities/{entity_id}` deletes a composite, or an orphan. It refuses (409) a tag's or alarm definition's entity while what it wraps still exists. It says how to remove it: delete the tag or the definition, then the orphan. Deleting a live one only makes the next sync restore it under a new id, which breaks everything naming it. To take one off screens,
 hide or disable it.
 
 ## How the registry keeps up
 
-The registry does not hook each place a tag can change. It reconciles: read
-every tag and every entity, create what is missing, orphan what lost its tag,
-re-adopt what got it back. A reconcile cannot miss a path somebody adds next
-year, and running it twice is running it once. It runs:
+The registry does not hook each place a tag can change. It reconciles instead. It reads every tag and entity, creates what is missing, orphans what lost its tag and re-adopts what returned. A reconcile cannot miss a path somebody adds next year, and running it twice is running it once. It runs:
 
 - on start, which covers an upgrade and a restore from backup;
 - after every runtime reload, which every tag and device change already
   triggers;
-- synchronously in the API handlers that change tags (`POST /api/tags`,
-  `DELETE /api/tags/...`, `POST /api/devices/{id}/import`,
-  `DELETE /api/devices/{id}`) and alarm definitions (`POST /api/alarms`,
-  `DELETE /api/alarms/{id}`), so a client that creates a tag or a definition
-  and immediately asks for its entity finds it.
+- synchronously in the API handlers for tags (`POST /api/tags`, `DELETE /api/tags/...`, `POST /api/devices/{id}/import`, `DELETE /api/devices/{id}`) and alarm definitions (`POST /api/alarms`, `DELETE /api/alarms/{id}`). A client that creates a tag or a definition and immediately asks for its entity finds it.
 
-Registration is serialized across replicas with a database advisory lock, so
-two replicas importing the same device cannot hand out the same `_2`. Each
-reconcile that changes something writes one line to the system log, not one
-per entity: an import of five thousand points is one event.
+A database advisory lock serializes registration across replicas, so two replicas importing one device never hand out the same `_2`. Each reconcile that changes something writes one system log line, not one per entity. An import of five thousand points is one event.
 
 ## Read an entity's state
 
@@ -187,14 +138,10 @@ per entity: an import of five thousand points is one event.
 }
 ```
 
-`state` is the value rendered without its unit: a number the way `/api/values`
-displays it, `on` or `off` for `binary_sensor` and `switch`, the text itself for
-a string. The unit is an attribute. A state that is sometimes `212.5` and
+`state` is the value rendered without its unit. A number reads as `/api/values` displays it. A `binary_sensor` or `switch` reads `on` or `off`, and a string reads as its own text. The unit is an attribute. A state that is sometimes `212.5` and
 sometimes `212.5 F` is a state nothing can compare.
 
-The rules, in the order they are applied. They are the same rules the OPC UA
-server uses for its status codes, for the same reason: **a state is never
-better than the evidence for it.**
+The rules apply in this order. The OPC UA server applies the same rules to its status codes, because **a state is never better than its evidence.**
 
 | Condition | `state` | `quality` |
 |---|---|---|
@@ -205,37 +152,17 @@ better than the evidence for it.**
 | Good reading, but other points on the device are failing (degraded) | the value | `uncertain` |
 | Good reading | the value | `good` |
 
-The bad-reading rule matters more than it looks. A driver reports a point it
-could not read as a bad reading of zero, and showing that zero as the state
-turns "the level transmitter stopped answering" into "the tank is empty". The
-entity keeps showing the last value it could trust and says, in `quality`, that
-it can no longer vouch for it.
+The bad-reading rule matters more than it looks. A driver reports a point it failed to read as a bad reading of zero. Showing that zero as the state would turn "the level transmitter stopped answering" into "the tank is empty". So the entity keeps showing the last value it could trust, and `quality` says it cannot vouch for it.
 
 Note the difference between a point failing and a device failing. A Modbus
 device whose every block fails drops its session and reconnects, so its
-entities go `unavailable`. A device that answers for some points and not
-others stays connected (degraded), and only the failing points' entities show
-`bad`.
+entities go `unavailable`. A device that answers for some points and not others stays connected (degraded). Only the failing points' entities show `bad`.
 
 **How fast a dead Modbus device shows.** One that refuses or closes the
-connection is `unavailable` by its next poll. One that simply stops answering
-(a pulled cable, a hung PLC, a switch that rebooted) keeps its socket open and
-is judged by its poll timeout instead: its entities are `unavailable` within
-one poll interval plus twice the device's timeout, plus at most a second for
-the engine's backstop recompute. Usually it is one timeout; twice is when the
-device dies while a poll is part way through, because the request already on
-the wire gets its full timeout. Until then nothing new has been read, so the
-entity still shows its last reading as it was. A hung device that still
-accepts connections is reconnected straight away, so after that its entities
-alternate between `unavailable` and `unknown` (connected, nothing read) until
-it answers again; neither is ever mistaken for a value. The timeout is the
-knob: a device on a 20 second timeout can look fine for 20 to 40 seconds after
-it dies, so do not set it longer than the device needs to answer.
+connection is `unavailable` by its next poll. One that simply stops answering keeps its socket open, so its poll timeout judges it instead. A pulled cable, a hung PLC and a switch that rebooted all do this. Its entities are `unavailable` within one poll interval plus twice the device's timeout. The engine's backstop recompute adds at most a second. Usually it is one timeout. It is twice when the device dies mid-poll, because the request already on the wire gets its full timeout. Until then nothing new has been read, so the entity still shows its last reading as it was. A hung device that still accepts connections is reconnected straight away. Its entities then alternate between `unavailable` and `unknown` (connected, nothing read) until it answers. Neither is ever mistaken for a value. The timeout is the knob: a device on a 20 second timeout can look fine for 20 to 40 seconds after it dies. Set it no longer than the device needs to answer.
 
-That table is for entities of one tag. A composite is stricter (a bad reading
-never keeps its last value, see [How a composite's state is
-decided](#how-a-composites-state-is-decided)), and an alarm entity's state is
-the alarm engine's (see [Alarm entities](#alarm-entities)).
+That table is for entities of one tag. A composite is stricter, because a bad reading never keeps its last value (see [How a composite's state is
+decided](#how-a-composites-state-is-decided)). An alarm entity's state is the alarm engine's (see [Alarm entities](#alarm-entities)).
 
 ### Timestamps
 
@@ -244,16 +171,10 @@ the alarm engine's (see [Alarm entities](#alarm-entities)).
 - `last_reported` is the timestamp of the reading the state came from. It is
   absent until there is one.
 
-State is computed, not stored, but the logbook keeps every entity's newest
-state and when it last changed (`entity_last_state`, see
-[Logbook](/iot/logbook/)). After a restart, an entity whose state comes back
-the same **keeps its `last_changed`**: a pump running since Tuesday still says
-Tuesday. The unavailable and unknown a tag entity passes through while its
+State is computed, not stored. The logbook keeps every entity's newest state and when it last changed (`entity_last_state`, see [Logbook](/iot/logbook/)). After a restart, an entity whose state comes back the same **keeps its `last_changed`**. A pump running since Tuesday still says Tuesday. The unavailable and unknown a tag entity passes through while its
 device reconnects do not count as a change. A state that did change while the
 Gateway was down gets a fresh `last_changed`, and a line in the logbook.
-Numeric entities (sensors, numbers, loops, counters) and buttons are not
-tracked, so theirs, like every entity's `last_updated`, starts again from the
-restart.
+Numeric entities (sensors, numbers, loops, counters) and buttons are not tracked. Their `last_changed` starts again at the restart, as every entity's `last_updated` does.
 
 ### Attributes
 
@@ -272,23 +193,16 @@ to). Then, when they apply:
 
 ### Disabled and hidden
 
-A **disabled** entity has no state at all: it is absent from `/api/states`,
-and asking for it by id says it is disabled rather than missing. A **hidden**
+A **disabled** entity has no state at all. It is absent from `/api/states`, and asking for it by id says it is disabled, not missing. A **hidden**
 entity has its state as usual; the flag is for screens to leave it off default
 views.
 
 ### How the engine runs
 
-The engine subscribes to the tag bus as `entities` with a queue of 256
-batches, the same lossy contract as the alarm and automation engines: a slow
-consumer loses batches, it never stalls a poll. A dropped batch here costs at
-most a second, because the engine also recomputes every entity from the cache
-once a second. That tick is also what catches changes nothing announces, such
+The engine subscribes to the tag bus as `entities` with a queue of 256 batches. That is the same lossy contract as the alarm and automation engines. A slow consumer loses batches and never stalls a poll. A dropped batch costs at most a second, because the engine recomputes every entity from the cache each second. That tick is also what catches changes nothing announces, such
 as a device's first poll landing.
 
-Subscribers inside the process register with `Engine.OnStateChanged`. They
-are called on the engine's own goroutine, in the order the changes happened,
-which is what a rule that cares about "from X to Y" needs. They must be quick.
+Subscribers inside the process register with `Engine.OnStateChanged`. They run on the engine's own goroutine in the order the changes happened. A rule about "from X to Y" needs that. They must be quick.
 The engine never waits for them; if they fall more than 10,000 changes
 behind, the oldest are dropped and counted.
 
@@ -302,17 +216,13 @@ behind, the oldest are dropped and counted.
 
 ## Device classes and units
 
-A device class says what a value is (`temperature`, `pressure`,
-`volume_flow_rate`, `running`, `problem`) so a screen can pick an icon and a
-statistics consumer knows what to do with it. Each class has the units it
+A device class says what a value is (`temperature`, `pressure`, `volume_flow_rate`, `running`, `problem`). A screen can then pick an icon, and a statistics consumer knows what to do with it. Each class has the units it
 usually comes in. The full table is `model.DeviceClasses`.
 
 - An unknown device class for the domain is refused.
 - A unit the class does not usually have is **saved, with a warning** in the
   response. Plants label things the way plants label things, and `degF` on a
-  temperature is not worth blocking a save over. Plain `F` and `C` are accepted
-  for temperature without a warning, because that is what most PLC tag
-  databases actually carry.
+  temperature is not worth blocking a save over. Plain `F` and `C` are accepted for temperature without a warning, because most PLC tag databases carry exactly that.
 - `state_class` (`measurement`, `total`, `total_increasing`) is for sensors
   only.
 - **There is no unit conversion.** The unit is a label.
@@ -337,10 +247,7 @@ understands this one.
 | `GET /api/writes?entity={entity_id}` | `values.read` | Every write service calls made or had refused on one entity, newest first |
 
 Every role holds `entities.read`: an entity's state is a tag's value under
-another name, which a viewer can already read. Only admin holds
-`entities.write`: the entity_id is the name every automation, Glass screen and
-agent refers to the entity by, and changing it is configuration, not
-operation.
+another name, which a viewer can already read. Only admin holds `entities.write`. The entity_id is the name every automation, Glass screen and agent uses, so changing it is configuration, not operation.
 
 A `PUT` body changes only the fields it names. Unknown fields are refused, and
 so are the identity fields (`unique_id`, `domain`, `platform`, the device and
@@ -361,23 +268,14 @@ the bindings):
 }
 ```
 
-`options` takes `min`, `max` and `step` on a `number` (they narrow what a
-screen offers; Safe writes still checks the tag's own range regardless) and
-`max_length` and `pattern` on a `text`. A composite's options are its own (see
-each domain below), and a `PUT` that changes them is checked against its tags
-exactly as the create was. `sensor`, `binary_sensor`, `switch` and `alarm`
-take none.
+`options` takes `min`, `max` and `step` on a `number`. They narrow what a screen offers, and Safe writes still checks the tag's own range. It takes `max_length` and `pattern` on a `text`. A composite's options are its own (see each domain below). A `PUT` that changes them is checked against its tags as the create was. Domains `sensor`, `binary_sensor`, `switch` and `alarm` take none.
 
-An entity also has a place on the equipment tree and a set of labels:
-`equipment_id` (null to follow its device), the read-only `area_id` clients
-group by, and `labels`. `PUT` takes `equipment_id` and `labels` like any
+An entity also has a place on the equipment tree and a set of labels. They are `equipment_id` (null to follow its device), the read-only `area_id` clients group by, and `labels`. `PUT` takes `equipment_id` and `labels` like any
 other field. See [Plant tree](/iot/equipment/).
 
 ## Call services to change an entity
 
-A service is what you can do to an entity: `switch.turn_on`,
-`number.set_value`. It names the thing you want done to the entity, and
-underneath it is nothing but tag writes.
+A service is what you can do to an entity, such as `switch.turn_on` or `number.set_value`. It names the action you want, and underneath it is nothing but tag writes.
 
 ```
 POST /api/services/switch/turn_on
@@ -526,13 +424,13 @@ something to skip lightly, because skipping it leaves a pushbutton held down.
 So:
 
 - The release is still sent when the press went out and reported an error
-  (`failed`): it may have taken. It is skipped only when the press was
+  (`failed`): whether it took is not known. It is skipped only when the press was
   `not_sent`, because then nothing is held.
 - The release is sent even if the caller hangs up during the pulse. The call
   carries on without it.
 - If the press was written and the release was refused or failed, the call
-  fails with a 500 and says so: the tag **may still hold the press value**,
-  check it and release it by hand. The release's refusal or failure is in the
+  fails with a 500 and says so: the tag **can still hold the press value**,
+  so check it and release it by hand. The release's refusal or failure is in the
   audit trail under the same call id, and the call is logged under the entity
   at severity error, not warning.
 
@@ -602,10 +500,7 @@ lock: confirm still goes to the gate, which decides again.
 
 ## Composite equipment
 
-A tag maps onto one entity. A pump does not map onto one tag: it has a run
-command, a running contact, a fault, a reset and maybe a speed, and the
-operator thinks of it as one thing. A composite is that one thing, bound to each
-of its tags in a named **role**.
+A tag maps onto one entity, but a pump does not map onto one tag. It has a run command, a running contact, a fault, a reset and maybe a speed, and the operator thinks of it as one machine. A composite is that one machine, bound to each of its tags in a named **role**.
 
 An admin builds one with `POST /api/entities`:
 
@@ -835,11 +730,7 @@ regardless, which is also why the logbook does not log a button's state.
 
 ## Lights, covers, and events
 
-Made by [MQTT discovery](/iot/mqtt-discovery/) for a device that announced one, bound
-to the tags discovery made for it. Nobody builds these out of PLC tags, so
-`POST /api/entities` doesn't take them. Same rules as every composite: the
-state is what the feedback says, never what HotLoop last sent, and every
-service is writes through the gate, each tag armed by a person first.
+[MQTT discovery](/iot/mqtt-discovery/) makes these for a device that announced one, bound to the tags discovery made for it. Nobody builds them out of PLC tags, so `POST /api/entities` doesn't take them. The rules are the same as for every composite. The state is what the feedback says, never what HotLoop last sent, and every service is writes through the gate, with each tag armed by a person first.
 
 | Domain | Role | Tag type | <span class="sr-only">Details</span> |
 |---|---|---|---|
@@ -932,12 +823,7 @@ each reading as it came.
 
 ## Alarm entities
 
-Every alarm definition is an entity: `alarm.<definition id>` (slugged the same
-way a tag's is, so `oven-temp-hi` is `alarm.oven_temp_hi`), platform `alarm`,
-`unique_id` `alarm:<definition id>`, named after the definition. It has no
-bindings and no device: its state is the alarm engine's, not a tag's, and a
-definition does not belong to its device the way a tag does (deleting a device
-leaves its alarm definitions). The tag it watches is its `source` attribute.
+Every alarm definition is an entity: `alarm.<definition id>`, slugged the same way a tag's is, so `oven-temp-hi` is `alarm.oven_temp_hi`. Its platform is `alarm`, its `unique_id` is `alarm:<definition id>`, and it is named after the definition. It has no bindings and no device, because its state is the alarm engine's, not a tag's. A definition does not belong to its device the way a tag does, so deleting a device leaves its alarm definitions. The tag it watches is its `source` attribute.
 
 The state is the ISA-18.2 state the alarm engine holds, spelled the way an
 entity state is spelled:
@@ -1054,11 +940,7 @@ change the engine computes, once, in order, and nothing the engine never saw.
 
 ## Screens
 
-**Entities** lists every entity under its place on the equipment tree (its
-own place, else its device's), with the tree down the side, and filters by
-place, domain, label, text and quality. Inside a place the equipment comes
-first (alarms, motors, valves, loops, selects, buttons, counters), then what
-can be commanded, then the raw readings.
+**Entities** lists every entity under its place on the equipment tree, its own place or else its device's, with the tree down the side. You filter by place, domain, label, text and quality. Inside a place the equipment comes first (alarms, motors, valves, loops, selects, buttons, counters), then what can be commanded, then the raw readings.
 
 By default the screen shows each signal once. The entity model gives one
 point several entities, and every one of them keeps its id, but
@@ -1137,11 +1019,7 @@ registry decides, and its refusal is shown as it wrote it.
 
 ## Backup and restore
 
-`entities` and `entity_bindings` are in the backup,
-entity_id, customizations and all. That includes composites, every role and
-every option, which matters more for them than for anything else: a tag's
-entity could be rebuilt from its tag, but nothing can rebuild a composite
-except the backup. Alarm entities come back with their definitions, and a
+`entities` and `entity_bindings` are in the backup, entity_id, customizations and all. That includes composites, every role and every option. This matters most for composites, because a tag's entity can be rebuilt from its tag while nothing but the backup can rebuild a composite. Alarm entities come back with their definitions, and a
 restored definition with no entity gets one on the first sync. A backup taken before this version has
 neither table; restore it, start the Gateway, and the registry's first sync
 gives every restored tag its entity. `entity_labels` is in the backup too, and
