@@ -6,7 +6,7 @@ editUrl: false
 ---
 
 :::note[Covers what is coming]
-Some of this page is newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
+This page is partly newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
 :::
 
 Point a device at HotLoop's broker and it shows up. Its sensors read, its

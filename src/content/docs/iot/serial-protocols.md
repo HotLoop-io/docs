@@ -26,7 +26,7 @@ The driver covers equipment that speaks lines of text or simple frames over a so
 * `definition` is the id.
 * `version` pins a version, and empty is the newest.
 * `transport` (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`) overrides the definition's own line settings.
-* `username`, `password` and `setId` go to the definition's script, which reads them as `opts.username`, `opts.password` and `opts.id`.
+* `username`, `password` and `setId` go to the definition's script as `opts.username`, `opts.password` and `opts.id`.
 * `staleSeconds` makes a state older than that read bad.
 
 4. Add tags. The address of a tag is a **state** the definition reads (`power`, `volume`). It can also be an **action** the definition sends. Examples are `action:power_on` and `action:output_set?id=3` with fixed parameters. A state is read-only unless an action in the definition says it `sets` it. Then writing the tag sends that action with the value written. Browse lists every state and action of the definition.
@@ -192,7 +192,7 @@ Anything else that speaks text or simple frames is a definition you write in the
 
 A find is a proposal. HotLoop cannot know what is on the adapter's serial line, so accepting a find makes no device. The card says to add one with the protocol `serialdef`, the adapter's address and the definition of the equipment. Nothing opens a port on a router. The node dials the adapter from inside the LAN, so the adapter's traffic stays there.
 
-**Sharing the line.** A serial server's TCP port and a serial port take one program at a time, and that program is HotLoop. Set `"virtualTty": "/run/hotloop/tty/avr"` in the device options and HotLoop makes a serial device at that path:
+**Sharing the line.** A serial server's TCP port and a serial port take one program at a time, and that is HotLoop. Set `"virtualTty": "/run/hotloop/tty/avr"` in the device options and HotLoop makes a serial device at that path:
 
 * It is a link to a pseudo-terminal, on Linux only.
 * Other programs on the node open it like `/dev/ttyUSB0`.

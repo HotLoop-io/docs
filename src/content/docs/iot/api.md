@@ -6,7 +6,7 @@ editUrl: false
 ---
 
 :::note[Covers what is coming]
-Some of this page is newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
+This page is partly newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
 :::
 
 Anything the web UI can do, your script can do with the same calls and the same permissions. This page lists every call the Gateway answers over HTTP, what it needs, what it takes and what it gives back. The web UI uses nothing else, because there is no private API behind the screens.

@@ -484,7 +484,7 @@ function banner(slug, st, entry) {
     return `:::caution[Coming in the next release]\n${what}${extra}\n:::\n\n`;
   }
   if (st === 'changed') {
-    return `:::note[Covers what is coming]\nSome of this page is newer than ${name} ${rel.version}, so the [release notes](/releases/) say what your install holds.${extra}\n:::\n\n`;
+    return `:::note[Covers what is coming]\nThis page is partly newer than ${name} ${rel.version}, so the [release notes](/releases/) say what your install holds.${extra}\n:::\n\n`;
   }
   return extra ? `:::note\n${extra.trim()}\n:::\n\n` : '';
 }

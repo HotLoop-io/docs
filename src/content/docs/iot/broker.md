@@ -6,7 +6,7 @@ editUrl: false
 ---
 
 :::note[Covers what is coming]
-Some of this page is newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
+This page is partly newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
 :::
 
 A small install should not need a second box just for MQTT. So HotLoop runs its own MQTT broker in the same process, since 4.11.0. It is on by default (`HOTLOOP_BROKER_ENABLED`), in the binary and in the Helm chart. It listens on :1883.

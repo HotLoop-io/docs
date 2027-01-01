@@ -35,7 +35,7 @@ It also takes `battery` and `source`, both optional. A fix worse than 200 m cann
 
 ## Set up a household with one call
 
-`PUT /api/presence/persons` makes the people, and each can be linked to the HotLoop account they sign in with. Two people cannot share one account. The account's role decides what they can do ([Authentication and users](/iot/authentication/#household-roles)), and the link decides whose phone reports for them.
+`PUT /api/presence/persons` makes the people, and each can be linked to the HotLoop account they sign in with. Two people cannot share one account. The account's role decides what they can do ([Authentication and users](/iot/authentication/#household-roles)), and the link decides whose phone reports.
 
 ## A person is an entity, so every state trigger reads a person
 

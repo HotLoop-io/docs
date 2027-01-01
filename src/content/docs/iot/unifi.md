@@ -6,7 +6,7 @@ editUrl: false
 ---
 
 :::note[Covers what is coming]
-Some of this page is newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
+This page is partly newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
 :::
 
 A plant's network is equipment. When a PLC goes quiet, the first question is whether the fault is the PLC or its switch port. Until now the answer lived in the UniFi app on somebody's phone. So HotLoop reads the UniFi console itself. Every switch, every port, PoE draw, the WAN links and the site's health arrive as ordinary tags. That means alarms, trends, entities, automations, OPC UA and
@@ -62,7 +62,7 @@ account out. Twice. So:
 - **An `--mcp-stdio` helper never logs in.** It runs beside the Gateway, which already holds the session. A second login from the same box is exactly what earns the 429. Its UniFi devices stay down there while they run in the
   Gateway.
 
-## Every switch, port and WAN link arrives as a tag
+## Every switch, port, and WAN link arrives as a tag
 
 The driver makes every tag, and it is read-only until a person arms it. Tags are named from MAC addresses and port numbers, never display names, so renames in the UniFi app break nothing. Here `<mac>` is the device's MAC in lower case without separators, and `<nn>` is the two-digit port number.
 

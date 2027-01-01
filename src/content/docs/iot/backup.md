@@ -6,7 +6,7 @@ editUrl: false
 ---
 
 :::note[Covers what is coming]
-Some of this page is newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
+This page is partly newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
 :::
 
 HotLoop backs up your plant's data every day and restores it with one command. A dead disk then costs you a restore, not a rebuild. It takes logical, table-data-only snapshots of the historian and restores them, since 4.12.0. Backups are on by default, daily (`HOTLOOP_BACKUP_ENABLED`, `HOTLOOP_BACKUP_INTERVAL` 24h), in the binary and in the Helm chart. They go under `HOTLOOP_BACKUP_DIR`, which defaults to `backups` in HotLoop's data directory. That is `HOTLOOP_DATA_DIR`, else `/data` when writable, else `~/.local/share/hotloop`. A deployment with no backup volume configured therefore never writes backups quietly into an ephemeral container filesystem.

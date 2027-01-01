@@ -25,26 +25,15 @@ HotLoop writes to these databases:
 
 ## Add a target
 
-**Settings, Historian targets, Add a target**, or `POST /api/historian/targets`
-(see [the HTTP API](/iot/api/#historian-targets)). It's admin only, because a target is
-somewhere plant data goes, and deciding where is an admin's call. Everybody
-who can read the settings sees the targets and how each one is doing.
+Go to **Settings, Historian targets, Add a target**, or call `POST /api/historian/targets` (see [the HTTP API](/iot/api/#historian-targets)). Only an admin can add one. A target is somewhere plant data goes, and deciding where is an admin's call. Everybody who can read the settings sees the targets and how each one is doing.
 
-A target is a kind, an address (`host` or `host:port`), a database, a table,
-and a login. The password is sealed with the same key as device credentials
-(`HOTLOOP_SECRET_KEY_FILE`, see [Backups and restore](/iot/backup/)) and never comes back out
-of the API. With no key, a target with a password is refused: a database
-login in the clear in a backup is exactly what that key exists to stop.
+A target is a kind, an address (`host` or `host:port`), a database, a table, and a login. HotLoop seals the password with the same key as device credentials (`HOTLOOP_SECRET_KEY_FILE`, see [Backups and restore](/iot/backup/)). The API never returns it. With no key, a target with a password is refused. A database login in the clear in a backup is exactly what that key exists to stop.
 
-HotLoop makes the table if it isn't there. If it is there and isn't one
-HotLoop made (it doesn't have the six columns below), the target is down and
-says which columns are missing, rather than having every reading refused one
-at a time.
+HotLoop makes the table if it isn't there. Suppose the table is there and HotLoop didn't make it, so it lacks the six columns below. The target is then down and says which columns are missing. That beats refusing every reading one at a time.
 
 ## Check what lands in the target's table
 
-The same six columns HotLoop's own history has, so a query written for one
-reads the other:
+The table has the same six columns HotLoop's own history has, so a query written for one reads the other:
 
 | Column | <span class="sr-only">Details</span> |
 |---|---|
@@ -55,45 +44,23 @@ reads the other:
 | `string_val` | The text, or empty for a number |
 | `quality` | `good`, `bad` or `uncertain` |
 
-The primary key is `(device_id, tag_name, ts)`, device and tag first because
-a trend asks for one tag over time. That key is also why sending a reading
-twice is harmless: it's one row. The catch-up below leans on that.
+The primary key is `(device_id, tag_name, ts)`. Device and tag come first, because a trend asks for one tag over time. The key is also why sending a reading twice is harmless: it is one row. The catch-up below leans on that.
 
 ## What happens to readings when a target is down
 
-This is the part that matters, so here's exactly what happens.
+Here is exactly what happens when a target is down, because this is the part that matters.
 
-**Polling never waits for it.** Readings go to a target through a queue in
-memory, as big as the built-in historian's (`HOTLOOP_HISTORIAN_QUEUE_SIZE`).
-Handing a reading over never blocks. A full queue drops its oldest reading to
-make room, the same rule the built-in historian follows, and for the same
-reason: an unbounded queue on a pod with a memory limit is an OOM kill, and
-then you've lost the backlog, the live data and the process. A target behind
-a firewall that swallows every packet is tested to hold up nothing: not the
-poll, not the built-in historian, not a shutdown.
+**Polling never waits for a target.** Readings go to a target through a queue in memory, sized like the built-in historian's (`HOTLOOP_HISTORIAN_QUEUE_SIZE`). Handing a reading over never blocks. A full queue drops its oldest reading to make room. The built-in historian follows the same rule for the same reason. An unbounded queue on a pod with a memory limit is an OOM kill. You lose the backlog, the live data and the process. A target behind a firewall that swallows every packet is tested to hold up nothing. The poll, the built-in historian and a shutdown all carry on.
 
-**It catches up when it's back.** What waited in the queue goes first. What
-the queue had to drop goes next, from HotLoop's own history, which already
-holds every one of those readings. There's no second copy on disk to size or
-fill, and the catch-up works for as long as HotLoop keeps its history
-(`HOTLOOP_HISTORIAN_RETENTION_DAYS`, 90 days unless you changed it), not for as
-long as some buffer lasts.
+**It catches up when it's back.** What waited in the queue goes first. Then come the readings the queue had to drop, taken from HotLoop's own history, which holds every one. You size no second copy on disk and fill none. The catch-up works for as long as HotLoop keeps its history (`HOTLOOP_HISTORIAN_RETENTION_DAYS`, 90 days by default).
 
-**A restart in the middle doesn't forget.** What a target is owed is a time
-range written in its row, not a pile of readings in memory. A clean stop
-writes down exactly what's owed. A crash can't, so the moment a target goes
-down or starts dropping, HotLoop writes down where it started, open-ended. The
-next start sends everything from there.
+**A restart in the middle doesn't forget.** What a target is owed is a time range written in its row. It is not a pile of readings in memory. A clean stop writes down exactly what is owed. A crash can't, so HotLoop writes down where the trouble started, open-ended. It does that the moment a target goes down or starts dropping. The next start sends everything from there.
 
-**It says out loud what it can't send.** Two things can't be caught up, and
-both go in the system log, with how many and when they were taken:
+**It says out loud what it can't send.** Two things can't be caught up, and both go in the system log, with how many and when:
 
-- Readings older than HotLoop's own retention by the time the target is back. They are gone from HotLoop too, and the log names the exact range. - Readings the target's database refuses outright: a value its column can't hold, a check constraint somebody put on the table. The batch is split until the readings it won't take are found, so one bad reading never holds up the rest, and those are counted as refused. That's said at most once a minute, because a tag the database can't hold is refused on every poll.
+- Readings older than HotLoop's own retention by the time the target is back. They are gone from HotLoop too, and the log names the exact range. - Readings the target's database refuses outright. An example is a value its column can't hold, or a check constraint somebody put on the table. HotLoop splits the batch until it finds the readings the database won't take. One bad reading never holds up the rest, and HotLoop counts those as refused. It says so at most once a minute, because a tag the database can't hold is refused on every poll.
 
-A database that won't let HotLoop in at all (wrong password, no insert
-permission, the table missing a column) is **down**, never "refusing". The
-readings wait, and the moment somebody fixes it, they land. Only a refusal
-about the readings themselves is ever given up on.
+A database that won't let HotLoop in at all is **down**, and never "refusing". That covers a wrong password, no insert permission and a table missing a column. The readings wait, and the moment somebody fixes it, they land. HotLoop gives up on a reading only when the refusal is about the reading itself.
 
 Each step goes in the system log, under the subject `historian/<id>`:
 
@@ -108,24 +75,15 @@ info     Historian target plant-pg caught up: 182211 readings taken between 2026
          2026-10-03T10:43:19Z went out from HotLoop's own history.
 ```
 
-The Settings card shows the same thing live: the state (`writing`,
-`catching up`, `down`, `off`), why it's down, how much is waiting, and what's
-still owed.
+The Settings card shows the same thing live. It shows the state (`writing`, `catching up`, `down`, `off`) and why it's down. It shows how much is waiting and what is still owed.
 
-The catch-up waits a minute behind the newest reading it's owed, and for the
-built-in historian to be keeping up, because a reading still in that queue
-isn't in the database yet. Reading past it would skip it for good.
+The catch-up waits a minute behind the newest reading it is owed. It also waits for the built-in historian to keep up. A reading still in that queue isn't in the database yet. Reading past it would skip it for good.
 
-## Switch a target off, change it or remove it
+## Switch a target off, change it, or remove it
 
-Switched off, a target gets nothing and is owed nothing for the time it's
-off. What it was already owed stays owed. A change (a new password, a new
-address) starts it over with the new settings, and what it was owed is still
-owed. Removing one forgets what it was owed. What it already holds stays in
-its database.
+Switched off, a target gets nothing and is owed nothing for the time it is off. What it was already owed stays owed. A change (a new password, a new address) starts the target over with the new settings. What it was owed is still owed. Removing a target forgets what it was owed, and what it already holds stays in its database.
 
-Only the HotLoop that's serving the UI writes to targets. An `--mcp-stdio`
-helper running beside it doesn't, or everything would go out twice.
+Only the HotLoop that serves the UI writes to targets. An `--mcp-stdio` helper running beside it does not, because everything would go out twice.
 
 ## PostgreSQL and TimescaleDB
 

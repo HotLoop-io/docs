@@ -8,7 +8,7 @@ sidebar:
 ---
 
 :::note[Covers what is coming]
-Some of this page is newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
+This page is partly newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
 :::
 
 Every write in your plant should carry a person's name, and HotLoop's own logins, roles and tokens make that so. They have been part of HotLoop since 4.4.0, and every product now requires a login by default. Before 4.4.0 the EmberNET dashboard's reverse proxy and a NetworkPolicy were the whole perimeter. The actor recorded against a write came from a header the proxy set. Anything else on the same segment that can reach the port can fake it.

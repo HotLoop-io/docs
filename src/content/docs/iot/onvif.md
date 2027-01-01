@@ -10,7 +10,7 @@ Any IP camera, encoder or NVR that speaks ONVIF joins HotLoop with its address a
 * Its make and firmware.
 * A live stream address and snapshot for every profile.
 * Pan, tilt and zoom.
-* The camera's own events as tags and in the logbook, the second they happen: motion, tamper and a digital input.
+* The camera's events as tags and in the logbook, the second they happen: motion, tamper and a digital input.
 
 A person can arm a camera to move, go to a preset or stop. An alarm in HotLoop can do the same.
 

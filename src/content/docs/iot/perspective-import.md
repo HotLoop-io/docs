@@ -6,7 +6,7 @@ editUrl: false
 ---
 
 :::note[Covers what is coming]
-Some of this page is newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
+This page is partly newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
 :::
 
 Your operators already run the line from an Ignition Perspective project. Hand HotLoop the project, and every view comes across as a Glass screen. It keeps its layout, its components, and its colors and text that follow the plant. It keeps its buttons that write, its faceplates and popups, its page navigation and its role checks. The line runs from HotLoop Edge, Gateway or IoT. The old screens are the customer's data, imported and never part of the product.

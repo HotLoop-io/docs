@@ -8,7 +8,7 @@ sidebar:
 ---
 
 :::note[Covers what is coming]
-Some of this page is newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
+This page is partly newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
 :::
 
 Your team talks about the zone 1 temperature and the conveyor run switch, while a driver talks about registers. The entity registry gives every point and every machine a name that never changes. The engine behind it computes the state that every automation, helper, script and screen in HotLoop reads.

@@ -6,10 +6,10 @@ editUrl: false
 ---
 
 :::note[Covers what is coming]
-Some of this page is newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
+This page is partly newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
 :::
 
-Your CODESYS PLC already knows which alarms are active and which are waiting for an acknowledge. HotLoop puts them in its alarm list beside every other alarm, so operators work from one list. An acknowledge made in HotLoop goes back to the PLC's alarm manager. A CODESYS device reads its PLC's alarms from the moment it is connected, so there is nothing to switch on. A PLC that has none to give is left alone.
+Your CODESYS PLC already knows which alarms are active and which are waiting for an acknowledge. HotLoop puts them in its alarm list beside every other alarm, so operators work from one list. An acknowledge made in HotLoop goes back to the PLC's alarm manager. A CODESYS device reads its PLC's alarms from the moment it connects, so there is nothing to switch on. A PLC that has none to give is left alone.
 
 A CODESYS project can keep an Alarm Configuration: alarm groups and classes, and alarms that watch a variable. The PLC's alarm manager holds the active alarms. It holds the ones waiting to be acknowledged. It holds the ones that were acknowledged while the condition still holds. HotLoop shows those in its alarm list. An acknowledge made in HotLoop goes back to the PLC's alarm manager. Nothing is switched on. A CODESYS device reads its PLC's alarms from the moment it is connected. A PLC that has none to give is left alone.
 

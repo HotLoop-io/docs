@@ -6,7 +6,7 @@ editUrl: false
 ---
 
 :::note[Covers what is coming]
-Some of this page is newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
+This page is partly newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
 :::
 
 Your agents can read and drive the plant through one audited door. The gateway speaks MCP in both directions, so an agent calls HotLoop and an automation rule calls a tool somewhere else.

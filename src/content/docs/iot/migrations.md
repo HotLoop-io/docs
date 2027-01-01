@@ -6,7 +6,7 @@ editUrl: false
 ---
 
 :::note[Covers what is coming]
-Some of this page is newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
+This page is partly newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
 :::
 
 A bad update should cost you a rollback and nothing else, and it does, because a migration adds. It never drops, renames or retypes anything. It never tightens a column or a constraint the last release writes through, and it never deletes data. That is the whole rule, and a test fails the build when a migration breaks it.

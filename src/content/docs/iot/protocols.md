@@ -6,7 +6,7 @@ editUrl: false
 ---
 
 :::note[Covers what is coming]
-Some of this page is newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
+This page is partly newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
 :::
 
 Connect the equipment you already run, and know before you start exactly what the gateway speaks and how far each driver has been verified. This page also says what to do about everything else. Read it first, and trust it when something disagrees with it.
