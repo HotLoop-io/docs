@@ -1,13 +1,13 @@
 ---
-title: "HotLoop Gateway i EmberNET"
-description: "Sidene på docs.embernet.ai som handler om HotLoop Gateway: oppføringen i App Store og hver side som nevner det."
+title: "Rull ut HotLoop Gateway fra App Store"
+description: "Finn alle sidene på docs.embernet.ai om HotLoop Gateway, fra App Store-oppføringen til plattformsidene som dekker hvordan du ruller det ut."
 sidebar:
   label: "I EmberNET-dokumentasjonen"
 ---
 
-HotLoop Gateway er den komplette historianen, alarmserveren, automatiseringsmotoren og MCP-flaten. EmberNET pakker og installerer det fra App Store, og EmberNET-dokumentasjonen dekker den siden.
+Du kan rulle ut hele historianen, alarmserveren, automasjonsmotoren og MCP-flaten fra EmberNET App Store. HotLoop Gateway er det produktet. EmberNET-dokumentasjonen dekker hvordan EmberNET pakker og ruller det ut.
 
-Hvor det står i EmberNET-dokumentasjonen:
+Finn HotLoop Gateway i EmberNET-dokumentasjonen:
 
 - [HotLoop Gateway i EmberNET](https://embernet.ai/docs/app-store/hotloop)
 - [Oversikt over App Store](https://embernet.ai/docs/app-store/overview)

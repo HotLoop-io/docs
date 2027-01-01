@@ -1,13 +1,13 @@
 ---
-title: "HotLoop Gateway 문서 위치"
-description: "HotLoop Gateway을(를) 다루는 docs.embernet.ai 페이지: App Store 등록 정보와 이를 언급하는 모든 페이지입니다."
+title: "HotLoop Gateway 배포"
+description: "HotLoop Gateway에 관한 docs.embernet.ai의 모든 페이지를 App Store 등록 정보부터 배포를 다루는 플랫폼 페이지까지 찾아보세요."
 sidebar:
   label: "EmberNET 문서에서"
 ---
 
-HotLoop Gateway는 완전한 히스토리안, 알람 서버, 자동화 엔진, MCP 인터페이스입니다. EmberNet이 App Store에서 패키징하고 배포하며, EmberNET 문서가 그 부분을 다룹니다.
+EmberNET App Store에서 전체 히스토리안, 알람 서버, 자동화 엔진, MCP 인터페이스를 배포할 수 있습니다. HotLoop Gateway가 그 제품입니다. EmberNET 문서는 EmberNET이 이를 어떻게 패키징하고 배포하는지 다룹니다.
 
-EmberNET 문서에서 볼 수 있는 곳입니다.
+EmberNET 문서에서 HotLoop Gateway 찾기:
 
 - [EmberNet의 HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
 - [App Store 개요](https://embernet.ai/docs/app-store/overview)

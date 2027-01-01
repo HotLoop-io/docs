@@ -1,13 +1,13 @@
 ---
-title: "HotLoop Gateway su EmberNET"
-description: "Le pagine di docs.embernet.ai che trattano HotLoop Gateway: la sua scheda nell'App Store e ogni pagina che lo cita."
+title: "Distribuisci HotLoop Gateway dall'App Store"
+description: "Trova ogni pagina di docs.embernet.ai su HotLoop Gateway, dalla sua scheda App Store alle pagine di piattaforma che spiegano come distribuirlo."
 sidebar:
   label: "Nella documentazione EmberNET"
 ---
 
-HotLoop Gateway è l'historian completo, il server di allarmi, il motore di automazione e la superficie MCP. EmberNET lo impacchetta e lo distribuisce dall'App Store, e la documentazione EmberNET copre questo lato.
+Puoi distribuire lo storico completo, il server di allarmi, il motore di automazione e la superficie MCP dall'App Store di EmberNET. HotLoop Gateway è quel prodotto. La documentazione di EmberNET spiega come EmberNET lo impacchetta e lo distribuisce.
 
-Dove si trova nella documentazione EmberNET:
+Trova HotLoop Gateway nella documentazione di EmberNET:
 
 - [HotLoop Gateway su EmberNET](https://embernet.ai/docs/app-store/hotloop)
 - [Panoramica dell'App Store](https://embernet.ai/docs/app-store/overview)

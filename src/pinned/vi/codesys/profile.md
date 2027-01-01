@@ -1,15 +1,15 @@
 ---
-title: "Hồ sơ"
-description: "Đầu vào duy nhất của HotLoop for CODESYS: một tệp JSON có bản sửa đổi, thiết bị cùng các biến, báo động và một màn hình, và cách bộ cấp phát áp dụng nó."
+title: "Hồ sơ: một tệp thiết lập màn hình"
+description: "Đưa cho HotLoop for CODESYS một tệp JSON có bản sửa đổi, thiết bị cùng biến, báo động và một màn hình, và nó dựng và giữ thiết lập của bạn."
 sidebar:
   label: "Hồ sơ"
 ---
 
-Hồ sơ là một tệp JSON trong một Secret ở namespace của bản cài đặt, dưới khóa `profile.json`. Nó không nằm trong chart hay trong image của bộ cấp phát, nên cả hai đều chung và công khai, và không thứ nào nêu tên biến của bất kỳ ai. Người cài ứng dụng cung cấp nó. Trên EmberNET, Store ghi nó dưới tên `<release>-profile`.
+Bạn mô tả PLC của mình một lần, trong một hồ sơ, và HotLoop dựng phần còn lại. Hồ sơ là một tệp JSON trong một Secret thuộc namespace của bản cài đặt, dưới khóa `profile.json`. Nó nằm ngoài chart và image của trình cấp phát, nên cả hai vẫn chung và công khai và không cái nào nêu tên biến của ai. Người cài ứng dụng cung cấp nó. Trên EmberNET, Store ghi nó dưới dạng `<release>-profile`.
 
 Bộ cấp phát đọc lại nó ở mỗi lượt, nên hồ sơ mới hơn đến được một bản cài đang chạy mà không cần khởi động lại.
 
-## Hình dạng
+## Bốn khóa mô tả toàn bộ thiết lập của bạn
 
 | Khóa | Nội dung |
 |---|---|
@@ -20,7 +20,7 @@ Bộ cấp phát đọc lại nó ở mỗi lượt, nên hồ sơ mới hơn đ
 
 Một hồ sơ tạo một màn hình. Nó tạo một thiết bị từ `device`, hoặc nhiều thiết bị từ `devices`, được mô tả tiếp theo.
 
-## Danh sách thiết bị
+## Thêm danh sách thiết bị cho listener và nhiều giao thức
 
 Hồ sơ có thể mang `devices` bên cạnh `device` hoặc thay cho nó. Mỗi mục là phần thân của `POST /api/devices` của HotLoop (`id`, `name`, `protocol`, `address`, `enabled`, `pollIntervalMs`, `timeoutMs` và `config`, khối riêng của giao thức) cùng `tags` của nó, các bộ mô tả mà HotLoop nhập cho thiết bị: `name`, `address`, `dataType` và tùy chọn `unit`, `description` và `deviceClass`. Điều đó bao gồm một trình lắng nghe OPC UA PubSub (UADP) với các `dataSets` RawData của nó, một máy khách OPC UA và nhiều thiết bị trong một hồ sơ. Ở mỗi lượt:
 
@@ -29,9 +29,9 @@ Hồ sơ có thể mang `devices` bên cạnh `device` hoặc thay cho nó. Mỗ
 - không điều nào trong số này chờ máy chủ OPC UA của nút, nên trình lắng nghe chỉ lắng nghe, và một runtime đang ngừng hoặc đang khởi động lại không giữ chân thứ gì khác (`device` đơn lẻ vẫn đọc runtime, và một lượt khi nó ngừng sẽ nói điều đó và thử lại);
 - khi không có `devices`, hồ sơ hoạt động đúng như trước, và khi có cả hai thì cả hai cùng áp dụng.
 
-Điều này có nghĩa với bạn: một trình lắng nghe PubSub, như trình được cấp dữ liệu bởi [HotLoop Transmitter](/vi/transmitter/overview/), quay lại đã được cấu hình sẵn mà không cần PLC nào để đọc.
+Với bạn, điều đó nghĩa là một listener PubSub, như listener được [HotLoop Transmitter](/vi/transmitter/overview/) cấp dữ liệu, trở lại đã được cấu hình sẵn mà không có PLC nào để đọc.
 
-## Một ví dụ
+## Một ví dụ chạy được để bạn sao chép
 
 Đây là hồ sơ đứng sau các ảnh chụp trong [phần tổng quan](/vi/codesys/overview/), đối với chương trình demo của HotLoop. `GVL_Demo` là danh sách biến của chương trình demo, và các nhãn là bịa ra.
 
@@ -60,9 +60,9 @@ Hồ sơ có thể mang `devices` bên cạnh `device` hoặc thay cho nó. Mỗ
 
 `tag` của một thẻ là id của thiết bị, một dấu gạch chéo và tên của điểm. Các loại thẻ, điều kiện báo động và các khóa còn lại của một màn hình giống như trong [màn hình Glass](/vi/iot/dashboards/) của HotLoop và [API HTTP](/vi/iot/api/).
 
-## Bộ cấp phát làm gì với nó
+## Trình cấp phát làm gì cho bạn
 
 - **Nó tạo thiết bị** nếu chưa có, và thêm mọi biến trong `points` mà PLC có còn thiết bị thì chưa.
-- **Nó không bao giờ ghi vào PLC.** Mọi tag nó tạo đều chỉ đọc, và hồ sơ không có cách nào đánh dấu một tag là ghi được.
+- **Giữ PLC của bạn ở chế độ chỉ đọc.** Mọi tag nó tạo đều chỉ đọc, và hồ sơ không có cách nào đánh dấu một tag là ghi được.
 - **Nó tạo các báo động và màn hình** khi chúng thiếu, và chỉ thay chúng khi `revision` cao hơn bản đã tạo ra chúng. Vì vậy, một thay đổi mà một người đã làm trên màn hình trong HotLoop vẫn còn cho đến khi một hồ sơ mới hơn được phát hành.
-- **Nó tiếp tục xem xét.** Mỗi năm phút, và sớm hơn sau một lượt không thể hoàn tất, vì runtime hoặc HotLoop chưa trả lời.
+- **Nó tiếp tục xem lại.** Nó xem mỗi năm phút, và sớm hơn sau một lượt chưa xong vì runtime hoặc HotLoop chưa trả lời.

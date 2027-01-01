@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::note[Edge संस्करण 4.18.10 से उपलब्ध है]
-amd64, arm64 और arm/v7 के लिए बनी इमेज `ghcr.io/hotloop-io/hotloop-edge:{{hotloop}}` या `https://hotloop.io/hotloop` से चार्ट `hotloop-edge` लें। इमेज amd64 पर लगभग 68 MB और arm पर 64 MB की है, और दोनों बिना लॉगिन के उतरती हैं। Quadlet यूनिट [Podman Quadlet](/hi/install/quadlet/) की `edge/` डायरेक्टरी में हैं, और [इंस्टॉल पेज](/hi/edge/install/) हर रास्ता समझाता है। Gateway 4.5.0 से एज से ऊपर की ओर Sparkplug प्रकाशित करता आया है। 4.18.10 से Edge वही काम अपनी छोटी इमेज में करता है।
+amd64, arm64 और arm/v7 के लिए बनी इमेज `ghcr.io/hotloop-io/hotloop-edge:{{hotloop}}` या `https://hotloop.io/hotloop` से चार्ट `hotloop-edge` लें। इमेज amd64 पर लगभग 69 MB और arm पर 64 MB की है, और दोनों बिना लॉगिन के उतरती हैं। Quadlet यूनिट [Podman Quadlet](/hi/install/quadlet/) की `edge/` डायरेक्टरी में हैं, और [इंस्टॉल पेज](/hi/edge/install/) हर रास्ता समझाता है। Gateway 4.5.0 से एज से ऊपर की ओर Sparkplug प्रकाशित करता आया है। 4.18.10 से Edge वही काम अपनी छोटी इमेज में करता है।
 :::
 
 WAN की खराबी से आपकी मशीन की स्क्रीन कभी बंद नहीं होनी चाहिए, और Edge के साथ नहीं होती। Edge लाइन के बगल में लगा एक बॉक्स है। यह मशीन को पढ़ता है और आपके नियम वहीं चलाता है, इसलिए लाइन दिखती रहती है। लिंक लौटने पर यह बाकी प्लांट को बताता है कि उसने क्या देखा। हर राइट HotLoop के बाकी हिस्से वाले उसी राइट गेट से गुज़रता है।

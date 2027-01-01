@@ -1,13 +1,13 @@
 ---
-title: "HotLoop Relay en EmberNET"
-description: "Las páginas de docs.embernet.ai que tratan de HotLoop Relay: su ficha en la App Store y cada página que lo menciona."
+title: "Despliegue HotLoop Relay desde el App Store"
+description: "Encuentre cada página de docs.embernet.ai sobre HotLoop Relay, desde su ficha del App Store hasta las páginas que explican cómo desplegarlo."
 sidebar:
   label: "En la documentación de EmberNET"
 ---
 
-HotLoop Relay es un nodo perimetral Sparkplug B sin interfaz que sondea y reenvía. EmberNET lo empaqueta y lo despliega desde la App Store, y la documentación de EmberNET cubre ese lado.
+Puede poner un nodo Sparkplug B sin interfaz en una máquina desde el App Store de EmberNET. HotLoop Relay consulta la máquina y reenvía cada lectura, y la documentación de EmberNET explica cómo EmberNET lo empaqueta y lo despliega.
 
-Dónde está en la documentación de EmberNET:
+Encuentre HotLoop Relay en la documentación de EmberNET:
 
 - [HotLoop Relay en EmberNET](https://embernet.ai/docs/app-store/hotloop-edge-relay)
 - [Resumen de la App Store](https://embernet.ai/docs/app-store/overview)

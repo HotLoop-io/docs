@@ -1,13 +1,13 @@
 ---
-title: "HotLoop Gateway على EmberNET"
-description: "صفحات docs.embernet.ai التي تتناول HotLoop Gateway: إدراجه في App Store وكل صفحة تذكره."
+title: "انشر HotLoop Gateway من متجر التطبيقات"
+description: "اعثر على كل صفحات docs.embernet.ai عن HotLoop Gateway، من إدراجه في متجر التطبيقات إلى صفحات المنصة التي تغطي نشره."
 sidebar:
   label: "في وثائق EmberNET"
 ---
 
-HotLoop Gateway هو أرشيف البيانات التاريخية الكامل وخادم الإنذارات ومحرك الأتمتة وواجهة MCP. تقوم EmberNET بتجميعه ونشره من App Store، وتغطي وثائق EmberNET هذا الجانب.
+يمكنك نشر المؤرشف الكامل وخادم الإنذارات ومحرك الأتمتة وواجهة MCP من متجر تطبيقات EmberNET. HotLoop Gateway هو ذلك المنتج. تغطي وثائق EmberNET كيف تحزمه EmberNET وتنشره.
 
-مكانه في وثائق EmberNET:
+اعثر على HotLoop Gateway في وثائق EmberNET:
 
 - [HotLoop Gateway على EmberNET](https://embernet.ai/docs/app-store/hotloop)
 - [نظرة عامة على App Store](https://embernet.ai/docs/app-store/overview)

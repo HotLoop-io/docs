@@ -1,13 +1,13 @@
 ---
-title: "HotLoop Edge の掲載先"
-description: "HotLoop Edge を扱う docs.embernet.ai のページです。App Store の掲載情報と、これに触れているすべてのページを載せています。"
+title: "App StoreでHotLoop Edgeを展開"
+description: "HotLoop Edgeに関するdocs.embernet.aiのすべてのページを、App Storeの掲載から展開を説明するページまで見つけられます。"
 sidebar:
   label: "EmberNET ドキュメントで"
 ---
 
-HotLoop Edge は、IoT に OPC UA サーバーと、蓄積転送付きの Sparkplug B 発行を加えたものです。EmberNET が App Store からパッケージ化して展開し、その部分は EmberNET ドキュメントで説明しています。
+EmberNETのApp Storeから、OPC UAサーバー付きのエッジHMIをノードに置けます。HotLoop Edgeは、IoTにそのサーバーと、蓄積転送付きのSparkplug B配信を加えたものです。EmberNETのドキュメントでは、EmberNETがこれをどうパッケージ化して展開するかを説明しています。
 
-EmberNET ドキュメントでの掲載場所です。
+EmberNETのドキュメントでHotLoop Edgeを探す:
 
 - [EmberNET の HotLoop Edge](https://embernet.ai/docs/app-store/hotloop-edge)
 - [App Store 概要](https://embernet.ai/docs/app-store/overview)
@@ -17,7 +17,7 @@ EmberNET ドキュメントでの掲載場所です。
 - [EmberNET の FUXA](https://embernet.ai/docs/app-store/fuxa)
 - [EmberNET の HotLoop for CODESYS](https://embernet.ai/docs/app-store/hotloop-codesys)
 
-FUXA は OPC UA 経由で Edge を読み取り、HotLoop for CODESYS はランタイムの隣に Edge をインストールします。
+FUXAはOPC UAでEdgeを読み取り、HotLoop for CODESYSはランタイムのそばにEdgeを導入します。
 
 [企業での HotLoop の利用](/ja/business/)では、ライセンスと連絡方法を説明しています。
 

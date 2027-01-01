@@ -1,13 +1,13 @@
 ---
-title: "EmberNET पर HotLoop Gateway"
-description: "docs.embernet.ai के वे पृष्ठ जो HotLoop Gateway के बारे में हैं: App Store में उसकी लिस्टिंग और हर वह पृष्ठ जिसमें उसका ज़िक्र है।"
+title: "App Store से HotLoop Gateway तैनात करें"
+description: "HotLoop Gateway पर docs.embernet.ai के सभी पेज खोजें, उसकी App Store लिस्टिंग से लेकर उसे तैनात करने वाले प्लेटफ़ॉर्म पेज तक।"
 sidebar:
   label: "EmberNET दस्तावेज़ों में"
 ---
 
-HotLoop Gateway पूरा हिस्टोरियन, अलार्म सर्वर, ऑटोमेशन इंजन और MCP सतह है। EmberNET इसे App Store से पैकेज करके तैनात करता है, और EmberNET दस्तावेज़ उस पक्ष को कवर करते हैं।
+आप EmberNET App Store से पूरा हिस्टोरियन, अलार्म सर्वर, ऑटोमेशन इंजन और MCP सतह तैनात कर सकते हैं। HotLoop Gateway वही प्रोडक्ट है। EmberNET के दस्तावेज़ बताते हैं कि EmberNET इसे कैसे पैकेज और तैनात करता है।
 
-EmberNET दस्तावेज़ों में यह कहाँ है:
+EmberNET दस्तावेज़ों में HotLoop Gateway खोजें:
 
 - [EmberNET पर HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
 - [App Store का सारांश](https://embernet.ai/docs/app-store/overview)

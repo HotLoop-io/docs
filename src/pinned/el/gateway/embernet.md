@@ -1,13 +1,13 @@
 ---
-title: "Το HotLoop Gateway στο EmberNET"
-description: "Οι σελίδες του docs.embernet.ai για το HotLoop Gateway: η καταχώρισή του στο App Store και κάθε σελίδα που το αναφέρει."
+title: "Αναπτύξτε το HotLoop Gateway από το App Store"
+description: "Βρείτε κάθε σελίδα του docs.embernet.ai για το HotLoop Gateway, από την καταχώρισή του στο App Store ως τις σελίδες πλατφόρμας για την ανάπτυξή του."
 sidebar:
   label: "Στα έγγραφα του EmberNET"
 ---
 
-Το HotLoop Gateway είναι το πλήρες historian, ο διακομιστής συναγερμών, η μηχανή αυτοματισμών και η επιφάνεια MCP. Το EmberNET το πακετάρει και το αναπτύσσει από το App Store, και τα έγγραφα του EmberNET καλύπτουν αυτή την πλευρά.
+Μπορείτε να αναπτύξετε ολόκληρο το ιστορικό, τον διακομιστή συναγερμών, τη μηχανή αυτοματισμών και την επιφάνεια MCP από το App Store του EmberNET. Το HotLoop Gateway είναι αυτό το προϊόν. Η τεκμηρίωση του EmberNET καλύπτει πώς το EmberNET το πακετάρει και το αναπτύσσει.
 
-Πού βρίσκεται στα έγγραφα του EmberNET:
+Βρείτε το HotLoop Gateway στην τεκμηρίωση του EmberNET:
 
 - [Το HotLoop Gateway στο EmberNET](https://embernet.ai/docs/app-store/hotloop)
 - [Επισκόπηση του App Store](https://embernet.ai/docs/app-store/overview)

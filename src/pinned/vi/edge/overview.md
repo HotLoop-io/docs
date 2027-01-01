@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::note[Edge có từ phiên bản 4.18.10]
-Tải ảnh `ghcr.io/hotloop-io/hotloop-edge:{{hotloop}}`, được build cho amd64, arm64 và arm/v7, hoặc chart `hotloop-edge` từ `https://hotloop.io/hotloop`. Ảnh nặng khoảng 68 MB trên amd64 và 64 MB trên arm, và cả hai đều tải không cần đăng nhập. Các unit Quadlet nằm trong thư mục `edge/` của [Podman Quadlet](/vi/install/quadlet/), và [trang cài đặt](/vi/edge/install/) hướng dẫn từng cách. Gateway đã xuất bản Sparkplug lên phía trên từ biên kể từ 4.5.0. Từ 4.18.10, Edge làm cùng việc đó trong ảnh nhỏ riêng của nó.
+Tải ảnh `ghcr.io/hotloop-io/hotloop-edge:{{hotloop}}`, được build cho amd64, arm64 và arm/v7, hoặc chart `hotloop-edge` từ `https://hotloop.io/hotloop`. Ảnh nặng khoảng 69 MB trên amd64 và 64 MB trên arm, và cả hai đều tải không cần đăng nhập. Các unit Quadlet nằm trong thư mục `edge/` của [Podman Quadlet](/vi/install/quadlet/), và [trang cài đặt](/vi/edge/install/) hướng dẫn từng cách. Gateway đã xuất bản Sparkplug lên phía trên từ biên kể từ 4.5.0. Từ 4.18.10, Edge làm cùng việc đó trong ảnh nhỏ riêng của nó.
 :::
 
 Sự cố WAN không bao giờ được làm tắt màn hình bên máy của bạn, và với Edge thì không. Edge là một hộp gắn cạnh dây chuyền. Nó đọc máy và chạy các quy tắc của bạn ngay tại chỗ, nên dây chuyền luôn hiển thị. Khi liên kết trở lại, nó báo cho phần còn lại của nhà máy những gì nó đã thấy. Mọi thao tác ghi đều qua cùng cổng ghi như phần còn lại của HotLoop.

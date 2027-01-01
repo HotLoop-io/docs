@@ -1,13 +1,13 @@
 ---
-title: "HotLoop Gateway の掲載先"
-description: "HotLoop Gateway を扱う docs.embernet.ai のページです。App Store の掲載情報と、これに触れているすべてのページを載せています。"
+title: "HotLoop Gatewayを展開"
+description: "HotLoop Gatewayに関するdocs.embernet.aiのすべてのページを、App Storeの掲載から展開を説明するプラットフォームのページまで見つけられます。"
 sidebar:
   label: "EmberNET ドキュメントで"
 ---
 
-HotLoop Gateway は、フル機能のヒストリアン、アラームサーバー、オートメーションエンジン、MCP インターフェースです。EmberNET が App Store からパッケージ化して展開し、その部分は EmberNET ドキュメントで説明しています。
+EmberNETのApp Storeから、完全なヒストリアン、アラームサーバー、オートメーションエンジン、MCPの窓口を展開できます。HotLoop Gatewayがその製品です。EmberNETのドキュメントでは、EmberNETがこれをどうパッケージ化して展開するかを説明しています。
 
-EmberNET ドキュメントでの掲載場所です。
+EmberNETのドキュメントでHotLoop Gatewayを探す:
 
 - [EmberNET の HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
 - [App Store 概要](https://embernet.ai/docs/app-store/overview)

@@ -1,13 +1,13 @@
 ---
-title: "HotLoop Relay su EmberNET"
-description: "Le pagine di docs.embernet.ai che trattano HotLoop Relay: la sua scheda nell'App Store e ogni pagina che lo cita."
+title: "Distribuisci HotLoop Relay dall'App Store"
+description: "Trova ogni pagina di docs.embernet.ai su HotLoop Relay, dalla sua scheda App Store alle pagine che spiegano come distribuirlo."
 sidebar:
   label: "Nella documentazione EmberNET"
 ---
 
-HotLoop Relay è un nodo edge Sparkplug B senza interfaccia che interroga e inoltra. EmberNET lo impacchetta e lo distribuisce dall'App Store, e la documentazione EmberNET copre questo lato.
+Puoi mettere un nodo Sparkplug B senza interfaccia su una macchina dall'App Store di EmberNET. HotLoop Relay interroga la macchina e inoltra ogni lettura, e la documentazione di EmberNET spiega come EmberNET lo impacchetta e lo distribuisce.
 
-Dove si trova nella documentazione EmberNET:
+Trova HotLoop Relay nella documentazione di EmberNET:
 
 - [HotLoop Relay su EmberNET](https://embernet.ai/docs/app-store/hotloop-edge-relay)
 - [Panoramica dell'App Store](https://embernet.ai/docs/app-store/overview)

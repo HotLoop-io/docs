@@ -5,16 +5,16 @@ sidebar:
   label: "Skrivegrinda"
 ---
 
-Dette kan flytte maskineri. Her er derfor nøyaktig hva som står mellom en forespørsel og en enhet, i den rekkefølgen koden kjører det.
+Før en verdi flytter en maskin, passerer den sju sjekker. Denne siden viser hver av dem i den rekkefølgen koden kjører dem. Utstyret ditt flytter seg bare når taggen er armert, skriving er på og verdien er innenfor området. Hvert forsøk etterlater en revisjonsrad.
 
-Hver verdi på vei til en enhet går gjennom **én funksjon som ikke kan omgås**: et klikk på en skjerm, `POST /api/write`, et kall til en entitetstjeneste, en automasjon, et skript, en oppskrift, en agent over MCP. Regelverket bor der og bare der, fordi en sjekk som er kopiert til seks steder, er en sjekk noen glemmer å legge til på det sjuende, og det sjuende er alltid det som skriver til den kjørende pressen. En test får bygget til å feile hvis noe i kjøretiden kan nå en enhets skriving uten å gå gjennom grinda, og den beviser at den kan feile ved å plante fire typer omgåelse i en kopi av pakken og fange hver eneste.
+Hver verdi på vei til en enhet går gjennom **én funksjon som ikke kan omgås**: et klikk på en skjerm, `POST /api/write`, et tjenestekall fra en entitet, en automasjon, et skript, en oppskrift, en agent over MCP. Policyen bor der og bare der, fordi en sjekk kopiert til seks steder er en sjekk noen glemmer å legge til på det sjuende, og det sjuende er alltid det som skriver til pressen i drift. En test får bygget til å feile hvis noe i runtime kan nå en enhets skriving uten å gå gjennom porten. Testen beviser at den kan feile ved å plante fire slags omgåelser i en kopi av pakken og fange hver eneste.
 
-Vil du kjenne det heller enn å lese det? [hotloop.io har en interaktiv versjon](https://hotloop.io/gateway/#the-gate). Slå bryterne av og på, send et settpunkt og se nøyaktig hvor det blir stoppet.
+Prøv porten i [den interaktive versjonen på hotloop.io](https://hotloop.io/gateway/#the-gate). Flipp bryterne, send et settpunkt og se hvor det spretter tilbake.
 
-## Sjekkene, i rekkefølge
+## Sju sjekker står mellom en forespørsel og maskinen din
 
-1. **Den som kaller, har lov til å skrive.** Dette skjer ved API-ets dør, før grinda. En innlogget bruker trenger `values.write` for å kalle `POST /api/write`: operatører og administratorer har den, lesere har den ikke, og uten den svarer API-et 403. En agents dør er MCP-bearer-tokenet, og uten det får den en 401 og ser aldri verktøylisten. Uansett hører grinda aldri et ord, så det står ikke i skriverevisjonen. (Et kall til en entitetstjeneste fungerer annerledes, [nedenfor](#hver-dør-samme-grind).)
-2. **Skriving er på.** `safety.allowWrites`, hovedbryteren. Av som standard siden 4.4.0.
+1. **Den som kaller har lov til å skrive.** Dette skjer ved API-ets dør, før porten. En innlogget bruker trenger `values.write` for å kalle `POST /api/write`: operatører og administratorer har den, seere har den ikke, og uten den svarer API-et 403. En agents dør er MCP-bearer-tokenet, og uten det får den en 401 og ser aldri verktøylisten. Uansett hører porten ikke et ord, så den står ikke i skriverevisjonen. (Et tjenestekall fra en entitet fungerer annerledes, [nedenfor](#hver-dør-samme-grind).)
+2. **Skriving er på.** `safety.allowWrites` er hovedbryteren, og den har vært av som standard siden 4.4.0.
 3. **Agentskriving er på.** `safety.allowMcpWrites`, sjekkes bare når forespørselen kom over MCP. Den snevrer inn hovedbryteren og kan aldri gå utenom den: med skriving på og denne av kan en operatør styre en tag, men en agent kan ikke. Settes den på mens `safety.allowWrites` er av, nekter Gateway å starte, i stedet for å la deg gjette hvilken som gjelder.
 4. **Taggen er armert.** Hver tag er skrivebeskyttet til noen merker den `writable`, én om gangen og. Et nettleserimport av 4 000 tagger armerer ingen av dem. En tag som ikke finnes, avvises også her.
 5. **Verdien er innenfor området.** Når taggen har et område og verdien er et tall, blir en verdi utenfor **avvist, aldri avkortet**. Den som skrev 500 på en tag som topper ut på 400, gjorde en feil og må få høre det. Å sende 400 i stillhet er å gjøre noe ingen ba om, og ingen får vite det.
@@ -25,7 +25,7 @@ Vil du kjenne det heller enn å lese det? [hotloop.io har en interaktiv versjon]
 
 Hver avvisning fra sjekk 2 og utover revideres som en avvisning: en rad med aktøren, kilden, verdien som ble bedt om, verdien den ville erstattet og `refused:` med årsaken, pluss en advarsel i systemloggen. Noen som gjentatte ganger prøver å styre en tag de ikke har lov til, er usynlige hvis det ikke skrives ned, og en ingeniør skal kunne finne det i etterkant. Sjekk 1 står ikke i skriverevisjonen, fordi grinda aldri så den.
 
-### Hvorfor den rekkefølgen
+### Hvorfor rekkefølgen holder hver avvisning i loggen
 
 Regelverket kjører før revisjonsraden åpnes, så en avvisning registreres som en avvisning og ikke som et forsøk som tilfeldigvis feilet. Revisjonsraden åpnes før verdien når ledningen, så en skriving som henger, eller tar prosessen med seg i fallet, likevel etterlot bevis på at den ble forsøkt. På et produksjonsgulv er "vi vet ikke om den kommandoen gikk ut" det verste svaret som finnes.
 
@@ -33,7 +33,7 @@ Regelverket kjører før revisjonsraden åpnes, så en avvisning registreres som
 
 Sjekk 7 spør om enheten har en worker, ikke om økten dens er oppe akkurat nå. En enhet som har falt av nettverket og kobler til på nytt, slipper gjennom. Revisjonsraden åpnes, driveren har ingen økt, og skrivingen feiler som `the device is not connected`, registrert som et mislykket forsøk og ikke som en avvisning. Ingenting når enheten uansett. [Prøvekjøringen](#spør-før-du-sender-prøvekjøringen) sjekker også økten, og sier det på forhånd.
 
-## Hva hver avvisning svarer
+## Les hver avvisning ut fra statuskoden
 
 Statuskoden sier hvem sitt problem det er, fordi det er slik en operatør leser den.
 
@@ -83,30 +83,30 @@ I 4.16.0 lander prøvekjøringens dom omtrent et kvart sekund etter at du slutte
 
 ## Hver dør, samme grind
 
-- **Skjermene og `POST /api/write`.** Aktøren er det innloggede brukernavnet, ikke en header hvem som helst kunne satt.
+- **Skjermene og `POST /api/write`.** Aktøren er det innloggede brukernavnet, ikke en header hvem som helst kan sette.
 - **Entitetstjenester**, `POST /api/services/{domain}/{service}`. `switch.turn_on` på `switch.press_01_pump` er en tag-skriving gjennom denne grinda, revidert mot entiteten med entity_id, tjenesten og en kall-id. Et knappetrykk er to skrivinger under én kall-id. En bruker uten `values.write` stoppes ikke ved døren her: den manglende tillatelsen overleveres til grinda som kallerens egen sjekk, så et nektet entitetskall revideres mot entiteten, med verdien som ble bedt om, som enhver annen avvisning, og svarer fortsatt 403.
-- **Automasjoner** skriver som `automation:<rule-id>`. En regel får ikke mer privilegium enn et menneske. Se [Automasjoner](/nb/iot/automations/).
+- **Automasjoner** skriver som `automation:<rule-id>`, og en regel får ikke mer privilegium enn en person. Se [Automasjoner](/nb/iot/automations/).
 - **Skript**, nytt i 4.17.0, skriver som `script:<id>` og beholder kilden til den som startet dem, så et skript en agent setter i gang, treffer agentbryteren akkurat som agentens eget `write_tag`.
 - **Oppskrifter**, nytt i 4.17.0, skriver hvert mål under én kall-id, så `GET /api/writes?call=<id>` er hele anvendelsen i revisjonssporet.
 - **Agenter** skriver som `mcp:<client name>`. `write_tag` og `call_service` går gjennom de samme sjekkene som en operatør, og begge nekter å kjøre uten en oppgitt grunn, som havner i systemloggen ved siden av skrivingen. En revisjonsrad ingen kan forklare seks måneder senere, er bare et tidsstempel med dårlig samvittighet. `trigger_automation` nekter helt mens agentskriving er av, det samme gjør `run_script` og `apply_recipe`, fordi en regel, et skript eller en oppskrift kan styre utstyr og ellers ville vært en vei utenom bryteren. Se [Model Context Protocol](/nb/iot/mcp/).
 
-## Hvorfor skriving er av som standard
+## Hvorfor en ny installasjon ikke styrer noe
 
 Før 4.4.0 var `safety.allowWrites` og `safety.allowMcpWrites` `true` som standard. Nå er de `false`. En tag var alltid skrivebeskyttet til den ble armert, men en fersk installasjon bør ikke være ett `writable`-flagg unna å styre utstyr før noen har sett på den.
 
 Oppå grinda gjør `safety.confirmWrites` (på som standard) at skjermene ber om bekreftelse før de sender noe. Det er en melding i nettleseren, ikke en sjekk i grinda, og det er den ene sikkerhetsinnstillingen du kan endre fra Innstillinger-skjermen. `safety.allowWrites` og `safety.allowMcpWrites` er skrivebeskyttet der: hovedkontrollen over om denne prosessen kan styre utstyr hører ikke hjemme bak den samme nettleserøkten som utsteder skrivingene.
 
-## Slå på skriving, med vilje
+## Slå på skriving med vilje, én armert tag om gangen
 
 1. Legg til enheten og oppdag taggene dens der protokollen kan liste dem. Modbus og S7comm kan ikke oppregne sine egne punkter, så deklarer dem fra enhetens dokumentasjon.
 2. Merk tagger som skrivbare én om gangen, og bare de du mener.
 3. Sett `safety.allowWrites: true` i verdifilen din og kjør `helm upgrade`. Til du gjør det, kan ingenting i trinn 1 og 2 flytte en ventil.
-4. Bare hvis agenter også skal styre utstyr, sett `safety.allowMcpWrites: true`.
+4. For å la agenter også styre utstyr, sett `safety.allowMcpWrites: true`.
 
-## Hva den ikke gjør
+## Kombiner porten med en forriglingsløsning og en låst megler
 
-Applikasjonen kan ikke håndheve alt, og det er bedre å si det enn å la deg anta.
+Porten dekker hver skriving som når den, og tre ting står utenfor, så planlegg dem sammen.
 
-- **Det er ikke en sperre.** En utkobling som beskytter folk eller anlegget hører hjemme i PLS-en, fastkoblet der den må være, ikke i noe som kjører på et nettverk.
-- **Den overvåker ikke brokeren din.** Hvis du sender nodekommandoer til relays over MQTT, må brokerens egen tilgangskontroll begrense hvem som kan publisere dem til Gateways legitimasjon.
+- **Legg forrigling i PLS-en.** En utkobling som beskytter mennesker eller anlegget hører hjemme i PLS-en, hardkablet der det trengs, og ikke i noe som kjører på et nettverk.
+- **Lås megleren din.** Hvis du pusher nodekommandoer til reléer over MQTT, bruk meglerens egen tilgangskontroll for å begrense publisering til Gateways legitimasjon.
 - **OPC UA-serveren skriver gjennom Safe writes.** En innlogget bruker med `values.write` skriver en tag merket skrivbar, og `safety.allowWrites` må fortsatt være på. En anonym økt forblir skrivebeskyttet. [Skrive en tag](/nb/edge/opc-ua-server/#skrive-en-tag) har statuskodene.

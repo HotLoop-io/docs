@@ -1,13 +1,13 @@
 ---
-title: "HotLoop Gateway в EmberNET"
-description: "Страниците на docs.embernet.ai за HotLoop Gateway: описанието му в App Store и всяка страница, която го споменава."
+title: "Разположете HotLoop Gateway от App Store"
+description: "Намерете всяка страница на docs.embernet.ai за HotLoop Gateway, от обявата в App Store до страниците на платформата за разполагането му."
 sidebar:
   label: "В документацията на EmberNET"
 ---
 
-HotLoop Gateway е пълният архив на данни, сървърът за аларми, машината за автоматизации и MCP повърхността. EmberNET го пакетира и внедрява от App Store, а документацията на EmberNET покрива тази страна.
+Можете да разположите пълния историк, сървъра за аларми, машината за автоматизация и MCP повърхността от App Store на EmberNET. HotLoop Gateway е този продукт. Документацията на EmberNET описва как EmberNET го пакетира и разполага.
 
-Къде се намира в документацията на EmberNET:
+Намерете HotLoop Gateway в документацията на EmberNET:
 
 - [HotLoop Gateway в EmberNET](https://embernet.ai/docs/app-store/hotloop)
 - [Общ преглед на App Store](https://embernet.ai/docs/app-store/overview)

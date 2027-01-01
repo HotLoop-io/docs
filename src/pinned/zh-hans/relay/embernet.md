@@ -1,13 +1,13 @@
 ---
-title: "HotLoop Relay 文档位置"
-description: "docs.embernet.ai 上介绍 HotLoop Relay 的页面：它在 App Store 中的条目，以及提到它的每一页。"
+title: "部署 HotLoop Relay"
+description: "查找 docs.embernet.ai 上关于 HotLoop Relay 的所有页面，从 App Store 上架信息到部署它的各页面。"
 sidebar:
   label: "在 EmberNET 文档中"
 ---
 
-HotLoop Relay 是一个无界面的 Sparkplug B 边缘节点，负责轮询和转发。EmberNET 从 App Store 打包并部署它，EmberNET 文档介绍这一部分。
+您可以从 EmberNET App Store 把无界面的 Sparkplug B 节点放到一台机器上。HotLoop Relay 轮询机器并转发每个读数，EmberNET 文档说明 EmberNET 如何打包和部署它。
 
-它在 EmberNET 文档中的位置：
+在 EmberNET 文档中查找 HotLoop Relay：
 
 - [EmberNET 上的 HotLoop Relay](https://embernet.ai/docs/app-store/hotloop-edge-relay)
 - [App Store 概览](https://embernet.ai/docs/app-store/overview)

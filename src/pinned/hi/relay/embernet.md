@@ -1,13 +1,13 @@
 ---
-title: "EmberNET पर HotLoop Relay"
-description: "docs.embernet.ai के वे पृष्ठ जो HotLoop Relay के बारे में हैं: App Store में उसकी लिस्टिंग और हर वह पृष्ठ जिसमें उसका ज़िक्र है।"
+title: "App Store से HotLoop Relay तैनात करें"
+description: "HotLoop Relay पर docs.embernet.ai के सभी पेज खोजें, उसकी App Store लिस्टिंग से लेकर उसे तैनात करने वाले पेज तक।"
 sidebar:
   label: "EmberNET दस्तावेज़ों में"
 ---
 
-HotLoop Relay बिना इंटरफ़ेस वाला Sparkplug B एज नोड है जो पोल करता और आगे भेजता है। EmberNET इसे App Store से पैकेज करके तैनात करता है, और EmberNET दस्तावेज़ उस पक्ष को कवर करते हैं।
+आप EmberNET App Store से बिना इंटरफ़ेस वाला Sparkplug B नोड किसी मशीन पर रख सकते हैं। HotLoop Relay मशीन को पोल करता है और हर रीडिंग आगे भेजता है, और EmberNET के दस्तावेज़ बताते हैं कि EmberNET इसे कैसे पैकेज और तैनात करता है।
 
-EmberNET दस्तावेज़ों में यह कहाँ है:
+EmberNET दस्तावेज़ों में HotLoop Relay खोजें:
 
 - [EmberNET पर HotLoop Relay](https://embernet.ai/docs/app-store/hotloop-edge-relay)
 - [App Store का सारांश](https://embernet.ai/docs/app-store/overview)
