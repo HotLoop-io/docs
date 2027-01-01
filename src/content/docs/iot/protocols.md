@@ -5,9 +5,13 @@ description: "A PLC gateway with twenty native drivers: OPC UA gateway, Modbus T
 editUrl: false
 ---
 
-Here is exactly what the gateway speaks, how far each driver has been verified, and what to do about everything else. Read it first, and trust it when anything else disagrees.
+:::note[Covers what is coming]
+This page also covers a few things that are newer than HotLoop core 4.33.1, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
+:::
 
-The list comes from the drivers compiled into the binary. `/api/protocols`, the Protocols screen and the MCP `describe_protocol` tool all read the same registry, so the catalog advertises only the protocols the binary has.
+Here is exactly what the gateway speaks, how far each driver has been verified, and what to do about the rest. Read it first, and trust it when anything else disagrees.
+
+The list comes from the drivers compiled into the binary. `/api/protocols`, the Protocols screen and the MCP `describe_protocol` tool all read the same registry. The catalog advertises only the protocols the binary has.
 
 ## EtherNet/IP gateway software for the plant floor
 
@@ -23,8 +27,7 @@ HotLoop speaks twenty protocols natively, all compiled into the one binary.
 They are OPC UA, Modbus TCP/RTU, EtherNet/IP, S7comm, MTConnect, BACnet/IP and IEC 61850.
 They are also MQTT and Sparkplug B, OPC UA PubSub, HTTP and REST, and SNMP.
 UniFi Network, UniFi Protect, UniFi Access, Shelly, Firmata and ONVIF are there too.
-So are CODESYS, Box health and the text and serial protocols, where one driver
-covers every protocol a definition describes (see [Serial and text protocol devices](/iot/serial-protocols/)). There is no plugin to
+So are CODESYS, Box health and the text and serial protocols. One driver covers every protocol a definition describes (see [Serial and text protocol devices](/iot/serial-protocols/)). There is no plugin to
 install and no driver pack to buy. Eight more protocols (PROFINET, EtherCAT,
 HART, DNP3, FINS, MELSEC/SLMP, CANopen and FANUC FOCAS) come in through
 [gateway mode](#everything-else-gateway-mode).
@@ -42,30 +45,14 @@ Vendors differ about their defaults: which certificates and token policies an OP
 Prefer this one when a device offers a choice. It browses, it is properly
 secured, and it subscribes.
 
-The driver **subscribes rather than polls**. The server sends a value when it
-changes, at a rate it can sustain, instead of being asked the same question
-every scan by a client with no idea whether anything moved. If a server refuses
+The driver **subscribes rather than polls**. The server sends a value when it changes, at a rate it can sustain. A client with no idea whether anything moved no longer asks the same question every scan. If a server refuses
 a subscription the driver falls back to batched reads rather than failing the
 device.
 
-It also falls back when a subscription delivers nothing at all. A server sends
-every node's current value in its first publish and never again until it
-changes, so a lost first publish means a setpoint that reads bad for as long as
-the session lasts. If ten publishing intervals pass (five seconds at least) with
-no value from the subscription, the driver logs a warning, deletes the
-subscription and reads the tags on every poll until the device next reconnects.
-The OPC UA client library this driver is built on can start its publish loop
-paused on a loaded host and never send a publish request; that is the case this
-exists for.
+It also falls back when a subscription delivers nothing at all. A server sends every node's current value in its first publish, and again only when it changes. A lost first publish would leave a setpoint reading bad for as long as the session lasts. Ten publishing intervals (five seconds at least) can pass with no value from the subscription. Then the driver logs a warning and deletes the subscription. It reads the tags on every poll until the device next reconnects.
+The OPC UA client library under this driver can start its publish loop paused on a loaded host. It then never sends a publish request. That is the case this exists for.
 
-It falls back when a subscription stops after values have arrived, too. The
-library keeps its keep-alives to itself, so a stopped publish loop looks just
-like a plant where nothing is changing. After a subscription has been quiet for
-ten publishing intervals (thirty seconds at least), the driver reads every node
-once and compares it with what the subscription last delivered. If any node
-differs in value or quality, the server is holding something it would have sent,
-so the driver logs a warning, deletes the subscription and reads on every poll
-until the device reconnects. If they match, it carries on, and checks again after
+It falls back when a subscription stops after values have arrived, too. The library keeps its keep-alives to itself, so a stopped publish loop looks like a plant where nothing changes. Once a subscription has been quiet for ten publishing intervals (thirty seconds at least), the driver reads every node once. It compares the values with what the subscription last delivered. If any node differs in value or quality, the server is holding something it would have sent. The driver then logs a warning, deletes the subscription and reads on every poll until the device reconnects. If they match, it carries on, and checks again after
 the same quiet. A healthy quiet subscription costs one batched read every thirty
 seconds.
 
@@ -77,8 +64,7 @@ ns=3;s=Zone1_Temperature                            works until it doesn't
 ```
 
 A namespace *index* is assigned in whatever order the server happens to load its
-namespaces. Add a namespace, upgrade firmware, and index 3 quietly becomes
-something else, every reading is then wrong with no error anywhere. The URI is
+namespaces. Add a namespace or upgrade firmware and index 3 quietly becomes something else. Every reading is then wrong, with no error anywhere. The URI is
 part of the model and does not move. `Browse` returns the URI form for exactly
 this reason.
 
@@ -86,39 +72,23 @@ A bare string is rejected as an address. Read as `ns=0;s=Temperature`, a typo wo
 mistake surfaces when you save it.
 
 **Discover tags declares each tag as the type the server says the node holds**:
-Boolean is `bool`, the integer types keep their width (`int16`, `uint16`,
-`int32`, `uint32`, `int64`, `uint64`; SByte and Byte take the next size up),
-Float and Double are `float`, and String, DateTime, LocalizedText and the other
-types the driver reads as text are `string`. A type the server will not say, or
+Boolean is `bool`. The integer types keep their width (`int16`, `uint16`, `int32`, `uint32`, `int64`, `uint64`; SByte and Byte take the next size up). Float and Double are `float`. String, DateTime, LocalizedText and the other types the driver reads as text are `string`. A type the server will not say, or
 one with no better name (an enumeration, a structure), stays `float`. Until the
-Ignition work below, every discovered tag was `float`. The driver still read a
-String node's text, but the tag said float, and the Gateway's own OPC UA server
-publishes a tag as the type it is declared, so a client of that server got
-`Bad_TypeMismatch` for it. Ignition showed Emberburn's `System_Status` exactly
+Ignition work below, every discovered tag was `float`. The driver still read a String node's text, but the tag said float. The Gateway's own OPC UA server publishes a tag as its declared type. So a client of that server got `Bad_TypeMismatch` for it. Ignition showed Emberburn's `System_Status` exactly
 that way. Tags imported before the fix keep their type: change a text tag to
 `string` by hand.
 
 Configuration: the security, identity and certificate options are described under
 [OPC UA: security and credentials](#opc-ua-security-and-credentials). The rest
 are `subscribe`, `publishIntervalMs`, `samplingIntervalMs`, `queueSize`,
-`sessionTimeoutMs`, `browseMaxNodes`, `browseRoot`, and `browseServerNodes`. An
-option name the driver does not know is an error that lists the ones it does,
-not a setting that is silently ignored: a typo in `securityMode` would
-otherwise connect with no security at all and look exactly like a working
-device.
+`sessionTimeoutMs`, `browseMaxNodes`, `browseRoot`, and `browseServerNodes`. An option name the driver does not know is an error that lists the ones it does. It is never silently ignored. Otherwise a typo in `securityMode` would connect with no security at all and look exactly like a working device.
 
 **Discover tags leaves out the server's own `Server` object** (`i=2253`: its
-status, capabilities, diagnostics, namespace array and configuration). Every OPC UA server has one, and it can be hundreds of variables mixed in with the plant's own. Set `browseServerNodes` to `true` on
-the device to get them back, or set `browseRoot` to `i=2253` to look inside it; a browse that starts there still walks it.
+status, capabilities, diagnostics, namespace array and configuration). Every OPC UA server has one, and it can be hundreds of variables mixed in with the plant's own. Set `browseServerNodes` to `true` on the device to get them back. Or set `browseRoot` to `i=2253` to look inside it: a browse that starts there still walks it.
 
 ### OPC UA: security and credentials
 
-Until 4.15.0 the driver could only make an anonymous, unsecured connection, and
-not to any server that follows the specification: it never asked the server which
-identity token policies it offered, so it sent an empty token policy id, which a
-compliant server refuses. That included HotLoop's own OPC UA server. The driver
-now discovers the server's endpoints, picks one that matches the device, and
-echoes the policy id that endpoint listed.
+Until 4.15.0 the driver made only anonymous, unsecured connections, and not to every server that follows the specification. It never asked the server which identity token policies it offered. So it sent an empty token policy id, which a compliant server refuses. That included HotLoop's own OPC UA server. The driver now discovers the server's endpoints, picks one that matches the device, and echoes that endpoint's policy id.
 
 #### Device options
 
@@ -139,36 +109,20 @@ unsecured channel.
 
 #### How the driver picks an endpoint
 
-The driver asks the server for its endpoints over an unsecured channel, which
-the specification requires servers to allow for discovery and which carries
-nothing secret, since the endpoint list is public by design. It keeps the
-endpoints whose security mode and policy match the device, and among those the
-token policy for the device's identity (anonymous, or user name when a `username`
-is set). The identity token it then sends carries the policy id that endpoint
+The driver asks the server for its endpoints over an unsecured channel. The specification requires servers to allow that for discovery. Nothing secret travels on it, because the endpoint list is public by design. It keeps the endpoints whose security mode and policy match the device. Among those it picks the token policy for the device's identity: anonymous, or user name when a `username` is set. The identity token it then sends carries the policy id that endpoint
 listed; it never sends an empty one.
 
 - **It never selects `Basic128Rsa15` or `Basic256`.** Both are deprecated by the
-  OPC Foundation. This holds when one has the highest security level on the list,
-  which is how servers rank them, and when one is the only thing the server
-  offers, in which case the connection fails with an error that says so. A device
-  cannot be configured to use one, and a token policy that would encrypt a
-  password with one is refused as well. HotLoop's own server offers both
-  alongside the modern policies and cannot turn them off, so this is exercised
-  against a real server, and the tests check that neither policy's URI appears in
-  what the driver sends.
+  OPC Foundation. This holds when one has the highest security level on the list, which is how servers rank them. It holds when one is the only thing the server offers too. Then the connection fails with an error that says so. No device can be configured to use one. The driver also refuses a token policy that would encrypt a password with one. HotLoop's own server offers both alongside the modern policies and cannot turn them off. So this is exercised against a real server. The tests check that neither policy's URI appears in what the driver sends.
 - **When the device names no policy it prefers `Basic256Sha256`, then
   `Aes128_Sha256_RsaOaep`, then `Aes256_Sha256_RsaPss`**, whatever security level
   the server gives them. The order is by how widely each works, not by strength.
   Some servers cannot open a channel with `Aes256_Sha256_RsaPss` and close the connection with nothing to say why, so it is used only when a device names it.
-- **If nothing matches, the error lists what the server does offer**, with the
-  policy and token policy id of each endpoint, so the configuration can be fixed
-  from the message alone.
+- **If nothing matches, the error lists what the server does offer.** It gives the policy and token policy id of each endpoint. You can fix the configuration from the message alone.
 
 #### The client's own certificate
 
-Any secured mode needs an application certificate. If the device names a
-`certFile` and `keyFile` they are used as they stand, after checks (RSA, at
-least 2048 bits, not expired). Otherwise a self-signed one is generated on first
+Any secured mode needs an application certificate. If the device names a `certFile` and `keyFile`, they are used as they stand after checks: RSA, at least 2048 bits, not expired. Otherwise a self-signed one is generated on first
 use and kept in the PKI directory: RSA-2048, five years, the application URI
 `urn:hotloop:client:<host name>` in the subject alternative names, the key at
 mode `0600`, the certificate at `0644`, and the directories at `0750`. The layout
@@ -180,33 +134,18 @@ trusted/                    server certificates an operator has approved
 rejected/                   server certificates the driver turned away
 ```
 
-It is not regenerated on a routine start, so a server that has been told to trust
-it is not told again. It is replaced, with a warning that every server must
-approve the new one, only if it cannot be read, is not RSA of at least 2048 bits,
-or has under 30 days left. Devices that start at the same moment share one
+A routine start does not regenerate it, so a server already told to trust it is not told again. HotLoop replaces it only when it cannot be read, is not RSA of 2048 bits or more, or has under 30 days left. The warning says every server must approve the new one. Devices that start at the same moment share one
 certificate rather than each writing their own.
 
-The directory must be writable and persistent. In the Helm chart that is
-`opcuaClient.persistence.enabled` (off by default, because it adds a volume to an
-existing install); on the relay it is the existing `/data` volume. Without a
-writable directory a secured device reports an error that names the variable to
-set, rather than connecting with certificates that would be lost at the next
-restart.
+The directory must be writable and persistent. In the Helm chart that is `opcuaClient.persistence.enabled`. It is off by default, because it adds a volume to an existing install. On the relay it is the existing `/data` volume. Without a writable directory, a secured device reports an error that names the variable to set. It never connects with certificates that the next restart would lose.
 
 The **server** must also trust this certificate, which is the server's own
-setting. For HotLoop's own server that is the same move: the driver's certificate
-appears in the server's `rejected/` directory after the first refused attempt,
-and moving it to `trusted/` approves it. When a server closes the connection
-while the secure channel is opening, which is how many servers turn away a
-certificate they do not trust, the error names this client's certificate file and
-thumbprint so the operator knows what to look for on the server.
+setting. For HotLoop's own server it is the same move. The driver's certificate appears in the server's `rejected/` directory after the first refused attempt. Moving it to `trusted/` approves it. Many servers turn away a certificate they do not trust by closing the connection while the secure channel opens. The error then names this client's certificate file and thumbprint. The operator knows what to look for on the server.
 
 #### Approving a server's certificate
 
 For a secured mode, or for a password that is to be encrypted to the server's
-key, **the driver does not accept whatever certificate the server presents.** It
-trusts the certificate only if it is pinned in the device's
-`serverCertThumbprints` or is the exact certificate in `trusted/`. Anything else
+key, **the driver accepts only a certificate you approved.** It trusts the certificate when it is pinned in the device's `serverCertThumbprints` or is the exact certificate in `trusted/`. Anything else
 is written to `rejected/<thumbprint>.der` and the connection fails, before any
 credential is sent, with a message like:
 
@@ -221,29 +160,19 @@ this device's serverCertThumbprints. Until then this device will not connect
 ```
 
 Check the thumbprint against the server's own display before approving: that
-comparison is the whole of the trust decision. Then `mv` the file into `trusted/`
-(PEM and DER files are both read), and the device connects on its next attempt,
-which is within the runtime's reconnect interval. Some details:
+comparison is the whole of the trust decision. Then `mv` the file into `trusted/`. PEM and DER files are both read. The device connects on its next attempt, within the runtime's reconnect interval. Some details:
 
-- Trust is by the exact certificate, not by a chain. A server whose certificate
-  is issued by a CA is approved by placing that server's own certificate in
-  `trusted/`, the same as a self-signed one. Trusting a CA is not supported.
-- A certificate that has expired but was approved by an operator is still
-  trusted, with a warning in the log on each connect. Refusing one an operator
-  approved would only push them toward `insecureSkipVerify`.
-- A file in `trusted/` that is not a certificate is skipped and reported, and
-  does not make the other approved servers unreachable.
-- `rejected/` holds at most 256 files, so a server that presents a different
-  certificate on every connection cannot fill the disk. Past that the connection
-  is still refused, and the message says the file was not kept and how to approve
+- Trust is by the exact certificate, not by a chain. Approve a server whose certificate a CA issued by placing that server's own certificate in `trusted/`. It works the same as a self-signed one. Trust is by exact certificate, not by CA.
+- A certificate that expired but an operator approved is still trusted, with a warning in the log on each connect. Refusing a certificate an operator approved would only push them toward `insecureSkipVerify`.
+- A file in `trusted/` that is not a certificate is skipped and reported. The other approved servers stay reachable.
+- `rejected/` holds at most 256 files. A server that presents a new certificate on every connection cannot fill the disk. Past that, the connection is still refused. The message says the file was not kept and how to approve
   the certificate anyway.
 - `insecureSkipVerify` turns the check off. A party in the path can then
   impersonate the server, and read what is sent to it, including the password.
   It is off by default and warns, with the certificate's thumbprint, on every
   connect.
 
-An anonymous device on an unsecured channel needs none of this, because nothing
-is signed or encrypted to the server's key.
+An anonymous device on an unsecured channel needs none of this. Nothing is signed or encrypted to the server's key.
 
 #### Credentials
 
@@ -317,28 +246,18 @@ opcua: authentication rejected: the server at opc.tcp://plc-01:4840 rejected the
 user name and password for "svc-hotloop" (StatusBadUserAccessDenied). ...
 ```
 
-The runtime then waits **ten minutes** (jittered to between five and ten) before
-the next attempt, instead of climbing through its usual reconnect backoff
-(`HOTLOOP_RECONNECT_MAX`, 60 seconds by default). Two things make a refused login
-more expensive to repeat than a network fault. A server that locks an account
-after a few failures turns every quick retry into an outage for whoever else uses
-that account. And each refused login can leave a **session that was created and
+The runtime then waits **ten minutes** (jittered to between five and ten) before the next attempt. It skips its usual reconnect backoff (`HOTLOOP_RECONNECT_MAX`, 60 seconds by default). Two things make a refused login
+more expensive to repeat than a network fault. A server that locks an account after a few failures turns every quick retry into an outage. Everyone else on that account is locked out. And each refused login can leave a **session that was created and
 never activated** on the server, which counts against its session limit until it
 times out (the library asks for twenty minutes; `sessionTimeoutMs` changes it):
 against HotLoop's own server, a device with a wrong password retrying every few
 seconds filled its default limit of twenty sessions, after which the server
 refused every other client with `BadTooManySessions`. A controller with a small
-session table is more exposed than that. The device does not stop retrying, so a
-server whose password is fixed on its side recovers within ten minutes without
-anyone touching HotLoop; correcting the password on the device, or switching it
-off and on, starts a new worker, which tries at once.
+session table is more exposed than that. The device keeps retrying. A server whose password is fixed on its side recovers within ten minutes, and nobody touches HotLoop. Correct the password on the device, or switch it off and on. A new worker starts and tries at once.
 
 #### What crosses the network
 
-Measured, not reasoned: the tests put a recording proxy between the driver and a
-server and search every byte in both directions. The search finds bytes known to
-be there (the server's endpoint list, sent in the clear), which is what shows the
-proxy recorded the conversation.
+This is measured. The tests put a recording proxy between the driver and a server and search every byte in both directions. The search finds bytes known to be there, the server's endpoint list sent in the clear. That shows the proxy recorded the conversation.
 
 | Configuration | Password | User name | Tag node ids and values |
 |---|---|---|---|
@@ -348,59 +267,25 @@ proxy recorded the conversation.
 | `None`, anonymous | not applicable | not applicable | **readable** |
 | a server that offers an unencrypted password, with `allowInsecureCredentials` | **readable** | **readable** | depends on the mode |
 
-The last row is tested against a server that does not really offer that: a party
-in front of a real server rewrites its endpoint list to say the password is
-unencrypted, on the channel discovery uses, which nothing authenticates. That is
-also how the tests show the refusal: without the opt-in the driver refuses, opens
-only the discovery connection, and no credential is on the wire. The endpoint list
-is exactly the thing a party in the path can rewrite, which is why the driver's
-rule is applied to what it is told and not left to the server to enforce.
+The last row is tested against a server that does not really offer that. A party in front of a real server rewrites its endpoint list to say the password is unencrypted. It does that on the channel discovery uses, which nothing authenticates. That is also how the tests show the refusal. Without the opt-in the driver refuses and opens only the discovery connection, so no credential is on the wire. A party in the path can rewrite the endpoint list. So the driver applies its rule to what it is told and does not leave the server to enforce it.
 
-An unsecured channel with a password has a limit the table does not show, and a
-test does; it is why the driver refuses that combination without the opt-in. The
-password is encrypted to the server's certificate, which keeps it
-from a listener, and the driver will not send it until that certificate is
-approved. But the certificate the OPC UA library encrypts to is the one in the
-server's reply when the session is created, and on an unsecured channel that
-reply is not authenticated. A party that can alter traffic puts its own
-certificate in it, and the password is then encrypted to that party's key: the
-test does this, decrypts the password with the substituted key, and gets it back.
+An unsecured channel with a password has a limit the table does not show, and a test does. It is why the driver refuses that combination without the opt-in. The password is encrypted to the server's certificate, which keeps it from a listener. The driver sends it only after that certificate is approved. But the OPC UA library encrypts to the certificate in the server's reply when the session is created. On an unsecured channel that reply is not authenticated. A party that can alter traffic puts its own certificate in it. The password is then encrypted to that party's key. The test does this, decrypts the password with the substituted key, and gets it back.
 **Over `Sign` or `SignAndEncrypt` the same party cannot**, because the reply is
-protected by keys it does not have. Without `allowInsecureCredentials` the driver
-refuses to send the password at all, and the test shows the same party then gets
-nothing; with it, the driver warns on every connect. Use `SignAndEncrypt`
-wherever the server offers it; an unsecured channel with a password, opted in, is
-protection against a listener and nothing more.
+protected by keys it does not have. Without `allowInsecureCredentials` the driver refuses to send the password at all, and the test shows the same party gets nothing. With it, the driver warns on every connect. Use `SignAndEncrypt` wherever the server offers it. An unsecured channel with a password, opted in, protects against a listener and nothing more.
 
 #### Reconnection
 
 The OPC UA library's own reconnect is switched off, and the runtime reconnects.
-The library, once a session is lost, opens a new one with the credentials it was
-given and, when the server refuses them, tries again straight away with no delay:
-about twenty refused logins in twelve seconds was measured, against a server
-whose password had been changed. That is how an account gets locked out for
-everyone who shares it. Now a lost session makes `Poll` report an error, the
-runtime's worker closes the driver and opens a new one, and the new one discovers
-the endpoints, checks the server's certificate, and signs in again, with the
-runtime's jittered backoff and the ten-minute wait after an authentication
-failure. A restart of the server is survived the same way: the device reads the
-new value after the restart, having signed in again, which the tests check by
-counting the server's logins and by changing the value after the restart.
+Once a session is lost, the library opens a new one with the credentials it was given. When the server refuses them, it tries again straight away with no delay. About twenty refused logins in twelve seconds were measured, against a server whose password had been changed. That is how an account gets locked out for
+everyone who shares it. Now a lost session makes `Poll` report an error. The runtime's worker closes the driver and opens a new one. The new one discovers the endpoints, checks the server's certificate and signs in again. It keeps the runtime's jittered backoff and the ten-minute wait after an authentication failure. A server restart is survived the same way. The device signs in again and reads the new value after the restart. The tests check this by counting the server's logins and by changing the value after the restart.
 
 A device with no tags has nothing to read, and until 4.15.2 that meant its poll
-sent nothing at all. The server closed the idle session after its session timeout,
-the device kept saying connected because nobody had asked the server anything,
-and every browse failed with `BadSessionIDInvalid` until the process restarted.
+sent nothing at all. The server closed the idle session after its session timeout. The device kept saying connected, because nobody had asked the server anything. Every browse failed with `BadSessionIDInvalid` until the process restarted.
 That is every device at the exact moment somebody adds it and clicks Discover
-tags. Ignition caught it. Now a device with no tags reads the server's state on
-every poll, which keeps the session alive and notices when it dies, and a browse
-that finds the session gone reports it so the runtime reconnects.
+tags. Ignition caught it. Now a device with no tags reads the server's state on every poll. That keeps the session alive and notices when it dies. A browse that finds the session gone reports it, so the runtime reconnects.
 
 A tag that has not changed since before the session began now reads its current
-value with good quality. Before, the placeholder reading reported while waiting
-for the first value was newer than the value's own source timestamp, and the
-runtime keeps the newest reading and discarded the value, so a stable tag read bad
-until it next changed.
+value with good quality. Before, the placeholder reading reported while waiting for the first value was newer than the value's own source timestamp. The runtime keeps the newest reading, so it discarded the value. A stable tag read bad until it next changed.
 
 #### What was tested, and what was not
 
@@ -419,29 +304,18 @@ What to know:
 #### Ignition 8.3
 
 Verified against **Ignition 8.3.9**, the current stable release, in Inductive
-Automation's own container image: HotLoop's driver as the client, Ignition's OPC
-UA server on the other end, `Basic256Sha256` with `SignAndEncrypt`, signed in
-with a user name and password. Browse found Ignition's tags under
-`nsu=urn:inductiveautomation:ignition:opcua:tags`, and the `[System]/Gateway`
-clock, CPU, memory and uptime tags imported and read with good quality, pushed
-by subscription.
+Automation's own container image: HotLoop's driver is the client and Ignition's OPC UA server is on the other end. The run uses `Basic256Sha256` with `SignAndEncrypt`, signed in with a user name and password. Browse found Ignition's tags under `nsu=urn:inductiveautomation:ignition:opcua:tags`. The `[System]/Gateway` clock, CPU, memory and uptime tags imported and read with good quality, pushed by subscription.
 
 A stock 8.3 gateway will stop you four times before HotLoop gets a word in:
 
-1. **Its OPC UA server listens on localhost only.** Out of the box, 8.3 binds
-   port 62541 to `localhost`, so a HotLoop anywhere else gets connection refused
-   and nothing else. In the Gateway, under the OPC UA server settings, set Bind
+1. **Its OPC UA server listens on localhost only.** Out of the box, 8.3 binds port 62541 to `localhost`. A HotLoop anywhere else gets connection refused and nothing more. In the Gateway, under the OPC UA server settings, set Bind
    Addresses to `0.0.0.0`.
-2. **Tags are not on OPC UA by default.** Turn on Expose Tag Providers, or all a
-   browse finds is the server's own diagnostics and the device folders.
+2. **Tags reach OPC UA once you turn on Expose Tag Providers.** Until then, a browse finds only the server's own diagnostics and the device folders.
 3. **Certificates, both ways.** HotLoop refuses Ignition's certificate until you
    approve it, as above. Ignition refuses HotLoop's until you trust it in the
    Gateway's OPC UA server certificates. On disk that is moving it from
    `data/config/local/com.inductiveautomation.opcua/server/security/pki/rejected/certs`
-   to `.../trusted/certs`, no restart. **Ignition does not name that file by the
-   SHA-1 thumbprint HotLoop logs.** Open the certificate and compare its
-   fingerprint; the file name will not match and that is not a sign of an
-   impostor.
+   to `.../trusted/certs`, no restart. **Ignition names that file differently from the SHA-1 thumbprint HotLoop logs.** Open the certificate and compare its fingerprint. The file name will not match, and that is not a sign of an impostor.
 4. **The OPC UA login is `opcuauser` / `password`** in the `opcua-module` user
    source, on every fresh install. Change it before anything real connects.
 
@@ -452,32 +326,23 @@ Only what 8.3's server offers out of the box was exercised in this direction:
 HotLoop's OPC UA server**, signed in as a HotLoop viewer, over every security
 policy and mode Ignition offers. The setup, the certificate trust in both
 directions, the gotchas and the policy matrix are in
-[OPC UA server](/edge/opc-ua-server/#ignition-83-as-a-client). It found two HotLoop
-bugs, both fixed: the server minted a new certificate every time its container
-was recreated, which broke Ignition's trust after every upgrade, and Discover
-tags declared every tag a float, so a text tag reached Ignition as
-`Bad_TypeMismatch` (above).
+[OPC UA server](/edge/opc-ua-server/#ignition-83-as-a-client). It found two HotLoop bugs, both fixed. The server minted a new certificate every time its container was recreated, which broke Ignition's trust after every upgrade. And Discover tags declared every tag a float, so a text tag reached Ignition as `Bad_TypeMismatch` (above).
 
-The roadmap
+It ran the Gateway as a Sparkplug primary host against MQTT Transmission (`host`). The roadmap
 table has what each run checked. 
 
 ### OPC UA PubSub (UADP)
 
-The other OPC UA: not a client asking a server, but a publisher sending
-DataSets as UDP datagrams to whoever listens, unicast or multicast (OPC 10000-14,
-the UADP encoding). HotLoop subscribes, as a device, and publishes, as a
+This is the other OPC UA. A publisher sends DataSets as UDP datagrams to whoever listens, unicast or multicast (OPC 10000-14, the UADP encoding), and no client asks a server. HotLoop subscribes, as a device, and publishes, as a
 setting.
 
 **Subscribe.** Add a device with the protocol `opcua-pubsub`. The address is
 what to listen on: `udp://239.0.0.1:4840` joins a multicast group, `udp://:4840`
 listens for unicast. A tag's address is `<DataSetWriterId>/<field index>`, the
 field's position in the publisher's DataSet counting from 0: `1000/3` is the
-fourth field writer 1000 publishes. UADP carries no field names (they live in a
-DataSetMetaData the publisher serves some other way, or not at all), so the
-position is what a datagram can say. A field that is an array is read one
+fourth field writer 1000 publishes. UADP carries no field names. They live in a DataSetMetaData the publisher serves some other way, or not at all. So the position is what a datagram can say. A field that is an array is read one
 element at a time: `1000/3[17]` is the eighteenth value of the array that is
-the fourth field. Browse lists the fields that have been heard, with their
-types, and an array as its elements (the first 1000 of them).
+the fourth field. Browse lists the fields that have been heard, with their types. An array is listed as its elements, the first 1000 of them.
 
 ```json
 {"publisherId":"2234","writerGroupId":100,"interface":"eth0","timeoutMs":30000,
@@ -485,60 +350,24 @@ types, and an array as its elements (the first 1000 of them).
 ```
 
 - `publisherId` and `writerGroupId` keep a device to one publisher and group.
-  Empty and zero take everything. They are how several devices share one
-  address: a publisher that sends two WriterGroups to `udp://:4840` is two
-  devices there, one with `"writerGroupId":1` and one with `"writerGroupId":2`.
-- Devices can share an address and port. HotLoop opens one socket for it (one
-  join, for a multicast group on one card) and hands every datagram to every
-  device on it. Each device then applies its own `publisherId`, `writerGroupId`
-  and `dataSets`, so each sees its publisher's whole stream and none is split
-  between devices. The socket closes when the last device on it is removed or
-  stopped, and the next one to start opens it again. Devices are matched on the
-  address as written: `udp://:4840`, `udp://0.0.0.0:4840` and `udp://[::]:4840`
-  are three addresses to HotLoop, and whether they can coexist is up to the
-  operating system, as it always was. A multicast group joined on two different
-  cards is two sockets. Nothing changes for a device that is alone on its
-  address.
-- The group, the port and the card are all the device's: nothing is fixed in
-  HotLoop. `udp://239.192.0.1:4850` with `"interface":"eth0"` joins that group
+  Empty and zero take everything. They are how several devices share one address. A publisher that sends two WriterGroups to `udp://:4840` is two devices there, one with `"writerGroupId":1` and one with `"writerGroupId":2`.
+- Devices can share an address and port. HotLoop opens one socket for it, one join for a multicast group on one card. It hands every datagram to every device on it. Each device then applies its own `publisherId`, `writerGroupId` and `dataSets`. Each sees its publisher's whole stream, and none is split between devices. The socket closes when the last device on it is removed or stopped. The next one to start opens it again. Devices are matched on the
+  address as written: `udp://:4840`, `udp://0.0.0.0:4840` and `udp://[::]:4840` are three addresses to HotLoop. Whether they coexist is up to the operating system, as it always was. A multicast group joined on two different
+  cards is two sockets. A device that is alone on its address works as before.
+- The group, the port and the card all belong to the device, and nothing is fixed in HotLoop. `udp://239.192.0.1:4850` with `"interface":"eth0"` joins that group
   on that card, and `udp://127.0.0.1:4842` listens for one publisher on the same
-  machine. Several devices can listen on different groups and ports at once, or
-  on the same one.
-- `interface` is the network card a multicast group is joined on, by name
-  (`eth0`, `lo`) or by one of its IPv4 addresses (`127.0.0.1`). A machine with
-  more than one card needs it. A publisher on the same machine that sends to a
-  group over loopback (`IP_MULTICAST_IF` 127.0.0.1, TTL 0, loopback on, no route)
-  is heard by a device with `"interface":"lo"` or `"127.0.0.1"`; with no
-  interface named and no route, the join fails with `no such device` and says so.
-- `dataSets` is only for RawData, which carries no types on the wire: the
-  publisher's field types, in order, so the bytes can be read. Variant and
+  machine. Several devices can listen on different groups and ports at once, or on the same one.
+- `interface` is the network card a multicast group is joined on. Give its name (`eth0`, `lo`) or one of its IPv4 addresses (`127.0.0.1`). A machine with
+  more than one card needs it. A publisher on the same machine can send to a group over loopback. Set `IP_MULTICAST_IF` 127.0.0.1, TTL 0, loopback on, no route. A device with `"interface":"lo"` or `"127.0.0.1"` hears it. With no interface named and no route, the join fails with `no such device` and says so.
+- `dataSets` is only for RawData, which carries no types on the wire. It lists the publisher's field types, in order, so the bytes can be read. Variant and
   DataValue messages carry their own. Each entry is a type name (`"Float"`), and
-  can also say how a block of values is laid out: `"Float*250"` is 250 fields
-  one after another with no length in front, which is how a PLC that sends a
-  block of REALs as separate fields writes it; `"Float[250]"` is one array field
-  of at most 250 values, written as the OPC Foundation stack writes a RawData
-  array (an Int32 count, the values, and zero padding up to 250 of them); and
-  `"String(40)"` is a String padded to 40 bytes, alone or as `"String(40)[4]"`.
+  can also say how a block of values is laid out: `"Float*250"` is 250 fields one after another with no length in front. That is how a PLC that sends a block of REALs as separate fields writes it. `"Float[250]"` is one array field of at most 250 values. It is written as the OPC Foundation stack writes a RawData array: an Int32 count, the values, and zero padding up to 250 of them. `"String(40)"` is a String padded to 40 bytes, alone or as `"String(40)[4]"`.
 - Key frames replace a DataSet's fields; delta frames change the ones they
-  name; keep alives prove the publisher is alive. A lost message (a gap in the
-  sequence numbers) marks that DataSetWriter's tags **uncertain** until its next
-  key frame, since a delta may have gone with it. A change in the DataSet's
-  configuration version forgets every field until a key frame says what they
-  mean now.
-- A writer silent for `timeoutMs` (30 seconds unless set) reads **bad** with
-  that said, and a device with nothing heard from its publisher within the
-  timeout is down. A field the publisher marks Bad is bad, and one it marks
-  Uncertain is uncertain; the reason is the status code.
-- The reading's time is the publisher's, from the field, the DataSetMessage or
-  the NetworkMessage, when it is set and not more than a minute ahead of this
-  clock, and the time it arrived otherwise.
-- Arrays are read in Variant and DataValue messages (an Int32 count and the
-  values, OPC 10000-6 5.2.2.16; a multi-dimensional one comes flat, row by
-  row) and, with a layout, in RawData. A count the datagram cannot hold is
-  refused before anything is made for it.
-- A subscriber reads data. What a publisher can be asked, and how a device
-  asks, is under Metadata and discovery below; a datagram that is not one the
-  device reads is refused, counted by reason, and never guessed at.
+  name; keep alives prove the publisher is alive. A lost message (a gap in the sequence numbers) marks that DataSetWriter's tags **uncertain** until its next key frame. A delta can have gone with it. A change in the DataSet's configuration version forgets every field until a key frame says what they mean now.
+- A writer silent for `timeoutMs` (30 seconds unless set) reads **bad** and says why. A device with nothing heard from its publisher within the timeout is down. A field the publisher marks Bad is bad, and one it marks Uncertain is uncertain. The reason is the status code.
+- The reading's time is the publisher's when it is set and not more than a minute ahead of this clock. It comes from the field, the DataSetMessage or the NetworkMessage. Otherwise it is the time the datagram arrived.
+- Arrays are read in Variant and DataValue messages. They are an Int32 count and the values (OPC 10000-6 5.2.2.16), and a multi-dimensional array comes flat, row by row. With a layout, they are read in RawData too. A count the datagram cannot hold is refused before anything is made for it.
+- A subscriber reads data. What a publisher can be asked, and how a device asks, is under Metadata and discovery below. A datagram the device does not read is refused and counted by reason, and HotLoop never guesses at it.
 
 **Publish.** Off until `HOTLOOP_UADP_PUBLISH_ENABLED` is set, in Edge and
 Gateway (the products that have the OPC UA server). It sends the tags a layout
@@ -628,47 +457,27 @@ A publisher takes its keys from a service with `HOTLOOP_UADP_PUBLISH_SKS_GROUP` 
 
 ### CODESYS
 
-It reads and writes a PLC that runs a CODESYS Control runtime. That covers Linux SL, ARM64, low-cost ARM box, Windows and the virtual PLC. It uses the names its programmer gave the variables, such as `Application.GVL_Line.rTemp`, not a node id. It is the OPC UA driver
-with the things a CODESYS PLC needs on top, so everything under
-[OPC UA: security and credentials](#opc-ua-security-and-credentials) holds for it
-and its options are those options.
+It reads and writes a PLC that runs a CODESYS Control runtime. That covers Linux SL, ARM64, low-cost ARM box, Windows and the virtual PLC. It uses the names its programmer gave the variables, such as `Application.GVL_Line.rTemp`, not a node id. It is the OPC UA driver with the things a CODESYS PLC needs on top. Everything under [OPC UA: security and credentials](#opc-ua-security-and-credentials) holds for it, and its options are those options.
 
-**The PLC's own alarms.** A project with an Alarm Configuration keeps its alarms in the PLC's alarm manager. With the
-HotLoop Alarms library's block in the project (see [CODESYS alarms](/iot/codesys-alarms/)) HotLoop shows those alarms in its
-alarm list, from the moment the device is connected, and an acknowledge made in HotLoop goes back to the alarm manager.
+**The PLC's own alarms.** A project with an Alarm Configuration keeps its alarms in the PLC's alarm manager. With the HotLoop Alarms library's block in the project (see [CODESYS alarms](/iot/codesys-alarms/)), HotLoop shows those alarms in its alarm list from the moment the device is connected. An acknowledge made in HotLoop goes back to the alarm manager.
 Verified live against a real CODESYS Control for Linux SL 4.22.0.0 runtime: trip, acknowledge, reset and confirm.
 
-**Why the OPC UA server, and what that means for the PLC.** CODESYS documents one
-way for a third party to read a controller's variables, and it is the runtime's
-own OPC UA server: the application's Symbol Configuration (or, from CODESYS 3.5
-SP18, an IEC Symbol Set under the Communication Manager) says which variables are
-published and with what access, and the server serves them. The CODESYS Gateway's
+**Why the OPC UA server, and what that means for the PLC.** CODESYS documents one way for a third party to read a controller's variables: the runtime's own OPC UA server. The application's Symbol Configuration says which variables are published and with what access. From CODESYS 3.5 SP18 that can be an IEC Symbol Set under the Communication Manager. The server serves them. The CODESYS Gateway's
 channel protocol is not documented for third parties and this driver does not
 speak it. So the PLC has to publish what you want to see:
 
-1. In the IDE add a **Symbol Configuration** to the application, with *Support OPC
-   UA features* on, and tick the variables, or mark them in the declaration with
-   `{attribute 'symbol' := 'readwrite'}` (`'read'` for read only).
+1. In the IDE add a **Symbol Configuration** to the application, with *Support OPC UA features* on. Tick the variables, or mark them in the declaration with `{attribute 'symbol' := 'readwrite'}` (`'read'` for read only).
 2. Download. A PLC with no Symbol Configuration answers the setup with a message
    that says to add one.
-3. A variable is writable from HotLoop only when its symbol is `readwrite` and the
-   user it connects as is allowed to write it (the device's *Symbol Rights*).
+3. A variable is writable from HotLoop when its symbol is `readwrite` and the user it connects as is allowed to write it (the device's *Symbol Rights*).
    HotLoop reads the access level and says which of the two refused a write.
 
 Sources: [CODESYS help, Symbol Configuration](https://content.helpme-codesys.com/en/CODESYS%20Communication/_cds_symbolconfiguration.html)
 and [IEC Symbol Set](https://content.helpme-codesys.com/en/CODESYS%20Communication/_comm_symbol_configuration.html)
-(the symbol name is `<application>.<POU>.<variable>`, access is read, write or
-execute per symbol, the groups' rights are on the device's Symbol Rights tab, and
-OPC UA needs a certificate on the controller); the
-[PLCopen OPC UA information model for IEC 61131-3](https://www.plcopen.org/download_file/view/16bedd4c-ff89-4abd-917a-18f419a7a29e/)
-(release 1.02, the layout below); OPC UA Part 5 (OperationLimits). The node ids are
-what a 4.22.0.0 runtime answered, which this driver was written against; the
-exact `|var|` spelling is the runtime's, not a published contract, which is why a
-tag is addressed by symbol and the driver builds the node id.
+The symbol name is `<application>.<POU>.<variable>`, access is read, write or execute per symbol, the groups' rights are on the device's Symbol Rights tab, and OPC UA needs a certificate on the controller. Also the [PLCopen OPC UA information model for IEC 61131-3](https://www.plcopen.org/download_file/view/16bedd4c-ff89-4abd-917a-18f419a7a29e/)
+(release 1.02, the layout below) and OPC UA Part 5 (OperationLimits). The node ids are what a 4.22.0.0 runtime answered, and this driver was written against them. The exact `|var|` spelling is the runtime's, not a published contract. That is why a tag is addressed by symbol and the driver builds the node id.
 
-**Layout.** The runtime publishes, in the OPC UA Device Integration `DeviceSet`,
-one device for the PLC, `Resources` under it, and the application under that,
-with `GlobalVars` (the variable lists) and `Programs` beneath. A variable's node
+**Layout.** The runtime publishes one device for the PLC in the OPC UA Device Integration `DeviceSet`. `Resources` sit under it and the application under that, with `GlobalVars` (the variable lists) and `Programs` beneath. A variable's node
 is `ns=<n>;s=|var|<device>.<application>.<list or program>.<variable>` in the
 namespace `CODESYSSPV3/3S/IecVarAccess`. The driver finds the device and
 application by browsing, so a tag survives the project being renamed.
@@ -684,86 +493,31 @@ nsu=CODESYSSPV3/3S/IecVarAccess;s=|var|CODESYS Control for Linux SL.Application.
                                   a node id, if you have one
 ```
 
-**Discover tags** lists what the application exports, as the types it has: a
-STRING is `string`, a BYTE `uint16`, a TIME `int64` (milliseconds), an
-enumeration `int32`, the integer widths keep theirs, REAL and LREAL are `float`.
-The runtime says a STRING, BYTE or TIME is a type of the PLCopen model (for
-example `ns=3;i=3013`); the driver follows its `HasSubtype` references to the
-standard type it is a kind of, which is also how a write to a BYTE is sent as a
-Byte. Each variable carries the access its symbol was given. A structure and an
+**Discover tags** lists what the application exports, as the types it has. A STRING is `string`, a BYTE `uint16`, a TIME `int64` (milliseconds) and an enumeration `int32`. The integer widths keep theirs, and REAL and LREAL are `float`.
+The runtime says a STRING, BYTE or TIME is a type of the PLCopen model (for example `ns=3;i=3013`). The driver follows its `HasSubtype` references to the standard type it is a kind of. That is also how a write to a BYTE is sent as a Byte. Each variable carries the access its symbol was given. A structure and an
 array are walked into: one point per field and per element. It leaves out the
 runtime's own properties (`|vprop|`), the task list and the Server object.
 
-An array lists its first 32 elements (`arrayElements`), because a buffer of a
-thousand elements is not a thousand things for a Glass screen, and a tag can address
-any element by its symbol regardless. The list stops at `browseMaxNodes` and
+An array lists its first 32 elements (`arrayElements`), because a buffer of a thousand elements is not a thousand things for a Glass screen. A tag can still address any element by its symbol. The list stops at `browseMaxNodes` and
 says so; `browseRoot` set to a symbol (`Application.GVL_Demo`) lists one part of
-the application. Browsing is breadth first, so the variables of a list come
-before the elements of its arrays, and the replies are kept to a size the
-runtime accepts (it closes the connection on a reply of a hundred arrays of a
-thousand elements).
+the application. Browsing is breadth first, so the variables of a list come before the elements of its arrays. The replies are kept to a size the runtime accepts, because it closes the connection on a reply of a hundred arrays of a thousand elements.
 
-Configuration: the OPC UA options, and `device` (the PLC's name, only if the
-runtime lists more than one), `application` (only if none is called Application),
-`arrayElements`, `alarmSymbol` (the HotLoop Alarms block, only to skip the search for it). A misspelled option is an error that lists the valid ones. The
+Configuration: the OPC UA options, and `device` (the PLC's name, needed when the runtime lists more than one), `application` (needed when none is called Application), `arrayElements`, and `alarmSymbol` (the HotLoop Alarms block, set to skip the search for it). A misspelled option is an error that lists the valid ones. The
 password is a secret, stored and redacted like every device secret.
 
-**What the runtime asks of a client.** It publishes `OperationLimits` of 100 for
-reads, browses and monitored items per request, and refuses a bigger one with
-`BadTooManyOperations`. The driver reads those limits at connect and cuts every
-request to them, for every OPC UA device (a CODESYS runtime was the first that
-mattered: before this the driver reported every discovered tag as a float and
-read none of the tags of a device with more than 100). Sampling defaults to one
-second and the queue to one item, because a PLC has a scan to keep and an
-Ignition gateway already reading it should not have it taken away; set
-`samplingIntervalMs` to ask for more.
+**What the runtime asks of a client.** It publishes `OperationLimits` of 100 for reads, browses and monitored items per request. It refuses a bigger one with `BadTooManyOperations`. The driver reads those limits at connect and cuts every request to them, for every OPC UA device. A CODESYS runtime was the first that mattered. Before this, the driver reported every discovered tag as a float and read none of the tags of a device with more than 100. Sampling defaults to one second and the queue to one item. A PLC has a scan to keep, and an Ignition gateway already reading it keeps its share. Set `samplingIntervalMs` to ask for more.
 
 **Downloads, restarts and a lost link.** A runtime restart, or a new program
-loaded, drops the session. The device goes disconnected, every tag reads bad
-with the reason "the PLC's runtime is not answering", and HotLoop reconnects by
-itself with backoff and reads the symbols as they now are. A symbol that was
-reading and is refused as gone twice in a row is taken for a download in which
-the runtime kept the session, and the session is given up for the same
-reconnect. A tag for a variable the program does not have reads bad with the
-server's reason and does not cause a reconnect.
+loaded, drops the session. The device goes disconnected and every tag reads bad with the reason "the PLC's runtime is not answering". HotLoop reconnects by itself with backoff and reads the symbols as they now are. A symbol that was reading and is refused as gone twice in a row is taken for a download in which the runtime kept the session. The session is given up for the same reconnect. A tag for a variable the program does not have reads bad with the server's reason, and it causes no reconnect.
 
-**Securing the runtime's OPC UA server.** A CODESYS Control runtime offers only unsecured
-endpoints until its OPC UA server has a certificate, and then it also offers the policies of its
-`CommunicationPolicy` (AES128-SHA256-RSAOAEP by default, Basic256Sha256, AES256-SHA256-RSAPSS)
-with Sign and SignAndEncrypt. CODESYS documents making that certificate in the Security Screen
-(CODESYS Security Agent, Devices, the controller, OPC UA Server) and trusting a client by moving its
-certificate from "Certificates in Quarantine" to "Trusted Certificates". The Linux runtime's PLC shell
-does the same without the IDE, with commands CODESYS lists for the device editor's PLC shell
-(`cert-getapplist`, `cert-genselfsigned <n>`, `cert-getcertlist quarantine`, `cert-export`,
-`cert-import trusted`), over the Unix socket the Linux runtime documents for it
-(`/var/opt/codesyscontrolapi/plcshell.sock`, "Accessing the PLC Shell"). Set the device to
-`securityMode` `SignAndEncrypt` with a `securityPolicy`, connect once (HotLoop's own certificate lands
-in the runtime's quarantine and the connection is refused, with a message that says so), trust that
-certificate, and the device reads.
+**Securing the runtime's OPC UA server.** A CODESYS Control runtime offers only unsecured endpoints until its OPC UA server has a certificate. Then it also offers the policies of its `CommunicationPolicy` (AES128-SHA256-RSAOAEP by default, Basic256Sha256, AES256-SHA256-RSAPSS) with Sign and SignAndEncrypt. CODESYS documents making that certificate in the Security Screen (CODESYS Security Agent, Devices, the controller, OPC UA Server). You trust a client by moving its certificate from "Certificates in Quarantine" to "Trusted Certificates". The Linux runtime's PLC shell does the same without the IDE. It takes the commands CODESYS lists for the device editor's PLC shell (`cert-getapplist`, `cert-genselfsigned <n>`, `cert-getcertlist quarantine`, `cert-export`, `cert-import trusted`). It listens on the Unix socket the Linux runtime documents for it (`/var/opt/codesyscontrolapi/plcshell.sock`, "Accessing the PLC Shell"). Set the device to `securityMode` `SignAndEncrypt` with a `securityPolicy` and connect once. HotLoop's own certificate lands in the runtime's quarantine, and the connection is refused with a message that says so. Trust that certificate, and the device reads. The channel is refused before the server certificate exists and refused until trusted. Then it reads `rTemp` over Basic256Sha256 SignAndEncrypt.
 
-**A runtime with no license stops itself.** A CODESYS Control runtime that has no
-license runs in demo mode and shuts down after about two hours (the runtime's log
-says `no runtime license - running in demo mode(~2 hours)` at every start). From
-HotLoop's side that is a runtime restart like any other: the device goes
-disconnected with "the PLC's runtime is not answering" and comes back by itself
-once something starts the runtime again (a container's restart policy, a systemd
-unit). Nothing in HotLoop counts the two hours or treats the stop differently,
-and nothing restarts the runtime for you; a runtime that is not started again
-stays disconnected. Run against a 4.22.0.0 runtime in a container with no license: it stopped itself 2 hours 5 minutes after
-it started, with exit code 0; the container's restart policy started it again 31
-seconds later, its application was running 82 seconds after that, and the device
-read good again 35 seconds after the application started (2 minutes 28 seconds
-from the stop), with no hand step.
+**A runtime with no license stops itself.** A CODESYS Control runtime with no license runs in demo mode and shuts down after about two hours. The runtime's log says `no runtime license - running in demo mode(~2 hours)` at every start. From HotLoop's side that is a runtime restart like any other. The device goes disconnected with "the PLC's runtime is not answering". It comes back by itself once something starts the runtime again, such as a container's restart policy or a systemd unit. HotLoop counts no two hours and treats the stop like any other restart. It does not restart the runtime for you, so a runtime that is not started again stays disconnected. The run used a 4.22.0.0 runtime in a container with no license. It stopped itself 2 hours 5 minutes after it started, with exit code 0. The container's restart policy started it again 31 seconds later. Its application was running 82 seconds after that, and the device read good again 35 seconds after the application started (2 minutes 28 seconds from the stop), with no hand step.
 
 **Writes.** A tag is read-only until someone marks it writable, as for every
-device, and nothing a setup creates is. Then Safe writes is as for OPC UA, with
-the PLC's half in front of it: a write to a symbol exported read-only, or one the user may not write, is
-refused in the PLC's words and never sent.
+device, and nothing a setup creates is. Then Safe writes works as it does for OPC UA, with the PLC's half in front of it. A write to a symbol exported read-only, or one the user is not allowed to write, is refused in the PLC's words and never sent.
 
-**Set up from guided integrations** (`codesys`): the runtime's address, the
-OPC UA security questions, and optionally a first Glass screen of the points kept
-(the screen WebVisu would have been; see
-[Guided integrations](/iot/integrations/#codesys)). Verified against a 4.22.0.0 runtime
+**Set up from guided integrations** (`codesys`). It asks for the runtime's address and the OPC UA security questions. It can also build a first Glass screen of the points kept, the screen WebVisu would have been (see [Guided integrations](/iot/integrations/#codesys)). Verified against a 4.22.0.0 runtime
 in a container; see the status table for what that is not.
 
 ### Modbus TCP/RTU
@@ -779,18 +533,15 @@ input:12:int16              a signed input register
 coil:5                      a single coil
 ```
 
-**Word order** is the setting people get wrong, and a float read with the wrong
-order is not obviously wrong on a screen, it is a plausible number that is not
-the truth. All four permutations are supported by the names vendor manuals
+**Word order** is the setting people get wrong. A float read with the wrong order is not obviously wrong on a screen. It is a plausible number that is not the truth. All four permutations are supported by the names vendor manuals
 print: `ABCD`, `CDAB`, `BADC`, `DCBA`. Set a device default with `byteOrder` and
 override per tag with the fourth address field.
 
 **Addressing** is raw and zero-based. If your drawings use the traditional 40001-style numbering, set `oneBased: true` and write the numbers from the drawings. Then `holding:40021` and `holding:400021` are both register 20. `input:30002` is input register 1, and a plain `holding:21` is register 20 too. Getting this wrong by one is the oldest Modbus bug there is.
 
 Reads are merged into blocks: adjacent and near-adjacent registers become one
-request. `maxGap` controls how many unused registers are worth reading to avoid a
-second round trip (default 8), `maxBlock` caps a single request (default 120,
-protocol ceiling 125).
+request. `maxGap` sets how many unused registers are worth reading to avoid a second round trip (default 8). `maxBlock` caps a single request (default 120, protocol ceiling 125). `maxBitBlock` does the same for coils and discrete inputs
+(default the same as `maxBlock`, protocol ceiling 2000). When a box has one port that carries several VLANs reusing the same subnet, `networkInterface` binds the device's socket to one of them, such as `enp2s0.14`. Every request then leaves on the VLAN you named.
 
 Writing a single bit of a holding register is a read-modify-write, because
 Modbus has no atomic bit-set there. The other fifteen bits are preserved.
@@ -815,21 +566,12 @@ spb:Plant|Edge1||Node/Uptime               empty device = a node-level metric
 As a primary host the driver does the things the specification asks for and most
 integrations skip:
 
-- Publishes a retained `STATE` birth with a matching will, so edge nodes can see
-  the host drop rather than inferring it from a timeout. Sparkplug 3.0 form
-  (`spBv1.0/STATE/<host>` carrying JSON) by default; set `legacyState` for the
-  pre-3.0 `ONLINE`/`OFFLINE` string.
-- Tracks the per-node rolling sequence number and asks a node to rebirth when it
-  skips, because a gap means messages were missed and the alias table can no
-  longer be trusted.
-- Requests rebirth after its own reconnect. A host that was away has no idea
-  what changed while it was gone.
-- Matches `NDEATH` to `NBIRTH` by `bdSeq`, so a death certificate left over from
-  a previous session cannot kill the current one.
+- Publishes a retained `STATE` birth with a matching will, so edge nodes see the host drop and do not infer it from a timeout. It uses the Sparkplug 3.0 form (`spBv1.0/STATE/<host>` carrying JSON) by default. Set `legacyState` for the pre-3.0 `ONLINE`/`OFFLINE` string.
+- Tracks the per-node rolling sequence number and asks a node to rebirth when it skips. A gap means messages were missed, and the alias table can no longer be trusted.
+- Requests rebirth after its own reconnect. A host that was away does not know what changed while it was gone.
+- Matches `NDEATH` to `NBIRTH` by `bdSeq`, so a death certificate left over from a previous session never kills the current one.
 
-Message ordering is enforced. Delivering Sparkplug messages concurrently
-reorders them, which makes a healthy node look like it is dropping messages and
-provokes a rebirth storm.
+Message ordering is enforced. Delivering Sparkplug messages concurrently reorders them. That makes a healthy node look as if it drops messages and provokes a rebirth storm.
 
 ### EtherNet/IP (CIP)
 
@@ -843,13 +585,11 @@ Program:MainProgram.Speed      a program-scoped tag, the colon is part of the pa
 Zones[0].Heater.On:bool        array elements and UDT members
 ```
 
-CIP is strongly typed and the controller rejects a read whose declared type does
-not match, so the type has to come from somewhere. It is taken from the tag's
+CIP is strongly typed, and the controller rejects a read whose declared type does not match. So the type has to come from somewhere. It is taken from the tag's
 `dataType`, or from a `:type` suffix which wins. Unknown falls back to `REAL`,
 which most process values are.
 
-Reads are batched into multi-service requests, falling back to individual reads
-when a batch fails so that one bad tag path does not blind the other nineteen.
+Reads are batched into multi-service requests. When a batch fails, the driver falls back to individual reads, so one bad tag path does not blind the other nineteen.
 
 ### S7comm
 
@@ -865,13 +605,10 @@ i:0.1:bool        input I0.1
 q:2:byte          output byte QB2
 ```
 
-The type is required for anything wider than a byte. The protocol cannot tell
-you whether four bytes are a REAL or a DINT, that is a fact about the PLC
-program, not about the wire.
+The type is required for anything wider than a byte. The protocol cannot tell you whether four bytes are a REAL or a DINT. That is a fact about the PLC program, not about the wire.
 
 Defaults to rack 0, slot 1 (S7-1200/1500). S7-300/400 are usually slot 2.
-`connectType` defaults to 3 (S7 Basic) so the gateway does not occupy the PG
-connection slot an engineer wants for TIA Portal.
+`connectType` defaults to 3 (S7 Basic), which leaves the PG connection slot free for the engineer who wants it for TIA Portal.
 
 There is no browse. An S7 CPU does not publish the layout of its data blocks, that lives in the TIA Portal project.
 
@@ -880,12 +617,10 @@ There is no browse. An S7 CPU does not publish the layout of its data blocks, th
 Read-only machine tool telemetry. There is no command channel in MTConnect, and
 this driver does not pretend otherwise.
 
-Address by `dataItemId` or by name; agents are inconsistent about which is
-stable, and machine documentation shows one or the other.
+Address by `dataItemId` or by name. Agents differ about which is stable, and machine documentation shows one or the other.
 
 Two details that separate a working integration from a plausible one:
-`UNAVAILABLE` is the agent explicitly saying it has no reading, it becomes bad
-quality, not the text "UNAVAILABLE" and not zero. And a Condition's meaning is
+`UNAVAILABLE` is the agent saying it has no reading. It becomes bad quality, never the text "UNAVAILABLE" and never zero. And a Condition's meaning is
 its element name (`Normal`, `Warning`, `Fault`, `Unavailable`), not its
 character data, which is usually empty.
 
@@ -893,19 +628,17 @@ character data, which is usually empty.
 
 ### HTTP / REST
 
-The catch-all, for energy meters, environmental sensors, OEM controllers and the
-REST side of a gateway that speaks something proprietary underneath.
+This is the catch-all for energy meters, environmental sensors, OEM controllers and the REST side of a gateway that speaks something proprietary underneath.
 
 ```
 power.kw                      nested fields
 readings[0].value             array indexing
 zones[name=Zone1].temp        select an array element by a field value
+result[metric.container=web].value[1]   select by a field inside the element (a Prometheus query answer)
 $.data.temperature            a leading $. is accepted
 ```
 
-That third form is the one that matters: these APIs love returning an unordered
-array of `{name, value}` objects, and indexing by position is a bug waiting for a
-firmware update.
+That third form is the one that matters. These APIs love returning an unordered array of `{name, value}` objects, and indexing by position is a bug waiting for a firmware update.
 
 One request serves every tag on the device. `Browse` walks the document and
 reports every scalar with the path that reaches it.
@@ -927,27 +660,27 @@ is bad quality with the reason, never zero. The device is made by
 
 Substation IEDs, read over MMS on TCP 102. Add a device with the protocol `iec61850` and the IED's address (the port defaults to 102). A tag's address is the data attribute's object reference, with its functional constraint in brackets. For example, `IED1PROT/MMXU1.TotW.mag.f[MX]` has logical device `IED1PROT` and logical node `MMXU1`. Its data object is `TotW`, its attribute is `mag.f` and its constraint is `MX`. The MMS form the IED lists (`IED1PROT/MMXU1$MX$TotW$mag$f`) works too. Browse lists every variable of every logical device, as addresses a tag can use. It leaves out controls (`CO`) and settings (`SP`).
 
-A float reads as itself, and an integer or bool reads as a number. A double point, such as a breaker's position, reads as the number its two bits make. `01` off is 1 and `10` on is 2, with the bits in the text. A time stamp reads as seconds, with the time in the text. A variable the IED refuses reads bad quality with the IED's reason. The others in the same request stay good. Writes are refused: the Operate control service is not part of this driver.
+A float reads as itself, and an integer or bool reads as a number. A double point, such as a breaker's position, reads as the number its two bits make. `01` off is 1 and `10` on is 2, with the bits in the text. A time stamp reads as seconds, with the time in the text. A variable the IED refuses reads bad quality with the IED's reason. The others in the same request stay good. Writes are refused: the Operate control service is not part of this driver. It has `POST /trip` and `/close` on its control port, for the lab and the tests.
 
 ### Shelly
 
-A Shelly of any generation spoken to directly, with no broker between. See [Shelly devices](/iot/shelly/). Add a device with the protocol `shelly` and the device's address; if it has a login set, `{"password":"..."}` (the user is `admin`; a Gen2 or later device is answered with its SHA-256 digest challenge and a Gen1 device with Basic). `/shelly` says which generation it is. A Gen2, Gen3 or Gen4 device is read with `Shelly.GetStatus` (`POST /rpc`) and every component it reports becomes tags that add themselves, read-only until a person arms them: `switch:0.output`, `switch:0.apower`, `switch:0.aenergy.total`, `switch:0.temperature.tC`, `input:0.state`, `cover:0.current_pos`, `pm1:0.apower`, `em:0.total_act_power`, `temperature:100.tC`, `humidity:100.rh`, and the device's `sys.uptime` and `wifi.rssi`. A field the device did not send is not made a tag. A switch's output (`Switch.Set`), a light's output and brightness, a cover's position (`Cover.GoToPosition`) and a thermostat's target can be armed for writing.
+A Shelly of any generation spoken to directly, with no broker between. See [Shelly devices](/iot/shelly/). Add a device with the protocol `shelly` and the device's address. If it has a login set, add `{"password":"..."}`. The user is `admin`. A Gen2 or later device is answered with its SHA-256 digest challenge, and a Gen1 device with Basic. `/shelly` says which generation it is. A Gen2, Gen3 or Gen4 device is read with `Shelly.GetStatus` (`POST /rpc`). Every component it reports becomes tags that add themselves, read-only until a person arms them: `switch:0.output`, `switch:0.apower`, `switch:0.aenergy.total`, `switch:0.temperature.tC`, `input:0.state`, `cover:0.current_pos`, `pm1:0.apower`, `em:0.total_act_power`, `temperature:100.tC`, `humidity:100.rh`, and the device's `sys.uptime` and `wifi.rssi`. A field the device did not send is not made a tag. You can arm a switch's output (`Switch.Set`), a light's output and brightness, a cover's position (`Cover.GoToPosition`) and a thermostat's target for writing.
 
-A Gen2 or later device also gets a websocket (`ws://<device>/rpc`): the driver sends one request frame with a `src`, as Shelly's RPC channel page requires before a device notifies, answers a 401 frame with the documented `auth` object (SHA-256 over `dummy_method:dummy_uri`), and folds `NotifyStatus` and `NotifyFullStatus` into its copy of the status, so a change reaches the tag at once and the poll between reads the copy instead of the device. `NotifyEvent` (a button press, a config change) is filed in the logbook under the device. When the websocket is down, or has not confirmed the status lately (45 seconds without a frame or pong, 2 minutes without a full read), the poll reads the device over HTTP.
+A Gen2 or later device also gets a websocket (`ws://<device>/rpc`). The driver sends one request frame with a `src`, as Shelly's RPC channel page requires before a device notifies. It answers a 401 frame with the documented `auth` object (SHA-256 over `dummy_method:dummy_uri`). It folds `NotifyStatus` and `NotifyFullStatus` into its copy of the status. So a change reaches the tag at once, and the poll between reads the copy instead of the device. `NotifyEvent` (a button press, a config change) is filed in the logbook under the device. When the websocket is down, or has not confirmed the status lately, the poll reads the device over HTTP. That means 45 seconds without a frame or pong, or 2 minutes without a full read.
 
-A Gen1 device (`/status` and plain GET control paths, Basic login) gets the same shape of tags from its own words: `relay:0.output`, `meter:0.power`, `meter:0.total` (Watt-minutes converted to Wh), `light:0.output` and `.brightness`, `roller:0.current_pos`, `input:0.state`, `temperature:0.tC`, and for energy meters and sensors `emeter:0.power`, `humidity:0.rh`, `flood:0.alarm`. A relay is written with `/relay/<id>?turn=on|off`, a light with `/light/<id>?turn=&brightness=`, a roller with `/roller/<id>?go=to_pos&roller_pos=`. Built from Shelly's published Gen1 and Gen2 documentation and tested against recordings of real devices (a Plus 1, a Plug S and a Vintage bulb); not yet against a device on a bench. The Gen1 energy meter, humidity, battery and flood fields are from the documentation and have no recording behind them.
+A Gen1 device (`/status` and plain GET control paths, Basic login) gets the same shape of tags in its own words: `relay:0.output`, `meter:0.power`, `meter:0.total` (Watt-minutes converted to Wh), `light:0.output` and `.brightness`, `roller:0.current_pos`, `input:0.state`, `temperature:0.tC`, and for energy meters and sensors `emeter:0.power`, `humidity:0.rh`, `flood:0.alarm`. A relay is written with `/relay/<id>?turn=on|off`, a light with `/light/<id>?turn=&brightness=`, a roller with `/roller/<id>?go=to_pos&roller_pos=`. It is built from Shelly's published Gen1 and Gen2 documentation and tested against recordings of real devices: a Plus 1, a Plug S and a Vintage bulb. The next step is a device on a bench. The Gen1 energy meter, humidity, battery and flood fields are from the documentation and have no recording behind them.
 
 ### Text and serial protocols
 
-Any device that speaks lines of text or simple frames over a socket, an RFC 2217 serial server or a serial port, from a definition written inside HotLoop (YAML, an optional sandboxed Lua script, test vectors). See [Serial and text protocol devices](/iot/serial-protocols/). Add a device with the protocol `serialdef`, an address (`host:port`, `tcp://host:port`, `rfc2217://host:port` or `serial:/dev/ttyUSB0`), and the options `{"definition":"pjlink"}`; `transport` overrides the definition's line settings, `username`, `password` and `setId` reach its script. A tag's address is a state the definition reads or `action:<name>`. About twenty-five families ship; each carries its own test vectors, and `docs/SERIAL-PROTOCOLS.md` says for each what it was built from. Run against ser2net (an RFC 2217 server) in front of a pseudo-terminal line: the baud rate and stop bits the driver sent were read back from the kernel's termios on the line (a pseudo-terminal holds the data bits and parity at 8N whatever it is told, so those cannot be read back there), and a poll, a write and a reconnect worked end to end over RFC 2217, a plain socket and a serial device. Next: a real device and a physical USB serial adapter.
+This covers any device that speaks lines of text or simple frames over a socket, an RFC 2217 serial server or a serial port. You write the definition inside HotLoop: YAML, an optional sandboxed Lua script and test vectors. See [Serial and text protocol devices](/iot/serial-protocols/). Add a device with the protocol `serialdef`, an address (`host:port`, `tcp://host:port`, `rfc2217://host:port` or `serial:/dev/ttyUSB0`), and the options `{"definition":"pjlink"}`. `transport` overrides the definition's line settings. `username`, `password` and `setId` reach its script. A tag's address is a state the definition reads or `action:<name>`. About twenty-five families ship; each carries its own test vectors, and `docs/SERIAL-PROTOCOLS.md` says for each what it was built from. Run against ser2net (an RFC 2217 server) in front of a pseudo-terminal line: the baud rate and stop bits the driver sent were read back from the kernel's termios on the line (a pseudo-terminal holds the data bits and parity at 8N whatever it is told, so those cannot be read back there), and a poll, a write and a reconnect worked end to end over RFC 2217, a plain socket and a serial device. Next: a real device and a physical USB serial adapter.
 
 ### Firmata
 
-An Arduino, or any board running a Firmata firmware, over USB serial or TCP, with no host program between. See [Arduino I/O](/iot/firmata/). Add a device with the protocol `firmata` and the serial port (`/dev/ttyACM0`, `serial:/dev/ttyUSB0`) or `host:port`; options `{"baudRate":57600,"samplingMs":19,"bootWaitMs":5000}`. The driver waits for the board's protocol version (asking every 300 ms), asks its firmware, capabilities and analog map, and makes a read-only tag for every digital pin and analog input the board has. A tag's address says what to do with a pin: `D13`, `D2:in`, `D2:pullup`, `D13:out`, `D9:pwm`, `D10:servo`, `A0`, `I2C:0x48:0x00:2`. Digital input is the port report the board sends on a change, analog is the report every sampling interval, and every poll asks for the protocol version so a gone board is seen within one poll; a firmware report that arrives unasked is a board that restarted. A pin the tags do not mention is not touched, and a plain `D<n>` tag sets its pin to input when the driver connects, and to output on its first write. Built from protocol 2.8.0 (protocol.md and i2c.md in github.com/firmata/protocol) and run against StandardFirmata 2.5.9 on a simulated ATmega328P: its digital pins, pull-ups, analog inputs at 0, 2.5 and 5 V, PWM compare registers, a servo's pin and an I2C device's registers were each read back from the chip, not from the driver. Next: a physical board.
+An Arduino, or any board running a Firmata firmware, over USB serial or TCP, with no host program between. See [Arduino I/O](/iot/firmata/). Add a device with the protocol `firmata` and the serial port (`/dev/ttyACM0`, `serial:/dev/ttyUSB0`) or `host:port`; options `{"baudRate":57600,"samplingMs":19,"bootWaitMs":5000}`. The driver waits for the board's protocol version, asking every 300 ms. It asks for the firmware, capabilities and analog map. It makes a read-only tag for every digital pin and analog input the board has. A tag's address says what to do with a pin: `D13`, `D2:in`, `D2:pullup`, `D13:out`, `D9:pwm`, `D10:servo`, `A0`, `I2C:0x48:0x00:2`. Digital input is the port report the board sends on a change, and analog is the report every sampling interval. Every poll asks for the protocol version, so a gone board is seen within one poll. A firmware report that arrives unasked is a board that restarted. A pin the tags do not mention is left alone. A plain `D<n>` tag sets its pin to input when the driver connects, and to output on its first write. Built from protocol 2.8.0 (protocol.md and i2c.md in github.com/firmata/protocol) and run against StandardFirmata 2.5.9 on a simulated ATmega328P: its digital pins, pull-ups, analog inputs at 0, 2.5 and 5 V, PWM compare registers, a servo's pin and an I2C device's registers were each read back from the chip, not from the driver. Next: a physical board.
 
 ### ONVIF
 
-An IP camera, encoder or NVR. See [ONVIF cameras](/iot/onvif/). Add a device with the protocol `onvif`, the camera's address and `{"username":"...","password":"..."}`. The driver reads GetSystemDateAndTime first and stamps its WS-Security UsernameToken with the camera's own clock (Core Specification 5.12: the digest is `base64(SHA-1(nonce + created + password))`), reads GetDeviceInformation and GetServices (GetCapabilities for an older camera), uses Media2 when the camera lists it and Media when it does not, and reads every profile's encoder, resolution, stream address and snapshot address. A camera that wants HTTP Digest or Basic on the SOAP post is answered with that. Service addresses are reached at the host the device was added with unless `"keepXAddrHosts":true`. A PTZ profile adds `ptz.<token>.pan`, `.tilt`, `.zoom` and `.moving` from GetStatus, and the armable commands `.move` (ContinuousMove, with an optional timeout), `.absolute` (AbsoluteMove), `.goto_preset` (GotoPreset, by token or name), `.stop` and `.home`. Events come from a pull point (CreatePullPointSubscription, PullMessages, Renew, Unsubscribe) and become tags `event.<topic>|<source>|<item>` that add themselves, with every change in the logbook. A snapshot is `GET /api/onvif/<device>/profiles/<token>/snapshot` and discovery is `POST /api/onvif/discover` (WS-Discovery, a multicast Probe for `NetworkVideoTransmitter`).
+An IP camera, encoder or NVR. See [ONVIF cameras](/iot/onvif/). Add a device with the protocol `onvif`, the camera's address and `{"username":"...","password":"..."}`. The driver reads GetSystemDateAndTime first. It stamps its WS-Security UsernameToken with the camera's own clock (Core Specification 5.12: the digest is `base64(SHA-1(nonce + created + password))`). It reads GetDeviceInformation and GetServices (GetCapabilities for an older camera). It uses Media2 when the camera lists it and Media when it does not. It reads every profile's encoder, resolution, stream address and snapshot address. A camera that wants HTTP Digest or Basic on the SOAP post is answered with that. Service addresses are reached at the host the device was added with unless `"keepXAddrHosts":true`. A PTZ profile adds `ptz.<token>.pan`, `.tilt`, `.zoom` and `.moving` from GetStatus. It adds the armable commands `.move` (ContinuousMove, with an optional timeout), `.absolute` (AbsoluteMove), `.goto_preset` (GotoPreset, by token or name), `.stop` and `.home`. Events come from a pull point (CreatePullPointSubscription, PullMessages, Renew, Unsubscribe). They become tags `event.<topic>|<source>|<item>` that add themselves, with every change in the logbook. A snapshot is `GET /api/onvif/<device>/profiles/<token>/snapshot` and discovery is `POST /api/onvif/discover` (WS-Discovery, a multicast Probe for `NetworkVideoTransmitter`).
 
 Built from the ONVIF Core, Media, Media2, PTZ and Event specifications (onvif.org/specs). Every request it sends is valid against ONVIF's WSDL and XSD files (xmllint, with the 33 types and one element libxml2 refuses for unique particle attribution relaxed, none of them one a request uses), and it is run against onvif_srvd, an independent ONVIF stack that parses the WS-Security header but does not check it, so the login's digest is held to zeep 4.3.3's instead. The events service and WS-Discovery have only scripts written from the specification to run against. Next: a physical camera.
 
@@ -966,7 +699,7 @@ faceplates, the clients, the networks and the WiFi. Everything about it is in
 
 ### UniFi Protect
 
-A Protect NVR's cameras, sensors, lights and sirens, through the Protect Integration API with an API key from the console's Integrations page (the key goes in `{"apiKey":"..."}`, sealed like a console password, and the certificate is pinned with `certFingerprint` as for UniFi Network). Add a device with the protocol `unifi-protect` and the console's address. Tags add themselves, read-only until armed: `cam.<id>.online`, `.motion`, and `.smart_person`, `.smart_vehicle`, `.smart_package`, `.smart_licensePlate`, `.smart_face` and `.smart_animal` for the kinds a camera supports; `sen.<id>.online`, `.open`, `.motion`, `.leak`, `.tamper`, `.temp_c`, `.humidity_pct`, `.light_lux`; `light.<id>.online`, `.on`, `.motion`; `siren.<id>.online`. A camera's motion and smart detections come from the console's events websocket, since the REST record has none, so they read bad, never "no motion", while it is down. Every event is in the logbook under the device. A siren's `.play` is armed for writing (`true` plays, `false` stops), and so is `alarm.<trigger>.fire`, which sends the alarm manager's webhook for the trigger id the person made in Protect, so a HotLoop alarm that writes it makes the cameras record. A camera's snapshot is `GET /api/unifi-protect/<device>/cameras/<camera>/snapshot`, a JPEG fetched when asked for. Built from Ubiquiti's OpenAPI document for Protect 7.4.102; not yet run against a console. See [UniFi Network](/iot/unifi/#unifi-protect).
+A Protect NVR's cameras, sensors, lights and sirens, through the Protect Integration API with an API key from the console's Integrations page (the key goes in `{"apiKey":"..."}`, sealed like a console password, and the certificate is pinned with `certFingerprint` as for UniFi Network). Add a device with the protocol `unifi-protect` and the console's address. Tags add themselves, read-only until armed: `cam.<id>.online`, `.motion`, and `.smart_person`, `.smart_vehicle`, `.smart_package`, `.smart_licensePlate`, `.smart_face` and `.smart_animal` for the kinds a camera supports; `sen.<id>.online`, `.open`, `.motion`, `.leak`, `.tamper`, `.temp_c`, `.humidity_pct`, `.light_lux`; `light.<id>.online`, `.on`, `.motion`; `siren.<id>.online`. A camera's motion and smart detections come from the console's events websocket, since the REST record has none, so they read bad, never "no motion", while it is down. Every event is in the logbook under the device. A siren's `.play` is armed for writing (`true` plays, `false` stops), and so is `alarm.<trigger>.fire`, which sends the alarm manager's webhook for the trigger id the person made in Protect, so a HotLoop alarm that writes it makes the cameras record. A camera's snapshot is `GET /api/unifi-protect/<device>/cameras/<camera>/snapshot`, a JPEG fetched when asked for. An alarm raised on a camera's tag (`cam.<id>.motion` and the rest) goes out by email with that camera's current snapshot attached as a JPEG; a camera that does not answer in two seconds leaves the email as it was. The stand-in's lists and the driver's calls are held to Ubiquiti's OpenAPI document for Protect 7.4.119 by a test; the driver was first written to 7.4.102 and its paths are the same in both. Not yet run against a console. See [UniFi Network](/iot/unifi/#unifi-protect).
 
 ### UniFi Access
 
@@ -1091,32 +824,17 @@ by name are `present-value`, `object-name`, `description`, `units`,
 `vendor-identifier`, `model-name`, `firmware-revision` and
 `application-software-version`; any other property is its number.
 
-What a tag becomes follows its `dataType`: a number the device sent (real,
-double, unsigned, signed, enumerated, boolean) is that number, and a binary
-object's `active` is 1 and `inactive` is 0; a character string is text, or a
-number if the tag is one and the text is a number; a `null` present value is a
-bad reading that says the device has nothing to report. A property that holds
+What a tag becomes follows its `dataType`. A number the device sent (real, double, unsigned, signed, enumerated, boolean) is that number. A binary object's `active` is 1 and `inactive` is 0. A character string is text, or a number if the tag is one and the text is a number. A `null` present value is a bad reading that says the device has nothing to report. A property that holds
 more than one value (an object list) can't be a tag.
 
-**Status flags are part of the reading.** Every poll asks for an object's status
-flags in the same request as its present value, and an object whose **fault** flag
-is set reads **bad**, with the reason. One that is **out of service** or
-**overridden** reads **uncertain**: its present value is something a person or a
-program put there, not a measurement, and the trend charts and reports leave
-uncertain readings out like bad ones (Reading quality).
+**Status flags are part of the reading.** Every poll asks for an object's status flags in the same request as its present value. An object whose **fault** flag is set reads **bad**, with the reason. One that is **out of service** or **overridden** reads **uncertain**. Its present value is something a person or a program put there, not a measurement. The trend charts and reports leave uncertain readings out like bad ones (Reading quality).
 **In alarm** alone is a good reading of a point that is in alarm.
 
-**What the device doesn't have is a bad reading with the reason, and the rest
-still read.** ReadPropertyMultiple answers each property on its own, so an
-object that isn't there (`unknown-object`) or a property it doesn't have
-(`unknown-property`) fails that tag and no other. A device that refuses
+**A point the device does not have reads bad with the reason, and the rest still read.** ReadPropertyMultiple answers each property on its own. An object that isn't there (`unknown-object`) or a property it doesn't have (`unknown-property`) fails that tag and no other. A device that refuses
 ReadPropertyMultiple is read one property at a time from then on.
 
 **Nothing is segmented.** The client tells a device it can't take a segmented
-answer. A device whose answer would not fit one frame aborts
-(`segmentation-not-supported`), and HotLoop asks for half as many objects at a
-time; a device whose object list is too big to send whole is read one element at a
-time.
+answer. A device whose answer would not fit one frame aborts (`segmentation-not-supported`), and HotLoop asks for half as many objects at a time. A device whose object list is too big to send whole is read one element at a time.
 
 Device options (`config`):
 
@@ -1131,33 +849,19 @@ The address is `host` or `host:port`, port 47808 by default. Nothing in BACnet/I
 is a credential, so there are none to hide.
 
 **Connecting asks the device who it is.** HotLoop sends the device a unicast
-Who-Is and takes its device instance from the I-Am. A device that doesn't answer
-one is asked for its own device object under the wildcard instance (4194303),
-which the standard says a device answers as itself. A device that answers
-neither is reported with both tried, because the usual reasons look the same: a
-wrong address or port, a firewall, a device that is down, or a device on a
-network behind a router.
+Who-Is and takes its device instance from the I-Am. A device that doesn't answer one is asked for its own device object under the wildcard instance (4194303). The standard says a device answers that as itself. A device that answers neither is reported with both tried, because the usual reasons look the same. They are a wrong address or port, a firewall, a device that is down, or a device on a network behind a router.
 
 **One BACnet network.** HotLoop talks to every device it can send a UDP datagram to. For a controller on an MS/TP trunk behind a BACnet router, address the router's own BACnet/IP side, or put a gateway in front: see [gateway mode](#everything-else-gateway-mode).
 
-`Browse` reads the device's own object (its name, vendor, model and firmware),
-its object list, and every object HotLoop reads: name, description, units,
-present value and status flags, and a multi-state object's state text. A tag is
+`Browse` reads the device's own object (its name, vendor, model and firmware) and its object list. It also reads every object HotLoop reads: name, description, units, present value and status flags, and a multi-state object's state text. A tag is
 named after the object's own name, with the address added when two objects share
-one. Units become a label and, where they mean one, an entity class: degrees
-Celsius is `°C` and `temperature`, percent relative humidity is `%` and
-`humidity`, kilowatt hours is `kWh` and `energy`. A unit HotLoop has no label for
-is left unlabelled and named in the description by its number. The numbers and
-names of those units are held to a real device, which sends the number its own
-table gives each name. The integration (see
+one. Units become a label and, where they mean one, an entity class. Degrees Celsius is `°C` and `temperature`, percent relative humidity is `%` and `humidity`, and kilowatt hours is `kWh` and `energy`. A unit HotLoop has no label for
+is left unlabelled and named in the description by its number. A real device holds the numbers and names of those units to account, because it sends the number its own table gives each name. The integration (see
 [Guided integrations](/iot/integrations/#bacnetip)) does the asking for you.
 
 ## Going out: the Kafka API
 
-Everything above brings a device's values in. HotLoop can also send them out
-to a Kafka broker as an event stream: every reading the historian keeps, and
-every line of the system log (alarms, devices up and down, changes), as JSON on
-topics you name. It is a historian target, set up under Settings, Historian targets. It takes Apache Kafka, Redpanda, and anything else that speaks the Kafka API. It works over TLS with a SASL login, a client certificate, Kerberos or OAuth. It also writes through a schema registry in Avro, JSON Schema or Protobuf. The record formats, what "at least once"
+Everything above brings a device's values in. HotLoop can also send them out to a Kafka broker as an event stream. That covers every reading the historian keeps and every line of the system log (alarms, devices up and down, changes), as JSON on topics you name. It is a historian target, set up under Settings, Historian targets. It takes Apache Kafka, Redpanda, and anything else that speaks the Kafka API. It works over TLS with a SASL login, a client certificate, Kerberos or OAuth. It also writes through a schema registry in Avro, JSON Schema or Protobuf. The record formats, what "at least once"
 means here, and what is and isn't proven are in
 [Historian targets](/iot/historian-targets/#kafka-api-event-stream). The client
 is [franz-go](https://github.com/twmb/franz-go).
@@ -1169,16 +873,12 @@ is [franz-go](https://github.com/twmb/franz-go).
 These are not spoken natively and there is no driver for them. That is a
 deliberate choice, not a gap waiting to be filled with a stub.
 
-Sites running these protocols almost always already have a gateway that
-re-publishes on OPC UA or Modbus, a PROFINET IO controller with an OPC UA
-server, a HART multiplexer with a Modbus map.
+Sites running these protocols almost always already have a gateway that re-publishes on OPC UA or Modbus. Examples are a PROFINET IO controller with an OPC UA server and a HART multiplexer with a Modbus map.
 Point a device at that endpoint and configure it as OPC UA or Modbus.
 
 Writing eight more drivers that each duplicate what a site's existing gateway
 already does would add eight more things to get subtly wrong, for protocols where
-the equipment is hardest to test against. If a site genuinely has no gateway and
-needs one of these natively, that is a real piece of work to schedule, not a
-file to add that logs "not implemented".
+the equipment is hardest to test against. If a site truly has no gateway and needs one of these natively, that is a real piece of work to schedule. It is never a file to add that logs "not implemented".
 
 **There are no placeholder drivers in this tree.** A protocol either has a
 working implementation or it is in this section. A test enforces that every protocol the model declares has a driver compiled in, and
@@ -1187,10 +887,7 @@ vice versa.
 ## Device credentials
 
 A device's `config` and `address` are where a driver finds what it logs in with.
-These are the credentials each protocol reads, and all of them are write-only
-through the API (4.15.1): they show as `[redacted]` to every role, a save that
-sends the placeholder or leaves the key out keeps the stored value, and a new
-string replaces it. The rules, and what does not go through the API, are in
+These are the credentials each protocol reads, and all of them are write-only through the API (4.15.1). They show as `[redacted]` to every role. A save that sends the placeholder or leaves the key out keeps the stored value, and a new string replaces it. The rules, and what does not go through the API, are in
 [Authentication and users](/iot/authentication/#device-credentials-are-write-only).
 
 | Protocol | Credentials in the configuration | Credentials in the address |
@@ -1205,24 +902,12 @@ string replaces it. The rules, and what does not go through the API, are in
 | SNMP | `community` (v1, v2c); `authPassword` and `privPassword` (v3), with `username` | none: the address is `host` or `host:port` |
 | Modbus, S7comm, EtherNet/IP | none | none: user information in the address is hidden, and the driver ignores it |
 
-**Encrypted at rest.** With `HOTLOOP_SECRET_KEY_FILE` set (the chart sets it,
-with a key it generates), every credential in the configuration column above is
-encrypted in the database with that key, which lives outside the database, so a
-dump or a backup holds ciphertext. The rest of HotLoop, and the drivers, never
-see the difference. A credential written into a URL (`mqtt://user:pass@host`,
-`?api_key=`) or into free text such as an HTTP `body` is encrypted too: the whole
-address or option is sealed and comes back exactly as typed, and a URL with
-nothing secret in it is left readable. The `password` option is still the
+**Encrypted at rest.** With `HOTLOOP_SECRET_KEY_FILE` set (the chart sets it, with a key it generates), every credential in the configuration column above is encrypted in the database with that key. The key lives outside the database, so a dump or a backup holds ciphertext. The rest of HotLoop, and the drivers, never
+see the difference. A credential written into a URL (`mqtt://user:pass@host`, `?api_key=`) or into free text such as an HTTP `body` is encrypted too. The whole address or option is sealed and comes back exactly as typed. A URL with nothing secret in it stays readable. The `password` option is still the
 tidier place for one. See
 [Backups and restore](/iot/backup/#device-credentials-and-the-secret-key).
 
-Any other option whose name looks like a credential (it contains `password`,
-`token`, `secret`, `apikey`, `authorization`, `private`, `passphrase`, or ends in
-`key`, or has a whole word such as `pass`, `pw`, `auth`, `cred`, or `sig`, among
-others) is hidden too, whatever protocol it is in, so an option added to a driver
-later is hidden until someone decides it should not be. A test walks every
-driver's options and fails until each one is on the list of credentials or the
-list of options known not to be. See
+Any other option whose name looks like a credential is hidden too, whatever protocol it is in. That means a name that contains `password`, `token`, `secret`, `apikey`, `authorization`, `private` or `passphrase`, ends in `key`, or has a whole word such as `pass`, `pw`, `auth`, `cred` or `sig`, among others. So an option added to a driver later is hidden until someone decides it should not be. A test walks every driver's options. It fails until each one is on the list of credentials or the list of options known not to be. See
 [Authentication and users](/iot/authentication/#device-credentials-are-write-only) for the full rules.
 
 ## Adding a device
@@ -1238,17 +923,13 @@ list of options known not to be. See
    If the instrument sends a code when a channel is dead or out of range, list
    it under [No-data values](#no-data-values) so it reads bad instead of as a
    number.
-5. Set a `deadband` on anything noisy. It suppresses historian writes for
-   changes too small to matter, and without it a 12-bit sensor jittering in its
-   last bit writes a row every scan forever.
+5. Set a `deadband` on anything noisy. It suppresses historian writes for changes too small to matter. Without it, a 12-bit sensor jittering in its last bit writes a row every scan forever.
 
 ## No-data values
 
 A recorder with a burnt-out thermocouple does not go quiet. It keeps answering,
 and what it puts in the register is a code: 0x8005 for "undefined", 0x7FFF for
-"over range". Read as an int16 with a scale of 0.1, 0x8005 is -3276.3 degrees,
-and until we fixed this it came back as **good** quality, went into the
-historian as a real temperature and sat there for the alarms to judge. A dead
+"over range". Read as an int16 with a scale of 0.1, 0x8005 is -3276.3 degrees. Until we fixed this, it came back as **good** quality, went into the historian as a real temperature and sat there for the alarms to judge. A dead
 sensor looked like a cold one.
 
 So a tag can list the raw values that mean "no measurement". Each one has a
@@ -1273,10 +954,7 @@ reason is on it, and scale and offset never touch it.
 ```
 
 Those eight are the Yokogawa DX family's codes, from the DX communication
-manual (IM 04L41B01-17E, section 4.3, page 4-35). They are not special to
-HotLoop: it is the same field on every tag of every protocol, and the DX list
-is just the one that bit us first. Each one is on the tag, so a recorder
-channel that really can read 0x7F7F in some other unit keeps it as a reading.
+manual (IM 04L41B01-17E, section 4.3, page 4-35). They are not special to HotLoop. It is the same field on every tag of every protocol, and the DX list is just the one that bit us first. Each one is on the tag, so a recorder channel that really reads 0x7F7F in some other unit keeps it as a reading.
 
 | Field | <span class="sr-only">Details</span> |
 |---|---|
@@ -1288,24 +966,18 @@ a space, the reason.
 
 ### Which number you write
 
-For a register-backed Modbus point the code is the integer the device holds,
-after the point's byte and word order is applied. That is the same number the
-point decodes to, so a manual that says "the instrument returns 8005h" means
-exactly `"0x8005"` here.
+For a register-backed Modbus point the code is the integer the device holds, after the point's byte and word order is applied. That is the same number the point decodes to. So a manual that says "the instrument returns 8005h" means exactly `"0x8005"` here.
 
 - **int16 and the other signed types.** `0x8005` and `-32763` are the same
   register, and so is `32773`. Write whichever the manual does; all three match.
-  A code that does not fit the type (`0x10000` on an int16) is refused when the
-  device connects, because a list that can never match is worse than an error.
-  Two spellings of one value on one tag are refused too.
+  A code that does not fit the type (`0x10000` on an int16) is refused when the device connects. A list that can never match is worse than an error.
+  Two spellings of one value on one tag are refused as well.
 - **uint16 and the other unsigned types.** `0` up to the type's maximum. A
   negative number is refused.
 - **int32, uint32, int64, uint64.** The same rules at 32 and 64 bits.
-  `0x7FFFFFFF` on an int32 with `CDAB` word order is the value after the words
-  are put the right way round, not the order they came off the wire in.
+  `0x7FFFFFFF` on an int32 with `CDAB` word order is the value after the words are put the right way round. It is not the order they came off the wire in.
 - **float32 and float64.** The code is the register bit pattern, so it has to be
-  hex: `0x7FC00000` for a quiet NaN. A decimal is refused, because 32773 as a
-  float and 32773 as a bit pattern are different things and we won't guess.
+  hex: `0x7FC00000` for a quiet NaN. A decimal is refused, because 32773 as a float and 32773 as a bit pattern are different things, and HotLoop does not guess.
 - **Bits, coils, discrete inputs and strings.** No raw number to compare, so
   `noData` on one is refused when the device connects.
 
@@ -1316,24 +988,17 @@ The check is on the raw bits, before decode, before scale, before offset.
 Every driver that hands over an already decoded number checks the same list:
 S7comm, EtherNet/IP, OPC UA, HTTP and MQTT (including discovered devices).
 What they compare is that decoded number, as a whole number, so write it as
-the number it is. An S7 INT holding 0x8005 is -32763, so write `-32763`. Hex
-here is only another way to write the same number, because a decoded number has
-lost its width and can't be read back as a bit pattern. A fractional value
-never matches. The list is only worth setting where the device sends codes
-like these; most of what MTConnect and UniFi report never does.
+the number it is. An S7 INT holding 0x8005 is -32763, so write `-32763`. Hex here is another way to write the same number, because a decoded number has lost its width and cannot be read back as a bit pattern. A fractional value
+never matches. Set the list where the device sends codes like these. Most of what MTConnect and UniFi report never does.
 
 ### What a sentinel does
 
-- **Quality** is `bad` and the reading carries the reason. It shows on
-  `GET /api/values` and the live stream (`reason`), next to the quality on the
-  Tags screen, and on the tag's entities as the `quality_reason` attribute.
+- **Quality** is `bad` and the reading carries the reason. It shows on `GET /api/values` and the live stream (`reason`), next to the quality on the Tags screen, and on the tag's entities as the `quality_reason` attribute.
 - **The value** is empty, not zero and not the scaled code. Scale and offset are
   not applied.
 - **The historian** records the quality as bad, the same as any other bad
-  reading, and its value column holds nothing meaningful. A bucket with no good
-  reading shows as a gap on a trend, as it does for any bad reading.
-- **Alarms.** A bad reading never trips a value alarm: high, low, equal,
-  rate of change all hold their previous state, same as for any bad reading. A
+  reading, and its value column holds nothing meaningful. A bucket with no good reading shows as a gap on a trend, like any bad reading.
+- **Alarms.** A bad reading never trips a value alarm. High, low, equal and rate of change all hold their previous state, as for any bad reading. A
   `bad-quality` alarm on the tag does fire, and its default message carries the
   reason (`dx-1/ch01 bad-quality: undefined`). Use `{reason}` in your own
   message to put it there.
@@ -1345,20 +1010,14 @@ like these; most of what MTConnect and UniFi report never does.
 On the tag, saved with it. Through the API it is the `noData` list on
 `POST /api/tags` (see [the HTTP API](/iot/api/#post-apitags)), in the editor it is the
 box above, and in a Relay it is the same JSON in the device file's tag
-(see [Relay reference](/relay/reference/)). Saving the tag reloads the running
-device, so a change takes effect on the next poll and nothing restarts by hand.
+(see [Relay reference](/relay/reference/)). Saving the tag reloads the running device, so a change takes effect on the next poll and nothing restarts by hand.
 A re-discovery leaves a tag's list alone.
 
 ## Quality
 
 Every reading carries `good`, `uncertain` or `bad`.
 
-**Bad means the value is not known. It does not mean zero.** A driver that
-cannot read a point still emits a reading, marked bad, because silence is
-indistinguishable from a value that has not changed, and on a trend, the
-difference between "the sensor reads 0" and "the sensor stopped answering" is the
-difference between a process problem and an instrument problem.
+**Bad means the value is not known. It does not mean zero.** A driver that cannot read a point still emits a reading, marked bad. Silence is indistinguishable from a value that has not changed. On a trend, the difference between "the sensor reads 0" and "the sensor stopped answering" is the difference between a process problem and an instrument problem.
 
 Alarm evaluation holds its previous state on a bad reading rather than
-evaluating it. A sensor that fails to zero would otherwise trip every low alarm
-on the unit and look like a process event.
+evaluating it. Otherwise a sensor that fails to zero would trip every low alarm on the unit and look like a process event.

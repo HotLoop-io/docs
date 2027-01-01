@@ -1099,8 +1099,6 @@ releaseRule('releases/hotloop-4-34-1', "4.34.1 is the multi-arch build of 4.34.0
 
 // DOCSVOICE-H, the connectors pages of HotLoop IoT: the opening of each page says what the reader gets, headings are full thoughts, and a limit is stated as the positive decision. Facts, values and commands are untouched.
 add('iot/protocols',
-  { sub: [/^This document says exactly what the gateway speaks[\s\S]*?when something disagrees with it\.$/m, "Here is exactly what the gateway speaks, how far each driver has been verified, and what to do about everything else. Read it first, and trust it when anything else disagrees."] },
-  { sub: [/^The list of native protocols is derived from the drivers compiled into the\s+binary, [\s\S]*?binary does not have\.$/m, "The list comes from the drivers compiled into the binary. `/api/protocols`, the Protocols screen and the MCP `describe_protocol` tool all read the same registry, so the catalog advertises only the protocols the binary has."] },
   { sub: [ws('[Try HotLoop free](/iot/install/)'), '[Set up a free demo](https://hotloop.io/free-demo/)'] });
 add('iot/mqtt-discovery',
   { sub: [/^And it can't command anything\.[\s\S]*?doesn't pretend it\s+is\.$/m, "Discovery never commands anything by itself. Every point it makes is read-only, and it stays that way until an admin accepts the device and then arms each point by hand, looking at the exact topic the command will go to. A device announcing itself is a device telling you what it is. That is useful, and it is not a device earning the right to flip a relay on your plant."] },
