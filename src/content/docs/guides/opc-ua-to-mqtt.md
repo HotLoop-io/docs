@@ -1,21 +1,21 @@
 ---
 title: "OPC UA Gateway to MQTT as Sparkplug B"
-description: "An OPC UA gateway for the plant: read an OPC UA server by subscription, publish it to MQTT as Sparkplug B, then serve it back as OPC UA."
+description: "Turn an OPC UA server into MQTT Sparkplug B and serve it back as OPC UA, with a gateway that subscribes and never polls. Free, no license keys."
 sidebar:
   label: "OPC UA to MQTT"
 ---
 
-A machine offers an OPC UA server. The rest of the plant wants the values on MQTT. HotLoop reads the server by subscription and republishes it as Sparkplug B, and it can serve the same values back out as OPC UA for a SCADA.
+Your machine runs an OPC UA server, and the rest of the plant wants those values on MQTT. HotLoop subscribes to the server, republishes every value as Sparkplug B, and serves it back as OPC UA.
 
-Nineteen native drivers, OPC UA, Modbus and Sparkplug B in one namespace. Free to use, no license keys. [Try HotLoop free on your OPC UA server](/iot/install/).
+Nineteen native drivers put OPC UA, Modbus and Sparkplug B in one namespace you own. It is free, with no license keys. [Set up a free demo](https://hotloop.io/free-demo/) on your own OPC UA server.
 
-## OPC UA PubSub, next to your OPC UA gateway
+## Keep OPC UA PubSub in the same stream as the rest of the plant
 
-Keep PubSub in the same stream as the rest of the plant. [Try HotLoop free](/iot/install/).
+OPC UA PubSub joins the same stream as every other driver, so one namespace carries the whole plant. [Set up a free demo](https://hotloop.io/free-demo/).
 
-## Point the Relay at the server
+## Point the Relay at the server and read your first node
 
-The device file names the server and the node ids to read.
+Name the server and the node ids in one device file, and the Relay reads them.
 
 ```json
 {
@@ -41,21 +41,23 @@ The device file names the server and the node ids to read.
 }
 ```
 
-[Install the relay](/relay/install/) with Helm or Podman Quadlet, name your broker and group, and the tags appear as a Sparkplug B edge node.
+[Install the relay](/relay/install/) with Helm or Podman Quadlet and name your broker and group. The tags then appear as a Sparkplug B edge node.
 
-## It subscribes, it does not poll
+## Let the server push every change instead of polling every scan
 
-The OPC UA driver asks the server to send a value when it changes, at a rate the server can sustain, instead of asking the same question every scan. If a server refuses a subscription, the driver falls back to batched reads rather than failing the device. If a subscription delivers nothing at all, it falls back to reads until the device next reconnects, so a setpoint never reads bad because a first publish was lost.
+The OPC UA driver asks the server to send a value when it changes. The server sets a rate it can sustain, so no scan repeats the same question.
 
-## Secured servers
+A server that refuses a subscription gets batched reads, and the device keeps running. If a subscription delivers nothing, the driver reads until the device reconnects. A lost first publish never leaves a setpoint reading bad.
 
-The driver was run against Ignition 8.3.9 in both directions with a user name and password over a secured channel. A secured server's certificate and trust store live in the relay's data volume, so they survive the pod moving. [The protocols page](/iot/protocols/#opc-ua) lists what else it was run against.
+## Connect to a secured server with a user name and password
 
-## Bring it back as OPC UA
+The driver ran against Ignition 8.3.9 both ways, with a user name and password over a secured channel. A secured server's certificate and trust store live in the relay's data volume and survive the pod moving. [The protocols page](/iot/protocols/#opc-ua) lists everything else it ran against.
 
-HotLoop Edge and the Gateway run an [OPC UA server](/edge/opc-ua-server/) of their own, so a SCADA can read what they collect from devices that never spoke OPC UA. You can use the Gateway as the one OPC UA endpoint for a whole line.
+## Serve the values back to your SCADA as OPC UA
 
-## Where to go next
+HotLoop Edge and the Gateway run an [OPC UA server](/edge/opc-ua-server/) of their own. A SCADA reads what they collect, even from devices that never spoke OPC UA. Use the Gateway as the one OPC UA endpoint for a whole line.
+
+## Keep going with Modbus, a unified namespace and store-and-forward
 
 - [Modbus to MQTT](/guides/modbus-to-mqtt/), for devices that speak Modbus.
 - [A unified namespace on Sparkplug B](/guides/unified-namespace/).

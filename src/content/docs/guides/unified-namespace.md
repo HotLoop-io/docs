@@ -1,11 +1,11 @@
 ---
 title: "Unified Namespace Software on Sparkplug B"
-description: "Unified namespace software with MQTT Sparkplug B: Relays publish from the machines, an MQTT broker is the hub, and the Gateway is the primary host."
+description: "Build unified namespace software on MQTT Sparkplug B: Relays publish from the machines, a broker is the hub, and the Gateway is the primary host."
 sidebar:
   label: "Unified namespace"
 ---
 
-A unified namespace is one place, usually an MQTT broker, where every machine publishes its data under a consistent name, so anything that needs a value reads it from there and not from the device. HotLoop gives you each role from parts that already ship.
+A unified namespace is one place, usually an MQTT broker, where every machine publishes its data under a consistent name. Anything that needs a value reads it there and never goes to the device. HotLoop gives you each role from parts that already ship.
 
 | Role | HotLoop part | What it does |
 |---|---|---|
@@ -15,31 +15,31 @@ A unified namespace is one place, usually an MQTT broker, where every machine pu
 
 ## Unified namespace software, fed by 19 native drivers
 
-Stop leaving data in separate streams, because HotLoop writes them into one namespace you own. [Set up a free demo](/iot/install/).
+Stop leaving data in separate streams, because HotLoop writes them into one namespace you own. [Set up a free demo](https://hotloop.io/free-demo/).
 
 ## MQTT Sparkplug B primary host, done to the spec
 
-HotLoop does the things the specification asks for and most integrations skip. It publishes a retained STATE birth with a matching will, so edge nodes see the host drop instead of guessing from a timeout. It tracks every node's sequence and asks a node to re-announce itself when it skips or after the host reconnects. It matches each death to the right birth, so a stale death certificate from a previous session leaves the current session alive.
+HotLoop does the things the specification asks for and most integrations skip. It publishes a retained STATE birth with a matching will, so edge nodes see the host drop with no timeout. It tracks every node's sequence and asks a node to announce itself again when it skips or the host reconnects. It matches each death to the right birth, so a stale death certificate never takes down the current session.
 
-[Start free and connect your first node.](/iot/install/)
+[Set up a free demo and connect your first node.](https://hotloop.io/free-demo/)
 
 ## Unified namespace software from parts that ship today
 
-A unified namespace is one place where every machine's data lands with a name and a state. HotLoop gives you the pieces: Relays that publish from the machine, an MQTT broker as the hub, and a Gateway that acts as the Sparkplug primary host with the history and the alarms. Run the embedded broker, or point everything at Mosquitto, EMQX or any other broker. Install with Helm or Podman Quadlet.
+Every machine's data lands in one place with a name and a state. HotLoop gives you every piece. Relays publish from the machine and an MQTT broker is the hub. The Gateway acts as the Sparkplug primary host and keeps the history and the alarms. Run the embedded broker, or point everything at Mosquitto, EMQX or any other broker. Install with Helm or Podman Quadlet.
 
 [Build your unified namespace, step by step.](https://hotloop.io/unified-namespace/)
 
-## Step 1: pick the broker
+## Step 1: pick the broker that fits your plant
 
-For one plant and a handful of relays, the embedded broker is enough, on by default on port 1883. For several independent Sparkplug host applications, very high fan-out, bridging between sites, or clustering, run Mosquitto, EMQX, or another dedicated broker and point the Gateway and relays at it. [The broker page](/iot/broker/) draws the line.
+One plant with a handful of relays needs only the embedded broker, on by default at port 1883. Independent Sparkplug hosts, very high fan-out, bridging between sites or clustering call for Mosquitto, EMQX or another dedicated broker. Point the Gateway and the relays at it. [The broker page](/iot/broker/) draws the line.
 
-## Step 2: put a Relay on each machine
+## Step 2: put a Relay on each machine and name the namespace
 
-[Install the relay](/relay/install/), set `edgePublish.broker`, a `edgePublish.group` for the plant, and a stable `edgePublish.node` name per machine. The group and node names become the first part of every topic, so choose them the way you want the namespace to read.
+[Install the relay](/relay/install/), set `edgePublish.broker`, an `edgePublish.group` for the plant, and a stable `edgePublish.node` per machine. The group and node names become the first part of every topic. Choose them the way you want the namespace to read.
 
-Each relay polls with the Gateway's own drivers, OPC UA, Modbus, EtherNet/IP, S7comm, MTConnect, and HTTP among them, and forwards as a Sparkplug B edge node. See [Modbus to MQTT](/guides/modbus-to-mqtt/) and [OPC UA to MQTT](/guides/opc-ua-to-mqtt/) for the device files.
+Each relay polls with the Gateway's own drivers, including OPC UA, Modbus, EtherNet/IP, S7comm, MTConnect and HTTP. It forwards every value as a Sparkplug B edge node. The device files are in [Modbus to MQTT](/guides/modbus-to-mqtt/) and [OPC UA to MQTT](/guides/opc-ua-to-mqtt/).
 
-## Step 3: make the Gateway the primary host
+## Step 3: make the Gateway the primary host and read the namespace
 
 Add the broker as an MQTT device and read the namespace with `spb:` addresses.
 
@@ -48,26 +48,26 @@ spb:Plant|press-line-3||Node/Uptime       a node-level metric
 spb:Plant|press-line-3|press-01|Zone1_Temp   a device metric
 ```
 
-As a primary host the driver publishes a retained `STATE` birth with a matching will, so edge nodes can see the host drop and not infer it from a timeout. It tracks each node's rolling sequence number and asks a node to rebirth when one goes missing. [The protocols page](/iot/protocols/#mqtt-and-sparkplug-b) has the details.
+Its retained `STATE` birth carries a matching will, so edge nodes see the host drop with no timeout. It tracks each node's rolling sequence number and asks a node to rebirth when one goes missing. [The protocols page](/iot/protocols/#mqtt-and-sparkplug-b) has the details.
 
-## When the network drops
+## Keep the namespace whole when the network drops
 
-A relay queues readings to disk and replays them in order when the broker returns, each flagged `is_historical`, so the namespace ends up with the gap backfilled. The queue is capped at 64 MiB by default.
+A relay queues readings to disk. When the broker returns, it replays them in order, each flagged `is_historical`, so the namespace backfills the gap. The queue holds up to 64 MiB by default.
 
-## Adding the next machine
+## Add the next machine from the Gateway, with no visit to the box
 
-A device file pushed from the Gateway applies live on a relay, with no restart, so adding a device is a change at the Gateway and not a visit to the box. [Fleet management](/gateway/fleet/) covers registering relays and pushing files.
+A device file pushed from the Gateway applies live on a relay with no restart. Adding a device is a change at the Gateway, not a visit to the box. [Fleet management](/gateway/fleet/) covers registering relays and pushing files.
 
-## Questions
+## Answers to the questions buyers ask first
 
 ### What is MQTT Sparkplug B?
 
-Sparkplug B puts a structure on MQTT topics and payloads. Births announce what a node has, deaths announce that it went away, and sequence numbers let a host notice a gap and ask for a rebirth. HotLoop implements both sides.
+Sparkplug B puts a structure on MQTT topics and payloads. Births announce what a node has and deaths announce that it went away. Sequence numbers let a host notice a gap and ask for a rebirth. HotLoop implements both sides.
 
 ### Does HotLoop work as a Sparkplug B primary host?
 
-Yes. HotLoop acts as a full primary host application. It publishes a retained STATE birth with a matching will, tracks every node's sequence, requests rebirths and matches each death to the right birth.
+Yes. HotLoop acts as a full primary host application. It publishes a retained STATE birth with a matching will and tracks every node's sequence. It also requests rebirths and matches each death to the right birth.
 
 ### Is HotLoop unified namespace software?
 
-HotLoop gives you the parts of a unified namespace: the Relay as the Sparkplug B edge node, an MQTT broker as the hub, and the Gateway as the primary host that keeps the history and the alarms.
+Yes. The Relay is the Sparkplug B edge node and an MQTT broker is the hub. The Gateway is the primary host that keeps the history and the alarms.
