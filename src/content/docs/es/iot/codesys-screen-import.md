@@ -3,30 +3,34 @@ title: "Importación de pantallas CODESYS"
 description: "Exporte una visualización de CODESYS desde el IDE e impórtela como pantalla de HotLoop sobre las variables del PLC, con los elementos no colocados primero."
 ---
 
-Sus operadores ya tienen una pantalla de CODESYS. Expórtela desde el IDE, impórtela en HotLoop y se abre como una pantalla de HotLoop sobre las variables del mismo PLC. Es el camino para dejar WebVisu: el PLC sigue ejecutando su programa, HotLoop lo lee a través del conector OPC UA y la pantalla es de HotLoop. HotLoop for CODESYS ejecuta Edge, así que esta también es su importación.
+:::note[Incluye lo que está por llegar]
+Esta página también cubre algunas cosas más nuevas que HotLoop core 4.33.1, la última versión. Puede que partes de ella no estén en lo que usted tiene instalado. Las [notas de versión](/es/releases/) dicen qué se movió.
+:::
 
-## Cómo usarlo
+Sus operadores ya conocen su pantalla CODESYS, así que se viene con usted. Expórtela desde el IDE e impórtela en HotLoop. Se abre como una pantalla de HotLoop sobre las variables del mismo PLC. Este es el camino para salir de WebVisu. El PLC sigue ejecutando su programa mientras HotLoop lo lee por el conector OPC UA, y la pantalla es de HotLoop. HotLoop for CODESYS ejecuta el Edge, así que esta es también su importación.
 
-En el IDE de CODESYS, seleccione la visualización en el árbol del proyecto y use **Proyecto, Exportar** (la exportación nativa de CODESYS, un archivo `.export`). No **Exportar PLCopenXML**: ese archivo no lleva ninguna visualización, y HotLoop lo dice si lo elige.
+## Exporte la pantalla, importe el archivo y lea lo que encontró antes de que se guarde nada
 
-En la pantalla Glass, **Importar**, elija el archivo `.export` y **Leer el archivo**. Le dice:
+En el IDE de CODESYS, seleccione la visualización en el árbol del proyecto y use **Project, Export**. Es la exportación nativa de CODESYS, un archivo `.export`. Deje en paz **Export PLCopenXML**, porque ese archivo no tiene ninguna visualización. HotLoop se lo dice si lo elige.
+
+En la pantalla Glass, elija **Import**, elija el archivo `.export` y elija **Read the file**. Le dice:
 
 * la visualización que encontró (un archivo con varias le pregunta cuál),
-* cada tag que la pantalla lee y que esta instalación no tiene. Las variables llegan como `plc/<GVL>.<variable>`: asigne el dispositivo `plc` al dispositivo de HotLoop en el que está el PLC y todos los tags se mueven a la vez, o asigne los tags uno por uno,
-* **conviene revisar**: cada elemento que no pudo poner en la pantalla, con el motivo, antes de guardar nada.
+* cada tag que la pantalla lee y que esta instalación no tiene. Las variables llegan como `plc/<GVL>.<variable>`, así que asigne el dispositivo `plc` a su dispositivo de HotLoop y todos los tags se mueven a la vez. En su lugar puede asignar los tags uno por uno,
+* **worth a look**: cada elemento que no puso en la pantalla, con el motivo, antes de que se guarde nada.
 
-No se guarda nada hasta que no haya nada en el camino. Importar requiere `dashboards.write`, y aquí se rechaza un botón o una consigna sobre un tag que no está marcado como escribible, igual que en una construcción, de modo que la pantalla nunca tiene un control que la puerta rechazaría.
+No se guarda nada hasta que nada estorba. Importar necesita `dashboards.write`. Un botón o una consigna en un tag que no es escribible se rechaza, como en una compilación. Así la pantalla nunca tiene un control que la puerta rechazaría.
 
-Por la API es `POST /api/dashboards/import` con `codesys` (el texto del archivo) en lugar de `file`, y `visualization` para nombrar una de varias:
+Por la API es `POST /api/dashboards/import`. Envíe `codesys` (el texto del archivo) en lugar de `file`, y `visualization` para nombrar una entre varias:
 
 ```json
 {"codesys": "<ExportFile>...", "visualization": "Overview", "dryRun": true,
  "remap": {"devices": {"plc": "line-3"}}}
 ```
 
-El informe lleva los habituales `problems`, `warnings` y `remapped`, y un `conversion` con `mapped` (cada elemento y en qué se convirtió) y `unmapped` (cada elemento y por qué no).
+El informe tiene los habituales `problems`, `warnings` y `remapped`. Añade una `conversion` con `mapped` (cada elemento y en qué se convirtió) y `unmapped` (cada elemento y por qué no).
 
-## Lo que pasa a HotLoop
+## Cada elemento conserva su lugar, y la mayor parte de la caja de herramientas llega
 
 | Elemento de CODESYS | En HotLoop |
 |---|---|
@@ -40,37 +44,41 @@ El informe lleva los habituales `problems`, `warnings` y `remapped`, y un `conve
 | La variable **Invisible** de un elemento (`bInvisible`), o la de su grupo | una regla `show` en el símbolo: se dibuja solo mientras la variable dice que el elemento sería visible (`NOT x` lo invierte) |
 | La variable **Toggle color** de un elemento | una regla `colors` en el símbolo: mientras la variable está activa se pinta con el tono más cercano al color de alarma del propio elemento (el rojo es `bad`, el amarillo y el naranja `warn`, el azul `info`, el verde `ok`; un elemento sin color de alarma propio es `bad`, igual que el marco de alarma por defecto de CODESYS es rojo) |
 
-Cada elemento conserva su posición en píxeles: la página es la tarjeta de símbolos, dibujada como una sola imagen escalada, así que la pantalla mantiene su forma a cualquier tamaño y en un teléfono.
+Cada elemento conserva su lugar en píxeles. La página es la tarjeta de símbolos, dibujada como una sola imagen escalada. Así la pantalla mantiene su forma en cualquier tamaño y en un teléfono.
 
-## Cómo llega el resto
+## Lo que no llega se lista en la importación, una línea cada uno
 
-Se dice en la importación, una línea por cada uno, y nunca se descarta en silencio:
+Nada se descarta en silencio. La importación lista cada uno de estos con su motivo, para que sepa exactamente qué colocar a mano:
 
-* **Los elementos sin símbolo de HotLoop** (una traza, una tabla, un deslizador, un elemento de imagen y el resto de la caja de herramientas) se listan con el motivo, así que usted coloca una tarjeta de HotLoop para cada uno.
-* **Una variable que es una expresión** (`Temp * 2`, `a AND b`, un elemento de matriz): HotLoop muestra un tag, así que añada un tag para la expresión y apunte un indicador a él.
-* **Una variable de invisibilidad o de cambio de color en una forma dibujada en la imagen de fondo** (una tubería, un recipiente, un marco): la imagen es una sola, así que la forma sigue dibujada y conserva su color, y la importación lo dice con la variable.
-* **Cualquier otro ajuste dirigido por un valor del PLC** (una variable de color para el relleno, el marco o el texto, un movimiento, un parpadeo, una lista de textos): el símbolo llega tal como se dibujó, y la regla se informa cuando su variable es simple.
-* **Una curva bezier** se dibuja como líneas rectas entre sus puntos, y un elemento girado conserva su lugar y se dibuja sin girar.
-* **El tamaño de página**, que la exportación no guarda: la página es tan grande como el elemento más externo, más un margen.
+* **Los elementos sin símbolo de HotLoop** se listan con su motivo, así que usted coloca una tarjeta de HotLoop para cada uno. Eso cubre una traza, una tabla, un deslizador, un elemento de imagen y el resto de la caja de herramientas.
+* **Una variable que es una expresión** (`Temp * 2`, `a AND b`, un elemento de array). HotLoop muestra un tag, así que añada un tag para la expresión y apunte una lectura hacia él.
+* **Una variable de invisible o de cambio de color en una forma dibujada en la imagen de fondo** (una tubería, un recipiente, un marco). La imagen es una sola imagen, así que la forma sigue dibujada y conserva su color. La importación lo dice con la variable.
+* **Cualquier otro ajuste gobernado por un valor del PLC** se lista. Eso cubre una variable de color para el relleno, el marco o el texto, un movimiento, un parpadeo y una lista de textos. El símbolo se dibuja como estaba, y la regla se informa cuando su variable es simple.
+* **Una curva bezier** se dibuja como líneas rectas entre sus puntos. Un elemento girado conserva su lugar y se dibuja sin girar.
+* **El tamaño de página**, que la exportación no contiene. La página es tan grande como el elemento más exterior, más un margen.
 * **El texto de más de 40 caracteres** se corta, y los diales llegan como números.
 
-Los estilos de texto, las fuentes y los colores del estilo de CODESYS son los de HotLoop: la pantalla sigue el tema de HotLoop.
+Los estilos de texto, las fuentes y los colores del estilo CODESYS son los de HotLoop: la pantalla sigue el tema de HotLoop.
 
-## Cómo lee el archivo
+## Cómo lee el archivo, para que ninguna pantalla se importe como completa cuando no lo es
 
-CODESYS documenta que la exportación nativa existe y es XML, pero no documenta qué contiene. El lector de aquí sigue lo que escribe el propio IDE (CODESYS 3.5 SP22, Visualization 4.10): cada elemento guarda sus ajustes como una lista de miembros numerados, y el número es el CRC-32 de la ruta del miembro en la descripción del elemento, como `m_StaticPosition.iX`, que el IDE instala a su lado. Los árboles de elementos del propio IDE enumeran cada ruta con su id (`ITypeNode.CompletePath` y `CRCIdNumber`); los ids de la variable de invisibilidad (`m_pStateVariables..State.bInvisible`, 2880254039) y de la variable de cambio de color (`m_pColorVariables..ToggleColor`, 1999528970) salen de ahí, y el primero es el id con el que el ejemplo Refrigerator de CODESYS guarda el `NOT Glob_Var.DoorOpen` de su grupo. Las pruebas contienen valores leídos de la exportación del propio IDE. El ejemplo Refrigerator del propio CODESYS (su Live_Visu, exportado desde el IDE) se importa con 23 de sus 27 elementos colocados; los 4 que informa son polígonos cuyo grupo oculta la variable de la puerta, que permanecen en la imagen de fondo (se dice en la importación, cada uno con su motivo). Un ajuste que lleva una variable y no se lee se informa como arriba, así que una pantalla nunca se importa como completa cuando no lo es.
+CODESYS documenta que la exportación nativa existe y es XML. No documenta lo que hay en el archivo. El lector de aquí sigue lo que escribe el propio IDE (CODESYS 3.5 SP22, Visualization 4.10). Cada elemento guarda sus ajustes como una lista de miembros numerados. El número es el CRC-32 de la ruta del miembro en la descripción del elemento, como `m_StaticPosition.iX`.
 
-## El siguiente paso
+Los árboles de elementos del propio IDE listan cada ruta con su id (`ITypeNode.CompletePath` y `CRCIdNumber`). Los ids de dos variables salen de ahí: 2880254039 para la variable de invisible (`m_pStateVariables..State.bInvisible`) y 1999528970 para la variable de cambio de color (`m_pColorVariables..ToggleColor`). El primero es el id donde el ejemplo Refrigerator de CODESYS guarda el `NOT Glob_Var.DoorOpen` de su grupo.
 
-Abra la pantalla, compruebe las lecturas con la planta y ponga las tarjetas de consigna y de botón donde sus operadores las esperan. Una pantalla que construyó a mano y una que importó son lo mismo a partir de aquí: se exporta como [archivo de pantalla](/es/iot/screen-file/), se versiona con cada guardado y pasa a otra instalación del mismo modo.
+El lector se comprueba con valores leídos de la propia exportación del IDE. El ejemplo Refrigerator de CODESYS, su Live_Visu, se importa con 23 de 27 elementos colocados. Los 4 que informa son polígonos cuyo grupo oculta la variable de la puerta. Se quedan en la imagen de fondo, cada uno dicho en la importación con su motivo. Un ajuste que lleva una variable y no se lee se informa como arriba, así que una pantalla nunca se importa como completa cuando no lo es.
 
-## Visualizaciones TwinCAT (.TcVIS)
+## Compruebe las lecturas con la planta y ponga los controles donde los operadores los esperan
 
-Un archivo `.TcVIS` de TwinCAT es la misma visualización en el XML de archivo de objetos del IDE, con los mismos tipos de elemento y los mismos ids de miembro, así que pasa por el mismo conversor. Comprobado con el ejemplo PackML real de TwinCAT.
+Abra la pantalla y compruebe las lecturas con la planta. Ponga las tarjetas de consigna y de botón donde sus operadores las esperan. Una pantalla que hizo a mano y una que importó son lo mismo desde aquí. Se exporta como [archivo de pantalla](/es/iot/screen-file/) y se versiona con cada guardado. Va a otra instalación de la misma manera.
 
-- Botones: cada asignación simple en la acción de entrada de un botón (`X := 5`, `X := TRUE`, `X := E_PMLCommand.ePMLCommand_Start`) se convierte en una tarjeta de botón que escribe ese valor en X, y el texto del botón pasa como etiqueta. Una entrada Toggle configurada se convierte en el par de botones, activar y desactivar. El código que es más que una asignación (una condición, una llamada, aritmética) se informa con su texto.
-- Enumeraciones: los miembros OMAC PackML (`E_PMLCommand`, `E_PMLUnitMode`) son conocidos, con los números de la configuración PackML_HMI_Example de Beckhoff y la declaración `E_PMLUnitMode` de SPT-Libraries. Cualquier otra enumeración va en los `enums` de la importación (`{"E_Own.eOwn_Go": 7}`). Un miembro sin número conocido se escribe por su nombre y el informe lo dice.
-- Expresiones: la variable de una lámpara y una variable de invisibilidad pueden ser una comparación de un tag con un número, TRUE, FALSE o un miembro de una enumeración (`=`, `<>`, `<`, `<=`, `>`, `>=`), NOT, AND y OR, con paréntesis. Se convierten en una regla de símbolo (vea DASHBOARDS.md: la regla `lit` de una lámpara, las reglas `show` y `colors` de un símbolo, que pueden combinar reglas con `all` y `any`). Una comparación de dos tags, la aritmética y las llamadas no se pueden expresar y se informan con la parte que no se pudo.
-- Marcos: un marco muestra otra visualización. Envíe los demás archivos del proyecto junto con el primero (`codesysRelated` en la API; en el diálogo, elija varios archivos y el primero es la pantalla). La visualización del marco se coloca dentro del marco, con cada entrada que recibe enlazada a la variable que se dio al marco (el `HMI` de V_Module pasa a ser `MAIN.VFFSDemo.Sealer.PackMLBaseModule_HMI`). Un marco cuya visualización no está entre los archivos se informa con su nombre.
+## Traiga una pantalla TwinCAT .TcVIS de la misma manera
 
-El conjunto PackML (V_Main con V_Module y V_MachineModule): 60 elementos asignados, ninguno sin asignar.
+Un archivo `.TcVIS` de TwinCAT es la misma visualización en el XML de archivo de objetos del IDE. Tiene los mismos tipos de elemento y los mismos ids de miembro, así que pasa por el mismo conversor. Se comprueba con el ejemplo real de TwinCAT PackML (Beckhoff-USA-Community/PackML_PLC_Example, MIT), con sus tres pantallas.
+
+- Botones: cada asignación simple en la acción de entrada de un botón se convierte en una tarjeta de botón que escribe ese valor en X. Ejemplos son `X := 5`, `X := TRUE` y `X := E_PMLCommand.ePMLCommand_Start`. El rótulo llega como una etiqueta. Una entrada Toggle configurada se convierte en el par de botones, encendido y apagado. El código que es más que una asignación (una condición, una llamada, aritmética) se informa con su texto.
+- Enumeraciones: los miembros OMAC PackML (`E_PMLCommand`, `E_PMLUnitMode`) son conocidos. Sus números salen de la configuración PackML_HMI_Example de Beckhoff y de la declaración `E_PMLUnitMode` de SPT-Libraries. Cualquier otra enumeración va en los `enums` de la importación (`{"E_Own.eOwn_Go": 7}`). Un miembro sin número conocido se escribe con su nombre, y el informe lo dice.
+- Expresiones: la variable de una lámpara y una variable de invisible pueden comparar un tag con un número, TRUE, FALSE o un miembro de enumeración. Los operadores son `=`, `<>`, `<`, `<=`, `>` y `>=`. También pueden usar NOT, AND y OR, con paréntesis. Se convierten en una regla de símbolo. Vea DASHBOARDS.md para la regla `lit` de una lámpara y las reglas `show` y `colors` de un símbolo, que pueden combinar reglas con `all` y `any`. Una comparación de dos tags, la aritmética y las llamadas se informan con la parte que la regla no puede decir.
+- Marcos: un marco muestra otra visualización, así que envíe los otros archivos del proyecto con el primero. En la API eso es `codesysRelated`. En el diálogo elige varios archivos, y el primero es la pantalla. La visualización del marco se coloca en el marco. Cada entrada que toma se enlaza a la variable que recibió el marco. Así el `HMI` de V_Module se convierte en `MAIN.VFFSDemo.Sealer.PackMLBaseModule_HMI`. Un marco cuya visualización no está entre los archivos se informa con su nombre.
+
+El conjunto PackML (V_Main con V_Module y V_MachineModule) asigna 60 elementos, y ninguno queda sin asignar.

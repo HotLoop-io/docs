@@ -3,30 +3,34 @@ title: "CODESYS-skjermimport"
 description: "Eksporter en CODESYS-visualisering fra IDE-en og importer den som en HotLoop-skjerm på PLS-ens variabler, med elementer som ikke kunne plasseres først."
 ---
 
-Operatørene dine har allerede en CODESYS-skjerm. Eksporter den fra IDE-en, importer den i HotLoop, og den åpnes som en HotLoop-skjerm på variablene til den samme PLS-en. Dette er veien bort fra WebVisu: PLS-en fortsetter å kjøre programmet sitt, HotLoop leser det gjennom OPC UA-koblingen, og skjermen er HotLoops. HotLoop for CODESYS kjører Edge, så dette er også importen dens.
+:::note[Dekker også det som kommer]
+Denne siden tar også med noen ting som er nyere enn HotLoop core 4.33.1, den siste utgivelsen. Deler av dette finnes kanskje ikke i det du har installert. [Utgivelsesnotatene](/nb/releases/) viser hva som har flyttet seg.
+:::
 
-## Slik bruker du den
+Operatørene dine kjenner allerede CODESYS-skjermbildet sitt, så det blir med. Eksporter det fra IDE-en og importer det i HotLoop. Det åpnes som et HotLoop-skjermbilde på variablene til samme PLS. Dette er veien bort fra WebVisu. PLS-en fortsetter å kjøre programmet sitt mens HotLoop leser det gjennom OPC UA-koblingen, og skjermbildet er HotLoops. HotLoop for CODESYS kjører Edge, så dette er også importen dens.
 
-I CODESYS-IDE-en velger du visualiseringen i prosjekttreet og bruker **Prosjekt, Eksporter** (CODESYS sin egen eksport, en `.export`-fil). Ikke **Eksporter PLCopenXML**: den filen har ingen visualisering i seg, og HotLoop sier fra hvis du velger den.
+## Eksporter skjermbildet, importer filen og les hva den fant før noe lagres
 
-På Glass-skjermen velger du **Importer**, velger `.export`-filen og **Les filen**. Den forteller deg:
+Velg visualiseringen i prosjekttreet i CODESYS-IDE-en og bruk **Project, Export**. Det er den opprinnelige CODESYS-eksporten, en `.export`-fil. La **Export PLCopenXML** være, for den filen har ingen visualisering i seg. HotLoop sier fra hvis du velger den.
+
+På Glass-skjermen velger du **Import**, velger `.export`-filen og velger **Read the file**. Den forteller deg:
 
 * visualiseringen den fant (en fil med flere spør deg hvilken),
-* hver tag skjermen leser som denne installasjonen ikke har. Variablene kommer som `plc/<GVL>.<variable>`: koble enheten `plc` til HotLoop-enheten PLS-en står på, så flytter alle taggene seg samtidig, eller koble taggene én og én,
-* **verdt å se på**: hvert element den ikke kunne legge på skjermen, med årsaken, før noe lagres.
+* hver tag skjermbildet leser som denne installasjonen ikke har. Variablene kommer som `plc/<GVL>.<variable>`, så tilordne enheten `plc` til HotLoop-enheten sin, så flytter hver tag seg på én gang. Du kan tilordne taggene én og én i stedet,
+* **worth a look**: hvert element den ikke la på skjermbildet, med årsaken, før noe lagres.
 
-Ingenting lagres før ingenting står i veien. Import krever `dashboards.write`, og en knapp eller et settpunkt på en tag som ikke er merket skrivbar, avvises her, akkurat som i et bygg, så skjermen aldri har en kontroll porten ville avvist.
+Ingenting lagres før ingenting er i veien. Importen krever `dashboards.write`. En knapp eller et settpunkt på en tag som ikke er skrivbar, avvises, som i et bygg. Så skjermbildet har aldri en kontroll gaten ville avvist.
 
-Gjennom API-et er det `POST /api/dashboards/import` med `codesys` (teksten i filen) i stedet for `file`, og `visualization` for å navngi én av flere:
+Gjennom API-et er det `POST /api/dashboards/import`. Send `codesys` (teksten i filen) i stedet for `file`, og `visualization` for å navngi én av flere:
 
 ```json
 {"codesys": "<ExportFile>...", "visualization": "Overview", "dryRun": true,
  "remap": {"devices": {"plc": "line-3"}}}
 ```
 
-Rapporten har de vanlige `problems`, `warnings` og `remapped`, og en `conversion` med `mapped` (hvert element og hva det ble til) og `unmapped` (hvert element og hvorfor ikke).
+Rapporten har de vanlige `problems`, `warnings` og `remapped`. Den legger til en `conversion` med `mapped` (hvert element og hva det ble til) og `unmapped` (hvert element og hvorfor ikke).
 
-## Hva som kommer med
+## Hvert element beholder plassen sin, og det meste av verktøykassen kommer over
 
 | CODESYS-element | I HotLoop |
 |---|---|
@@ -40,37 +44,41 @@ Rapporten har de vanlige `problems`, `warnings` og `remapped`, og en `conversion
 | Et elements **Invisible**-variabel (`bInvisible`), eller gruppens | en `show`-regel på symbolet: det tegnes bare mens variabelen sier at elementet ville være synlig (`NOT x` snur det) |
 | Et elements **Toggle color**-variabel | en `colors`-regel på symbolet: mens variabelen er på, males det i tonen nærmest elementets egen alarmfarge (rødt er `bad`, gult og oransje `warn`, blått `info`, grønt `ok`; et element uten egen alarmfarge er `bad`, siden CODESYS sin standard alarmramme er rød) |
 
-Hvert element beholder pikselplassen sin: siden er symbolkortet, tegnet som ett skalert bilde, så skjermen holder formen i alle størrelser og på en telefon.
+Hvert element beholder pikselplassen sin. Siden er symbolkortet, tegnet som ett skalert bilde. Så skjermbildet beholder formen i alle størrelser og på en telefon.
 
-## Hvordan resten kommer med
+## Det som ikke kommer over, står i importen, én linje hver
 
-Sagt i importen, én linje hver, aldri droppet i det stille:
+Ingenting faller stille bort. Importen lister hvert av disse med årsaken, så du vet nøyaktig hva du må plassere for hånd:
 
-* **Elementer uten HotLoop-symbol** (en trace, en tabell, en glider, et bildeelement og resten av verktøykassen) listes med årsaken, så du plasserer et HotLoop-kort for hvert.
-* **En variabel som er et uttrykk** (`Temp * 2`, `a AND b`, et matriseelement): HotLoop viser en tag, så legg til en tag for uttrykket og pek en avlesning mot den.
-* **En usynlig- eller fargebyttevariabel på en form tegnet inn i bakgrunnsbildet** (et rør, en beholder, en ramme): bildet er ett enkelt, så formen forblir tegnet og beholder fargen, og importen sier det med variabelen.
-* **Enhver annen innstilling styrt av en PLS-verdi** (en fargevariabel for fyll, ramme eller tekst, en bevegelse, en blink, en tekstliste): symbolet kommer slik det ble tegnet, og regelen rapporteres når variabelen er en enkel en.
-* **En bezierkurve** tegnes som rette linjer mellom punktene, og et rotert element beholder plassen sin og tegnes uten rotasjon.
-* **Sidestørrelsen**, som eksporten ikke holder: siden er like stor som det ytterste elementet, pluss en marg.
+* **Elementer uten HotLoop-symbol** listes med årsaken, så du plasserer et HotLoop-kort for hvert. Det gjelder en kurve, en tabell, en glider, et bildeelement og resten av verktøykassen.
+* **En variabel som er et uttrykk** (`Temp * 2`, `a AND b`, et array-element). HotLoop viser en tag, så legg til en tag for uttrykket og pek en avlesning på den.
+* **En usynlig- eller fargeveksle-variabel på en form tegnet inn i bakgrunnsbildet** (et rør, en beholder, en ramme). Bildet er ett bilde, så formen blir stående tegnet og beholder fargen sin. Importen sier det med variabelen.
+* **Enhver annen innstilling styrt av en PLS-verdi** listes. Det gjelder en fargevariabel for fyll, ramme eller tekst, en bevegelse, en blinking og en tekstliste. Symbolet tegnes som det var, og regelen rapporteres når variabelen er en enkel en.
+* **En bezierkurve** tegnes som rette linjer mellom punktene sine. Et rotert element beholder plassen sin og tegnes urotert.
+* **Sidestørrelsen**, som eksporten ikke har. Siden er like stor som det ytterste elementet, pluss en marg.
 * **Tekst lengre enn 40 tegn** kuttes, og skiver kommer som tall.
 
-Tekststilene, skriftene og fargene i CODESYS-stilen er HotLoops: skjermen følger HotLoops tema.
+Tekststilene, skriftene og fargene i CODESYS-stilen er HotLoops: Skjermbildet følger temaet til HotLoop.
 
-## Hvordan den leser filen
+## Slik leser den filen, så ingen skjerm importeres som komplett når den ikke er det
 
-CODESYS dokumenterer at den native eksporten finnes og er XML, og dokumenterer ikke hva som er i den. Leseren her følger det IDE-et selv skriver (CODESYS 3.5 SP22, Visualization 4.10): hvert element lagrer innstillingene sine som en liste med nummererte medlemmer, og nummeret er CRC-32 av medlemmets sti i elementets beskrivelse, for eksempel `m_StaticPosition.iX`, som IDE-et installerer ved siden av seg. IDE-ets egne elementtrær lister hver sti med sin id (`ITypeNode.CompletePath` og `CRCIdNumber`); id-ene til usynlig-variabelen (`m_pStateVariables..State.bInvisible`, 2880254039) og fargeskifte-variabelen (`m_pColorVariables..ToggleColor`, 1999528970) kommer derfra, og den første er id-en CODESYS-eksemplet Refrigerator lagrer gruppens `NOT Glob_Var.DoorOpen` på. Testene har verdier lest fra IDE-ets egen eksport. CODESYS sitt eget Refrigerator-eksempel (dets Live_Visu, eksportert fra IDE-et) importeres med 23 av 27 elementer plassert; de 4 som rapporteres er polygoner der gruppen skjules av dørvariabelen, og de blir værende i bakgrunnsbildet (det sies i importen, hver med sin grunn). En innstilling som bærer en variabel og ikke leses, rapporteres som over, så en skjerm importeres aldri som komplett når den ikke er det.
+CODESYS dokumenterer at den opprinnelige eksporten finnes og er XML. Den dokumenterer ikke hva som står i filen. Leseren her følger det IDE-en selv skriver (CODESYS 3.5 SP22, Visualization 4.10). Hvert element lagrer innstillingene sine som en liste med nummererte medlemmer. Nummeret er CRC-32 av stien til medlemmet i beskrivelsen av elementet, for eksempel `m_StaticPosition.iX`.
 
-## Neste steg
+Elementtrærne til IDE-en lister hver sti med id-en sin (`ITypeNode.CompletePath` og `CRCIdNumber`). Id-ene til to variabler kommer derfra: 2880254039 for usynlig-variabelen (`m_pStateVariables..State.bInvisible`) og 1999528970 for fargeveksle-variabelen (`m_pColorVariables..ToggleColor`). Den første er id-en der CODESYS-eksemplet Refrigerator lagrer `NOT Glob_Var.DoorOpen` for gruppen sin.
 
-Åpne skjermen, sjekk avlesningene mot anlegget og legg settpunkt- og knappekortene der operatørene dine venter dem. En skjerm du bygde for hånd og en du importerte er det samme herfra: den eksporteres som en [skjermfil](/nb/iot/screen-file/), får ny versjon ved hver lagring og går til en annen installasjon på samme måte.
+Leseren er kontrollert mot verdier lest fra IDE-ens egen eksport. CODESYS-eksemplet Refrigerator, dets Live_Visu, importeres med 23 av 27 elementer plassert. De 4 den rapporterer, er polygoner der gruppen skjules av dørvariabelen. De blir i bakgrunnsbildet, hver sagt i importen med årsaken. En innstilling som bærer en variabel og ikke leses, rapporteres som over, så et skjermbilde importeres aldri som komplett når det ikke er det.
 
-## TwinCAT-visualiseringer (.TcVIS)
+## Sjekk avlesningene mot fabrikken og sett kontrollene der operatørene venter dem
 
-En TwinCAT-fil `.TcVIS` er den samme visualiseringen i IDE-ets objektarkiv-XML, med de samme elementtypene og de samme medlems-id-ene, så den går gjennom den samme konverteren. Sjekket mot det virkelige PackML-eksemplet fra TwinCAT.
+Åpne skjermbildet og sjekk avlesningene mot fabrikken. Sett settpunkt- og knappekortene der operatørene dine venter dem. Et skjermbilde du bygde for hånd og et du importerte, er det samme herfra. Det eksporteres som en [skjermfil](/nb/iot/screen-file/) og versjoneres ved hver lagring. Det går til en annen installasjon på samme måte.
 
-- Knapper: hver enkel tilordning i en knapps inndatahandling (`X := 5`, `X := TRUE`, `X := E_PMLCommand.ePMLCommand_Start`) blir et knappekort som skriver den verdien til X, og teksten kommer over som etikett. Et konfigurert Toggle-input blir paret med knapper, på og av. Kode som er mer enn en tilordning (en betingelse, et kall, aritmetikk) rapporteres med teksten sin.
-- Enumerasjoner: OMAC PackML-medlemmene (`E_PMLCommand`, `E_PMLUnitMode`) er kjent, med numrene fra Beckhoffs PackML_HMI_Example-konfigurasjon og `E_PMLUnitMode`-deklarasjonen fra SPT-Libraries. Enhver annen enumerasjon går i importens `enums` (`{"E_Own.eOwn_Go": 7}`). Et medlem uten kjent nummer skrives med navnet sitt og rapporten sier det.
-- Uttrykk: variabelen til en lampe og en usynlig-variabel kan være en sammenligning av én tag med et tall, TRUE, FALSE eller et enumerasjonsmedlem (`=`, `<>`, `<`, `<=`, `>`, `>=`), NOT, AND og OR, med parenteser. De blir en symbolregel (se DASHBOARDS.md: `lit`-regelen til en lampe, `show`- og `colors`-reglene til et symbol, som kan kombinere regler med `all` og `any`). En sammenligning av to tagger, aritmetikk og kall kan ikke uttrykkes og rapporteres med delen som ikke lot seg gjøre.
-- Rammer: en ramme viser en annen visualisering. Send prosjektets andre filer sammen med den første (`codesysRelated` i API-et; i dialogen velger du flere filer og den første er skjermen). Rammens visualisering plasseres i rammen, med hver inngang den tar bundet til variabelen rammen fikk (V_Modules `HMI` blir `MAIN.VFFSDemo.Sealer.PackMLBaseModule_HMI`). En ramme hvis visualisering ikke er blant filene rapporteres med navnet sitt.
+## Ta et TwinCAT .TcVIS-skjermbilde over på samme måte
 
-PackML-settet (V_Main med V_Module og V_MachineModule): 60 elementer tilordnet, ingen utilordnet.
+En TwinCAT-`.TcVIS`-fil er den samme visualiseringen i objektarkiv-XML-en til IDE-en. Den har de samme elementtypene og de samme medlems-id-ene, så den går gjennom samme konverter. Den er kontrollert mot det ekte TwinCAT PackML-eksemplet (Beckhoff-USA-Community/PackML_PLC_Example, MIT), med de tre skjermbildene.
+
+- Knapper: Hver enkel tilordning i inndatahandlingen til en knapp blir et knappekort som skriver den verdien til X. Eksempler er `X := 5`, `X := TRUE` og `X := E_PMLCommand.ePMLCommand_Start`. Bildeteksten kommer over som en etikett. En konfigurert Toggle-inngang blir til knappeparet på og av. Kode som er mer enn en tilordning (en betingelse, et kall, aritmetikk), rapporteres med teksten.
+- Oppregninger: OMAC PackML-medlemmene (`E_PMLCommand`, `E_PMLUnitMode`) er kjent. Numrene kommer fra konfigurasjonen PackML_HMI_Example fra Beckhoff og deklarasjonen `E_PMLUnitMode` i SPT-Libraries. Enhver annen oppregning går i `enums` i importen (`{"E_Own.eOwn_Go": 7}`). Et medlem uten kjent nummer skrives med navnet sitt, og rapporten sier det.
+- Uttrykk: Variabelen til en lampe og en usynlig-variabel kan sammenligne én tag med et tall, TRUE, FALSE eller et oppregningsmedlem. Operatorene er `=`, `<>`, `<`, `<=`, `>` og `>=`. De kan også bruke NOT, AND og OR, med parenteser. De blir en symbolregel. Se DASHBOARDS.md for `lit`-regelen til en lampe og `show`- og `colors`-reglene til et symbol, som kan kombinere regler med `all` og `any`. En sammenligning av to tagger, aritmetikk og kall rapporteres med den delen regelen ikke kan si.
+- Rammer: En ramme viser en annen visualisering, så send de andre filene i prosjektet sammen med den første. I API-et er det `codesysRelated`. I dialogen velger du flere filer, og den første er skjermbildet. Visualiseringen til rammen plasseres i rammen. Hver inngang den tar, bindes til variabelen rammen fikk. Så `HMI` i V_Module blir `MAIN.VFFSDemo.Sealer.PackMLBaseModule_HMI`. En ramme der visualiseringen ikke er blant filene, rapporteres med navnet sitt.
+
+PackML-settet (V_Main med V_Module og V_MachineModule) kartlegger 60 elementer, og ingen blir stående ukartlagt.

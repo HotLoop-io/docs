@@ -3,33 +3,37 @@ title: "Migrationen fügen nur hinzu"
 description: "Warum eine Migration nie etwas löscht, umbenennt oder im Typ ändert, damit ein missglücktes Update ohne Datenverlust aufs letzte Release zurückgeht."
 ---
 
-Eine Migration fügt hinzu. Sie löscht, benennt oder ändert nie den Typ von irgendetwas, verschärft nie eine Spalte oder eine Einschränkung, durch die das letzte Release schreibt, und löscht nie Daten. Das ist die ganze Regel, und ein Test lässt den Build scheitern, wenn eine Migration sie bricht.
+:::note[Enthält auch, was noch kommt]
+Diese Seite beschreibt auch einiges, das neuer ist als HotLoop core 4.33.1, die aktuelle Version. Manches davon steckt vielleicht noch nicht in Ihrer Installation. Die [Versionshinweise](/de/releases/) zeigen, was sich bewegt hat.
+:::
 
-## Warum
+Ein schlechtes Update sollte Sie einen Rollback kosten und sonst nichts, und genau das tut es, denn eine Migration fügt nur hinzu. Sie löscht, benennt oder typisiert nie etwas um. Sie verschärft nie eine Spalte oder eine Constraint, über die das letzte Release schreibt, und sie löscht nie Daten. Das ist die ganze Regel, und ein Test lässt den Build fehlschlagen, wenn eine Migration sie bricht.
 
-Jede Box folgt `:stable`, und das automatische Update von Podman bewegt sie. Wenn ein Release die Datenbank migriert und dann seine Gesundheitsprüfung nicht besteht, wird das Update zurückgerollt, und das vorherige Release startet auf dem Schema, das das neue hinterlassen hat. Eine Migration lässt sich nicht mit zurückrollen. Das vorherige Release muss also auf dem neuen Schema laufen, und das lässt sich nur versprechen, wenn das neue Schema alles enthält, was das alte enthielt, in derselben Form und mit denselben Schreibzugriffen.
+## Warum das vorherige Release immer auf dem neuen Schema laufen kann
 
-Fügen Sie eine Spalte hinzu, und das alte Release sieht sie nie an. Löschen Sie eine, und die erste Abfrage des alten Releases ist ein Fehler, in einer Anlage, nachts um drei, ohne etwas, wohin man zurückkann.
+Jede Box folgt `:stable`, und das Auto-Update von Podman bewegt sie. Migriert ein Release die Datenbank und besteht dann seinen Health-Check nicht, wird das Update zurückgerollt. Das vorherige Release startet dann auf dem Schema, das das neue hinterlassen hat. Eine Migration lässt sich mit dem Update nicht zurückrollen. Das vorherige Release muss also auf dem neuen Schema funktionieren. Versprechen lässt sich das nur mit einem neuen Schema, das alles enthält, was das alte enthielt, in derselben Form. Es nimmt dieselben Schreibzugriffe an.
 
-Das Helm-Chart hat dasselbe Problem: `helm rollback` bringt das alte Image zurück und lässt die Datenbank dort, wo das neue sie hingebracht hat.
+Fügen Sie eine Spalte hinzu, und das alte Release schaut sie nie an. Löschen Sie eine, und die erste Abfrage des alten Releases ist ein Fehler. Das passiert in einer Anlage, um drei Uhr nachts, ohne dass etwas zum Zurückrollen übrig ist.
 
-## Die Änderungen, die mehr zu brauchen scheinen
+Das Helm-Chart hat dasselbe Problem. `helm rollback` spielt das alte Image zurück, lässt die Datenbank aber dort, wohin das neue sie bewegt hat.
 
-Löschen geht nicht, also wird eine Änderung, die eines zu brauchen scheint, durch Hinzufügen gemacht, und das Alte bleibt unangetastet.
+## Eine Änderung, die ein Löschen zu brauchen scheint, wird durch Hinzufügen gelöst
 
-- **Eine Spalte umbenennen.** Fügen Sie die neue Spalte mit einem Standardwert hinzu. Das neue Release liest die neue und schreibt in beide. Die alte Spalte bleibt, ungenutzt, für immer.
+Eine Migration kann nicht löschen. Eine Änderung, die ein Löschen zu brauchen scheint, fügt das Neue hinzu und lässt das Alte in Ruhe.
+
+- **Eine Spalte umbenennen.** Fügen Sie die neue Spalte mit einem Standardwert hinzu, und das neue Release liest die neue und schreibt beide. Die alte Spalte bleibt für immer ungenutzt bestehen.
 - **Einen Typ ändern.** Genauso: eine neue Spalte des neuen Typs, das neue Release schreibt in beide, die alte Spalte bleibt.
-- **Eine Spalte, die jetzt NOT NULL sein muss.** Das wird in der Anwendung durchgesetzt. Wird eine Einschränkung wirklich gebraucht, kommt sie auf eine Tabelle, die neu ist.
-- **Eine Tabelle ausmustern.** Man hört auf, sie zu benutzen. Sie bleibt.
+- **Eine Spalte, die jetzt NOT NULL sein muss.** Erzwingen Sie es in der Anwendung, denn eine Constraint, die wirklich nötig ist, kommt auf eine neue Tabelle.
+- **Eine Tabelle stilllegen.** Hören Sie auf, sie zu benutzen, und sie bleibt.
 - **Alte Daten aufräumen.** Das macht die Anwendung zur Laufzeit (die Aufbewahrung tut das bereits), keine Migration.
 
-Tote Spalten kosten ein paar Byte. Eine Migration, die sich nicht rückgängig machen lässt, während das Release, zu dem sie gehört, sich zurückrollen lässt, kostet eine Anlage.
+Tote Spalten kosten ein paar Bytes. Eine Migration, die sich nicht rückgängig machen lässt, neben einem Release, das sich zurückrollen lässt, kostet eine Anlage.
 
 ## Die Sperre: Eine Anwendung verweigert ein Schema, dem man nicht trauen kann
 
-Hinzufügen ist für ein Release sicher, nicht für immer. Ein Release ist nur auf dem Schema direkt nach ihm erprobt, also zählt die Anwendung, wie weit die Datenbank voraus ist.
+Hinzufügen ist für ein Release sicher, nicht für immer. Ein Release ist nur auf dem Schema direkt nach ihm erprobt. Deshalb zählt die App, wie weit die Datenbank voraus ist.
 
-`schema_migrations` hält neben jeder Migration fest, welches Release sie angewendet hat (`app_version`). Beim Start, bevor sie irgendetwas anfasst, vergleicht die Anwendung die Migrationen in der Datenbank mit denen, die in ihr eingebaut sind:
+`schema_migrations` hält neben jeder Migration fest, welches Release sie angewendet hat (`app_version`). Beim Start, bevor sie etwas anfasst, vergleicht die App die Migrationen in der Datenbank mit denen, die in sie eingebaut sind:
 
 | Die Datenbank hat | Was passiert |
 |---|---|
@@ -48,10 +52,10 @@ HotLoop 4.20.0 or newer against this database (an update to :stable gets
 there), or restore a backup taken by HotLoop 4.18.10 or earlier
 ```
 
-Auf einer Box, die `:stable` folgt, behebt das nächste Update es, denn `:stable` rückt auf das neueste Release vor, das jede Migration kennt. Die Unit steht dann auf »activating«. Eine Box, die ausgefallen ist und sagt warum, ist besser als eine Box, die läuft und falsch liegt.
+Auf einer Box, die `:stable` folgt, behebt das nächste Update es. Das liegt daran, dass `:stable` zum neuesten Release wechselt, das jede Migration kennt. Die Unit steht auf "activating", bis es so weit ist. Wir lassen sie dort stehen, weil eine Box, die steht und sagt warum, besser ist als eine, die läuft und falsch liegt.
 
-Die Sperre läuft, ob der Start migriert oder nicht (`HOTLOOP_DB_MIGRATE`), und bei einer Wiederherstellung, die die Datenbank auf dieselbe Weise öffnet. Eine Datenbank aus der Zeit vor der Sperre hat keine Spalte `app_version` und kann keine Migration enthalten, die neuer ist als das Release, das sie liest, also startet sie; die Spalte wird beim ersten Start eines Releases mit der Sperre hinzugefügt.
+Der Guard läuft, ob der Start migriert oder nicht (`HOTLOOP_DB_MIGRATE`). Er läuft auch bei einer Wiederherstellung, die die Datenbank genauso öffnet. Eine Datenbank aus der Zeit vor dem Guard hat keine Spalte `app_version`. Sie kann keine Migration halten, die neuer ist als das Release, das sie liest, und startet deshalb. Die Spalte wird beim ersten Start eines Releases mit dem Guard hinzugefügt.
 
-## Der Nachweis für ein echtes Release
+## Vor dem Ausliefern muss das vorherige Release auf der neuen Datenbank laufen
 
-Bevor ein Release ausgeliefert wird, wird das vorherige Release auf der Datenbank gestartet, die das neue migriert hat, und muss sich anmelden, Geräte und Tags lesen, durch das Gate schreiben und den Verlauf lesen. Schafft es das nicht, wird das Release nicht ausgeliefert.
+Bevor ein Release ausgeliefert wird, starten wir das vorherige Release auf der Datenbank, die das neue migriert hat. Es muss sich anmelden, Geräte und Tags lesen, durch das Gate schreiben und die Historie lesen. Schafft es das nicht, wird das Release nicht ausgeliefert.

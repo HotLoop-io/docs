@@ -3,30 +3,34 @@ title: "CODESYS 画面导入"
 description: "从 IDE 导出 CODESYS 可视化，并将其作为基于 PLC 变量的 HotLoop 画面导入，无法放置的元素会首先列出。"
 ---
 
-您的操作员已经有一个 CODESYS 画面。从 IDE 导出，导入 HotLoop，它就会作为 HotLoop 画面打开，使用同一台 PLC 的变量。这是告别 WebVisu 的途径：PLC 继续运行自己的程序，HotLoop 通过 OPC UA 连接器读取它，画面则属于 HotLoop。HotLoop for CODESYS 运行 Edge，所以这也是它的导入。
+:::note[包含即将推出的内容]
+本页也涉及一些比最新版本 HotLoop core 4.33.1 更新的内容，其中一部分可能不在您已安装的版本里。改动了什么，请看[发布说明](/zh-hans/releases/)。
+:::
 
-## 使用方法
+您的操作员早就熟悉他们的 CODESYS 界面，所以它会随您一起过来。从 IDE 导出，再导入到 HotLoop。它会作为 HotLoop 界面打开，使用同一台 PLC 的变量。这就是离开 WebVisu 的路。PLC 继续运行它的程序，HotLoop 通过 OPC UA 连接器读取它，而界面属于 HotLoop。HotLoop for CODESYS 运行 Edge，所以这也是它的导入方式。
 
-在 CODESYS IDE 中，在项目树里选中该可视化，使用**项目、导出**（CODESYS 原生导出，生成 `.export` 文件）。不要用**导出 PLCopenXML**：那个文件里没有可视化，如果您选了它，HotLoop 会这样告诉您。
+## 导出界面，导入文件，在任何东西被保存之前，先读一读它找到了什么
 
-在 Glass 界面选择**导入**，选择 `.export` 文件，再点**读取文件**。它会告诉您：
+在 CODESYS IDE 里，选中项目树里的可视化，使用 **Project, Export**。这是 CODESYS 原生的导出，一个 `.export` 文件。请不要用 **Export PLCopenXML**，因为那个文件里没有可视化。如果您选了它，HotLoop 会告诉您。
+
+在 Glass 界面上，选择 **Import**，选中 `.export` 文件，然后选择 **Read the file**。它会告诉您：
 
 * 找到的可视化（如果文件里有多个，会问您选哪一个），
-* 画面读取而本安装中没有的每个变量。这些变量以 `plc/<GVL>.<variable>` 的形式到来：把设备 `plc` 映射到 PLC 所在的 HotLoop 设备，所有变量一次就迁移过去，也可以逐个映射变量，
-* **值得一看**：它无法放到画面上的每个元素及原因，在保存任何内容之前列出。
+* 这个界面所读取的、此安装上没有的每一个变量。这些变量以 `plc/<GVL>.<variable>` 的形式到达，所以把设备 `plc` 映射到它在 HotLoop 里的设备，所有变量就一次性移过去了。您也可以改为逐个映射变量，
+* **值得一看的内容**：它没有放到界面上的每个元素，以及原因，这些都在任何东西被保存之前列出。
 
-只要还有阻碍，就不会保存任何东西。导入需要 `dashboards.write`，对未标记为可写的变量设置按钮或设定值会在这里被拒绝，与搭建时一样，所以画面上永远不会有关口会拒绝的控件。
+在没有任何阻碍之前，什么都不会保存。导入需要 `dashboards.write`。对不可写变量的按钮或设定值，会像在构建时那样被拒绝。所以界面上绝不会有写入门会拒绝的控件。
 
-通过 API 是 `POST /api/dashboards/import`，用 `codesys`（文件的文本）代替 `file`，并用 `visualization` 在多个中指定一个：
+通过 API 是 `POST /api/dashboards/import`。用 `codesys`（文件的文本）代替 `file` 发送，用 `visualization` 来指定几个中的哪一个：
 
 ```json
 {"codesys": "<ExportFile>...", "visualization": "Overview", "dryRun": true,
  "remap": {"devices": {"plc": "line-3"}}}
 ```
 
-报告里有常见的 `problems`、`warnings` 和 `remapped`，以及一个 `conversion`，其中 `mapped` 列出每个元素及其变成了什么，`unmapped` 列出每个元素及未能转换的原因。
+报告包含通常的 `problems`、`warnings` 和 `remapped`，另外加上 `conversion`，其中有 `mapped`（每个元素以及它变成了什么）和 `unmapped`（每个元素以及没有对应的原因）。
 
-## 能转换的内容
+## 每个元素保持它的位置，工具箱的大部分都能过来
 
 | CODESYS 元素 | 在 HotLoop 中 |
 |---|---|
@@ -40,37 +44,41 @@ description: "从 IDE 导出 CODESYS 可视化，并将其作为基于 PLC 变�
 | 元素的 **Invisible** 变量（`bInvisible`），或其所在组的变量 | 符号上的 `show` 规则：只有在变量表明该元素应当可见时才绘制（`NOT x` 会将其反转） |
 | 元素的 **Toggle color** 变量 | 符号上的 `colors` 规则：变量开启期间，符号以最接近元素自身报警颜色的色调着色（红色是 `bad`，黄色和橙色是 `warn`，蓝色是 `info`，绿色是 `ok`；没有自身报警颜色的元素是 `bad`，因为 CODESYS 默认的报警边框是红色） |
 
-每个元素都保留它的像素位置：页面就是符号卡片，绘制为一张缩放图，因此画面在任何尺寸下以及在手机上都保持形状。
+每个元素保持它的像素位置。页面是符号卡片，绘制为一张缩放的图。所以界面在任何尺寸下，包括在手机上，都保持它的形状。
 
-## 其余内容如何导入
+## 没有过来的内容，会在导入里逐条列出
 
-导入时会说明，每项一行，绝不会悄悄丢弃：
+没有任何东西被悄悄丢掉。导入会把下面每一项连同原因列出，您就能确切知道哪些要手工放置：
 
-* **没有 HotLoop 符号的元素**（曲线、表格、滑块、图像元素以及工具箱中的其余项）会连同原因一起列出，所以您为每一个放置一张 HotLoop 卡片。
-* **作为表达式的变量**（`Temp * 2`、`a AND b`、数组元素）：HotLoop 显示的是变量，所以为表达式添加一个变量，并把读数指向它。
-* **绘入背景图的形状上的隐藏或变色变量**（管道、容器、边框）：图片只有一张，所以形状仍然画着并保留颜色，导入时会连同变量说明这一点。
-* **由 PLC 值驱动的其他任何设置**（填充、边框或文字的颜色变量、移动、闪烁、文本列表）：符号按画好的样子导入，变量简单时会报告规则。
-* **贝塞尔曲线**画成点与点之间的直线，被旋转的元素保持其位置并以未旋转的方式绘制。
-* **页面大小**，导出文件中没有：页面与最外侧元素一样大，再加一个边距。
+* **没有 HotLoop 符号的元素**会连同原因列出，您为每一个放一张 HotLoop 卡片。这涵盖趋势图、表格、滑块、图像元素，以及工具箱里的其余部分。
+* **本身是表达式的变量**（`Temp * 2`、`a AND b`、数组元素）。HotLoop 显示的是变量，所以请为这个表达式添加一个变量，并让读数指向它。
+* **绘制在背景图里的形状（管道、容器、边框）上的不可见或切换颜色变量。**这张图是一个整体的图像，所以形状保持绘制的样子，并保持它的颜色。导入会连同这个变量说明这一点。
+* **任何其他由 PLC 值驱动的设置**也会列出。这涵盖填充色、边框色或文字颜色变量、移动、闪烁和文本列表。符号保持原样绘制，当它的变量是普通变量时，会报告这条规则。
+* **贝塞尔曲线**被绘制成各点之间的直线。旋转过的元素保持它的位置，按未旋转的方式绘制。
+* **页面尺寸**，导出文件里没有。页面的大小就是最外层元素的大小，再加一个边距。
 * **超过 40 个字符的文本**会被截断，表盘以数字形式导入。
 
-CODESYS 样式的文字样式、字体和颜色是 HotLoop 的：画面跟随 HotLoop 的主题。
+CODESYS 样式的文字样式、字体和颜色归 HotLoop 所有：界面跟随 HotLoop 的主题。
 
-## 它如何读取文件
+## 它怎样读取文件，让没有完整的界面不会被当作完整的导入
 
-CODESYS 说明了原生导出存在并且是 XML，但没有说明其中有什么。这里的读取器遵循 IDE 自己写出的内容（CODESYS 3.5 SP22，Visualization 4.10）：每个元素把其设置存为带编号的成员列表，编号是该成员在元素描述中的路径的 CRC-32，例如 `m_StaticPosition.iX`，由 IDE 安装在自己旁边。IDE 自己的元素树列出了每条路径及其 id（`ITypeNode.CompletePath` 和 `CRCIdNumber`）；不可见变量（`m_pStateVariables..State.bInvisible`，2880254039）和切换颜色变量（`m_pColorVariables..ToggleColor`，1999528970）的 id 就来自那里，前者正是 CODESYS Refrigerator 示例用来存储其组的 `NOT Glob_Var.DoorOpen` 的 id。测试中包含从 IDE 自己的导出读取的值。CODESYS 自带的 Refrigerator 示例（其 Live_Visu，从 IDE 导出）导入时 27 个元素中有 23 个被放置；报告的 4 个是其组被门变量隐藏的多边形，它们留在背景图片中（导入时会说明，每个都附带原因）。带有变量但未被读取的设置会如上所述被报告，所以界面绝不会在不完整时被当作完整导入。
+CODESYS 说明了原生导出存在，并且是 XML，但没有说明文件里有什么。这里的读取器遵循 IDE 自己写出的内容（CODESYS 3.5 SP22，Visualization 4.10）。每个元素把它的设置存成一份带编号的成员列表。这个编号是成员在元素描述中的路径的 CRC-32，例如 `m_StaticPosition.iX`。
 
-## 下一步
+IDE 自己的元素树列出每条路径及其 id（`ITypeNode.CompletePath` 和 `CRCIdNumber`）。两个变量的 id 就来自那里：不可见变量（`m_pStateVariables..State.bInvisible`）是 2880254039，切换颜色变量（`m_pColorVariables..ToggleColor`）是 1999528970。第一个就是 CODESYS 冰箱示例用来保存它的组的 `NOT Glob_Var.DoorOpen` 的 id。
 
-打开画面，对照工厂检查读数，把设定值卡片和按钮卡片放到操作员期望的位置。从这里开始，手工搭建的画面和导入的画面就是同一回事：它可以导出为[画面文件](/zh-hans/iot/screen-file/)，每次保存都会生成新版本，也能用同样的方式转到另一个安装。
+读取器是对照从 IDE 自己的导出里读到的值来检查的。CODESYS 冰箱示例，它的 Live_Visu，导入时 27 个元素里放置了 23 个。它报告的那 4 个，是门变量隐藏了其所在组的多边形。它们留在背景图里，每一个都在导入里说明了原因。带有变量却没有被读取的设置，会像上面那样报告，所以没有完整的界面，绝不会被当作完整的导入。
 
-## TwinCAT 可视化（.TcVIS）
+## 对照工厂检查读数，把控件放在操作员期望的位置
 
-TwinCAT 的 `.TcVIS` 文件是 IDE 对象归档 XML 中的同一种可视化，元素类型和成员 id 都相同，所以它经过同一个转换器。已用真实的 TwinCAT PackML 示例检查过。
+打开界面，对照工厂检查读数。把设定值和按钮卡片放在您的操作员期望的位置。从这里起，您手工搭建的界面和导入的界面是一回事。它可以导出为[界面文件](/zh-hans/iot/screen-file/)，每次保存都有版本，也可以用同样的方式送到另一个安装。
 
-- 按钮：按钮输入动作中的每个普通赋值（`X := 5`、`X := TRUE`、`X := E_PMLCommand.ePMLCommand_Start`）都会变成一张按钮卡片，把该值写入 X，标题作为标签带过来。配置了的 Toggle 输入会变成一对按钮，开和关。比赋值更复杂的代码（条件、调用、运算）会连同其文本一起被报告。
-- 枚举：OMAC PackML 成员（`E_PMLCommand`、`E_PMLUnitMode`）是已知的，编号取自 Beckhoff 的 PackML_HMI_Example 配置和 SPT-Libraries 的 `E_PMLUnitMode` 声明。任何其他枚举放进导入的 `enums`（`{"E_Own.eOwn_Go": 7}`）。没有已知编号的成员按其名称写入，报告会说明这一点。
-- 表达式：指示灯的变量和不可见变量可以是一个变量与数字、TRUE、FALSE 或枚举成员的比较（`=`、`<>`、`<`、`<=`、`>`、`>=`），以及 NOT、AND 和 OR，可带括号。它们会变成符号规则（参见 DASHBOARDS.md：指示灯的 `lit` 规则、符号的 `show` 和 `colors` 规则，规则可用 `all` 和 `any` 组合）。两个变量的比较、运算和调用无法表达，会连同无法处理的部分一起被报告。
-- 框架：框架显示另一个可视化。请把项目的其他文件与第一个文件一起发送（API 中用 `codesysRelated`；在对话框中选择多个文件，第一个是界面）。框架的可视化会放入框架中，它接收的每个输入都绑定到赋给框架的变量（V_Module 的 `HMI` 变为 `MAIN.VFFSDemo.Sealer.PackMLBaseModule_HMI`）。可视化不在这些文件中的框架会连同其名称一起被报告。
+## 用同样的方式带过来一个 TwinCAT .TcVIS 界面
 
-PackML 集合（V_Main 连同 V_Module 和 V_MachineModule）：60 个元素已映射，没有未映射的。
+TwinCAT 的 `.TcVIS` 文件，是 IDE 对象归档 XML 里的同一种可视化。它有相同的元素类型和相同的成员 id，所以经过同一个转换器。它已对照真实的 TwinCAT PackML 示例（Beckhoff-USA-Community/PackML_PLC_Example，MIT）及其三个界面做了检查。
+
+- 按钮：按钮输入动作里的每一个简单赋值，都会变成一张把那个值写入 X 的按钮卡片，例如 `X := 5`、`X := TRUE` 和 `X := E_PMLCommand.ePMLCommand_Start`。标题作为标签带过来。配置为 Toggle 的输入变成一对开和关的按钮。多于赋值的代码（条件、调用、算术）会连同它的文本一起报告。
+- 枚举：OMAC PackML 的成员（`E_PMLCommand`、`E_PMLUnitMode`）是已知的。它们的编号来自 Beckhoff 的 PackML_HMI_Example 配置和 SPT-Libraries 的 `E_PMLUnitMode` 声明。任何其他枚举放进导入的 `enums`（`{"E_Own.eOwn_Go": 7}`）。没有已知编号的成员按它的名字写入，报告会说明这一点。
+- 表达式：指示灯的变量和不可见变量，可以把一个变量与数字、TRUE、FALSE 或枚举成员比较。运算符是 `=`, `<>`, `<`, `<=`, `>` 和 `>=`。它们也可以使用 NOT、AND 和 OR，以及括号。它们会变成符号规则。指示灯的 `lit` 规则，以及符号的 `show` 和 `colors` 规则（可以用 `all` 和 `any` 组合规则），见 DASHBOARDS.md。两个变量的比较、算术和调用，会连同规则说不了的那一部分一起报告。
+- 框架：框架显示另一个可视化，所以请把项目的其他文件和第一个文件一起发送。在 API 里是 `codesysRelated`。在对话框里您选择多个文件，第一个是界面。框架的可视化被放进框架里。它接受的每个输入，都绑定到框架所给定的变量上。所以 V_Module 的 `HMI` 变成 `MAIN.VFFSDemo.Sealer.PackMLBaseModule_HMI`。可视化不在这些文件里的框架，会连同它的名字一起报告。
+
+PackML 组（V_Main、V_Module 和 V_MachineModule）映射了 60 个元素，没有一个遗漏。
