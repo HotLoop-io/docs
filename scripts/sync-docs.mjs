@@ -40,7 +40,7 @@ import { IMAGE_ROOT, imageTarget } from './sync-images.mjs';
 import { render as renderLegal, status as legalStatus } from './sync-legal.mjs';
 import { oxfordHeadings } from './oxford.mjs';
 import { scan } from './forbidden.mjs';
-import { orphanTranslation } from './pinned-translations.mjs';
+import { orphanTranslation, deletableGenerated } from './pinned-translations.mjs';
 import { report as translationReport, bump as bumpVersions } from './i18n-source.mjs';
 import { applyLens } from './sales-lens.mjs';
 import { GLOBAL as LENS_GLOBAL, PAGE as LENS_PAGE, PRE as LENS_PRE } from './sales-lens-rules.mjs';
@@ -631,7 +631,7 @@ out.set('__sync.json', JSON.stringify(sync, null, 2) + '\n');
 const existing = [];
 const walkC = (d) => readdirSync(d).forEach((n) => { const p = join(d, n); statSync(p).isDirectory() ? walkC(p) : existing.push(p); });
 walkC(CONTENT);
-const stale = ONLY ? [] : existing.filter((p) => /\.md$/.test(p) && readFileSync(p, 'utf8').includes(MARK) && !out.has(relative(CONTENT, p).split('\\').join('/')));
+const stale = ONLY ? [] : existing.filter((p) => /\.md$/.test(p) && readFileSync(p, 'utf8').includes(MARK) && !out.has(relative(CONTENT, p).split('\\').join('/')) && deletableGenerated(relative(CONTENT, p).split('\\').join('/')));
 
 // Synced images on disk that no page references any more.
 const staleAssets = [];
