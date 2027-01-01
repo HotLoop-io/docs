@@ -1,12 +1,12 @@
 ---
 reviewed: hotloop=4.33.1
-title: "HotLoop Relay: forward every reading, lose none"
+title: "HotLoop Relay: a headless node that backfills outages"
 description: "Poll your machines from a small box, forward every reading over Sparkplug B, and queue to disk when the uplink drops, with no database to run."
 sidebar:
   label: "Overview"
 ---
 
-An uplink that drops at 3 AM should never leave a hole in your history. HotLoop Relay is the headless node that prevents it. It sits on a low-cost box or a small industrial PC next to the machines. It polls them with the same drivers the Gateway uses, then forwards every reading over Sparkplug B to a Gateway that has a real database. When the uplink dies, the Relay queues to disk and replays when the link returns. The historian upstream gets the outage backfilled, as long as the outage fits the queue. The queue is capped at 64 MiB by default. A Relay runs with no database, no web UI, no users and no write path, so almost nothing can break overnight.
+An uplink that drops at 3 AM should never leave a hole in your history. HotLoop Relay is the headless node that backfills it. It sits on a low-cost box or a small industrial PC next to the machines. It polls them with the same drivers the Gateway uses, then forwards every reading over Sparkplug B to a Gateway that has a real database. When the uplink dies, the Relay queues to disk and replays when the link returns. The historian upstream gets the outage backfilled, as long as the outage fits the queue. The queue is capped at 64 MiB by default. A Relay links no database, no web server, no automation engine and no entity registry,, and a test checks the binary's dependencies.
 
 The current release is {{hotloop}}. The image is `ghcr.io/hotloop-io/hotloop-relay:{{hotloop}}`, built for amd64, arm64 and arm/v7, about 20 MB and pulled with no login. A low-cost 32-bit ARM box or a 32-bit Debian install is exactly the box a Relay ends up on. The chart is `hotloop-relay` from `https://hotloop.io/hotloop`. 4.16.0 was the first release that published it, and arm/v7 came with 4.18.10.
 
@@ -14,9 +14,9 @@ The Relay shares a version number with the Gateway. A release refuses to go out 
 
 Upgrading a Relay? [Upgrading from 4.18.10](/gateway/upgrading/#quadlet-and-the-relay) has the Relay's part.
 
-## A Relay has nothing to break at 3 AM
+## A Relay links only what it needs to poll and forward
 
-The Relay is its own binary, and it is not a smaller Gateway with the options turned off. It never links the database, the web UI and its auth, the automation engine, the entity registry or MCP. A test asks `go list -deps` what the binary links, and it fails if any of them arrives through a shared package. No relay mode hides in the Gateway. A mode is a switch, and one bad environment variable on an unwatched box can flip a switch. A package that was never linked cannot be flipped on.
+The Relay is its own binary, and it is not a smaller Gateway with the options turned off. It never links the database, the web UI and its auth, the automation engine, the entity registry or MCP. The test `TestEdgeRelayDoesNotImportGatewayOnlyPackages` asks `go list -deps` what the binary links, and it fails if any of them arrives through a shared package. No relay mode hides in the Gateway. A mode is a switch, and one bad environment variable on an unwatched box can flip a switch. A package that was never linked cannot be flipped on.
 
 Writes, screens and agent answers all need a signed-in person to pin the action on. A Relay has no users, so it reads and forwards, and that is the whole job.
 
