@@ -5,7 +5,7 @@ sidebar:
   label: "EmberNET 문서에서"
 ---
 
-EmberNET App Store에서 HotLoop Gateway를 받으세요. 한 번의 설치로 히스토리안, 알람 서버, 자동화 엔진, MCP를 얻습니다. 그곳에서 어떻게 동작하는지는 EmberNET 문서에 있습니다.
+EmberNET App Store에서 한 번 설치하면 히스토리안, 알람 서버, 자동화 엔진, MCP가 포함된 HotLoop Gateway를 얻습니다. 그곳에서 어떻게 동작하는지는 EmberNET 문서에 있습니다.
 
 EmberNET 문서에서 HotLoop Gateway 찾기:
 

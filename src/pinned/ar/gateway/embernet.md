@@ -5,7 +5,7 @@ sidebar:
   label: "في وثائق EmberNET"
 ---
 
-احصل على HotLoop Gateway من متجر تطبيقات EmberNET. يمنحك تثبيت واحد المؤرشف وخادم الإنذارات ومحرك الأتمتة وMCP. تغطي وثائق EmberNET كيف يعمل هناك.
+يمنحك تثبيت واحد من متجر تطبيقات EmberNET برنامج HotLoop Gateway مع المؤرشف وخادم الإنذارات ومحرك الأتمتة وMCP. تغطي وثائق EmberNET كيف يعمل هناك.
 
 اعثر على HotLoop Gateway في وثائق EmberNET:
 

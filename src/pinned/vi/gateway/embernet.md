@@ -5,7 +5,7 @@ sidebar:
   label: "Trong tài liệu EmberNET"
 ---
 
-Nhận HotLoop Gateway từ App Store của EmberNET. Một lần cài cho bạn historian, máy chủ báo động, bộ máy tự động hóa và MCP. Tài liệu EmberNET nói nó chạy ở đó thế nào.
+Một lần cài từ App Store của EmberNET cho bạn HotLoop Gateway cùng historian, máy chủ báo động, bộ máy tự động hóa và MCP. Tài liệu EmberNET nói nó chạy ở đó thế nào.
 
 Tìm HotLoop Gateway trong tài liệu EmberNET:
 

@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-Вземете HotLoop Gateway от App Store на EmberNET. Една инсталация ви дава историка, сървъра за аларми, машината за автоматизация и MCP. Документацията на EmberNET описва как работи там.
+Една инсталация от App Store на EmberNET ви дава HotLoop Gateway с историка, сървъра за аларми, машината за автоматизация и MCP. Документацията на EmberNET описва как работи там.
 
 Намерете HotLoop Gateway в документацията на EmberNET:
 

@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-Get HotLoop Gateway from the EmberNET App Store. One install gives you the historian, the alarm server, the automation engine and MCP. The EmberNET docs cover how it runs there.
+One install from the EmberNET App Store gives you HotLoop Gateway with the historian, alarm server, automation engine and MCP. The EmberNET docs cover how it runs there.
 
 Find HotLoop Gateway on the EmberNET docs:
 
