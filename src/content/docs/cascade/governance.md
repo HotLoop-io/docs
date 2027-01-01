@@ -28,7 +28,7 @@ A variable is a named value a workflow reads as `vars.NAME`. Examples are a setp
   a name, the project's wins, and only for that project's workflows.
 - A value is text, up to 8 KiB. Use `toNumber(vars.X)` when you need a number.
 - A name is letters, digits and underscores, up to 64 long, starting with a letter or an underscore, because it has to read as `vars.NAME`.
-- ****Variables are not secrets.** Anyone who can read the project reads its variables, and the value stays in run data. A password, a token or
+- **Variables are not secrets.** Anyone who can read the project reads its variables, and the value stays in run data. A password, a token or
   a key goes in the credential vault, or in an external secret store (below).
 - A run reads its variables when it starts, and again if it resumes after a wait
   or a restart. A change reaches the next run, not one already in the middle of
@@ -152,7 +152,7 @@ A policy is a name and rules:
 - **patterns**: regular expressions, in Go's RE2 syntax. Every match inside any
   text is replaced with `[redacted]`. A pattern that matches the empty text is
   refused.
-- ****steps**: optional. The policy covers only the steps listed, while empty means every step.
+- **steps**: optional. The policy covers only the steps listed, while empty means every step.
 - **appliesToAll**: optional. The policy covers every workflow, whether or not
   it names the policy.
 
