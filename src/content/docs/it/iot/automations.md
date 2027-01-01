@@ -1,17 +1,21 @@
 ---
-title: "Automazioni"
-description: "Regole con dieci tipi di trigger, condizioni e sequenze, compilate al salvataggio, con ogni scrittura che passa dal gate di scrittura."
+title: "Automazioni: regole con dieci trigger"
+description: "Scrivi regole con dieci tipi di trigger, condizioni e sequenze, compilate al salvataggio, con ogni scrittura che passa dal gate di scrittura."
+sidebar:
+  label: "Automazioni"
 ---
 
-Una regola è fatta di tre cose: succede qualcosa, una condizione è vera, vengono eseguite delle azioni.
+:::note[Comprende anche ciò che sta arrivando]
+Questa pagina comprende anche alcune novità successive a HotLoop core 4.33.1, l'ultimo rilascio. Alcune parti potrebbero non essere in ciò che hai installato. Le [note di rilascio](/it/releases/) dicono cosa è cambiato.
+:::
 
-Le regole possono comandare le apparecchiature, quindi due proprietà non sono negoziabili.
+Una regola esegue la logica del tuo stabilimento sempre allo stesso modo: succede qualcosa, una condizione è vera e partono delle azioni. Le regole possono comandare le apparecchiature, quindi due proprietà non sono negoziabili.
 
-**Le condizioni vengono compilate quando la regola viene salvata, non quando scatta.** Un errore di sintassi lo vede l'autore mentre ha ancora davanti l'editor, invece di una regola che non gira mai in silenzio o, peggio, che va in errore alle 3 di notte a metà di una sequenza già eseguita in parte. L'editor valida mentre scrivi; una regola che non compila viene rifiutata al salvataggio.
+**Le condizioni vengono compilate quando una regola viene salvata, non quando scatta.** L'autore vede un errore di sintassi mentre guarda ancora l'editor. Nessuna regola smette di girare in silenzio, e nessuna va in errore alle 3 di notte a metà di una sequenza già eseguita a metà. L'editor convalida mentre scrivi, e una regola che non compila viene rifiutata al salvataggio.
 
-**Le condizioni vengono valutate in una sandbox.** [expr-lang](https://expr-lang.org) non ha I/O, non può raggiungere il filesystem né la rete, controlla i tipi in fase di compilazione e ha la garanzia di terminare. Quest'ultima proprietà conta più di tutte: una condizione viene valutata sul percorso che porta a una scrittura, e un linguaggio di espressioni che può girare all'infinito è uno che può bloccare il motore che tiene il lock di scrittura.
+**Le condizioni vengono valutate in una sandbox.** [expr-lang](https://expr-lang.org) non ha I/O, non può raggiungere il filesystem né la rete e controlla i tipi in compilazione. È garantito che termini, il che qui conta più di tutto: una condizione viene valutata sul percorso che porta a una scrittura, e un linguaggio di espressioni che può ciclare all'infinito potrebbe bloccare il motore che tiene il lock di scrittura.
 
-## Trigger
+## Dieci tipi di trigger avviano una regola
 
 Basta che scatti un solo trigger per eseguire la regola.
 
@@ -31,9 +35,9 @@ Basta che scatti un solo trigger per eseguire la regola.
 
 ### Le soglie scattano all'attraversamento
 
-`threshold` scatta quando un valore *attraversa* il limite, non finché resta sopra. Scattare su "il valore è sopra 200" significa che la regola scatta a ogni scansione in cui il valore resta alto, il che per una regola che comanda qualcosa è una tempesta di comandi.
+`threshold` scatta quando un valore *supera* il limite, non mentre resta al di sopra. Far scattare su «il valore è sopra 200» farebbe girare la regola a ogni scansione in cui il valore resta alto. Per una regola che comanda qualcosa, è una tempesta di comandi.
 
-`hysteresis` impedisce a un valore che oscilla sul limite di riarmare la regola a ogni ondeggiamento: una volta sopra, il valore deve scendere sotto `threshold - hysteresis` prima che il trigger possa scattare di nuovo.
+`hysteresis` impedisce a un valore che oscilla attorno al limite di riarmare il trigger a ogni tremolio. Una volta sopra, il valore deve scendere sotto `threshold - hysteresis` prima che il trigger possa scattare di nuovo.
 
 ```json
 {
@@ -43,11 +47,11 @@ Basta che scatti un solo trigger per eseguire la regola.
 }
 ```
 
-`direction` è `rising`, `falling` o `either`. La prima lettura dopo l'avvio stabilisce un riferimento e non scatta, altrimenti ogni regola a soglia scatterebbe una volta all'avvio, qualunque sia il valore.
+`direction` è `rising`, `falling` o `either`. La prima lettura dopo l'avvio stabilisce una linea di base e non fa scattare nulla. Altrimenti ogni regola a soglia scatterebbe una volta all'avvio, qualunque sia il valore.
 
 ### I trigger di stato seguono le entità
 
-`state` scatta quando cambia la stringa di stato di un'entità: da `off` a `on`, da `212.5` a `213`, da `on` a `unavailable`. `from` e `to` lo restringono. Se li ometti entrambi scatta a ogni cambio, compresi quelli da e verso `unavailable`, che di solito è ciò che vuoi per "avvisare qualcuno" e mai ciò che vuoi per "comandare qualcosa". Indica `to`.
+`state` scatta quando cambia la stringa di stato di un'entità: da `off` a `on`, da `212.5` a `213`, da `on` a `unavailable`. `from` e `to` lo restringono. Se li ometti entrambi scatta a ogni cambiamento, compresi da e verso `unavailable`. Di solito è ciò che vuoi per «avvisa qualcuno» e mai ciò che vuoi per «comanda qualcosa»: indica quindi `to`.
 
 ```json
 {
@@ -59,15 +63,15 @@ Basta che scatti un solo trigger per eseguire la regola.
 
 Scatta sullo stato e su nient'altro. Un attributo che cambia, o la qualità che peggiora mentre lo stato tiene il suo ultimo valore buono, non è un cambio di stato.
 
-Ecco esattamente quando scatta, perché una regola che comanda apparecchiature merita di saperlo. Il trigger segue il registro proprio del motore delle entità di ciò che è cambiato, non il bus dei tag. Il motore calcola lo stato di un'entità man mano che arrivano le letture e una volta al secondo ricalcola tutto come rete di sicurezza per un lotto che non è riuscito a prendere in tempo. Ogni cambio che calcola viene segnalato una volta, in ordine, e il trigger li vede tutti. Quindi:
+Ecco esattamente quando scatta, perché una regola che comanda un'apparecchiatura merita di saperlo. Il trigger segue il registro del motore delle entità di ciò che è cambiato, non il bus dei tag. Il motore calcola lo stato di un'entità man mano che arrivano le letture. Una volta al secondo ricalcola tutto come rete di sicurezza per un lotto che è stato troppo lento a prendere. Ogni cambiamento che calcola viene segnalato una volta, in ordine, e il trigger li vede tutti. Quindi:
 
-- **Scatta una volta per cambio.** Il ricalcolo al secondo segnala solo ciò che si è mosso dall'ultima volta che il motore ha guardato, quindi non può segnalare un cambio due volte, e il ricaricamento di una regola non azzera nulla da cui un trigger di stato dipende.
+- **Scatta una volta per cambiamento.** Il ricalcolo al secondo segnala solo ciò che si è mosso dall'ultima volta che il motore ha guardato, quindi non può segnalare due volte un cambiamento. Un ricaricamento di regola non azzera nulla da cui dipenda un trigger di stato.
 - **Non perde un cambio che il motore ha visto.** Un bus lento costa un secondo di latenza, non il cambio.
 - **Non può vedere un cambio che nessuno ha visto.** Una bobina che va off, on, off tra due interrogazioni non è mai cambiata per quanto riguarda l'impianto. Un trigger di stato vale quanto la scansione che c'è dietro e non di più. Se ti serve ogni fronte di un segnale veloce, fallo agganciare nel PLC.
 - **Un dispositivo MQTT non viene interrogato.** Ciò che un dispositivo pubblica viene letto nell'istante in cui arriva il messaggio, non al polling successivo. Questo vale per un sensore di movimento scoperto, un nodo Sparkplug e un tag di topic. Un sensore attivo per un secondo fa scattare una regola ogni volta. Due messaggi entro il minimo, `HOTLOOP_MIN_POLL_INTERVAL` (100 ms), si leggono come il più recente dei due.
 - **L'avvio è un riferimento.** Ogni entità che compare quando il Gateway parte, o quando ne viene abilitata una, non è un cambio e non scatta.
 
-Se le regole restano indietro di 10.000 cambi (il database troppo lento per registrare le esecuzioni che avviano), i più vecchi vengono scartati, contati e registrati, e `GET /api/diagnostics` mostra `stateChangesPending` e `stateChangesDropped` sotto `automations`.
+Se le regole accumulano 10.000 cambiamenti di ritardo perché il database è troppo lento a registrare le esecuzioni che avviano, i cambiamenti più vecchi vengono scartati, contati e registrati. `GET /api/diagnostics` mostra `stateChangesPending` e `stateChangesDropped` sotto `automations`.
 
 Rinomina un'entità e ogni regola che nomina il suo vecchio `entity_id` smette di scattare. È il prezzo di nomi che hanno un significato; rinomina con consapevolezza e cerca prima nelle regole.
 
@@ -85,11 +89,11 @@ Rinomina un'entità e ogni regola che nomina il suo vecchio `entity_id` smette d
 ```
 
 - **Qualsiasi cambio di stato lo annulla.** Da on a off e di nuovo a on entro i cinque minuti sono due cambi: il primo chiude l'attesa, il secondo ne avvia una nuova da zero. Il tempo non si somma. Un passaggio a `unavailable` è anch'esso un cambio di stato, quindi un dispositivo che tace a metà attesa la annulla.
-- **Conta solo lo stato.** Un attributo che cambia non la annulla. Nemmeno la qualità che diventa cattiva mentre lo stato tiene. Non fanno nemmeno scattare un semplice trigger di stato. Un trigger con `attribute`, più sotto, è quello che segue gli attributi. Se un'attesa non deve sopravvivere a una lettura cattiva, proteggi la condizione della regola con `qualities`.
+- **Conta solo lo stato.** Un attributo che cambia non la annulla. Nemmeno la qualità che peggiora mentre lo stato regge. Né l'uno né l'altra fanno scattare un semplice trigger di stato, allo stesso modo. Un trigger con un `attribute`, più sotto, è quello che segue gli attributi. Se una tenuta non deve sopravvivere a una lettura non valida, proteggi la condizione della regola con `qualities`.
 - **Scatta una volta per attesa.** Tenere lo stato per un'ora fa scattare una regola da cinque minuti una sola volta, ai cinque minuti, non ogni cinque minuti.
 - **Ogni regola ha il suo timer**, uno per trigger. Due regole sulla stessa entità con `forSec` diversi scattano ciascuna al proprio momento.
 - **La traccia lo dice.** Un'esecuzione fatta scattare da un'attesa riporta `binary_sensor.press_01_run changed from off to on and held for 300s`, e `fromState`, `toState` e `entity` sono quelli del cambio che ha avviato l'attesa.
-- **Un'attesa non sopravvive a un riavvio.** Sta in memoria e nulla la riarma: i minuti che una pressa aveva già fatto prima del riavvio non contano dopo. Ciò che il processo vede al ritorno è ogni entità che compare (un riferimento, non un cambio), di solito come `unknown`, e poi la prima lettura del dispositivo che la porta a ciò che legge. Con `"from": "off"` non corrisponde, quindi una pressa che girava prima del riavvio non avvia nessuna attesa, e la regola scatta la prossima volta che la pressa passa da off a on e gira cinque minuti. Senza `from` dipende da una corsa che non controlli. Se la prima lettura arriva dopo che le regole sono in ascolto, è un cambio, da `unknown` a `on`, e avvia un'attesa da zero: la regola scatta cinque minuti dopo, e la sua traccia dice `changed from unknown to on`. Se il dispositivo risponde prima che il Gateway sia su, la pressa è semplicemente `on` fin dall'inizio, non è cambiato nulla, e non scatta nulla finché non cambia di nuovo. Indica `from` quando un riavvio non deve contare come un avvio, e non scrivere una regola che ne ha bisogno. Modificare, disarmare o eliminare la regola scarta anche le sue attese; salvare un'altra regola no.
+- **Una tenuta non sopravvive a un riavvio.** È tenuta in memoria e nulla la riarma: i minuti che una pressa aveva già tenuto prima del riavvio non contano quindi più nulla dopo. Il processo vede ogni entità ricomparire quando torna (una linea di base, non un cambiamento), di solito come `unknown`. Poi la prima lettura del dispositivo la porta a ciò che legge. Con `"from": "off"` non è una corrispondenza: una pressa che era in marcia prima del riavvio non avvia alcuna tenuta, e la regola scatta la prossima volta che la pressa passa da off a on e resta in marcia cinque minuti. Senza `from`, dipende da una gara che non controlli. Se la prima lettura arriva dopo che le regole sono in ascolto, è un cambiamento, da `unknown` a `on`, e avvia una tenuta da zero: la regola scatta cinque minuti dopo, e la sua traccia dice `changed from unknown to on`. Se il dispositivo risponde più in fretta di quanto il Gateway si avvii, la pressa è semplicemente `on` fin dall'inizio: nulla è cambiato e nulla scatta finché non cambia di nuovo. Indica `from` quando un riavvio non deve contare come un avvio, e non scrivere una regola che ne abbia bisogno. Modificare, disarmare o cancellare la regola scarta anche le sue tenute; salvare un'altra regola no.
 - **Un'entità che sparisce a metà attesa** (disabilitata, o eliminata insieme al suo dispositivo) non la fa mai scattare.
 
 `forSec` è al massimo un giorno (86400), e solo un trigger `state` lo accetta. Viene controllato al salvataggio come tutto il resto.
@@ -111,7 +115,7 @@ Un attributo che l'entità non ha si legge come `""`. Un trigger su un attributo
 
 ### Trigger solari
 
-Luci del cortile, cavo scaldante, un parcheggio, qualsiasi cosa a cui importi se fuori è buio. `sun` scatta a `dawn`, `sunrise`, `noon`, `sunset` o `dusk` in questo sito, spostato da `offsetSec`: negativo vuol dire prima, quindi questo è mezz'ora prima del tramonto.
+Luci del piazzale, cavo scaldante, un parcheggio, tutto ciò che dipende dal buio: `sun` scatta a `dawn`, `sunrise`, `noon`, `sunset` o `dusk` in questo sito. `offsetSec` lo sposta, e un valore negativo significa prima: questo esempio scatta mezz'ora prima del tramonto.
 
 ```json
 {"type": "sun", "event": "sunset", "offsetSec": -1800}
@@ -126,7 +130,7 @@ Luci del cortile, cavo scaldante, un parcheggio, qualsiasi cosa a cui importi se
 
 La traccia dice cosa l'ha fatta scattare e quando: `30m before sunset at 2026-10-01T22:38:00Z`, e `trigger` è `sun` nella condizione.
 
-## Condizioni
+## Le condizioni decidono se una regola prosegue
 
 Un'espressione che restituisce un booleano. Vuota significa incondizionata.
 
@@ -171,7 +175,7 @@ attrs['switch.press_01_pump']['armed'] == true
 
 Una condizione deve restituire un booleano. Una che restituisce un numero o una stringa viene rifiutata al salvataggio invece di essere forzata in una veridicità che nessuno intendeva.
 
-## Azioni
+## Le azioni dicono cosa fa la regola
 
 Le azioni vengono eseguite in ordine. Un passo fallito ferma la regola a meno che imposti `continueOnError`: un passo che doveva chiudere una valvola e non l'ha fatto non deve essere seguito da passi che danno per chiusa la valvola.
 
@@ -203,7 +207,7 @@ Oppure calcolato:
 
 ### call_service
 
-Comanda un'entità tramite il suo servizio, come fanno `POST /api/services/...` e lo strumento MCP `call_service`. Vedi [Entità](/it/iot/entities/#servizi) per cosa accetta ogni dominio.
+Comanda un'entità tramite il suo servizio, come fanno `POST /api/services/...` e lo strumento MCP `call_service`, e [Entità](/it/iot/entities/#che-cosa-accetta-ogni-dominio) elenca cosa accetta ogni dominio.
 
 ```json
 {
@@ -228,9 +232,9 @@ Con dati, letterali o calcolati:
 }
 ```
 
-`service` è `domain.service` e il suo dominio deve essere quello dell'entità, quindi una regola che nomina un numero con il servizio di un interruttore viene rifiutata al salvataggio. Lo stesso vale per un servizio che il dominio non accetta, e l'elenco di ciò che ogni dominio accetta viene dal livello delle entità stesso: quando un dominio ci guadagna un servizio, le regole possono usarlo senza cambiare nulla qui. `data` sono i dati letterali del servizio; `dataExpressions` vengono valutate all'esecuzione e fuse sopra.
+`service` è `domain.service`, e il suo dominio deve essere quello dell'entità: una regola che nomina un numero con il servizio di un interruttore viene quindi rifiutata al salvataggio, come un servizio che il dominio non accetta. Lo strato delle entità fornisce l'elenco di ciò che ogni dominio accetta, quindi quando un dominio acquisisce un servizio là, le regole possono usarlo senza cambiare nulla qui. `data` è il dato letterale del servizio, e `dataExpressions` vengono valutate in esecuzione e fuse sopra di esso.
 
-È `write_tag` con un nome sopra. La chiamata diventa scritture di tag attraverso lo stesso gate, sottoposte ad audit come `automation:<rule-id>` con l'entità, il servizio e l'id della chiamata su ogni riga. Un rifiuto (scritture disattivate, tag disarmato, un valore fuori dal passo dell'entità) fa fallire il passo e l'esecuzione, con il rifiuto nella traccia, esattamente come un `write_tag` rifiutato, e ogni scrittura che la chiamata ha fatto o si è vista rifiutare è nell'output del passo. Una chiamata non viene mai annullata: un composto che ha messo a segno due scritture su tre si ferma lì e lo dice.
+È `write_tag` con un nome sopra. La chiamata diventa scritture di tag attraverso lo stesso gate, registrate come `automation:<rule-id>` con l'entità, il servizio e l'id di chiamata su ogni riga. Un rifiuto (scritture disattivate, tag disarmato, valore fuori dal passo dell'entità) fa fallire il passo e l'esecuzione, esattamente come fa un `write_tag` rifiutato. Il rifiuto è nella traccia, e ogni scrittura che la chiamata ha fatto o si è vista rifiutare è nell'output del passo. Una chiamata non viene mai annullata: un composito che ha ricevuto due scritture su tre si ferma lì e lo dice.
 
 ### condition
 
@@ -368,7 +372,7 @@ La ricetta fa ciò che fa dalla schermata Ricette, con questa regola come chi la
 }
 ```
 
-## Modi di esecuzione
+## Scegli cosa fa una regola quando scatta di nuovo
 
 Cosa succede quando una regola viene attivata mentre un'esecuzione precedente è ancora in corso.
 
@@ -400,11 +404,11 @@ Un'esecuzione viene annullata dov'è, attesa o ritardo compresi, e registrata co
 
 - **la sua regola viene disarmata o eliminata**: `the rule was disarmed or deleted`. Anche la sua esecuzione in coda e le sue attese `forSec` vengono scartate.
 - **la sua regola viene modificata**: `the rule was edited`. Un'esecuzione in attesa di una condizione che l'autore ha appena cambiato non prosegue come se nulla fosse; la regola modificata riparte pulita. Salvare *un'altra* regola non tocca nulla: esecuzioni, attese, esecuzioni in coda, slot di esecuzione e timer di intervallo di ogni regola invariata proseguono com'erano.
-- **il processo si ferma**: `the process is stopping`. L'arresto non aspetta la fine di un'attesa. Niente riprende l'esecuzione al prossimo avvio; un'esecuzione che il processo non ha potuto registrare come annullata (un crash, un'interruzione di corrente) viene marcata annullata al prossimo avvio.
+- **il processo si ferma**: `the process is stopping`. Lo spegnimento non aspetta la fine di un'attesa. Nulla riprende l'esecuzione al prossimo avvio; il prossimo avvio segna come annullata ogni esecuzione che il processo non è riuscito a registrare come annullata (un crash, un'interruzione di corrente).
 
 Un passo annullato o rimasto senza budget ferma l'esecuzione anche con `continueOnError`: quel flag è per un passo fallito, non per un'esecuzione che qualcuno ha fermato. Tutto ciò che il passo aveva già fatto resta fatto: una scrittura partita prima dell'annullamento non viene annullata, ed è nella traccia.
 
-## Cronologia delle esecuzioni
+## Leggi cosa ha fatto ogni regola nella sua cronologia di esecuzione
 
 Ogni esecuzione viene registrata con una traccia per passo: gli ingressi **risolti**, le uscite, le durate e gli errori. Non i modelli: quando una regola sbaglia alle 3 di notte, `wrote 212.5 to press-01/Setpoint` è ciò che vale la pena sapere e `wrote {{expression}}` no.
 
@@ -440,7 +444,7 @@ Avviare il raffreddamento quando una zona scalda durante un turno, al massimo un
 
 Leggi le protezioni in ordine: scatta all'attraversamento e non in continuo; l'isteresi le impedisce di riarmarsi a ogni ondeggiamento; la condizione si rifiuta di agire su una lettura di cui non può fidarsi e gira solo durante il turno; e il limite di frequenza fa sì che, anche se tutto il resto è sbagliato, non possa comandare l'impianto più di una volta ogni dieci minuti.
 
-La stessa idea con le entità: avviare il ventilatore di estrazione quando la pressa si mette in marcia, ma solo se nessuno ha disarmato il ventilatore.
+La stessa idea con le entità: avviare la ventola di estrazione quando la pressa inizia a girare, ma solo quando nessuno ha disarmato la ventola.
 
 ```json
 {
@@ -499,13 +503,13 @@ E una che usa i passi di sequenza: quando la pressa è in marcia da dieci minuti
 
 Leggila dall'alto in basso: l'attesa fa sì che una pressa che scatta dopo due minuti non apra mai la valvola, e `from` fa sì che un riavvio del Gateway non sia un avvio della pressa; la prima condizione fa di una valvola già aperta un'esecuzione riuscita che non comanda nulla; l'attesa si sveglia nel momento in cui l'entità della valvola cambia; e quando non si apre mai, la seconda condizione lascia proseguire l'esecuzione fino a uno stop che la fa fallire, con lo stato reale della valvola nel motivo e un avviso nel log di sistema. Quando la valvola si apre, quella stessa condizione è falsa e l'esecuzione finisce lì, riuscita.
 
-## Webhook
+## Avvia una regola da un webhook
 
 Un trigger `webhook` registra `POST /api/webhook/<path>`. Il corpo è disponibile come `vars.body`. Un percorso che nessuna regola rivendica restituisce 404 invece di accettare in silenzio: un webhook che pubblica nel vuoto sembra identico a uno che funziona.
 
 Due regole non possono rivendicare lo stesso percorso; la seconda viene rifiutata al caricamento con una riga di log che le nomina entrambe.
 
-## Quando una regola non si arma
+## Correggi una regola che non si arma
 
 Una regola abilitata ma che non ha compilato appare come **NOT ARMED** nella schermata Automazioni, con un punto rosso e una spiegazione, e un errore nel log di sistema. È lo stato su cui conviene essere più rumorosi: l'autore crede che stia girando.
 

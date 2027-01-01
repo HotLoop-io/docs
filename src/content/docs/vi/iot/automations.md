@@ -1,17 +1,21 @@
 ---
-title: "Tự động hóa"
-description: "Quy tắc với mười loại trình kích hoạt, điều kiện và chuỗi bước, được biên dịch khi lưu, mọi thao tác ghi đều đi qua cổng ghi."
+title: "Tự động hóa: mười loại trigger"
+description: "Viết quy tắc với mười loại trigger, điều kiện và chuỗi bước, được biên dịch khi bạn lưu, và mọi lệnh ghi đều đi qua cổng ghi."
+sidebar:
+  label: "Tự động hóa"
 ---
 
-Một quy tắc gồm ba thứ: có việc xảy ra, một điều kiện đúng, các hành động chạy.
+:::note[Sắp có gì nữa]
+Trang này còn nói về một vài thứ mới hơn HotLoop core 4.33.1, bản phát hành mới nhất. Một số phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết cái gì đã thay đổi.
+:::
 
-Quy tắc có thể điều khiển thiết bị, nên có hai tính chất không thể thương lượng.
+Một quy tắc chạy logic của nhà máy bạn theo cùng một cách mỗi lần: có chuyện xảy ra, một điều kiện đúng, và các hành động chạy. Quy tắc có thể ra lệnh cho thiết bị, nên có hai tính chất không thể thương lượng.
 
-**Điều kiện được biên dịch khi lưu quy tắc, không phải khi nó kích hoạt.** Lỗi cú pháp được tác giả thấy ngay khi còn đang nhìn trình soạn thảo, thay vì một quy tắc âm thầm không bao giờ chạy hoặc tệ hơn, một quy tắc báo lỗi lúc 3 giờ sáng giữa một chuỗi bước đã chạy được một nửa. Trình soạn thảo kiểm tra khi bạn gõ; quy tắc không biên dịch được sẽ bị từ chối khi lưu.
+**Điều kiện được biên dịch khi quy tắc được lưu, không phải khi nó kích hoạt.** Người viết thấy lỗi cú pháp ngay khi còn đang nhìn trình soạn thảo. Không quy tắc nào âm thầm không bao giờ chạy, và không quy tắc nào văng lỗi lúc 3 giờ sáng giữa một chuỗi đã chạy được một nửa. Trình soạn thảo kiểm tra khi bạn gõ, và quy tắc không biên dịch được sẽ bị từ chối khi lưu.
 
-**Điều kiện được đánh giá trong môi trường biệt lập.** [expr-lang](https://expr-lang.org) không có I/O, không chạm tới hệ thống tệp hay mạng, kiểm tra kiểu khi biên dịch và được bảo đảm sẽ kết thúc. Tính chất cuối cùng quan trọng nhất: điều kiện được đánh giá trên đường dẫn tới một thao tác ghi, và một ngôn ngữ biểu thức có thể lặp mãi là thứ có thể làm treo engine đang giữ khóa ghi.
+**Điều kiện được đánh giá trong sandbox.** [expr-lang](https://expr-lang.org) không có I/O và không chạm được vào hệ thống tệp hay mạng, và nó kiểm tra kiểu ngay lúc biên dịch. Nó được bảo đảm sẽ kết thúc, điều quan trọng nhất ở đây. Điều kiện được đánh giá trên đường dẫn tới một lệnh ghi, và một ngôn ngữ biểu thức có thể lặp vô hạn có thể làm kẹt bộ máy đang giữ khóa ghi.
 
-## Trình kích hoạt
+## Mười loại trigger khởi động một quy tắc
 
 Chỉ cần một trình kích hoạt bất kỳ kích hoạt là quy tắc chạy.
 
@@ -31,9 +35,9 @@ Chỉ cần một trình kích hoạt bất kỳ kích hoạt là quy tắc ch�
 
 ### Ngưỡng kích hoạt khi vượt qua
 
-`threshold` kích hoạt khi một giá trị *vượt qua* ngưỡng, không phải khi nó nằm trên ngưỡng. Kích hoạt theo "giá trị lớn hơn 200" nghĩa là quy tắc kích hoạt ở mọi lần quét giá trị còn cao, mà với một quy tắc điều khiển thứ gì đó thì đó là cơn bão lệnh.
+`threshold` kích hoạt khi một giá trị *vượt qua* ngưỡng, không phải khi nó nằm trên ngưỡng. Kích hoạt theo "giá trị trên 200" nghĩa là quy tắc kích hoạt ở mỗi lần quét khi giá trị còn cao. Với quy tắc ra lệnh cho thứ gì đó, đó là một cơn bão lệnh.
 
-`hysteresis` ngăn một giá trị lơ lửng quanh ngưỡng khỏi việc kích hoạt lại quy tắc ở mỗi lần dao động: một khi đã ở trên, giá trị phải xuống dưới `threshold - hysteresis` thì trình kích hoạt mới có thể kích hoạt lần nữa.
+`hysteresis` ngăn giá trị dao động quanh ngưỡng khỏi việc được kích hoạt lại ở mỗi lần dao động. Khi đã lên trên, giá trị phải xuống dưới `threshold - hysteresis` thì trigger mới kích hoạt lại được.
 
 ```json
 {
@@ -43,11 +47,11 @@ Chỉ cần một trình kích hoạt bất kỳ kích hoạt là quy tắc ch�
 }
 ```
 
-`direction` là `rising`, `falling` hoặc `either`. Lần đọc đầu tiên sau khi khởi động thiết lập một mốc chuẩn và không kích hoạt, nếu không thì mọi quy tắc ngưỡng sẽ kích hoạt một lần lúc khởi động bất kể giá trị là gì.
+`direction` là `rising`, `falling` hoặc `either`. Lần đọc đầu tiên sau khi khởi động thiết lập một đường cơ sở và không kích hoạt. Nếu không, mọi quy tắc threshold sẽ kích hoạt một lần lúc khởi động, bất kể giá trị là bao nhiêu.
 
 ### Trình kích hoạt trạng thái theo dõi thực thể
 
-`state` kích hoạt khi chuỗi trạng thái của một thực thể thay đổi: `off` sang `on`, `212.5` sang `213`, `on` sang `unavailable`. `from` và `to` thu hẹp nó. Bỏ cả hai thì nó kích hoạt ở mọi thay đổi, kể cả sang và từ `unavailable`, thường là điều bạn muốn cho "báo cho ai đó" và không bao giờ là điều bạn muốn cho "điều khiển thứ gì đó". Hãy nêu `to`.
+`state` kích hoạt khi chuỗi trạng thái của một thực thể đổi: `off` sang `on`, `212.5` sang `213`, `on` sang `unavailable`. `from` và `to` thu hẹp nó. Bỏ cả hai thì nó kích hoạt ở mọi thay đổi, kể cả sang và từ `unavailable`. Đó thường là điều bạn muốn cho "báo ai đó" và không bao giờ là điều bạn muốn cho "ra lệnh cho thứ gì đó", nên hãy nói `to`.
 
 ```json
 {
@@ -59,15 +63,15 @@ Chỉ cần một trình kích hoạt bất kỳ kích hoạt là quy tắc ch�
 
 Nó kích hoạt theo trạng thái và không gì khác. Một thuộc tính thay đổi, hoặc chất lượng xấu đi trong khi trạng thái giữ giá trị tốt cuối cùng, không phải là thay đổi trạng thái.
 
-Đây là chính xác lúc nó kích hoạt, vì một quy tắc điều khiển thiết bị xứng đáng được biết. Trình kích hoạt theo dõi bản ghi riêng của engine thực thể về điều gì đã thay đổi, không phải bus tag. Engine tính trạng thái của thực thể khi các lần đọc đến, và mỗi giây tính lại tất cả như một mạng lưới an toàn cho một lô nó không kịp xử lý. Mỗi thay đổi nó tính ra được báo một lần, theo thứ tự, và trình kích hoạt thấy từng cái một. Vì vậy:
+Đây là chính xác khi nào nó kích hoạt, vì quy tắc ra lệnh cho thiết bị đáng được biết điều đó. Trigger theo bản ghi của chính bộ máy thực thể về những gì đã đổi, không phải tag bus. Bộ máy tính trạng thái của thực thể khi các lần đọc đến. Mỗi giây một lần nó tính lại mọi thứ như lưới an toàn cho lô mà nó chậm quá không nhận kịp. Mỗi thay đổi nó tính ra được báo một lần, theo thứ tự, và trigger thấy từng cái một. Vì vậy:
 
-- **Nó kích hoạt một lần cho mỗi thay đổi.** Lần tính lại mỗi giây chỉ báo những gì đã dịch chuyển kể từ lần engine nhìn trước, nên nó không thể báo một thay đổi hai lần, và việc nạp lại quy tắc không đặt lại thứ gì mà trình kích hoạt trạng thái phụ thuộc.
+- **Nó kích hoạt một lần cho mỗi thay đổi.** Lần tính lại mỗi giây chỉ báo những gì đã dịch chuyển từ lần bộ máy nhìn trước, nên nó không thể báo một thay đổi hai lần. Nạp lại quy tắc không đặt lại gì mà trigger state phụ thuộc.
 - **Nó không bỏ sót thay đổi mà engine đã thấy.** Bus chậm tốn một giây độ trễ, chứ không mất thay đổi.
 - **Nó không thể thấy thay đổi mà không ai thấy.** Một cuộn coil chuyển off, on, off giữa hai lần thăm dò thì với nhà máy là chưa từng thay đổi. Trình kích hoạt trạng thái chỉ tốt bằng vòng quét phía sau nó và không hơn. Nếu bạn cần mọi sườn của một tín hiệu nhanh, hãy chốt nó trong PLC.
 - **Thiết bị MQTT không bị quét.** Những gì thiết bị phát hành được đọc ngay khi tin nhắn đến, không phải ở lần thăm dò kế tiếp. Điều đó áp dụng cho một cảm biến chuyển động được phát hiện, một nút Sparkplug và một tag topic. Một cảm biến chỉ bật một giây vẫn kích hoạt quy tắc mỗi lần. Hai tin nhắn nằm trong ngưỡng tối thiểu, `HOTLOOP_MIN_POLL_INTERVAL` (100 ms), được đọc như tin mới hơn trong hai tin.
 - **Khởi động là mốc chuẩn.** Mọi thực thể xuất hiện khi Gateway khởi động, hoặc khi một thực thể được bật, không phải là thay đổi và không kích hoạt.
 
-Nếu các quy tắc từng chậm 10.000 thay đổi (cơ sở dữ liệu quá chậm để ghi các lần chạy mà chúng khởi tạo), những cái cũ nhất bị bỏ, được đếm và ghi nhật ký, và `GET /api/diagnostics` hiển thị `stateChangesPending` và `stateChangesDropped` dưới `automations`.
+Nếu quy tắc bị chậm 10.000 thay đổi vì cơ sở dữ liệu quá chậm để ghi các lượt chạy mà chúng khởi động, những thay đổi cũ nhất bị bỏ, được đếm và ghi nhật ký. `GET /api/diagnostics` hiện `stateChangesPending` và `stateChangesDropped` dưới `automations`.
 
 Đổi tên một thực thể và mọi quy tắc nêu `entity_id` cũ của nó ngừng kích hoạt. Đó là cái giá của những cái tên có ý nghĩa; hãy đổi tên có chủ đích, và tìm trong các quy tắc trước.
 
@@ -85,11 +89,11 @@ Nếu các quy tắc từng chậm 10.000 thay đổi (cơ sở dữ liệu quá
 ```
 
 - **Mọi thay đổi trạng thái đều hủy nó.** On sang off rồi lại on trong vòng năm phút là hai thay đổi: cái đầu kết thúc lần giữ, cái sau bắt đầu lần mới từ không. Nó không cộng dồn thời gian. Rớt xuống `unavailable` cũng là một thay đổi trạng thái, nên thiết bị im bặt giữa chừng sẽ hủy lần giữ.
-- **Chỉ trạng thái được tính.** Một thuộc tính thay đổi không hủy nó. Chất lượng xấu đi trong khi trạng thái vẫn giữ cũng không. Chúng cũng không kích hoạt một trigger trạng thái thông thường. Trigger có `attribute`, bên dưới, mới là trigger theo dõi thuộc tính. Nếu một khoảng giữ không nên sống sót qua một lần đọc xấu, hãy bảo vệ điều kiện của quy tắc bằng `qualities`.
+- **Chỉ trạng thái được tính.** Một attribute đổi không hủy việc giữ. Chất lượng trở nên xấu trong khi trạng thái vẫn giữ cũng vậy. Chúng cũng không kích hoạt trigger state thông thường. Trigger có `attribute`, bên dưới, mới là cái theo dõi attribute. Nếu việc giữ không được sống sót qua lần đọc xấu, hãy chặn điều kiện của quy tắc bằng `qualities`.
 - **Nó kích hoạt một lần cho mỗi lần giữ.** Giữ một giờ chỉ kích hoạt quy tắc năm phút một lần, ở phút thứ năm, không phải mỗi năm phút.
 - **Mỗi quy tắc có bộ hẹn giờ riêng**, mỗi trình kích hoạt một cái. Hai quy tắc trên cùng một thực thể với `forSec` khác nhau kích hoạt mỗi cái vào giờ của nó.
 - **Dấu vết nói rõ.** Một lần chạy do lần giữ kích hoạt hiển thị `binary_sensor.press_01_run changed from off to on and held for 300s`, và `fromState`, `toState` cùng `entity` là của thay đổi đã bắt đầu lần giữ.
-- **Lần giữ không sống sót qua khởi động lại.** Nó được lưu trong bộ nhớ và không gì kích hoạt lại nó: số phút máy ép đã giữ trước khi khởi động lại không được tính sau đó. Điều tiến trình thấy khi quay lại là mọi thực thể xuất hiện (một mốc chuẩn, không phải thay đổi), thường là `unknown`, rồi lần đọc đầu tiên của thiết bị chuyển nó sang giá trị đọc được. Với `"from": "off"` thì điều đó không khớp, nên một máy ép đang chạy trước khi khởi động lại không bắt đầu lần giữ nào, và quy tắc kích hoạt vào lần tới máy ép chuyển từ off sang on và chạy năm phút. Không có `from` thì tùy vào một cuộc chạy đua bạn không kiểm soát. Nếu lần đọc đầu đến sau khi các quy tắc đã lắng nghe, đó là một thay đổi, `unknown` sang `on`, và nó bắt đầu lần giữ từ không: quy tắc kích hoạt năm phút sau đó, và dấu vết của nó ghi `changed from unknown to on`. Nếu thiết bị trả lời nhanh hơn lúc Gateway lên, máy ép đơn giản là `on` từ đầu, không có gì thay đổi, và không gì kích hoạt cho đến lần nó đổi tiếp theo. Hãy nêu `from` khi khởi động lại không được tính là một lần khởi động máy, và đừng viết quy tắc cần điều đó. Sửa, vô hiệu hóa hoặc xóa quy tắc cũng bỏ các lần giữ của nó; lưu quy tắc khác thì không.
+- **Việc giữ không sống sót qua khởi động lại.** Nó nằm trong bộ nhớ và không gì kích hoạt lại, nên số phút máy ép đã giữ trước khi khởi động lại không có giá trị sau đó. Tiến trình thấy mọi thực thể xuất hiện khi chúng quay lại (một đường cơ sở, không phải thay đổi), thường là `unknown`. Rồi lần đọc đầu tiên của thiết bị chuyển nó sang giá trị đọc được. Với `"from": "off"` thì điều đó không khớp, nên máy ép đang chạy trước khi khởi động lại không bắt đầu một lần giữ, và quy tắc kích hoạt vào lần tiếp theo máy ép đi từ off sang on và chạy năm phút. Không có `from`, nó phụ thuộc vào một cuộc đua mà bạn không kiểm soát. Nếu lần đọc đầu đến sau khi các quy tắc bắt đầu lắng nghe, đó là một thay đổi, `unknown` sang `on`, và nó bắt đầu giữ từ số không. Quy tắc kích hoạt năm phút sau đó, và vết của nó ghi `changed from unknown to on`. Nếu thiết bị trả lời nhanh hơn Gateway lên, máy ép đơn giản là `on` từ đầu, nên không có gì thay đổi và không gì kích hoạt cho đến khi nó đổi lần nữa. Hãy nói `from` khi một lần khởi động lại không được tính là một lần khởi động, và đừng viết quy tắc cần điều đó. Sửa, gỡ kích hoạt hay xóa quy tắc cũng bỏ các lần giữ của nó; lưu quy tắc khác thì không.
 - **Một thực thể biến mất giữa lần giữ** (bị tắt, hoặc bị xóa cùng thiết bị của nó) không bao giờ kích hoạt nó.
 
 `forSec` tối đa một ngày (86400), và chỉ trình kích hoạt `state` nhận nó. Nó được kiểm tra khi lưu như mọi thứ khác.
@@ -111,7 +115,7 @@ Thuộc tính mà thực thể không có được đọc là `""`. Trigger trê
 
 ### Trình kích hoạt theo mặt trời
 
-Đèn sân, dây gia nhiệt, bãi đỗ xe, bất cứ thứ gì quan tâm bên ngoài đã tối chưa. `sun` kích hoạt tại `dawn`, `sunrise`, `noon`, `sunset` hoặc `dusk` ở địa điểm này, dịch bởi `offsetSec`: số âm là trước, nên đây là nửa giờ trước khi mặt trời lặn.
+Đèn sân, dây sưởi, bãi đỗ xe, bất cứ thứ gì quan tâm trời ngoài kia có tối không: `sun` kích hoạt ở `dawn`, `sunrise`, `noon`, `sunset` hoặc `dusk` tại site này. `offsetSec` dịch nó, và số âm là trước, nên ví dụ này là nửa giờ trước hoàng hôn.
 
 ```json
 {"type": "sun", "event": "sunset", "offsetSec": -1800}
@@ -126,7 +130,7 @@ Thuộc tính mà thực thể không có được đọc là `""`. Trigger trê
 
 Dấu vết cho biết cái gì kích hoạt và khi nào: `30m before sunset at 2026-10-01T22:38:00Z`, và `trigger` là `sun` trong điều kiện.
 
-## Điều kiện
+## Điều kiện quyết định quy tắc có chạy tiếp không
 
 Một biểu thức trả về giá trị boolean. Để trống nghĩa là vô điều kiện.
 
@@ -171,7 +175,7 @@ attrs['switch.press_01_pump']['armed'] == true
 
 Điều kiện phải trả về boolean. Điều kiện trả về số hoặc chuỗi bị từ chối khi lưu thay vì bị ép thành một giá trị đúng sai mà không ai định.
 
-## Hành động
+## Hành động nói quy tắc làm gì
 
 Các hành động chạy theo thứ tự. Một bước thất bại sẽ dừng quy tắc trừ khi nó đặt `continueOnError`; một bước lẽ ra phải đóng van mà không đóng được thì không được theo sau bởi các bước giả định van đã đóng.
 
@@ -203,7 +207,7 @@ Hoặc tính toán:
 
 ### call_service
 
-Điều khiển một thực thể qua dịch vụ của nó, giống `POST /api/services/...` và công cụ MCP `call_service`. Xem [Thực thể](/vi/iot/entities/#dịch-vụ) để biết mỗi miền nhận gì.
+Ra lệnh cho một thực thể bằng service của nó, như `POST /api/services/...` và công cụ MCP `call_service`, và [Thực thể](/vi/iot/entities/#mỗi-miền-nhận-gì) liệt kê những gì mỗi domain nhận.
 
 ```json
 {
@@ -228,9 +232,9 @@ Với dữ liệu, nguyên văn hoặc tính toán:
 }
 ```
 
-`service` là `domain.service` và miền của nó phải là miền của thực thể, nên quy tắc nêu một thực thể số bằng dịch vụ của công tắc sẽ bị từ chối khi lưu. Dịch vụ mà miền không nhận cũng vậy, và danh sách những gì mỗi miền nhận đến từ chính lớp thực thể: khi một miền có thêm dịch vụ ở đó, các quy tắc dùng được ngay mà không phải đổi gì ở đây. `data` là dữ liệu dịch vụ nguyên văn; `dataExpressions` được đánh giá lúc chạy và gộp lên trên.
+`service` là `domain.service`, và domain của nó phải là của thực thể, nên quy tắc gọi tên một number bằng service của switch sẽ bị từ chối khi lưu. Service mà domain không nhận cũng vậy. Tầng thực thể cung cấp danh sách những gì mỗi domain nhận, nên khi một domain có thêm service ở đó, quy tắc dùng được mà không cần đổi gì ở đây. `data` là dữ liệu service nguyên văn, và `dataExpressions` được đánh giá lúc chạy và gộp đè lên nó.
 
-Nó là `write_tag` mang một cái tên. Lời gọi trở thành các thao tác ghi tag qua cùng cổng, được kiểm toán là `automation:<rule-id>` với thực thể, dịch vụ và id lời gọi trên mỗi dòng. Một lần từ chối (ghi bị tắt, tag bị gỡ trạng thái sẵn sàng, giá trị lệch khỏi bước của thực thể) làm bước và lần chạy thất bại, với lý do từ chối trong dấu vết, đúng như một `write_tag` bị từ chối, và mọi thao tác ghi mà lời gọi đã thực hiện hoặc bị từ chối đều có trong đầu ra của bước. Một lời gọi không bao giờ được hoàn tác: một lời gọi tổng hợp đã ghi được hai trong ba lần sẽ dừng ở đó và nói rõ như vậy.
+Đó là `write_tag` có gắn tên. Cuộc gọi trở thành các lệnh ghi tag qua cùng cổng, được kiểm toán là `automation:<rule-id>` với thực thể, service và call id trên mỗi dòng. Lần từ chối (ghi bị tắt, tag chưa kích hoạt, giá trị lệch bước của thực thể) làm hỏng bước và lượt chạy, đúng như `write_tag` bị từ chối. Lần từ chối nằm trong vết, và mọi lệnh ghi mà cuộc gọi đã thực hiện hoặc bị từ chối nằm trong đầu ra của bước. Cuộc gọi không bao giờ bị hoàn tác: thực thể tổng hợp đã nhận hai trên ba lệnh ghi dừng ở đó và nói rõ như vậy.
 
 ### condition
 
@@ -368,7 +372,7 @@ Công thức làm những gì nó làm từ màn hình Công thức, với quy t
 }
 ```
 
-## Chế độ chạy
+## Chọn quy tắc làm gì khi kích hoạt lần nữa
 
 Chuyện gì xảy ra khi một quy tắc được kích hoạt trong lúc lần chạy trước vẫn đang diễn ra.
 
@@ -400,11 +404,11 @@ Một lần chạy bị hủy ngay tại chỗ, kể cả đang wait hay delay, 
 
 - **quy tắc của nó bị vô hiệu hóa hoặc xóa**: `the rule was disarmed or deleted`. Lần chạy đang xếp hàng của nó và các lần giữ `forSec` cũng bị bỏ.
 - **quy tắc của nó bị sửa**: `the rule was edited`. Một lần chạy đang chờ một điều kiện mà tác giả vừa đổi không tiếp tục như thể chưa có gì xảy ra; quy tắc đã sửa bắt đầu sạch. Lưu quy tắc *khác* không đụng tới gì: các lần chạy, lần giữ, lần chạy xếp hàng, chỗ chạy và bộ hẹn giờ khoảng của mọi quy tắc không đổi tiếp tục như cũ.
-- **tiến trình dừng**: `the process is stopping`. Tắt máy không chờ một wait xong. Không gì tiếp tục lần chạy ở lần khởi động tiếp theo; lần chạy mà tiến trình không ghi được là đã hủy (sự cố, mất điện) được đánh dấu là đã hủy ở lần khởi động tiếp theo.
+- **tiến trình dừng**: `the process is stopping`. Tắt máy không chờ hết một lần chờ. Không gì chạy tiếp lượt chạy ở lần khởi động sau; lần khởi động sau đánh dấu đã hủy mọi lượt chạy mà tiến trình chưa ghi nhận được là đã hủy (sự cố, mất điện).
 
 Một bước bị hủy hoặc hết ngân sách dừng lần chạy ngay cả khi có `continueOnError`: cờ đó dành cho bước đã thất bại, không phải cho lần chạy mà ai đó đã dừng. Những gì bước đã làm vẫn là đã làm: một thao tác ghi đã đi trước khi hủy không được hoàn tác, và nó có trong dấu vết.
 
-## Lịch sử chạy
+## Đọc những gì mỗi quy tắc đã làm trong lịch sử chạy của nó
 
 Mỗi lần chạy được ghi cùng dấu vết theo từng bước: đầu vào đã **được phân giải**, đầu ra, thời lượng và lỗi. Không phải các mẫu: khi một quy tắc chạy sai lúc 3 giờ sáng, `wrote 212.5 to press-01/Setpoint` là thứ đáng biết còn `wrote {{expression}}` thì không.
 
@@ -440,7 +444,7 @@ Bật làm mát khi một khu vực nóng lên trong ca, tối đa mười phút
 
 Đọc các lớp bảo vệ theo thứ tự: nó kích hoạt khi vượt qua chứ không liên tục; hysteresis ngăn nó kích hoạt lại khi dao động; điều kiện từ chối hành động dựa trên một lần đọc nó không tin được và chỉ chạy trong ca; và giới hạn tốc độ nghĩa là dù mọi thứ khác sai, nó cũng không thể điều khiển nhà máy quá một lần mỗi mười phút.
 
-Cùng ý tưởng với thực thể: bật quạt hút khi máy ép bắt đầu chạy, nhưng chỉ khi không ai đã vô hiệu hóa quạt.
+Cùng ý tưởng với thực thể: khởi động quạt hút khi máy ép bắt đầu chạy, nhưng chỉ khi chưa ai gỡ kích hoạt quạt.
 
 ```json
 {
@@ -499,13 +503,13 @@ Và một ví dụ dùng các bước của chuỗi: khi máy ép đã chạy m�
 
 Đọc từ trên xuống: lần giữ nghĩa là một máy ép ngắt sau hai phút không bao giờ mở van, và `from` nghĩa là khởi động lại Gateway không phải là một lần khởi động máy ép; điều kiện đầu tiên biến van đã mở thành một lần chạy thành công không điều khiển gì; wait thức dậy ngay khi thực thể của van thay đổi; và khi nó không bao giờ mở, điều kiện thứ hai để lần chạy đi tiếp tới một stop làm nó thất bại, với trạng thái thực của van trong lý do và một cảnh báo trong nhật ký hệ thống. Khi van mở, chính điều kiện đó sai và lần chạy kết thúc tại đó, thành công.
 
-## Webhook
+## Khởi động quy tắc từ webhook
 
 Trình kích hoạt `webhook` đăng ký `POST /api/webhook/<path>`. Phần thân có sẵn dưới dạng `vars.body`. Đường dẫn không quy tắc nào nhận trả về 404 thay vì âm thầm chấp nhận; một webhook gửi vào hư không trông y hệt một cái đang hoạt động.
 
 Hai quy tắc không thể nhận cùng một đường dẫn; cái thứ hai bị từ chối khi tải với một dòng nhật ký nêu cả hai.
 
-## Khi một quy tắc không được kích hoạt sẵn
+## Sửa quy tắc không chịu kích hoạt
 
 Quy tắc đã bật nhưng không biên dịch được hiển thị là **NOT ARMED** trên màn hình Tự động hóa, với chấm đỏ và lời giải thích, cùng một lỗi trong nhật ký hệ thống. Đây là trạng thái đáng báo to nhất: tác giả tin rằng nó đang chạy.
 

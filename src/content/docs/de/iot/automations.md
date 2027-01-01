@@ -1,17 +1,21 @@
 ---
-title: "Automatisierungen"
-description: "Regeln mit zehn Auslösertypen, Bedingungen und Abläufen, beim Speichern kompiliert, jeder Schreibzugriff läuft durch das Schreib-Gate."
+title: "Automationen: zehn Auslösertypen"
+description: "Schreiben Sie Regeln mit zehn Auslösertypen, Bedingungen und Abläufen, beim Speichern kompiliert, wobei jeder Schreibzugriff durch das Write Gate läuft."
+sidebar:
+  label: "Automationen"
 ---
 
-Eine Regel besteht aus drei Dingen: Etwas passiert, eine Bedingung trifft zu, Aktionen laufen.
+:::note[Enthält auch, was noch kommt]
+Diese Seite beschreibt auch einiges, das neuer ist als HotLoop core 4.33.1, die aktuelle Version. Manches davon steckt vielleicht noch nicht in Ihrer Installation. Die [Versionshinweise](/de/releases/) zeigen, was sich bewegt hat.
+:::
 
-Regeln können Anlagen steuern, deshalb sind zwei Eigenschaften nicht verhandelbar.
+Eine Regel führt die Logik Ihrer Anlage jedes Mal gleich aus: Etwas passiert, eine Bedingung trifft zu, und Aktionen laufen. Regeln können Anlagen ansteuern, daher sind zwei Eigenschaften nicht verhandelbar.
 
-**Bedingungen werden beim Speichern der Regel kompiliert, nicht wenn sie auslöst.** Einen Syntaxfehler sieht der Autor, solange er noch auf den Editor schaut, statt einer Regel, die still nie läuft oder, schlimmer, nachts um 3 Uhr mitten in einem Ablauf abbricht, der schon halb ausgeführt ist. Der Editor prüft beim Tippen; eine Regel, die nicht kompiliert, wird beim Speichern abgelehnt.
+**Bedingungen werden beim Speichern einer Regel kompiliert, nicht wenn sie auslöst.** Der Autor sieht einen Syntaxfehler, solange er noch im Editor ist. Keine Regel läuft stillschweigend nie, und keine wirft um drei Uhr nachts mitten in einem Ablauf einen Fehler, der schon halb ausgeführt ist. Der Editor prüft beim Tippen, und eine Regel, die nicht kompiliert, wird beim Speichern abgelehnt.
 
-**Bedingungen werden in einer Sandbox ausgewertet.** [expr-lang](https://expr-lang.org) hat keine E/A, kann weder das Dateisystem noch das Netzwerk erreichen, prüft Typen beim Kompilieren und endet garantiert. Diese letzte Eigenschaft zählt am meisten: Eine Bedingung wird auf dem Weg ausgewertet, der zu einem Schreibzugriff führt, und eine Ausdruckssprache, die endlos laufen kann, kann die Engine blockieren, die die Schreibsperre hält.
+**Bedingungen werden in einer Sandbox ausgewertet.** [expr-lang](https://expr-lang.org) hat keine E/A und kommt weder an das Dateisystem noch an das Netzwerk, und es prüft Typen beim Kompilieren. Es endet garantiert, was hier am meisten zählt. Eine Bedingung wird auf dem Weg ausgewertet, der zu einem Schreibzugriff führt, und eine Ausdruckssprache, die endlos schleifen kann, könnte die Engine lahmlegen, die die Schreibsperre hält.
 
-## Auslöser
+## Zehn Auslösertypen starten eine Regel
 
 Es genügt, dass ein einziger Auslöser feuert, damit die Regel läuft.
 
@@ -31,9 +35,9 @@ Es genügt, dass ein einziger Auslöser feuert, damit die Regel läuft.
 
 ### Schwellwerte lösen beim Überschreiten aus
 
-`threshold` löst aus, wenn ein Wert die Grenze *überschreitet*, nicht solange er darüber liegt. Bei "Wert liegt über 200" auszulösen hieße, dass die Regel bei jedem Zyklus feuert, in dem der Wert hoch bleibt, was bei einer Regel, die etwas steuert, ein Befehlssturm ist.
+`threshold` löst aus, wenn ein Wert die Grenze *überschreitet*, nicht solange er darüber liegt. Bei "Wert liegt über 200" auszulösen hieße, dass die Regel bei jedem Scan auslöst, solange der Wert hoch bleibt. Bei einer Regel, die etwas ansteuert, ist das ein Befehlssturm.
 
-`hysteresis` verhindert, dass ein Wert, der an der Grenze schwankt, die Regel bei jedem Wackeln neu scharf stellt: Liegt er einmal darüber, muss er unter `threshold - hysteresis` fallen, bevor der Auslöser wieder feuern kann.
+`hysteresis` verhindert, dass ein Wert, der an der Grenze schwebt, bei jedem Wackeln neu scharf wird. Liegt der Wert einmal darüber, muss er unter `threshold - hysteresis` fallen, bevor der Auslöser wieder feuern kann.
 
 ```json
 {
@@ -43,11 +47,11 @@ Es genügt, dass ein einziger Auslöser feuert, damit die Regel läuft.
 }
 ```
 
-`direction` ist `rising`, `falling` oder `either`. Der erste Messwert nach dem Start legt eine Ausgangsbasis fest und löst nicht aus, sonst würde jede Schwellwertregel beim Hochfahren einmal feuern, egal welchen Wert sie hat.
+`direction` ist `rising`, `falling` oder `either`. Der erste Messwert nach dem Start legt eine Basis fest und löst nicht aus. Sonst würde jede Schwellwert-Regel beim Hochfahren einmal auslösen, egal wie der Wert ist.
 
 ### Zustandsauslöser folgen Entitäten
 
-`state` löst aus, wenn sich die Zustandszeichenkette einer Entität ändert: `off` zu `on`, `212.5` zu `213`, `on` zu `unavailable`. `from` und `to` grenzen es ein. Lässt man beide weg, löst es bei jeder Änderung aus, auch von und nach `unavailable`, was meist das ist, was man für "jemandem Bescheid sagen" will, und nie das, was man für "etwas steuern" will. Geben Sie `to` an.
+`state` löst aus, wenn sich der Zustandsstring einer Entität ändert: `off` zu `on`, `212.5` zu `213`, `on` zu `unavailable`. `from` und `to` grenzen es ein. Lassen Sie beide weg, löst er bei jeder Änderung aus, auch von und nach `unavailable`. Das ist meist das, was Sie für "jemandem Bescheid sagen" wollen, und nie das, was Sie für "etwas ansteuern" wollen, also geben Sie `to` an.
 
 ```json
 {
@@ -59,15 +63,15 @@ Es genügt, dass ein einziger Auslöser feuert, damit die Regel läuft.
 
 Es löst auf den Zustand aus und auf nichts sonst. Ein Attribut, das sich ändert, oder die Qualität, die schlecht wird, während der Zustand seinen letzten guten Wert hält, ist keine Zustandsänderung.
 
-Hier steht genau, wann es auslöst, denn eine Regel, die Anlagen steuert, hat ein Recht darauf. Der Auslöser folgt der eigenen Aufzeichnung der Entitäten-Engine darüber, was sich geändert hat, nicht dem Tag-Bus. Die Engine berechnet den Zustand einer Entität, sobald Messwerte eintreffen, und berechnet einmal pro Sekunde alles neu, als Rückfallebene für einen Schwung, den sie nicht rechtzeitig schaffte. Jede Änderung, die sie berechnet, meldet sie einmal, der Reihe nach, und der Auslöser sieht jede davon. Also:
+Hier steht genau, wann er auslöst, denn eine Regel, die Anlagen ansteuert, verdient es, das zu wissen. Der Auslöser folgt der eigenen Aufzeichnung der Entitäts-Engine darüber, was sich geändert hat, nicht dem Tag-Bus. Die Engine berechnet den Zustand einer Entität, sobald Messwerte eintreffen. Einmal pro Sekunde berechnet sie alles neu, als Rückfall für einen Batch, den sie zu langsam aufnehmen konnte. Jede Änderung, die sie berechnet, meldet sie einmal, in der richtigen Reihenfolge, und der Auslöser sieht jede davon. Also:
 
-- **Er löst einmal pro Änderung aus.** Die Neuberechnung im Sekundentakt meldet nur, was sich seit dem letzten Blick der Engine bewegt hat, kann also keine Änderung doppelt melden, und ein Neuladen der Regeln setzt nichts zurück, wovon ein Zustandsauslöser abhängt.
+- **Er löst einmal pro Änderung aus.** Die Neuberechnung einmal pro Sekunde meldet nur, was sich bewegt hat, seit die Engine zuletzt hingesehen hat, und kann eine Änderung daher nicht zweimal melden. Ein Neuladen der Regeln setzt nichts zurück, wovon ein Zustandsauslöser abhängt.
 - **Er verpasst keine Änderung, die die Engine gesehen hat.** Ein langsamer Bus kostet eine Sekunde Latenz, nicht die Änderung.
 - **Er kann keine Änderung sehen, die niemand gesehen hat.** Eine Spule, die zwischen zwei Abfragen auf off, on, off geht, hat sich für die Anlage nie geändert. Ein Zustandsauslöser ist so gut wie der Scan dahinter und nicht besser. Wenn Sie jede Flanke eines schnellen Signals brauchen, speichern Sie sie in der SPS.
 - **Ein MQTT-Gerät wird nicht abgefragt.** Was ein Gerät veröffentlicht, wird in dem Moment gelesen, in dem seine Nachricht eintrifft, nicht bei der nächsten Abfrage. Das gilt für einen erkannten Bewegungsmelder, einen Sparkplug-Knoten und ein Topic-Tag. Ein Sensor, der eine Sekunde lang aktiv ist, löst jedes Mal eine Regel aus. Zwei Nachrichten innerhalb der Untergrenze, `HOTLOOP_MIN_POLL_INTERVAL` (100 ms), werden als die neuere von beiden gelesen.
 - **Der Start ist eine Ausgangsbasis.** Jede Entität, die erscheint, wenn das Gateway startet oder eine aktiviert wird, ist keine Änderung und löst nicht aus.
 
-Falls Regeln je 10.000 Änderungen zurückliegen (die Datenbank ist zu langsam, die Läufe zu erfassen, die sie starten), werden die ältesten verworfen, gezählt und protokolliert, und `GET /api/diagnostics` zeigt `stateChangesPending` und `stateChangesDropped` unter `automations`.
+Fallen Regeln um 10.000 Änderungen zurück, weil die Datenbank zu langsam ist, die Läufe zu erfassen, die sie starten, werden die ältesten Änderungen verworfen, gezählt und protokolliert. `GET /api/diagnostics` zeigt `stateChangesPending` und `stateChangesDropped` unter `automations`.
 
 Benennen Sie eine Entität um, und jede Regel, die ihre alte `entity_id` nennt, löst nicht mehr aus. Das ist der Preis für Namen, die etwas bedeuten; benennen Sie bewusst um und durchsuchen Sie vorher die Regeln.
 
@@ -85,11 +89,11 @@ Benennen Sie eine Entität um, und jede Regel, die ihre alte `entity_id` nennt, 
 ```
 
 - **Jede Zustandsänderung bricht es ab.** On zu off und zurück zu on innerhalb der fünf Minuten sind zwei Änderungen: Die erste beendet das Halten, die zweite startet ein neues bei null. Es addiert keine Zeit. Ein Wechsel zu `unavailable` ist ebenfalls eine Zustandsänderung, ein Gerät, das mitten im Halten verstummt, bricht es also ab.
-- **Nur der Zustand zählt.** Ein Attribut, das sich ändert, bricht sie nicht ab. Eine Qualität, die schlecht wird, während der Zustand bleibt, ebenfalls nicht. Auch einen einfachen Zustands-Trigger lösen sie nicht aus. Ein Trigger mit `attribute`, weiter unten, ist der, der Attributen folgt. Soll eine Haltezeit eine schlechte Messung nicht überstehen, sichern Sie die Bedingung der Regel mit `qualities` ab.
+- **Nur der Zustand zählt.** Ein sich änderndes Attribut bricht es nicht ab. Auch die Qualität, die schlecht wird, während der Zustand hält, tut das nicht. Sie lösen einen schlichten Zustandsauslöser genauso wenig aus. Ein Auslöser mit `attribute`, unten, ist der, der Attributen folgt. Darf ein Halten einen schlechten Messwert nicht überleben, sichern Sie die Bedingung der Regel über `qualities` ab.
 - **Es löst einmal pro Halten aus.** Eine Stunde zu halten löst eine Fünf-Minuten-Regel einmal aus, nach fünf Minuten, nicht alle fünf Minuten.
 - **Jede Regel hat ihren eigenen Timer**, einen pro Auslöser. Zwei Regeln auf derselben Entität mit unterschiedlichem `forSec` lösen jeweils zu ihrer eigenen Zeit aus.
 - **Die Ablaufverfolgung sagt es.** Ein Lauf, den ein Halten ausgelöst hat, lautet `binary_sensor.press_01_run changed from off to on and held for 300s`, und `fromState`, `toState` und `entity` sind die der Änderung, die das Halten gestartet hat.
-- **Ein Halten übersteht keinen Neustart.** Es liegt im Speicher, und nichts stellt es wieder scharf: Die Minuten, die eine Presse vor dem Neustart schon gehalten hatte, zählen danach nicht. Was der Prozess beim Zurückkommen sieht, ist, dass jede Entität erscheint (eine Ausgangsbasis, keine Änderung), meist als `unknown`, und dann der erste Messwert des Geräts, der sie auf den gelesenen Wert bringt. Mit `"from": "off"` passt das nicht, eine Presse, die vor dem Neustart lief, startet also kein Halten, und die Regel löst das nächste Mal aus, wenn die Presse von off auf on geht und fünf Minuten läuft. Ohne `from` hängt es von einem Wettlauf ab, den Sie nicht kontrollieren. Trifft der erste Messwert ein, nachdem die Regeln zuhören, ist es eine Änderung, `unknown` zu `on`, und sie startet ein Halten bei null: Die Regel löst fünf Minuten danach aus, und ihre Ablaufverfolgung lautet `changed from unknown to on`. Antwortet das Gerät schneller, als das Gateway hochkommt, ist die Presse einfach von Anfang an `on`, nichts hat sich geändert, und nichts löst aus, bis sie das nächste Mal wechselt. Geben Sie `from` an, wenn ein Neustart nicht als Start zählen soll, und schreiben Sie keine Regel, die darauf angewiesen ist. Das Bearbeiten, Deaktivieren oder Löschen der Regel verwirft auch ihre Haltephasen; das Speichern einer anderen Regel nicht.
+- **Ein Halten überlebt keinen Neustart.** Es liegt im Speicher, und nichts schaltet es neu scharf, die Minuten, die eine Presse vor dem Neustart gehalten hatte, zählen danach also nichts. Der Prozess sieht jede Entität beim Zurückkommen erscheinen (eine Basis, keine Änderung), meist als `unknown`. Dann bewegt der erste Messwert des Geräts sie auf das, was es liest. Mit `"from": "off"` ist das kein Treffer, sodass eine Presse, die vor dem Neustart lief, kein Halten startet, und die Regel löst das nächste Mal aus, wenn die Presse von off auf on geht und fünf Minuten läuft. Ohne `from` hängt es von einem Wettlauf ab, den Sie nicht kontrollieren. Trifft der erste Messwert ein, nachdem die Regeln zuhören, ist es eine Änderung, `unknown` zu `on`, und startet ein Halten bei null. Die Regel löst dann fünf Minuten später aus, und ihre Ablaufverfolgung sagt `changed from unknown to on`. Antwortet das Gerät schneller, als das Gateway hochkommt, ist die Presse von Anfang an `on`, sodass sich nichts geändert hat und nichts auslöst, bis es das nächste Mal geschieht. Geben Sie `from` an, wenn ein Neustart nicht als Start zählen darf, und schreiben Sie keine Regel, die einen braucht. Eine Regel zu bearbeiten, unscharf zu schalten oder zu löschen, verwirft auch ihre Halten; eine andere Regel zu speichern nicht.
 - **Eine Entität, die mitten im Halten verschwindet** (deaktiviert oder mit ihrem Gerät gelöscht), löst es nie aus.
 
 `forSec` beträgt höchstens einen Tag (86400), und nur ein `state`-Auslöser nimmt es an. Es wird beim Speichern geprüft wie alles andere.
@@ -111,7 +115,7 @@ Ein Attribut, das die Entität nicht hat, wird als `""` gelesen. Ein Trigger auf
 
 ### Sonnenauslöser
 
-Hofbeleuchtung, Heizband, ein Parkplatz, alles, was interessiert, ob es draußen dunkel ist. `sun` löst an diesem Standort bei `dawn`, `sunrise`, `noon`, `sunset` oder `dusk` aus, verschoben um `offsetSec`: Negativ heißt davor, das hier ist also eine halbe Stunde vor Sonnenuntergang.
+Hofbeleuchtung, Begleitheizung, ein Parkplatz, alles, was interessiert, ob es draußen dunkel ist: `sun` löst zu `dawn`, `sunrise`, `noon`, `sunset` oder `dusk` an diesem Standort aus. `offsetSec` verschiebt es, negativ heißt davor, dieses Beispiel liegt also eine halbe Stunde vor Sonnenuntergang.
 
 ```json
 {"type": "sun", "event": "sunset", "offsetSec": -1800}
@@ -126,7 +130,7 @@ Hofbeleuchtung, Heizband, ein Parkplatz, alles, was interessiert, ob es draußen
 
 Die Ablaufverfolgung sagt, was ausgelöst hat und wann: `30m before sunset at 2026-10-01T22:38:00Z`, und `trigger` ist `sun` in der Bedingung.
 
-## Bedingungen
+## Bedingungen entscheiden, ob eine Regel weiterläuft
 
 Ein Ausdruck, der einen Boolean liefert. Leer heißt unbedingt.
 
@@ -171,7 +175,7 @@ attrs['switch.press_01_pump']['armed'] == true
 
 Eine Bedingung muss einen Boolean liefern. Eine, die eine Zahl oder eine Zeichenkette liefert, wird beim Speichern abgelehnt, statt in eine Wahrheitsauslegung gezwungen zu werden, die niemand beabsichtigt hat.
 
-## Aktionen
+## Aktionen sagen, was die Regel tut
 
 Aktionen laufen der Reihe nach. Ein fehlgeschlagener Schritt stoppt die Regel, es sei denn, er setzt `continueOnError`: Auf einen Schritt, der ein Ventil schließen sollte und es nicht tat, dürfen keine Schritte folgen, die ein geschlossenes Ventil voraussetzen.
 
@@ -203,7 +207,7 @@ Oder berechnet:
 
 ### call_service
 
-Steuert eine Entität über ihren Dienst, so wie es `POST /api/services/...` und das MCP-Werkzeug `call_service` tun. Siehe [Entitäten](/de/iot/entities/#dienste), was jede Domäne annimmt.
+Steuert eine Entität über ihren Dienst an, so wie `POST /api/services/...` und das MCP-Tool `call_service` es tun, und [Entitäten](/de/iot/entities/#was-jede-domäne-annimmt) listet, was jede Domäne annimmt.
 
 ```json
 {
@@ -228,9 +232,9 @@ Mit Daten, literal oder berechnet:
 }
 ```
 
-`service` ist `domain.service`, und seine Domäne muss die der Entität sein, eine Regel, die eine Zahl mit dem Dienst eines Schalters benennt, wird also beim Speichern abgelehnt. Ebenso ein Dienst, den die Domäne nicht annimmt, und die Liste dessen, was jede Domäne annimmt, kommt aus der Entitätsschicht selbst: Bekommt eine Domäne dort einen Dienst, können Regeln ihn ohne Änderung hier nutzen. `data` sind die literalen Dienstdaten; `dataExpressions` werden zur Laufzeit ausgewertet und darübergelegt.
+`service` ist `domain.service`, und seine Domäne muss die der Entität sein, eine Regel, die eine Zahl mit dem Dienst eines Schalters nennt, wird also beim Speichern abgelehnt. Ebenso ein Dienst, den die Domäne nicht annimmt. Die Entitätsschicht liefert die Liste dessen, was jede Domäne annimmt, sodass Regeln einen neuen Dienst einer Domäne ohne Änderung hier nutzen können. `data` sind die literalen Dienstdaten, und `dataExpressions` werden zur Laufzeit ausgewertet und darüber gemischt.
 
-Es ist `write_tag` mit einem Namen darauf. Der Aufruf wird zu Tag-Schreibzugriffen durch dasselbe Gate, protokolliert als `automation:<rule-id>` mit Entität, Dienst und Aufruf-ID in jeder Zeile. Eine Ablehnung (Schreiben aus, der Tag entschärft, ein Wert neben der Schrittweite der Entität) lässt den Schritt und den Lauf scheitern, mit der Ablehnung in der Ablaufverfolgung, genau wie ein abgelehntes `write_tag`, und jeder Schreibzugriff, den der Aufruf gemacht hat oder der ihm abgelehnt wurde, steht in der Ausgabe des Schritts. Ein Aufruf wird nie zurückgerollt: Ein zusammengesetzter, der zwei von drei Schreibzugriffen geschafft hat, bleibt dort stehen und sagt es.
+Es ist `write_tag` mit einem Namen dran. Der Aufruf wird zu Tag-Schreibzugriffen durch dasselbe Gate, auditiert als `automation:<rule-id>` mit Entität, Dienst und Call-ID in jeder Zeile. Eine Ablehnung (Schreiben aus, das Tag unscharf, ein Wert abseits der Schrittweite der Entität) lässt den Schritt und den Lauf fehlschlagen, genau wie ein abgelehntes `write_tag`. Die Ablehnung steht in der Ablaufverfolgung, und jeder Schreibzugriff, den der Aufruf machte oder der abgelehnt wurde, steht in der Ausgabe des Schritts. Ein Aufruf wird nie zurückgerollt: Ein Komposit, bei dem zwei von drei Schreibzugriffen durchkamen, bleibt dort stehen und sagt das.
 
 ### condition
 
@@ -368,7 +372,7 @@ Das Rezept tut, was es vom Rezepte-Bildschirm aus tut, mit dieser Regel als der,
 }
 ```
 
-## Laufmodi
+## Festlegen, was eine Regel tut, wenn sie erneut auslöst
 
 Was passiert, wenn eine Regel auslöst, während ein vorheriger Lauf noch läuft.
 
@@ -400,11 +404,11 @@ Ein Lauf wird dort abgebrochen, wo er ist, ein Warten oder eine Verzögerung ein
 
 - **seine Regel deaktiviert oder gelöscht wird**: `the rule was disarmed or deleted`. Sein Lauf in der Warteschlange und seine `forSec`-Haltephasen werden ebenfalls verworfen.
 - **seine Regel bearbeitet wird**: `the rule was edited`. Ein Lauf, der auf eine Bedingung wartet, die der Autor gerade geändert hat, macht nicht weiter, als wäre nichts geschehen; die bearbeitete Regel startet sauber. Das Speichern einer *anderen* Regel berührt nichts: Läufe, Haltephasen, Läufe in der Warteschlange, der Laufplatz und die Intervall-Timer jeder unveränderten Regel gehen weiter wie bisher.
-- **der Prozess stoppt**: `the process is stopping`. Das Herunterfahren wartet kein Warten ab. Nichts setzt den Lauf beim nächsten Start fort; ein Lauf, den der Prozess nicht als abgebrochen verbuchen konnte (ein Absturz, ein Stromausfall), wird beim nächsten Start als abgebrochen markiert.
+- **der Prozess stoppt**: `the process is stopping`. Das Herunterfahren wartet kein Warten ab. Nichts setzt den Lauf beim nächsten Start fort; der nächste Start markiert jeden Lauf als abgebrochen, den der Prozess nicht als abgebrochen erfassen konnte (ein Absturz, ein Stromausfall).
 
 Ein Schritt, der abgebrochen wurde oder sein Budget aufgebraucht hat, stoppt den Lauf auch mit `continueOnError`: Dieses Flag ist für einen Schritt, der gescheitert ist, nicht für einen Lauf, den jemand gestoppt hat. Was der Schritt schon getan hatte, bleibt getan: Ein Schreibzugriff, der vor dem Abbruch hinausging, wird nicht rückgängig gemacht, und er steht in der Ablaufverfolgung.
 
-## Laufverlauf
+## Im Laufverlauf lesen, was jede Regel getan hat
 
 Jeder Lauf wird mit einer Ablaufverfolgung pro Schritt aufgezeichnet: den **aufgelösten** Eingaben, den Ausgaben, Dauern und Fehlern. Nicht die Vorlagen: Wenn eine Regel um 3 Uhr nachts danebengeht, ist `wrote 212.5 to press-01/Setpoint` das, was man wissen will, und `wrote {{expression}}` nicht.
 
@@ -440,7 +444,7 @@ Die Kühlung starten, wenn eine Zone während einer Schicht heiß läuft, höchs
 
 Lesen Sie die Absicherungen der Reihe nach: Sie löst beim Überschreiten aus statt dauernd; die Hysterese verhindert, dass sie bei einem Wackeln neu scharf wird; die Bedingung weigert sich, auf einen Messwert zu reagieren, dem sie nicht trauen kann, und läuft nur während der Schicht; und das Ratenlimit sorgt dafür, dass sie die Anlage selbst dann, wenn alles andere falsch ist, nicht öfter als einmal alle zehn Minuten steuern kann.
 
-Dieselbe Idee mit Entitäten: den Absauglüfter starten, wenn die Presse zu laufen beginnt, aber nur, wenn niemand den Lüfter deaktiviert hat.
+Dieselbe Idee mit Entitäten: Den Absaugventilator starten, wenn die Presse zu laufen beginnt, aber nur, wenn niemand den Ventilator unscharf geschaltet hat.
 
 ```json
 {
@@ -499,13 +503,13 @@ Und eine, die die Ablaufschritte nutzt: Wenn die Presse zehn Minuten gelaufen is
 
 Lesen Sie es von oben nach unten: Das Halten sorgt dafür, dass eine Presse, die nach zwei Minuten abschaltet, das Ventil nie öffnet, und `from` sorgt dafür, dass ein Neustart des Gateways kein Pressenstart ist; die erste Bedingung macht ein schon offenes Ventil zu einem erfolgreichen Lauf, der nichts steuert; das Warten wacht in dem Moment auf, in dem sich die Ventil-Entität ändert; und öffnet es nie, lässt die zweite Bedingung den Lauf zu einem stop weitergehen, der ihn scheitern lässt, mit dem tatsächlichen Zustand des Ventils im Grund und einer Warnung im Systemprotokoll. Öffnet das Ventil, ist dieselbe Bedingung falsch, und der Lauf endet dort, erfolgreich.
 
-## Webhooks
+## Eine Regel aus einem Webhook starten
 
 Ein `webhook`-Auslöser registriert `POST /api/webhook/<path>`. Der Body steht als `vars.body` bereit. Ein Pfad, den keine Regel beansprucht, liefert 404, statt still zu akzeptieren: Ein Webhook, der ins Leere postet, sieht genau aus wie einer, der funktioniert.
 
 Zwei Regeln können nicht denselben Pfad beanspruchen; die zweite wird beim Laden abgelehnt, mit einer Protokollzeile, die beide nennt.
 
-## Wenn eine Regel nicht scharf wird
+## Eine Regel reparieren, die nicht scharf wird
 
 Eine Regel, die aktiviert ist, aber nicht kompiliert hat, erscheint im Bildschirm Automatisierungen als **NOT ARMED**, mit rotem Punkt und einer Erklärung, und einem Fehler im Systemprotokoll. Das ist der Zustand, über den man am lautesten werden muss: Der Autor glaubt, sie laufe.
 
