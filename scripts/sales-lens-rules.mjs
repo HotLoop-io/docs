@@ -347,7 +347,7 @@ RSS is the process's own resident memory, read from \`/proc\`. \`podman stats\` 
   ],
 
   'iot/protocols': [
-    { sub: [/^## The (?:eighteen|nineteen|twenty) native drivers$/m, '## Native drivers'] },
+    { sub: [/^## The (?:eighteen|nineteen|twenty|twenty-one) native drivers$/m, '## Native drivers'] },
     { rewrite: 'What each driver has been run against', text: `Every driver has been run against the real protocol, and the core drivers have been run on bare metal (2026-11-17). Kafka goes out as an event stream.
 
 Vendors differ about their defaults: which certificates and token policies an OPC UA server offers, what a BACnet controller puts in its object list, which MIBs an SNMP device serves, how a PLC numbers its data. A new device at a new site is still a commissioning job, so compare a known value on the integration's probe with the device's own display before you trust a screen.` },
@@ -535,7 +535,7 @@ Bring EtherNet/IP tags into the same namespace as Modbus, OPC UA and MQTT. [Set 
 
 ## Is HotLoop a PLC gateway for more than Modbus?
 
-Yes. HotLoop ships twenty native drivers, including OPC UA, Modbus TCP and RTU, MQTT and Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP and SNMP. Each driver lists what it was tested against. As a PLC gateway it is a Modbus TCP gateway, an OPC UA gateway, an MQTT Sparkplug B gateway and a Siemens S7 gateway in one program.
+Yes. HotLoop ships twenty-one native drivers, including OPC UA, Modbus TCP and RTU, MQTT and Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP and SNMP. Each driver lists what it was tested against. As a PLC gateway it is a Modbus TCP gateway, an OPC UA gateway, an MQTT Sparkplug B gateway and a Siemens S7 gateway in one program.
 
 ## Native drivers`] });
 
