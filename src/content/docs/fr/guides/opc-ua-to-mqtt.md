@@ -7,7 +7,7 @@ sidebar:
 
 Votre machine fait tourner un serveur OPC UA, et le reste de l'usine veut ces valeurs en MQTT. HotLoop s'abonne au serveur, republie chaque valeur en Sparkplug B et la resert en OPC UA.
 
-Vingt pilotes natifs réunissent OPC UA, Modbus et Sparkplug B dans un seul espace de noms qui vous appartient. C'est gratuit, sans clé de licence. [Configurez une démo gratuite](https://hotloop.io/free-demo/) sur votre propre serveur OPC UA.
+Vingt et un pilotes natifs mettent OPC UA, Modbus et Sparkplug B dans un seul espace de noms qui vous appartient. C'est gratuit, sans clé de licence. [Lancez une démo gratuite](https://hotloop.io/free-demo/) sur votre propre serveur OPC UA.
 
 ## Gardez OPC UA PubSub dans le même flux que le reste de l'usine
 

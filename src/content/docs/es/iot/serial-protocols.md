@@ -156,11 +156,11 @@ Cada definición se incluye con vectores de prueba que deben pasar. Hay unas vei
 
 | Familia | Cómo habla |
 |---|---|
-| Denon AVR (`denon-avr-telnet`) | ASCII, CR, TCP 23 |
+| Denon AVR (`denon-avr-telnet`) | ASCII, CR, TCP 23, con `PW`, `MV` y su medio paso, `MU`, `SI`, `ZM` y `MS` |
 | Marantz AVR (`marantz-avr-telnet`) | el mismo conjunto de comandos que Denon |
 | Onkyo, Integra, Pioneer (`onkyo-eiscp`) | eISCP, TCP 60128, una cabecera de 16 bytes, un script corto |
 | Yamaha YNCA (`yamaha-ynca`) | `@SUBUNIT:FUNCTION=VALUE`, CRLF, TCP 50000 |
-| PJLink (`pjlink`) | ASCII, TCP 4352, con el saludo de contraseña md5 |
+| PJLink (`pjlink`) | ASCII, TCP 4352, con el apretón de manos de contraseña md5, `POWR`, `AVMT` y la respuesta de error `ERRA` |
 | Epson ESC/VP21 (`epson-escvp21`) | ASCII, CR, RS-232 |
 | Sony ADCP (`sony-adcp-projector`) | ASCII, TCP 53595 |
 | BenQ (`benq-projector-rs232`) | `\r*pow=on#\r` |

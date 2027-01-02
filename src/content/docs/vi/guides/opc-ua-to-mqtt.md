@@ -7,7 +7,7 @@ sidebar:
 
 Máy của bạn chạy một máy chủ OPC UA, còn phần còn lại của nhà máy muốn nhận các giá trị đó qua MQTT. HotLoop đăng ký nhận dữ liệu từ máy chủ, phát hành lại từng giá trị dưới dạng Sparkplug B và cấp lại dưới dạng OPC UA.
 
-Hai mươi trình điều khiển gốc đưa OPC UA, Modbus và Sparkplug B vào một không gian tên do bạn sở hữu. Miễn phí, không cần khóa giấy phép. [Thiết lập bản demo miễn phí](https://hotloop.io/free-demo/) trên chính máy chủ OPC UA của bạn.
+Hai mươi mốt trình điều khiển gốc đưa OPC UA, Modbus và Sparkplug B vào một namespace do bạn sở hữu. Miễn phí, không cần khóa bản quyền. [Đặt một bản demo miễn phí](https://hotloop.io/free-demo/) trên máy chủ OPC UA của chính bạn.
 
 ## Giữ OPC UA PubSub trong cùng một luồng với phần còn lại của nhà máy
 

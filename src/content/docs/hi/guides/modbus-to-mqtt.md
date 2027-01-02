@@ -31,7 +31,7 @@ HotLoop Modbus TCP और RTU डिवाइस पढ़ता है और �
 
 ## पूरे प्लांट के लिए PLC गेटवे
 
-Modbus 1979 से प्लांट डेटा का मुख्य आधार रहा है। HotLoop बीस नेटिव ड्राइवरों वाला PLC गेटवे है। वही बॉक्स Modbus के साथ OPC UA, EtherNet/IP, S7comm, MTConnect और बहुत कुछ पढ़ता है। Modbus ड्राइवर को बेयर मेटल पर TCP के ज़रिए असली Modbus सर्वरों के साथ जांचा गया, परीक्षण 2026-11-17 को हुआ। हर ड्राइवर बताता है कि उसे किसके साथ परखा गया। HotLoop Gateway में इतिहास और अलार्म जोड़ें, और एक ही टूल पूरी साइट संभाल लेता है।
+Modbus 1979 से प्लांट डेटा का मुख्य सहारा है। HotLoop इक्कीस नेटिव ड्राइवर वाला PLC गेटवे है। वही बॉक्स Modbus के साथ OPC UA, EtherNet/IP, S7comm, MTConnect और बहुत कुछ पढ़ता है। Modbus ड्राइवर को बेयर मेटल पर TCP के ज़रिए असली Modbus सर्वरों के विरुद्ध परखा गया, परीक्षण 2026-11-17 को। हर ड्राइवर बताता है कि उसे किसके विरुद्ध परखा गया। HotLoop Gateway में इतिहास और अलार्म जोड़ें और एक टूल पूरी साइट सँभाल लेता है।
 
 [HotLoop Gateway देखें।](https://hotloop.io/gateway/)
 
@@ -112,4 +112,4 @@ HotLoop Modbus TCP और RTU डिवाइस को पोल करता �
 
 ### क्या HotLoop Modbus से आगे भी PLC गेटवे है?
 
-हां। HotLoop बीस नेटिव ड्राइवरों के साथ आता है। इनमें OPC UA, Modbus TCP और RTU, MQTT और Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP और SNMP शामिल हैं। हर ड्राइवर बताता है कि उसे किसके साथ परखा गया।
+हाँ। HotLoop में इक्कीस नेटिव ड्राइवर हैं। इनमें OPC UA, Modbus TCP और RTU, MQTT और Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP और SNMP शामिल हैं। हर ड्राइवर बताता है कि उसे किसके विरुद्ध परखा गया।

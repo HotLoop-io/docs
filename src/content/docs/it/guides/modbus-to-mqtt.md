@@ -31,7 +31,7 @@ HotLoop legge i dispositivi Modbus TCP e RTU e li pubblica sul tuo broker MQTT, 
 
 ## Un gateway PLC per tutto lo stabilimento
 
-Modbus è il cavallo di battaglia dei dati di stabilimento dal 1979. HotLoop è un gateway PLC con venti driver nativi. Lo stesso dispositivo legge OPC UA, EtherNet/IP, S7comm, MTConnect e altro accanto a Modbus. Il driver Modbus è stato verificato su veri server Modbus via TCP su hardware reale, testato il 2026-11-17. Ogni driver indica con cosa è stato testato. Aggiungi lo storico e gli allarmi in HotLoop Gateway e un solo strumento copre l'intero sito.
+Modbus è il cavallo di battaglia dei dati d'impianto dal 1979. HotLoop è un gateway per PLC con ventuno driver nativi. Lo stesso box legge OPC UA, EtherNet/IP, S7comm, MTConnect e altro accanto a Modbus. Il driver Modbus è stato verificato contro veri server Modbus su TCP su bare metal, provato il 2026-11-17. Ogni driver elenca contro cosa è stato provato. Aggiungi storico e allarmi in HotLoop Gateway e un solo strumento copre il sito.
 
 [Scopri HotLoop Gateway.](https://hotloop.io/gateway/)
 
@@ -112,4 +112,4 @@ HotLoop interroga i dispositivi Modbus TCP e RTU e li pubblica su un broker MQTT
 
 ### HotLoop è un gateway PLC per qualcosa di più di Modbus?
 
-Sì. HotLoop include venti driver nativi. Tra questi ci sono OPC UA, Modbus TCP e RTU, MQTT e Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP e SNMP. Ogni driver indica con cosa è stato testato.
+Sì. HotLoop include ventuno driver nativi. Tra questi ci sono OPC UA, Modbus TCP e RTU, MQTT e Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP e SNMP. Ogni driver elenca contro cosa è stato provato.

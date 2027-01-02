@@ -1,6 +1,6 @@
 ---
 title: "Driver gốc cho gateway PLC"
-description: "Một gateway PLC với hai mươi driver gốc: gateway OPC UA, gateway Modbus TCP, MQTT Sparkplug B, gateway EtherNet/IP, S7comm, MTConnect và HTTP."
+description: "Cổng PLC với hai mươi mốt trình điều khiển gốc: cổng OPC UA, cổng Modbus TCP, MQTT Sparkplug B, cổng EtherNet/IP, S7comm, MTConnect và HTTP."
 ---
 
 :::note[Sắp có gì nữa]
@@ -17,11 +17,11 @@ Danh sách giao thức gốc đến từ các trình điều khiển được bi
 
 ## HotLoop có phải gateway PLC cho nhiều hơn Modbus không?
 
-Có. HotLoop đi kèm hai mươi driver gốc, trong đó có OPC UA, Modbus TCP và RTU, MQTT và Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP và SNMP. Mỗi driver cho biết nó đã được kiểm thử với gì. Là gateway PLC, nó là gateway Modbus TCP, gateway OPC UA, gateway MQTT Sparkplug B và gateway Siemens S7 trong một chương trình.
+Có. HotLoop đi kèm hai mươi mốt trình điều khiển gốc, gồm OPC UA, Modbus TCP và RTU, MQTT và Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP và SNMP. Mỗi trình điều khiển liệt kê những gì nó đã được kiểm thử. Là một cổng PLC, nó là cổng Modbus TCP, cổng OPC UA, cổng MQTT Sparkplug B và cổng Siemens S7 trong một chương trình.
 
 ## Trình điều khiển gốc
 
-HotLoop nói hai mươi giao thức một cách gốc, tất cả được biên dịch vào một binary. Đó là OPC UA, Modbus TCP/RTU, EtherNet/IP, S7comm, MTConnect, BACnet/IP và IEC 61850. Còn có MQTT và Sparkplug B, OPC UA PubSub, HTTP và REST, và SNMP. UniFi Network, UniFi Protect, UniFi Access, Shelly, Firmata và ONVIF cũng có ở đó. CODESYS, Box health và các giao thức văn bản và nối tiếp cũng vậy. Một trình điều khiển phủ mọi giao thức mà một định nghĩa mô tả (xem [Thiết bị giao thức nối tiếp và văn bản](/vi/iot/serial-protocols/)). Bạn không cài plugin nào và không mua gói driver nào. Tám giao thức nữa (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen và FANUC FOCAS) vào qua [chế độ gateway](#mọi-thứ-còn-lại-chế-độ-gateway).
+HotLoop nói gốc hai mươi mốt giao thức, tất cả được biên dịch vào một tệp nhị phân. Đó là OPC UA, Modbus TCP/RTU, EtherNet/IP, S7comm, MTConnect, BACnet/IP và IEC 61850. Còn có MQTT và Sparkplug B, OPC UA PubSub, HTTP và REST, và SNMP. UniFi Network, UniFi Protect, UniFi Access, Shelly, Firmata, ONVIF và Bambu Lab cũng có ở đó. CODESYS, Box health và các giao thức văn bản và nối tiếp cũng vậy. Một trình điều khiển bao trùm mọi giao thức mà một định nghĩa mô tả (xem [Thiết bị giao thức văn bản và nối tiếp](/vi/iot/serial-protocols/)). Bạn không cài plugin nào và không mua gói trình điều khiển nào. Tám giao thức nữa (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen và FANUC FOCAS) đi vào qua [chế độ gateway](#mọi-thứ-còn-lại-chế-độ-gateway).
 
 ## Mỗi driver đã được chạy với những gì
 
@@ -458,6 +458,12 @@ Chính máy mà HotLoop đang chạy, như một thiết bị chỉ đọc: `cpu
 Các IED trạm biến áp, được đọc qua MMS trên TCP 102. Thêm một thiết bị với giao thức `iec61850` và địa chỉ của IED (cổng mặc định là 102). Địa chỉ của một thẻ là tham chiếu đối tượng của thuộc tính dữ liệu kèm ràng buộc chức năng trong ngoặc vuông: `IED1PROT/MMXU1.TotW.mag.f[MX]` là thiết bị logic `IED1PROT`, nút logic `MMXU1`, đối tượng dữ liệu `TotW`, thuộc tính `mag.f`, ràng buộc `MX`. Dạng MMS mà IED liệt kê (`IED1PROT/MMXU1$MX$TotW$mag$f`) cũng dùng được. Duyệt liệt kê mọi biến của mọi thiết bị logic, dưới dạng địa chỉ mà một thẻ có thể dùng, bỏ qua các điều khiển (`CO`) và cài đặt (`SP`).
 
 Một số thực được đọc như chính nó, một số nguyên hoặc bool như một con số, một điểm đôi như vị trí của máy cắt như con số mà hai bit của nó tạo thành (`01` tắt là 1, `10` bật là 2, các bit trong văn bản), và một dấu thời gian như số giây kèm thời điểm trong văn bản. Một biến mà IED từ chối được đọc với chất lượng xấu cùng lý do của IED, trong khi các biến khác trong cùng yêu cầu vẫn tốt. Các lần ghi bị từ chối: dịch vụ điều khiển Operate không thuộc driver này.
+
+### Máy in Bambu Lab
+
+Một máy in Bambu Lab X1, P1, A1 hoặc H2 được nói chuyện trực tiếp qua MQTT cục bộ của chính nó, không có đám mây và không có broker của chúng tôi ở giữa. Thêm một thiết bị với giao thức `bambu`, địa chỉ của máy in, và `{"serial":"<serial number>","accessCode":"<LAN access code from the printer's screen>"}`. Trình điều khiển kết nối tới cổng 8883 với tên `bblp`, kiểm tra chứng chỉ của máy in với CA của Bambu và lấy serial làm tên máy chủ, hỏi toàn bộ trạng thái một lần, và giữ một bản gộp của mọi báo cáo, nên báo cáo từng phần của P1 và báo cáo đầy đủ của X1 đọc giống nhau. Các tag tự thêm vào: State (0 nghỉ, 1 chuẩn bị hoặc đang in, 2 tạm dừng, 3 thất bại, 4 hoàn tất, kèm từ riêng của máy in), Tool0Temp và Tool0Target, BedTemp và BedTarget, ChamberTemp, Progress, Layer và LayerTotal, PrintTimeLeft (phút), File, SpeedLevel, ba quạt, WifiSignal, ErrorCode, HmsList, AmsActiveTray, DeveloperMode (từ trường `fun` của chính máy in), Notice (các thông báo HMS của máy in bằng lời dễ hiểu) và Job (tên công việc, hoặc "No job"), và với mỗi bộ AMS mà máy in báo cáo, và mỗi khe nó có, một tag Filament nói bằng lời bên trong có gì ("PLA, red", hoặc "Empty") bên cạnh vật liệu thô, màu và phần trăm còn lại, và với mỗi bộ AMS mà máy in báo cáo là độ ẩm, nhiệt độ và Type, Color và Remain của từng khe. Tên trạng thái khớp với collector máy in của dashboard EmberNET, nên một thẻ Glass dùng được cho cả hai.
+
+Thông báo cấp phép của Bambu nói rằng các bản đẩy trạng thái không cần cấp phép, còn bắt đầu in, chuyển động, nhiệt độ, quạt và cài đặt AMS thì cần, trừ khi máy in ở chế độ LAN Only với Developer Mode bật. Các tag điều khiển là JobControl (pause, resume, stop), NozzleSet (0 đến 300), BedSet (0 đến 120), SpeedSet (1 đến 4) và LightSet (đèn buồng). Chúng chỉ đọc cho đến khi một người kích hoạt, chúng đi qua cổng ghi như mọi tag, và mỗi cái chờ câu trả lời của chính máy in. G-code cho một nhiệt độ được dựng từ một số đã kiểm tra: không tag nào nhận G-code từ con người. Khi máy in được kết nối, trình điều khiển gửi một yêu cầu, cho toàn bộ trạng thái (`pushall`), và không gửi gì cần xác minh lệnh của Bambu; máy in tắt Developer Mode trả lời lệnh như vậy bằng HMS 0500-0500-0001-0007 trên màn hình của nó. Nếu thông báo đó nằm trong danh sách, Notice nói điều đó bằng lời dễ hiểu và bảo bật LAN Only và Developer Mode, hoặc, khi Developer Mode đã bật, khởi động lại máy in để xóa nó. Bắt đầu một lần in (tải lên FTPS và `project_file`) là bước kế tiếp và chưa có trong trình điều khiển này.
 
 ### Shelly
 

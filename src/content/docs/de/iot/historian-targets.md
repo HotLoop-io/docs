@@ -60,6 +60,8 @@ Hier steht genau, was passiert, wenn ein Ziel ausgefallen ist, denn das ist der 
 
 Eine Datenbank, die HotLoop gar nicht hineinlässt, ist **ausgefallen** und nie „lehnt ab“. Das umfasst ein falsches Passwort, fehlende Einfügerechte und eine Tabelle, der eine Spalte fehlt. Die Messwerte warten, und in dem Moment, in dem es jemand behebt, kommen sie an. HotLoop gibt einen Messwert nur auf, wenn die Ablehnung den Messwert selbst betrifft.
 
+Eine Datenbank, die die Verbindung annimmt und nie antwortet, ist ebenfalls **ausgefallen**, und HotLoop hält darauf höchstens drei wartende Versuche. Der Status sagt warum, und der nächste Versuch beginnt in dem Moment, in dem einer der drei endet. Eine Werksbox mit einer Datenbank, die einen Tag lang hängt, hält stetig drei offene Verbindungen und keinen wachsenden Haufen.
+
 Jeder Schritt steht im Systemprotokoll, unter dem Betreff `historian/<id>`:
 
 ```

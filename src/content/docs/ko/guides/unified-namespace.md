@@ -13,7 +13,7 @@ sidebar:
 | 허브 | [내장 브로커](/ko/iot/broker/) 또는 직접 쓰는 브로커 | 네임스페이스를 실어 나릅니다. |
 | primary host | [Gateway](/ko/gateway/overview/) | birth와 death를 추적하고, 이력을 보관하고, 알람을 발생시키며, 측정값을 데이터베이스에 기록합니다. |
 
-## 네이티브 드라이버 20개가 채우는 통합 네임스페이스 소프트웨어
+## 21개의 네이티브 드라이버가 채우는 Unified Namespace 소프트웨어
 
 데이터를 제각각의 스트림에 흩어 두지 마세요. HotLoop이 모두 여러분이 소유한 하나의 네임스페이스에 기록합니다. [무료 데모 설정하기](https://hotloop.io/free-demo/).
 

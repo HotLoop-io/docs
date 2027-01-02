@@ -1,6 +1,6 @@
 ---
 title: "مشغّلات أصيلة لبوابة PLC"
-description: "بوابة PLC بعشرين مشغّلًا أصليًّا: بوابة OPC UA وبوابة Modbus TCP وMQTT Sparkplug B وبوابة EtherNet/IP وS7comm وMTConnect وHTTP."
+description: "بوابة PLC بواحد وعشرين برنامج تشغيل أصليًا: بوابة OPC UA وبوابة Modbus TCP وMQTT Sparkplug B وبوابة EtherNet/IP وS7comm وMTConnect وHTTP."
 ---
 
 :::note[ما الذي يأتي لاحقًا]
@@ -17,11 +17,11 @@ description: "بوابة PLC بعشرين مشغّلًا أصليًّا: بوا�
 
 ## هل HotLoop بوابة PLC لأكثر من Modbus؟
 
-نعم. يأتي HotLoop بعشرين مشغّلًا أصليًّا، منها OPC UA وModbus TCP وRTU وMQTT وSparkplug B وEtherNet/IP وS7comm وMTConnect وBACnet/IP وSNMP. ويذكر كل مشغّل ما اختُبر به. وكبوابة PLC هو بوابة Modbus TCP وبوابة OPC UA وبوابة MQTT Sparkplug B وبوابة Siemens S7 في برنامج واحد.
+نعم. يأتي HotLoop بواحد وعشرين برنامج تشغيل أصليًا، منها OPC UA وModbus TCP وRTU وMQTT وSparkplug B وEtherNet/IP وS7comm وMTConnect وBACnet/IP وSNMP. ويسرد كل برنامج تشغيل ما اختُبر عليه. وهو بوصفه بوابة PLC بوابة Modbus TCP وبوابة OPC UA وبوابة MQTT Sparkplug B وبوابة Siemens S7 في برنامج واحد.
 
 ## برامج التشغيل الأصلية
 
-يتحدث HotLoop عشرين بروتوكولًا أصليًا، كلها مترجمة داخل binary واحد. وهي OPC UA وModbus TCP/RTU وEtherNet/IP وS7comm وMTConnect وBACnet/IP وIEC 61850. وهي أيضًا MQTT وSparkplug B وOPC UA PubSub وHTTP وREST وSNMP. وUniFi Network وUniFi Protect وUniFi Access وShelly وFirmata وONVIF موجودة هناك كذلك. وكذلك CODESYS وBox health وبروتوكولات النص والتسلسلي. ويغطي برنامج تشغيل واحد كل بروتوكول يصفه التعريف (راجع [أجهزة البروتوكولات التسلسلية والنصية](/ar/iot/serial-protocols/)). فلا تثبّت إضافة ولا تشتري حزمة drivers. وثمانية بروتوكولات أخرى (PROFINET وEtherCAT وHART وDNP3 وFINS وMELSEC/SLMP وCANopen وFANUC FOCAS) تدخل عبر [وضع gateway](#كل-ما-عدا-ذلك-وضع-البوابة).
+يتحدث HotLoop أصلًا واحدًا وعشرين بروتوكولًا، كلها مُجمَّعة في ملف تنفيذي واحد. وهي OPC UA وModbus TCP/RTU وEtherNet/IP وS7comm وMTConnect وBACnet/IP وIEC 61850. وهي أيضًا MQTT وSparkplug B وOPC UA PubSub وHTTP وREST وSNMP. وUniFi Network وUniFi Protect وUniFi Access وShelly وFirmata وONVIF وBambu Lab موجودة كذلك. وكذلك CODESYS وBox health وبروتوكولات النص والتسلسلي. ويغطي برنامج تشغيل واحد كل بروتوكول يصفه تعريف (راجع [أجهزة البروتوكولات النصية والتسلسلية](/ar/iot/serial-protocols/)). ولا تثبّت أي plugin ولا تشتري أي حزمة برامج تشغيل. وثمانية بروتوكولات أخرى (PROFINET وEtherCAT وHART وDNP3 وFINS وMELSEC/SLMP وCANopen وFANUC FOCAS) تدخل عبر [وضع gateway](#كل-ما-عدا-ذلك-وضع-البوابة).
 
 ## ما الذي شُغِّل عليه كل برنامج تشغيل
 
@@ -458,6 +458,12 @@ $.data.temperature            a leading $. is accepted
 وحدات IED في محطات التحويل، تُقرأ عبر MMS على TCP 102. أضف جهازًا بالبروتوكول `iec61850` وعنوان IED (المنفذ الافتراضي 102). عنوان الوسم هو مرجع كائن سمة البيانات مع قيده الوظيفي بين قوسين مربعين: `IED1PROT/MMXU1.TotW.mag.f[MX]` هو الجهاز المنطقي `IED1PROT` والعقدة المنطقية `MMXU1` وكائن البيانات `TotW` والسمة `mag.f` والقيد `MX`. ويعمل أيضًا شكل MMS الذي يسرده IED (`IED1PROT/MMXU1$MX$TotW$mag$f`). ويسرد التصفح كل متغيّر من كل جهاز منطقي، بوصفه عناوين يمكن لوسم استخدامها، مع استبعاد عناصر التحكم (`CO`) والإعدادات (`SP`).
 
 يُقرأ العدد العشري كما هو، والعدد الصحيح أو المنطقي كرقم، والنقطة المزدوجة مثل وضع قاطع الدائرة كالرقم الذي يكوّنه بتّاها (`01` للإيقاف هو 1، و`10` للتشغيل هو 2، والبتات في النص)، والختم الزمني كثوانٍ مع الوقت في النص. والمتغير الذي يرفضه IED يُقرأ بجودة سيئة مع سبب IED، بينما تبقى المتغيرات الأخرى في الطلب نفسه جيدة. وتُرفض الكتابات: خدمة التحكم Operate ليست جزءًا من هذا المشغّل.
+
+### طابعة Bambu Lab
+
+طابعة Bambu Lab من طراز X1 أو P1 أو A1 أو H2 يُتحدَّث إليها مباشرة عبر MQTT المحلي الخاص بها، دون سحابة ودون broker من عندنا بينهما. أضف جهازًا بالبروتوكول `bambu` وعنوان الطابعة و`{"serial":"<serial number>","accessCode":"<LAN access code from the printer's screen>"}`. يتصل برنامج التشغيل بالمنفذ 8883 باسم `bblp`، ويفحص شهادة الطابعة مقابل CA الخاص بـBambu مع استخدام الرقم التسلسلي اسمًا للخادم، ويطلب الحالة كاملة مرة واحدة، ويحتفظ بنسخة مدمجة من كل تقرير، فتُقرأ التقارير الجزئية لطابعة P1 والكاملة لـX1 بالطريقة نفسها. وتُضاف الوسوم من تلقاء نفسها: State (0 خاملة، 1 تحضّر أو تطبع، 2 متوقفة مؤقتًا، 3 فشلت، 4 انتهت، مع كلمة الطابعة نفسها بجانبها) وTool0Temp وTool0Target وBedTemp وBedTarget وChamberTemp وProgress وLayer وLayerTotal وPrintTimeLeft (بالدقائق) وFile وSpeedLevel والمراوح الثلاث وWifiSignal وErrorCode وHmsList وAmsActiveTray وDeveloperMode (من حقل `fun` الخاص بالطابعة) وNotice (رسائل HMS الخاصة بالطابعة بكلمات واضحة) وJob (اسم المهمة، أو "No job")، ولكل وحدة AMS تبلّغ عنها الطابعة، ولكل فتحة فيها، وسم Filament يقول ما فيها بالكلمات ("PLA, red" أو "Empty") بجانب المادة الخام واللون والنسبة المتبقية، ولكل وحدة AMS تبلّغ عنها الطابعة رطوبتها ودرجة حرارتها وType وColor وRemain لكل فتحة. وتطابق أسماء الحالات مجمّع الطابعات في لوحة EmberNET، فتناسب بطاقة Glass واحدة الاثنين.
+
+يقول إشعار التخويل من Bambu إن دفعات الحالة لا تحتاج إلى تخويل، بينما يحتاج إليه بدء الطباعة والحركة ودرجات الحرارة والمراوح وإعدادات AMS، ما لم تكن الطابعة في وضع LAN Only مع تفعيل Developer Mode. ووسوم التحكم هي JobControl (pause وresume وstop) وNozzleSet (من 0 إلى 300) وBedSet (من 0 إلى 120) وSpeedSet (من 1 إلى 4) وLightSet (مصباح الحجرة). وهي للقراءة فقط حتى يسلّحها شخص، وتمر عبر بوابة الكتابة كأي وسم، وينتظر كل منها جواب الطابعة نفسها. ويُبنى G-code لدرجة الحرارة من رقم جرى فحصه: لا يأخذ أي وسم G-code من إنسان. وحين تكون الطابعة متصلة يرسل برنامج التشغيل طلبًا واحدًا، للحالة كاملة (`pushall`)، ولا شيء يحتاج إلى التحقق من الأوامر لدى Bambu؛ والطابعة التي Developer Mode فيها متوقف تجيب عن أمر كهذا برسالة HMS 0500-0500-0001-0007 على شاشتها. فإذا كانت تلك الرسالة مدرجة، يقول Notice ذلك بكلمات واضحة ويقول أن فعّل LAN Only وDeveloper Mode، أو، حين يكون Developer Mode مفعّلًا أصلًا، أن أعد تشغيل الطابعة لمسحها. وبدء الطباعة (رفع عبر FTPS و`project_file`) هو الخطوة التالية وليس في برنامج التشغيل هذا بعد.
 
 ### Shelly
 

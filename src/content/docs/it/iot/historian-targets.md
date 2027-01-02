@@ -60,6 +60,8 @@ Ecco esattamente cosa accade quando una destinazione è giù, perché questa è 
 
 Un database che non lascia entrare HotLoop è **giù**, e mai « in rifiuto ». Vale per una password sbagliata, per l'assenza di permesso di inserimento e per una colonna mancante nella tabella. Le letture aspettano, e nel momento in cui qualcuno lo corregge, arrivano. HotLoop rinuncia a una lettura solo quando il rifiuto riguarda la lettura stessa.
 
+Anche un database che accetta la connessione e non risponde mai è **giù**, e HotLoop tiene al massimo tre tentativi in attesa su di esso. Lo stato dice perché, e il tentativo successivo parte nel momento in cui uno dei tre finisce. Un box d'impianto con un database bloccato per un giorno intero tiene tre connessioni aperte, sempre tre, senza una pila che cresce.
+
 Ogni passaggio finisce nel log di sistema, sotto il soggetto `historian/<id>`:
 
 ```

@@ -13,7 +13,7 @@ Không gian tên hợp nhất là một nơi duy nhất, thường là một bro
 | Trung tâm | [Broker nhúng](/vi/iot/broker/), hoặc broker của bạn | Mang không gian tên. |
 | Primary host | [Gateway](/vi/gateway/overview/) | Theo dõi birth và death, giữ lịch sử, phát báo động và ghi các giá trị đọc vào cơ sở dữ liệu của bạn. |
 
-## Phần mềm không gian tên hợp nhất, được cấp dữ liệu bởi 20 trình điều khiển gốc
+## Phần mềm unified namespace, được nuôi bởi 21 trình điều khiển gốc
 
 Đừng để dữ liệu nằm rải rác trong các luồng riêng nữa, vì HotLoop ghi tất cả vào một không gian tên do bạn sở hữu. [Thiết lập bản demo miễn phí](https://hotloop.io/free-demo/).
 

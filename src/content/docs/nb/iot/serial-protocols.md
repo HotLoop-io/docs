@@ -156,11 +156,11 @@ Hver definisjon følger med testvektorer som må bestå. Omtrent tjuefem familie
 
 | Familie | Hvordan den snakker |
 |---|---|
-| Denon AVR (`denon-avr-telnet`) | ASCII, CR, TCP 23 |
+| Denon AVR (`denon-avr-telnet`) | ASCII, CR, TCP 23, med `PW`, `MV` og halvtrinnet, `MU`, `SI`, `ZM` og `MS` |
 | Marantz AVR (`marantz-avr-telnet`) | samme kommandosett som Denon |
 | Onkyo, Integra, Pioneer (`onkyo-eiscp`) | eISCP, TCP 60128, en 16 byte header, et kort skript |
 | Yamaha YNCA (`yamaha-ynca`) | `@SUBUNIT:FUNCTION=VALUE`, CRLF, TCP 50000 |
-| PJLink (`pjlink`) | ASCII, TCP 4352, med md5-passordhåndtrykket |
+| PJLink (`pjlink`) | ASCII, TCP 4352, med md5-passordhåndtrykket, `POWR`, `AVMT` og `ERRA`-feilsvaret |
 | Epson ESC/VP21 (`epson-escvp21`) | ASCII, CR, RS-232 |
 | Sony ADCP (`sony-adcp-projector`) | ASCII, TCP 53595 |
 | BenQ (`benq-projector-rs232`) | `\r*pow=on#\r` |

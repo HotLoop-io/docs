@@ -1,6 +1,6 @@
 ---
 title: "PLC 게이트웨이용 네이티브 드라이버"
-description: "네이티브 드라이버 스무 개를 갖춘 PLC 게이트웨이: OPC UA, Modbus TCP, MQTT Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP."
+description: "21개의 네이티브 드라이버를 갖춘 PLC 게이트웨이. OPC UA, Modbus TCP, MQTT Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP 지원."
 ---
 
 :::note[곧 나올 내용도 다룹니다]
@@ -17,11 +17,11 @@ EtherNet/IP 태그를 Modbus, OPC UA, MQTT와 같은 네임스페이스로 가�
 
 ## HotLoop은 Modbus 이상을 다루는 PLC 게이트웨이인가요?
 
-네. HotLoop은 OPC UA, Modbus TCP와 RTU, MQTT와 Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP, SNMP를 포함해 네이티브 드라이버 스무 개를 제공합니다. 각 드라이버는 무엇으로 테스트했는지 밝힙니다. PLC 게이트웨이로서는 Modbus TCP 게이트웨이, OPC UA 게이트웨이, MQTT Sparkplug B 게이트웨이, Siemens S7 게이트웨이를 하나의 프로그램에 담고 있습니다.
+예. HotLoop은 OPC UA, Modbus TCP와 RTU, MQTT와 Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP, SNMP를 포함해 21개의 네이티브 드라이버를 갖추고 있습니다. 각 드라이버에는 무엇에 대해 테스트했는지가 적혀 있습니다. PLC 게이트웨이로서는 Modbus TCP 게이트웨이, OPC UA 게이트웨이, MQTT Sparkplug B 게이트웨이, Siemens S7 게이트웨이가 하나의 프로그램에 들어 있습니다.
 
 ## 네이티브 드라이버
 
-HotLoop은 스무 가지 프로토콜을 기본으로 말하며, 모두 하나의 바이너리에 컴파일되어 있습니다. OPC UA, Modbus TCP/RTU, EtherNet/IP, S7comm, MTConnect, BACnet/IP, IEC 61850이 있습니다. MQTT와 Sparkplug B, OPC UA PubSub, HTTP와 REST, SNMP도 있습니다. UniFi Network, UniFi Protect, UniFi Access, Shelly, Firmata, ONVIF도 들어 있습니다. CODESYS, Box health, 텍스트 및 시리얼 프로토콜도 마찬가지입니다. 정의가 설명하는 모든 프로토콜을 하나의 드라이버가 다룹니다([시리얼 및 텍스트 프로토콜 장치](/ko/iot/serial-protocols/) 참고). 플러그인을 설치하거나 드라이버 팩을 살 필요가 없습니다. 프로토콜 여덟 가지(PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen, FANUC FOCAS)는 [게이트웨이 모드](#그-밖의-모든-것-게이트웨이-모드)로 들어옵니다.
+HotLoop은 21개의 프로토콜을 네이티브로 말하며, 모두 하나의 바이너리에 컴파일되어 있습니다. OPC UA, Modbus TCP/RTU, EtherNet/IP, S7comm, MTConnect, BACnet/IP, IEC 61850입니다. MQTT와 Sparkplug B, OPC UA PubSub, HTTP와 REST, SNMP도 있습니다. UniFi Network, UniFi Protect, UniFi Access, Shelly, Firmata, ONVIF, Bambu Lab도 갖추고 있습니다. CODESYS, Box health, 텍스트와 시리얼 프로토콜도 마찬가지입니다. 하나의 드라이버가 정의로 기술된 모든 프로토콜을 다룹니다([시리얼 및 텍스트 프로토콜 장치](/ko/iot/serial-protocols/) 참조). 플러그인을 설치하거나 드라이버 팩을 살 필요가 없습니다. 여덟 개의 프로토콜(PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen, FANUC FOCAS)은 [게이트웨이 모드](#그-밖의-모든-것-게이트웨이-모드)로 들어옵니다.
 
 ## 각 드라이버를 무엇에 대해 실행했는가
 
@@ -458,6 +458,12 @@ HotLoop이 실행되는 장비를 읽기 전용 장치로 제공합니다. `cpu_
 변전소 IED를 TCP 102의 MMS로 읽습니다. 프로토콜 `iec61850`과 IED의 주소로 장치를 추가하세요(포트 기본값은 102). 태그의 주소는 데이터 속성의 객체 참조에 기능 제약을 대괄호로 붙인 것입니다. `IED1PROT/MMXU1.TotW.mag.f[MX]`는 논리 장치 `IED1PROT`, 논리 노드 `MMXU1`, 데이터 객체 `TotW`, 속성 `mag.f`, 제약 `MX`입니다. IED가 나열하는 MMS 형식(`IED1PROT/MMXU1$MX$TotW$mag$f`)도 동작합니다. 탐색은 제어(`CO`)와 설정(`SP`)을 뺀, 모든 논리 장치의 모든 변수를 태그가 쓸 수 있는 주소로 나열합니다.
 
 float은 그 값 그대로, 정수나 bool은 숫자로, 차단기 위치 같은 더블 포인트는 두 비트가 만드는 숫자로(`01` 꺼짐은 1, `10` 켜짐은 2이며 비트는 텍스트에 표시) 읽고, 타임스탬프는 시간이 텍스트에 담긴 초로 읽습니다. IED가 거부한 변수는 IED가 밝힌 이유와 함께 불량 품질로 읽히고, 같은 요청의 다른 변수는 정상으로 유지됩니다. 쓰기는 거부됩니다. Operate 제어 서비스는 이 드라이버에 포함되지 않습니다.
+
+### Bambu Lab 프린터
+
+Bambu Lab의 X1, P1, A1, H2 프린터와 프린터 자체의 로컬 MQTT로 직접 통신합니다. 클라우드도, 우리 쪽 브로커도 사이에 끼지 않습니다. 프로토콜 `bambu`, 프린터의 주소, `{"serial":"<serial number>","accessCode":"<LAN access code from the printer's screen>"}`로 장치를 추가합니다. 드라이버는 포트 8883에 `bblp`로 연결하고, 시리얼을 서버 이름으로 하여 프린터의 인증서를 Bambu의 CA에 대해 확인하며, 전체 상태를 한 번 요청하고, 모든 보고를 합친 사본을 유지하므로 P1의 부분 보고와 X1의 전체 보고가 똑같이 읽힙니다. 태그는 저절로 추가됩니다. State(0은 유휴, 1은 준비 중 또는 인쇄 중, 2는 일시 정지, 3은 실패, 4는 완료이며 프린터 자체의 말이 옆에 붙습니다), Tool0Temp와 Tool0Target, BedTemp와 BedTarget, ChamberTemp, Progress, Layer와 LayerTotal, PrintTimeLeft(분), File, SpeedLevel, 팬 세 개, WifiSignal, ErrorCode, HmsList, AmsActiveTray, DeveloperMode(프린터 자체의 `fun` 필드에서), Notice(프린터의 HMS 메시지를 쉬운 말로), Job(작업의 이름 또는 "No job"), 그리고 프린터가 보고하는 모든 AMS 유닛의 모든 슬롯에 대해 안에 무엇이 있는지를 말로 알려 주는 Filament 태그("PLA, red" 또는 "Empty")가 원래 소재, 색, 남은 퍼센트 옆에 붙고, 프린터가 보고하는 모든 AMS 유닛에 대해 습도, 온도, 각 슬롯의 Type, Color, Remain이 있습니다. 상태 이름은 EmberNET 대시보드의 프린터 수집기와 일치하므로 Glass 카드 하나가 둘 다에 맞습니다.
+
+Bambu의 인증 안내에 따르면 상태 푸시는 인증이 필요 없고, 인쇄 시작, 움직임, 온도, 팬, AMS 설정은 프린터가 Developer Mode를 켠 LAN Only 모드가 아닌 한 인증이 필요합니다. 제어 태그는 JobControl(일시 정지, 재개, 정지), NozzleSet(0에서 300), BedSet(0에서 120), SpeedSet(1에서 4), LightSet(챔버 조명)입니다. 사람이 활성화하기 전에는 읽기 전용이며, 다른 태그처럼 쓰기 게이트를 거치고, 각각 프린터 자체의 답을 기다립니다. 온도의 G-code는 확인된 숫자로 만들어지며, 어떤 태그도 사람이 주는 G-code를 받지 않습니다. 프린터가 연결되면 드라이버는 전체 상태를 요청하는 하나의 요청(`pushall`)만 보내고, Bambu의 명령 검증이 필요한 것은 아무것도 보내지 않습니다. Developer Mode가 꺼진 프린터는 그런 명령에 화면의 HMS 0500-0500-0001-0007로 답합니다. 그 메시지가 목록에 있으면 Notice가 쉬운 말로 그렇게 알리고, LAN Only와 Developer Mode를 켜라고, 또는 Developer Mode가 이미 켜져 있으면 프린터를 재시작해 지우라고 알립니다. 인쇄 시작(FTPS 업로드와 `project_file`)은 다음 단계이며 이 드라이버에는 아직 없습니다.
 
 ### Shelly
 

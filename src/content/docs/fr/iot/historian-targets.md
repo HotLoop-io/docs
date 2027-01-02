@@ -60,6 +60,8 @@ Voici exactement ce qui se passe quand une cible est en panne, car c'est la part
 
 Une base qui ne laisse pas du tout entrer HotLoop est **en panne**, jamais « en refus ». Cela couvre un mauvais mot de passe, l'absence de droit d'insertion et une colonne manquante dans la table. Les mesures attendent, et dès que quelqu'un corrige, elles arrivent. HotLoop n'abandonne une mesure que lorsque le refus tient à la mesure elle-même.
 
+Une base qui accepte la connexion sans jamais répondre est **en panne** elle aussi, et HotLoop garde au plus trois tentatives en attente sur elle. Le statut dit pourquoi, et la tentative suivante part dès que l'une des trois se termine. Un boîtier d'usine dont la base reste bloquée toute une journée garde trois connexions ouvertes, toujours trois, sans pile qui grossit.
+
 Chaque étape va dans le journal système, sous le sujet `historian/<id>` :
 
 ```

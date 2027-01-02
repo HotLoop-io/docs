@@ -7,7 +7,7 @@ sidebar:
 
 Su máquina tiene un servidor OPC UA y el resto de la planta quiere esos valores en MQTT. HotLoop se suscribe al servidor, republica cada valor como Sparkplug B y lo sirve de vuelta como OPC UA.
 
-Veinte controladores nativos reúnen OPC UA, Modbus y Sparkplug B en un único espacio de nombres que es suyo. Es gratis y no lleva claves de licencia. [Configure una demo gratis](https://hotloop.io/free-demo/) con su propio servidor OPC UA.
+Veintiún controladores nativos reúnen OPC UA, Modbus y Sparkplug B en un único espacio de nombres que es suyo. Es gratis y no lleva claves de licencia. [Configure una demo gratis](https://hotloop.io/free-demo/) con su propio servidor OPC UA.
 
 ## Mantenga OPC UA PubSub en el mismo flujo que el resto de la planta
 

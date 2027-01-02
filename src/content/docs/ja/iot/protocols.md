@@ -1,6 +1,6 @@
 ---
 title: "PLC ゲートウェイのネイティブドライバー"
-description: "ネイティブドライバー 20 種の PLC ゲートウェイ。OPC UA、Modbus TCP、MQTT Sparkplug B、EtherNet/IP、S7comm、MTConnect、HTTP。"
+description: "21 のネイティブドライバーを備えた PLC ゲートウェイ。OPC UA、Modbus TCP、MQTT Sparkplug B、EtherNet/IP、S7comm、MTConnect、HTTP に対応します。"
 ---
 
 :::note[これから出る機能も含みます]
@@ -17,11 +17,11 @@ EtherNet/IP のタグを、Modbus、OPC UA、MQTT と同じ名前空間に取り
 
 ## HotLoop は Modbus 以外にも使える PLC ゲートウェイですか
 
-はい。HotLoop には、OPC UA、Modbus TCP と RTU、MQTT と Sparkplug B、EtherNet/IP、S7comm、MTConnect、BACnet/IP、SNMP を含む 20 種のネイティブドライバーが入っています。各ドライバーには、何に対してテストしたかが記されています。PLC ゲートウェイとしては、Modbus TCP ゲートウェイ、OPC UA ゲートウェイ、MQTT Sparkplug B ゲートウェイ、Siemens S7 ゲートウェイが 1 つのプログラムに収まっています。
+はい。HotLoop は、OPC UA、Modbus TCP と RTU、MQTT と Sparkplug B、EtherNet/IP、S7comm、MTConnect、BACnet/IP、SNMP を含む 21 のネイティブドライバーを備えています。各ドライバーには、何に対してテストしたかが記されています。PLC ゲートウェイとしては、Modbus TCP ゲートウェイ、OPC UA ゲートウェイ、MQTT Sparkplug B ゲートウェイ、Siemens S7 ゲートウェイが 1 つのプログラムにまとまっています。
 
 ## ネイティブドライバー
 
-HotLoop は 20 のプロトコルをネイティブに話し、そのすべてが 1 つのバイナリにコンパイルされています。OPC UA、Modbus TCP/RTU、EtherNet/IP、S7comm、MTConnect、BACnet/IP、IEC 61850 です。MQTT と Sparkplug B、OPC UA PubSub、HTTP と REST、SNMP も含まれます。UniFi Network、UniFi Protect、UniFi Access、Shelly、Firmata、ONVIF もそろっています。CODESYS、Box health、テキストとシリアルのプロトコルも同じです。1 つのドライバーが、定義で記述されたすべてのプロトコルをカバーします([シリアルおよびテキストプロトコルのデバイス](/ja/iot/serial-protocols/)を参照)。プラグインのインストールも、ドライバーパックの購入も不要です。さらに 8 つのプロトコル(PROFINET、EtherCAT、HART、DNP3、FINS、MELSEC/SLMP、CANopen、FANUC FOCAS)は、[ゲートウェイモード](#それ以外すべて-ゲートウェイモード)で取り込めます。
+HotLoop は 21 のプロトコルをネイティブに話し、そのすべてが 1 つのバイナリにコンパイルされています。OPC UA、Modbus TCP/RTU、EtherNet/IP、S7comm、MTConnect、BACnet/IP、IEC 61850 です。MQTT と Sparkplug B、OPC UA PubSub、HTTP と REST、SNMP も含まれます。UniFi Network、UniFi Protect、UniFi Access、Shelly、Firmata、ONVIF、Bambu Lab もそろっています。CODESYS、Box health、テキストとシリアルのプロトコルも同じです。1 つのドライバーが、定義で記述されたすべてのプロトコルをカバーします([シリアルおよびテキストプロトコルのデバイス](/ja/iot/serial-protocols/)を参照)。プラグインのインストールも、ドライバーパックの購入も不要です。さらに 8 つのプロトコル(PROFINET、EtherCAT、HART、DNP3、FINS、MELSEC/SLMP、CANopen、FANUC FOCAS)は、[ゲートウェイモード](#それ以外すべて-ゲートウェイモード)で取り込めます。
 
 ## 各ドライバーを何に対して動かしたか
 
@@ -458,6 +458,12 @@ HotLoopが動いている機器を、読み取り専用のデバイスとして�
 変電所の IED を、TCP 102 上の MMS で読みます。プロトコル `iec61850` と IED のアドレスでデバイスを追加します(ポートの既定は 102)。タグのアドレスは、データ属性のオブジェクト参照に機能制約を角括弧で付けたものです。`IED1PROT/MMXU1.TotW.mag.f[MX]` は、論理デバイス `IED1PROT`、論理ノード `MMXU1`、データオブジェクト `TotW`、属性 `mag.f`、制約 `MX` を指します。IED が列挙する MMS 形式(`IED1PROT/MMXU1$MX$TotW$mag$f`)も使えます。ブラウズは、制御(`CO`)と設定(`SP`)を除く、すべての論理デバイスのすべての変数を、タグが使えるアドレスとして一覧します。
 
 float はそのまま、整数や bool は数値として、遮断器の位置のようなダブルポイントは 2 つのビットが作る数値として(`01` オフは 1、`10` オンは 2、ビットはテキストに表示)、タイムスタンプは時刻をテキストに含む秒として読みます。IED が拒否した変数は、IED の理由とともに不良品質として読まれ、同じ要求の他の変数は正常なままです。書き込みは拒否されます。Operate 制御サービスは、このドライバーには含まれません。
+
+### Bambu Lab プリンター
+
+Bambu Lab の X1、P1、A1、H2 プリンターと、そのプリンター自身のローカル MQTT で直接話します。クラウドも、こちら側のブローカーも間に入りません。プロトコル `bambu`、プリンターのアドレス、`{"serial":"<serial number>","accessCode":"<LAN access code from the printer's screen>"}` でデバイスを追加します。ドライバーはポート 8883 に `bblp` として接続し、シリアルをサーバー名として、プリンターの証明書を Bambu の CA で確認し、状態全体を一度求め、すべてのレポートを統合したコピーを保持するので、P1 の部分的なレポートも X1 の完全なレポートも、同じように読めます。タグは自動で追加されます。State(0 は待機、1 は準備中または印刷中、2 は一時停止、3 は失敗、4 は完了で、プリンター自身の言葉が横に付きます)、Tool0Temp と Tool0Target、BedTemp と BedTarget、ChamberTemp、Progress、Layer と LayerTotal、PrintTimeLeft(分)、File、SpeedLevel、3 つのファン、WifiSignal、ErrorCode、HmsList、AmsActiveTray、DeveloperMode(プリンター自身の `fun` フィールドから)、Notice(プリンターの HMS メッセージを平易な言葉で)、Job(ジョブの名前、または「No job」)、そしてプリンターが報告するすべての AMS ユニットのすべてのスロットについて、中身を言葉で伝える Filament タグ(「PLA, red」や「Empty」)が、生の素材、色、残りのパーセントの横に付き、プリンターが報告するすべての AMS ユニットについて、湿度、温度、各スロットの Type、Color、Remain があります。状態の名前は EmberNET ダッシュボードのプリンターコレクターと一致するので、1 枚の Glass カードが両方に合います。
+
+Bambu の認可に関する注意書きによれば、状態のプッシュは認可が要らず、印刷の開始、動作、温度、ファン、AMS の設定は、プリンターが Developer Mode をオンにした LAN Only モードでない限り、認可が必要です。制御タグは、JobControl(一時停止、再開、停止)、NozzleSet(0 から 300)、BedSet(0 から 120)、SpeedSet(1 から 4)、LightSet(チャンバーの照明)です。人が許可するまで読み取り専用で、ほかのタグと同じく書き込みゲートを通り、それぞれプリンター自身の答えを待ちます。温度の G-code は確認済みの数値から作られ、人からの G-code を受け取るタグはありません。プリンターが接続されると、ドライバーは状態全体を求めるリクエスト(`pushall`)を 1 つだけ送り、Bambu のコマンド検証を必要とするものは何も送りません。Developer Mode がオフのプリンターは、そうしたコマンドに、画面上の HMS 0500-0500-0001-0007 で答えます。そのメッセージが一覧にあれば、Notice は平易な言葉でそう伝え、LAN Only と Developer Mode をオンにするよう、または Developer Mode がすでにオンなら、プリンターを再起動して消すよう伝えます。印刷の開始(FTPS アップロードと `project_file`)は次のステップで、このドライバーにはまだありません。
 
 ### Shelly
 

@@ -156,11 +156,11 @@ App Store на EmberNET публикува **каталог** от дефини�
 
 | Семейство | Как говори |
 |---|---|
-| Denon AVR (`denon-avr-telnet`) | ASCII, CR, TCP 23 |
+| Denon AVR (`denon-avr-telnet`) | ASCII, CR, TCP 23, с `PW`, `MV` и неговата половин стъпка, `MU`, `SI`, `ZM` и `MS` |
 | Marantz AVR (`marantz-avr-telnet`) | същият набор команди като Denon |
 | Onkyo, Integra, Pioneer (`onkyo-eiscp`) | eISCP, TCP 60128, 16-байтово заглавие, кратък скрипт |
 | Yamaha YNCA (`yamaha-ynca`) | `@SUBUNIT:FUNCTION=VALUE`, CRLF, TCP 50000 |
-| PJLink (`pjlink`) | ASCII, TCP 4352, с md5 ръкостискане за парола |
+| PJLink (`pjlink`) | ASCII, TCP 4352, с ръкостискане с md5 парола, `POWR`, `AVMT` и отговора за грешка `ERRA` |
 | Epson ESC/VP21 (`epson-escvp21`) | ASCII, CR, RS-232 |
 | Sony ADCP (`sony-adcp-projector`) | ASCII, TCP 53595 |
 | BenQ (`benq-projector-rs232`) | `\r*pow=on#\r` |

@@ -156,11 +156,11 @@ EmberNET App Store 发布定义的**目录**。索引是 `https://hotloop.io/pro
 
 | 系列 | 通信方式 |
 |---|---|
-| Denon AVR (`denon-avr-telnet`) | ASCII, CR, TCP 23 |
+| Denon AVR (`denon-avr-telnet`) | ASCII、CR、TCP 23，带有 `PW`、`MV` 及其半步、`MU`、`SI`、`ZM` 和 `MS` |
 | Marantz AVR (`marantz-avr-telnet`) | 与 Denon 相同的命令集 |
 | Onkyo, Integra, Pioneer (`onkyo-eiscp`) | eISCP、TCP 60128、16 字节头部、一个简短脚本 |
 | Yamaha YNCA (`yamaha-ynca`) | `@SUBUNIT:FUNCTION=VALUE`, CRLF, TCP 50000 |
-| PJLink (`pjlink`) | ASCII、TCP 4352、带 md5 密码握手 |
+| PJLink (`pjlink`) | ASCII、TCP 4352，带有 md5 密码握手、`POWR`、`AVMT` 和 `ERRA` 错误应答 |
 | Epson ESC/VP21 (`epson-escvp21`) | ASCII, CR, RS-232 |
 | Sony ADCP (`sony-adcp-projector`) | ASCII, TCP 53595 |
 | BenQ (`benq-projector-rs232`) | `\r*pow=on#\r` |

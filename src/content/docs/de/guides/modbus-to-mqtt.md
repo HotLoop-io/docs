@@ -31,7 +31,7 @@ HotLoop liest Modbus-TCP- und RTU-Geräte und veröffentlicht sie auf Ihrem MQTT
 
 ## Ein SPS-Gateway für das ganze Werk
 
-Modbus ist seit 1979 das Arbeitstier der Anlagendaten. HotLoop ist ein SPS-Gateway mit zwanzig nativen Treibern. Dieselbe Box liest neben Modbus auch OPC UA, EtherNet/IP, S7comm, MTConnect und mehr. Der Modbus-Treiber wurde gegen echte Modbus-Server über TCP auf Bare Metal verifiziert, getestet am 2026-11-17. Jeder Treiber nennt, wogegen er getestet wurde. Ergänzen Sie Historie und Alarme im HotLoop Gateway, und ein einziges Werkzeug deckt den Standort ab.
+Modbus ist seit 1979 das Arbeitstier der Anlagendaten. HotLoop ist ein SPS-Gateway mit einundzwanzig nativen Treibern. Dieselbe Box liest neben Modbus auch OPC UA, EtherNet/IP, S7comm, MTConnect und mehr. Der Modbus-Treiber wurde gegen echte Modbus-Server über TCP auf Bare Metal verifiziert, getestet am 2026-11-17. Jeder Treiber nennt, wogegen er getestet wurde. Ergänzen Sie Historie und Alarme im HotLoop Gateway, und ein einziges Werkzeug deckt den Standort ab.
 
 [Lernen Sie das HotLoop Gateway kennen.](https://hotloop.io/gateway/)
 
@@ -112,4 +112,4 @@ HotLoop fragt Modbus-TCP- und RTU-Geräte ab und veröffentlicht sie auf einem M
 
 ### Ist HotLoop ein SPS-Gateway für mehr als Modbus?
 
-Ja. HotLoop liefert zwanzig native Treiber mit. Dazu gehören OPC UA, Modbus TCP und RTU, MQTT und Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP und SNMP. Jeder Treiber nennt, wogegen er getestet wurde.
+Ja. HotLoop liefert einundzwanzig native Treiber mit. Dazu gehören OPC UA, Modbus TCP und RTU, MQTT und Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP und SNMP. Jeder Treiber nennt, wogegen er getestet wurde.

@@ -31,7 +31,7 @@ HotLoop чете устройства по Modbus TCP и RTU и ги публи�
 
 ## PLC шлюз за целия завод
 
-Modbus е работният кон на заводските данни от 1979 г. HotLoop е PLC шлюз с двайсет вградени драйвера. Същото устройство чете OPC UA, EtherNet/IP, S7comm, MTConnect и още, наред с Modbus. Драйверът за Modbus е проверен срещу истински Modbus сървъри през TCP на физически хардуер, тестван на 2026-11-17. Всеки драйвер посочва срещу какво е тестван. Добавете историята и алармите в HotLoop Gateway и един инструмент покрива целия обект.
+Modbus е работният кон на заводските данни от 1979 г. HotLoop е PLC шлюз с двадесет и един вградени драйвера. Същата кутия чете OPC UA, EtherNet/IP, S7comm, MTConnect и още освен Modbus. Драйверът за Modbus е проверен срещу истински Modbus сървъри по TCP на bare metal, тестван на 2026-11-17. Всеки драйвер изброява срещу какво е тестван. Добавете историята и алармите в HotLoop Gateway и един инструмент покрива обекта.
 
 [Вижте HotLoop Gateway.](https://hotloop.io/gateway/)
 
@@ -112,4 +112,4 @@ HotLoop запитва устройства по Modbus TCP и RTU и ги пу�
 
 ### HotLoop PLC шлюз ли е за нещо повече от Modbus?
 
-Да. HotLoop се доставя с двайсет вградени драйвера. Сред тях са OPC UA, Modbus TCP и RTU, MQTT и Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP и SNMP. Всеки драйвер посочва срещу какво е тестван.
+Да. HotLoop доставя двадесет и един вградени драйвера. Те включват OPC UA, Modbus TCP и RTU, MQTT и Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP и SNMP. Всеки драйвер изброява срещу какво е тестван.

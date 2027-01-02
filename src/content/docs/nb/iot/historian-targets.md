@@ -60,6 +60,8 @@ Her er nøyaktig hva som skjer når et mål er nede, fordi dette er delen som be
 
 En database som ikke slipper HotLoop inn i det hele tatt, er **nede**, aldri «avviser». Det dekker et feil passord, ingen rett til å sette inn og en tabell som mangler en kolonne. Målingene venter, og i det øyeblikket noen retter det, lander de. HotLoop gir opp en måling bare når avvisningen gjelder selve målingen.
 
+En database som tar imot tilkoblingen og aldri svarer, er **nede** også, og HotLoop holder høyst tre ventende forsøk på den. Statusen sier hvorfor, og neste forsøk starter i det øyeblikket ett av de tre slutter. En anleggsboks med en database som henger en hel dag, holder jevnt tre åpne tilkoblinger og ingen voksende haug.
+
 Hvert trinn havner i systemloggen, under emnet `historian/<id>`:
 
 ```

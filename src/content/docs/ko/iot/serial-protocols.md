@@ -156,11 +156,11 @@ EmberNET App Store는 정의의 **카탈로그**를 게시합니다. 인덱스�
 
 | 제품군 | 통신 방식 |
 |---|---|
-| Denon AVR (`denon-avr-telnet`) | ASCII, CR, TCP 23 |
+| Denon AVR (`denon-avr-telnet`) | ASCII, CR, TCP 23, `PW`, `MV`와 그 반 단계, `MU`, `SI`, `ZM`, `MS` |
 | Marantz AVR (`marantz-avr-telnet`) | Denon과 같은 명령 집합 |
 | Onkyo, Integra, Pioneer (`onkyo-eiscp`) | eISCP, TCP 60128, 16바이트 헤더, 짧은 스크립트 |
 | Yamaha YNCA (`yamaha-ynca`) | `@SUBUNIT:FUNCTION=VALUE`, CRLF, TCP 50000 |
-| PJLink (`pjlink`) | ASCII, TCP 4352, md5 비밀번호 핸드셰이크 포함 |
+| PJLink (`pjlink`) | ASCII, TCP 4352, md5 비밀번호 핸드셰이크, `POWR`, `AVMT`, `ERRA` 오류 응답 |
 | Epson ESC/VP21 (`epson-escvp21`) | ASCII, CR, RS-232 |
 | Sony ADCP (`sony-adcp-projector`) | ASCII, TCP 53595 |
 | BenQ (`benq-projector-rs232`) | `\r*pow=on#\r` |

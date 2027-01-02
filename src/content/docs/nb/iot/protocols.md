@@ -1,6 +1,6 @@
 ---
 title: "Native drivere for en PLS-gateway"
-description: "Et PLS-gateway med tjue native drivere: OPC UA-gateway, Modbus TCP-gateway, MQTT Sparkplug B, EtherNet/IP-gateway, S7comm, MTConnect og HTTP."
+description: "En PLS-gateway med tjueen innebygde drivere: OPC UA-gateway, Modbus TCP-gateway, MQTT Sparkplug B, EtherNet/IP-gateway, S7comm, MTConnect og HTTP."
 ---
 
 :::note[Dekker også det som kommer]
@@ -17,11 +17,11 @@ Ta EtherNet/IP-tagger inn i samme navnerom som Modbus, OPC UA og MQTT. [Sett opp
 
 ## Er HotLoop en PLS-gateway for mer enn Modbus?
 
-Ja. HotLoop leveres med tjue native drivere, blant dem OPC UA, Modbus TCP og RTU, MQTT og Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP og SNMP. Hver driver oppgir hva den er testet mot. Som PLS-gateway er det en Modbus TCP-gateway, en OPC UA-gateway, en MQTT Sparkplug B-gateway og en Siemens S7-gateway i ett program.
+Ja. HotLoop leveres med tjueen innebygde drivere, blant dem OPC UA, Modbus TCP og RTU, MQTT og Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP og SNMP. Hver driver lister hva den ble testet mot. Som PLS-gateway er den en Modbus TCP-gateway, en OPC UA-gateway, en MQTT Sparkplug B-gateway og en Siemens S7-gateway i ett program.
 
 ## Innebygde drivere
 
-HotLoop snakker tjue protokoller nativt, alle kompilert inn i én binærfil. De er OPC UA, Modbus TCP/RTU, EtherNet/IP, S7comm, MTConnect, BACnet/IP og IEC 61850. De er også MQTT og Sparkplug B, OPC UA PubSub, HTTP og REST, og SNMP. UniFi Network, UniFi Protect, UniFi Access, Shelly, Firmata og ONVIF er også med. Det samme er CODESYS, Box health og tekst- og serieprotokollene. Én driver dekker hver protokoll en definisjon beskriver (se [Serielle og tekstbaserte enheter](/nb/iot/serial-protocols/)). Du installerer ingen plugin og kjøper ingen driverpakke. Åtte protokoller til (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen og FANUC FOCAS) kommer inn gjennom [gateway-modus](#alt-annet-gateway-modus).
+HotLoop snakker tjueen protokoller innebygd, alle kompilert inn i den ene binærfilen. De er OPC UA, Modbus TCP/RTU, EtherNet/IP, S7comm, MTConnect, BACnet/IP og IEC 61850. De er også MQTT og Sparkplug B, OPC UA PubSub, HTTP og REST, og SNMP. UniFi Network, UniFi Protect, UniFi Access, Shelly, Firmata, ONVIF og Bambu Lab er der også. Det samme gjelder CODESYS, Box health og tekst- og seriellprotokollene. Én driver dekker hver protokoll en definisjon beskriver (se [Serielle og tekstprotokoll-enheter](/nb/iot/serial-protocols/)). Du installerer ingen plugin og kjøper ingen driverpakke. Åtte protokoller til (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen og FANUC FOCAS) kommer inn gjennom [gateway-modus](#alt-annet-gateway-modus).
 
 ## Hva hver driver er kjørt mot
 
@@ -458,6 +458,12 @@ Maskinen HotLoop kjører på, som en skrivebeskyttet enhet: `cpu_util_pct` (CPU-
 Understasjons-IED-er, lest over MMS på TCP 102. Legg til en enhet med protokollen `iec61850` og IED-ens adresse (porten er 102 som standard). Adressen til en tagg er objektreferansen til dataattributtet med funksjonell begrensning i klammer: `IED1PROT/MMXU1.TotW.mag.f[MX]` er den logiske enheten `IED1PROT`, den logiske noden `MMXU1`, dataobjektet `TotW`, attributtet `mag.f` og begrensningen `MX`. MMS-formen IED-en lister (`IED1PROT/MMXU1$MX$TotW$mag$f`) fungerer også. Bla gjennom lister hver variabel i hver logiske enhet, som adresser en tagg kan bruke, og utelater kontroller (`CO`) og innstillinger (`SP`).
 
 En float leses som seg selv, et heltall eller en bool som et tall, et dobbeltpunkt som posisjonen til en bryter som tallet de to bitene danner (`01` av er 1, `10` på er 2, bitene i teksten), og et tidsstempel som sekunder med klokkeslettet i teksten. En variabel IED-en avviser, leses med dårlig kvalitet og IED-ens årsak, mens de andre i samme forespørsel forblir gode. Skriving avvises: kontrolltjenesten Operate er ikke en del av denne driveren.
+
+### Bambu Lab-skriver
+
+En Bambu Lab X1-, P1-, A1- eller H2-skriver som snakkes til direkte over sin egen lokale MQTT, uten sky og uten noen megler av vår imellom. Legg til en enhet med protokollen `bambu`, skriverens adresse og `{"serial":"<serial number>","accessCode":"<LAN access code from the printer's screen>"}`. Driveren kobler til port 8883 som `bblp`, sjekker skriverens sertifikat mot Bambus CA med serienummeret som servernavn, ber om hele tilstanden én gang og holder en sammenslått kopi av hver rapport, så en P1s delvise rapporter og en X1s fulle leses likt. Taggene legger seg til selv: State (0 inaktiv, 1 forbereder eller skriver ut, 2 pauset, 3 feilet, 4 ferdig, skriverens eget ord ved siden av), Tool0Temp og Tool0Target, BedTemp og BedTarget, ChamberTemp, Progress, Layer og LayerTotal, PrintTimeLeft (minutter), File, SpeedLevel, de tre viftene, WifiSignal, ErrorCode, HmsList, AmsActiveTray, DeveloperMode (fra skriverens eget `fun`-felt), Notice (skriverens HMS-meldinger i klare ord) og Job (jobbens navn, eller «No job»), og for hver AMS-enhet skriveren rapporterer, og hvert spor den har, en Filament-tag som sier hva som ligger i det med ord («PLA, red», eller «Empty») ved siden av råmaterialet, fargen og prosent igjen, og for hver AMS-enhet skriveren rapporterer, fuktigheten, temperaturen og hvert spors Type, Color og Remain. State-navnene stemmer med EmberNET-dashbordets skriverinnsamler, så ett Glass-kort passer begge.
+
+Bambus autorisasjonsmerknad sier at statuspush ikke trenger autorisasjon, mens å starte en utskrift, bevegelse, temperaturer, vifter og AMS-innstillinger gjør det, med mindre skriveren er i LAN Only-modus med Developer Mode på. Kontroll-taggene er JobControl (pause, resume, stop), NozzleSet (0 til 300), BedSet (0 til 120), SpeedSet (1 til 4) og LightSet (kammerlyset). De er skrivebeskyttet til et menneske armerer dem, de går gjennom skriveporten som enhver tag, og hver venter på skriverens eget svar. G-koden for en temperatur bygges fra et sjekket tall: ingen tag tar G-kode fra et menneske. Når skriveren er tilkoblet, sender driveren én forespørsel, for hele tilstanden (`pushall`), og ingenting som trenger Bambus kommandoverifisering; en skriver med Developer Mode av, svarer på en slik kommando med HMS 0500-0500-0001-0007 på skjermen sin. Hvis den meldingen er listet, sier Notice det i klare ord og sier at du skal slå på LAN Only og Developer Mode, eller, når Developer Mode allerede er på, at du skal starte skriveren på nytt for å fjerne den. Å starte en utskrift (en FTPS-opplasting og `project_file`) er neste steg og er ikke i denne driveren ennå.
 
 ### Shelly
 

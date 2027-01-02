@@ -9,7 +9,7 @@ Node-RED로 만들었고 잘 돌아갑니다. 같은 flows.json을 HotLoop Flow�
 
 ## 현장에 바로 투입할 수 있는 Node-RED 대안
 
-Node-RED가 여기저기 불어나는 비용이 커지고 있습니다. HotLoop은 같은 연결을 여러분이 소유한 시스템으로 옮기고, 네이티브 드라이버 20개와 HotLoop Glass 화면을 함께 제공합니다. [무료 데모 설정하기](https://hotloop.io/free-demo/).
+Node-RED의 난립이 비용을 치르게 하고 있습니다. HotLoop은 같은 연결을 사용자의 것인 시스템으로 가져옵니다. 21개의 네이티브 드라이버와 HotLoop Glass 화면이 있습니다. [무료 데모 설정하기](https://hotloop.io/free-demo/).
 
 ## 현장에 바로 투입할 수 있는 Node-RED HMI
 

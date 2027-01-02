@@ -1,6 +1,6 @@
 ---
 title: "PLC 网关的原生驱动"
-description: "拥有二十个原生驱动的 PLC 网关：OPC UA 网关、Modbus TCP 网关、MQTT Sparkplug B、EtherNet/IP 网关、S7comm、MTConnect 和 HTTP。"
+description: "带有 21 个原生驱动的 PLC 网关：OPC UA 网关、Modbus TCP 网关、MQTT Sparkplug B、EtherNet/IP 网关、S7comm、MTConnect 和 HTTP。"
 ---
 
 :::note[也涵盖即将到来的内容]
@@ -17,11 +17,11 @@ description: "拥有二十个原生驱动的 PLC 网关：OPC UA 网关、Modbus
 
 ## HotLoop 是不止 Modbus 的 PLC 网关吗？
 
-是的。HotLoop 自带二十个原生驱动，包括 OPC UA、Modbus TCP 和 RTU、MQTT 和 Sparkplug B、EtherNet/IP、S7comm、MTConnect、BACnet/IP 和 SNMP。每个驱动都会说明它针对什么做过测试。作为 PLC 网关，它在一个程序里同时是 Modbus TCP 网关、OPC UA 网关、MQTT Sparkplug B 网关和西门子 S7 网关。
+是的。HotLoop 自带 21 个原生驱动，包括 OPC UA、Modbus TCP 和 RTU、MQTT 和 Sparkplug B、EtherNet/IP、S7comm、MTConnect、BACnet/IP 和 SNMP。每个驱动都列出它针对什么做过测试。作为 PLC 网关，它是一个 Modbus TCP 网关、一个 OPC UA 网关、一个 MQTT Sparkplug B 网关和一个 Siemens S7 网关，集于一个程序。
 
 ## 原生驱动
 
-HotLoop 原生支持二十种协议，全部编译在同一个二进制文件里。它们是 OPC UA、Modbus TCP/RTU、EtherNet/IP、S7comm、MTConnect、BACnet/IP 和 IEC 61850。还有 MQTT 和 Sparkplug B、OPC UA PubSub、HTTP 与 REST，以及 SNMP。UniFi Network、UniFi Protect、UniFi Access、Shelly、Firmata 和 ONVIF 同样在列。CODESYS、Box health 以及文本和串口协议也是如此。一个驱动涵盖定义所描述的每种协议（参见[串口与文本协议设备](/zh-hans/iot/serial-protocols/)）。您不需要安装插件，也不需要购买驱动包。另外八种协议（PROFINET、EtherCAT、HART、DNP3、FINS、MELSEC/SLMP、CANopen 和 FANUC FOCAS）通过[网关模式](#其他一切网关模式)接入。
+HotLoop 原生支持 21 种协议，全部编译进同一个二进制文件。它们是 OPC UA、Modbus TCP/RTU、EtherNet/IP、S7comm、MTConnect、BACnet/IP 和 IEC 61850。还有 MQTT 和 Sparkplug B、OPC UA PubSub、HTTP 和 REST，以及 SNMP。UniFi Network、UniFi Protect、UniFi Access、Shelly、Firmata、ONVIF 和 Bambu Lab 也在其中。CODESYS、Box health，以及文本和串口协议同样如此。一个驱动涵盖定义所描述的每一种协议（见[串口和文本协议设备](/zh-hans/iot/serial-protocols/)）。您不用安装插件，也不用购买驱动包。另外八种协议（PROFINET、EtherCAT、HART、DNP3、FINS、MELSEC/SLMP、CANopen 和 FANUC FOCAS）通过[网关模式](#其他一切网关模式)接入。
 
 ## 每个驱动都对照什么运行过
 
@@ -458,6 +458,12 @@ HotLoop 运行所在的机器，作为只读设备：`cpu_util_pct`（自上次�
 变电站 IED，通过 TCP 102 上的 MMS 读取。用协议 `iec61850` 和 IED 的地址添加设备（端口默认为 102）。标签的地址是数据属性的对象引用，功能约束写在方括号里：`IED1PROT/MMXU1.TotW.mag.f[MX]` 指逻辑设备 `IED1PROT`、逻辑节点 `MMXU1`、数据对象 `TotW`、属性 `mag.f` 和约束 `MX`。IED 列出的 MMS 形式（`IED1PROT/MMXU1$MX$TotW$mag$f`）同样可用。浏览会把每个逻辑设备的每个变量列为标签可以使用的地址，不含控制（`CO`）和设置（`SP`）。
 
 浮点数按其本身读取，整数或布尔值读作数字，像断路器位置这样的双点读作它的两个比特组成的数字（`01` 分为 1，`10` 合为 2，比特在文本中），时间戳读作秒，具体时间在文本中。IED 拒绝的变量读作质量不良，并附上 IED 给出的原因，而同一请求中的其他变量保持良好。写入会被拒绝：Operate 控制服务不属于这个驱动。
+
+### Bambu Lab 打印机
+
+通过 Bambu Lab X1、P1、A1 或 H2 打印机自己的本地 MQTT 直接与它通信，中间没有云，也没有我们的代理。用协议 `bambu`、打印机的地址，以及 `{"serial":"<serial number>","accessCode":"<LAN access code from the printer's screen>"}` 添加设备。驱动以 `bblp` 连接到 8883 端口，以序列号作为服务器名，对照 Bambu 的 CA 检查打印机的证书，向它请求一次完整状态，并保存每份报告合并后的副本，所以 P1 的部分报告和 X1 的完整报告读起来一样。变量会自动添加：State（0 空闲，1 准备中或打印中，2 暂停，3 失败，4 完成，旁边附有打印机自己的说法）、Tool0Temp 和 Tool0Target、BedTemp 和 BedTarget、ChamberTemp、Progress、Layer 和 LayerTotal、PrintTimeLeft（分钟）、File、SpeedLevel、三个风扇、WifiSignal、ErrorCode、HmsList、AmsActiveTray、DeveloperMode（来自打印机自己的 `fun` 字段）、Notice（用平实的话写出打印机的 HMS 消息）和 Job（作业的名称，或“No job”），以及对打印机报告的每个 AMS 单元的每个槽位，一个用文字说明里面是什么的 Filament 变量（“PLA, red”或“Empty”），旁边是原始的材料、颜色和剩余百分比，另外对打印机报告的每个 AMS 单元，还有它的湿度、温度，以及每个槽位的 Type、Color 和 Remain。状态名称与 EmberNET 仪表板的打印机采集器一致，所以一张 Glass 卡片两者都适用。
+
+Bambu 的授权说明指出，状态推送不需要授权，而开始打印、运动、温度、风扇和 AMS 设置需要授权，除非打印机处于开启了 Developer Mode 的 LAN Only 模式。控制变量有 JobControl（暂停、恢复、停止）、NozzleSet（0 到 300）、BedSet（0 到 120）、SpeedSet（1 到 4）和 LightSet（腔体灯）。在有人放开之前，它们是只读的，它们像任何变量一样经过写入关卡，并且各自等待打印机自己的回答。温度的 G-code 由经过检查的数字构建：没有任何变量接受来自人的 G-code。打印机连接后，驱动只发送一个请求，索取完整状态（`pushall`），不发送任何需要 Bambu 命令验证的东西；关闭了 Developer Mode 的打印机，会对这样的命令在屏幕上回应 HMS 0500-0500-0001-0007。如果列出了这条消息，Notice 会用平实的话说明，并说明要打开 LAN Only 和 Developer Mode，或者在 Developer Mode 已经打开时，重启打印机来清除它。开始打印（FTPS 上传和 `project_file`）是下一步，这个驱动里还没有。
 
 ### Shelly
 

@@ -13,7 +13,7 @@ sidebar:
 | 枢纽 | [内置代理](/zh-hans/iot/broker/)，或您自己的代理 | 承载命名空间。 |
 | primary host | [Gateway](/zh-hans/gateway/overview/) | 跟踪 birth 和 death，保存历史，触发报警，并把读数写入您的数据库。 |
 
-## 由 20 个原生驱动供数的统一命名空间软件
+## 由 21 个原生驱动供给的统一命名空间软件
 
 别再让数据散落在各自的数据流里，HotLoop 会把它们写进一个归您所有的命名空间。[设置免费演示](https://hotloop.io/free-demo/)。
 

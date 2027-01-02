@@ -156,11 +156,11 @@ Mỗi định nghĩa đi kèm các vector kiểm thử phải đạt. Có khoả
 
 | Họ thiết bị | Cách nó nói chuyện |
 |---|---|
-| Denon AVR (`denon-avr-telnet`) | ASCII, CR, TCP 23 |
+| Denon AVR (`denon-avr-telnet`) | ASCII, CR, TCP 23, với `PW`, `MV` cùng nửa bước của nó, `MU`, `SI`, `ZM` và `MS` |
 | Marantz AVR (`marantz-avr-telnet`) | cùng bộ lệnh với Denon |
 | Onkyo, Integra, Pioneer (`onkyo-eiscp`) | eISCP, TCP 60128, tiêu đề 16 byte, một script ngắn |
 | Yamaha YNCA (`yamaha-ynca`) | `@SUBUNIT:FUNCTION=VALUE`, CRLF, TCP 50000 |
-| PJLink (`pjlink`) | ASCII, TCP 4352, có bắt tay mật khẩu md5 |
+| PJLink (`pjlink`) | ASCII, TCP 4352, với bắt tay mật khẩu md5, `POWR`, `AVMT` và câu trả lời lỗi `ERRA` |
 | Epson ESC/VP21 (`epson-escvp21`) | ASCII, CR, RS-232 |
 | Sony ADCP (`sony-adcp-projector`) | ASCII, TCP 53595 |
 | BenQ (`benq-projector-rs232`) | `\r*pow=on#\r` |

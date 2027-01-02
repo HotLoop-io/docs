@@ -9,7 +9,7 @@ Du bygde det i Node-RED, og det fungerer. Kjør den samme flows.json i HotLoop F
 
 ## Et Node-RED-alternativ du kan ta i produksjon
 
-Wildveksten i Node-RED koster deg. HotLoop tar de samme tilkoblingene inn i et system du eier, med 20 innebygde drivere og HotLoop Glass-skjermer. [Sett opp en gratis demo](https://hotloop.io/free-demo/).
+Wildveksten i Node-RED koster deg. HotLoop tar de samme tilkoblingene inn i et system du eier, med 21 innebygde drivere og HotLoop Glass-skjermer. [Sett opp en gratis demo](https://hotloop.io/free-demo/).
 
 ## Et Node-RED-HMI du kan ta i produksjon
 

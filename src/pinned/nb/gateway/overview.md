@@ -1,6 +1,6 @@
 ---
 title: "PLS-gateway, PLS-historian og MQTT-historian"
-description: "Behold hver måling med en PLS- og MQTT-historian i én boks, pluss ISA-18.2-alarmhåndtering og en PLS-gateway med tjue innebygde drivere."
+description: "Behold hver måling med en PLS- og MQTT-historian i én boks, pluss ISA-18.2-alarmhåndtering og en PLS-gateway med tjueen innebygde drivere."
 sidebar:
   label: "Oversikt"
 ---
@@ -32,7 +32,7 @@ Disse sidene gjelder for {{hotloop}} og for hver utgave tilbake til 4.16.0:
 - [Installasjon](/nb/gateway/install/) dekker Helm fra det publiserte chartet eller Podman Quadlet på en boks. Den dekker også nøkkelen du må sikkerhetskopiere og de få verdiene du setter før et ekte anlegg ser det.
 - [Oppgradering](/nb/gateway/upgrading/) er prosedyren som beholder dataene dine fra 4.17.0, 4.16.0 eller 4.3.1. Den lister hver API-endring et skript vil snuble i.
 - [Skriveporten](/nb/gateway/write-gate/) lister hver sjekk mellom en forespørsel og en maskin, i den rekkefølgen koden kjører dem, og hva hver avvisning svarer.
-- [Innebygde drivere](/nb/iot/protocols/) lister alle tjue, og de åtte andre protokollene som kommer inn gjennom gateway-modus.
+- [Innebygde drivere](/nb/iot/protocols/) lister alle tjueen, og de åtte andre protokollene som kommer inn gjennom gateway-modus.
 - [Automasjoner](/nb/iot/automations/) dekker utløsere, betingelser og handlinger. Den forklarer også hvorfor en regel kompileres når du lagrer den og ikke når den utløses klokken 03 om natten.
 - [Agenttilgang](/nb/iot/mcp/) er Gateway som MCP-server og -klient, og hvordan én Gateway leser alle lokasjoner.
 

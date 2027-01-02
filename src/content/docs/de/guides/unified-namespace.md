@@ -13,7 +13,7 @@ Ein vereinheitlichter Namensraum ist ein einziger Ort, meist ein MQTT-Broker, an
 | Hub | [Der eingebettete Broker](/de/iot/broker/) oder Ihr eigener | Trägt den Namensraum. |
 | Primärer Host | [Gateway](/de/gateway/overview/) | Verfolgt Births und Deaths, führt die Historie, löst Alarme aus und schreibt Messwerte in Ihre Datenbank. |
 
-## Unified-Namespace-Software, gespeist von 20 nativen Treibern
+## Unified-Namespace-Software, gespeist von 21 nativen Treibern
 
 Schluss mit Daten in getrennten Strömen: HotLoop schreibt sie in einen einzigen Namensraum, der Ihnen gehört. [Richten Sie eine kostenlose Demo ein](https://hotloop.io/free-demo/).
 

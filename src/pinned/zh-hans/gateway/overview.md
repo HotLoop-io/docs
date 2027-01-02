@@ -1,6 +1,6 @@
 ---
 title: "PLC 网关、PLC 历史库与 MQTT 历史库"
-description: "用 PLC 和 MQTT 历史库在一台设备里保存每一个读数，另有 ISA-18.2 报警管理和带二十个原生驱动的 PLC 网关。"
+description: "用 PLC 和 MQTT 历史库在一台设备里保存每一个读数，另有 ISA-18.2 报警管理和带二十一个原生驱动的 PLC 网关。"
 sidebar:
   label: "概览"
 ---
@@ -32,7 +32,7 @@ MQTT 历史库存储每个主题。ISA-18.2 报警管理把每个事件都留在
 - [安装](/zh-hans/gateway/install/)涵盖用已发布 chart 的 Helm，或设备上的 Podman Quadlet。它还涵盖需要备份的密钥，以及真实工厂看到它之前要设置的少数几个值。
 - [升级](/zh-hans/gateway/upgrading/)是从 4.17.0、4.16.0 或 4.3.1 保留数据的步骤。它列出了脚本会踩到的每一处 API 变化。
 - [写入门](/zh-hans/gateway/write-gate/)按代码运行的顺序列出请求与机器之间的每项检查，以及每次拒绝的回应。
-- [原生驱动](/zh-hans/iot/protocols/)列出全部二十个，以及通过网关模式接入的另外八个协议。
+- [原生驱动](/zh-hans/iot/protocols/)列出全部二十一个，以及通过网关模式接入的另外八个协议。
 - [自动化](/zh-hans/iot/automations/)涵盖触发器、条件和动作。它还说明规则为什么在保存时编译，而不是在凌晨 3 点触发时。
 - [代理访问](/zh-hans/iot/mcp/)讲 Gateway 作为 MCP 服务器和客户端，以及一个 Gateway 如何读取所有站点。
 

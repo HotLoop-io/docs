@@ -31,7 +31,7 @@ HotLoop 读取 Modbus TCP 和 RTU 设备，并发布到您的 MQTT 代理，既�
 
 ## 覆盖全厂的 PLC 网关
 
-Modbus 自 1979 年起就是工厂数据的主力协议。HotLoop 是一台拥有 20 个原生驱动的 PLC 网关：同一台设备除 Modbus 外，还能读取 OPC UA、EtherNet/IP、S7comm、MTConnect 等。Modbus 驱动已在裸机上通过 TCP 对真实 Modbus 服务器完成验证，测试日期为 2026-11-17。每个驱动都会列出它测试过的对象。再在 HotLoop Gateway 里加上历史和报警，一个工具就能覆盖整个站点。
+Modbus 是自 1979 年起的工厂数据主力。HotLoop 是带有 21 个原生驱动的 PLC 网关。同一个盒子除了 Modbus，还读取 OPC UA、EtherNet/IP、S7comm、MTConnect 等。Modbus 驱动已在裸机上，通过 TCP 对照真实的 Modbus 服务器验证过，测试日期为 2026-11-17。每个驱动都列出它针对什么做过测试。在 HotLoop Gateway 里加上历史和报警，一个工具就能覆盖整个现场。
 
 [了解 HotLoop Gateway。](https://hotloop.io/gateway/)
 
@@ -112,4 +112,4 @@ HotLoop 轮询 Modbus TCP 和 RTU 设备，并发布到 MQTT 代理，可以是�
 
 ### HotLoop 是不只支持 Modbus 的 PLC 网关吗？
 
-是的。HotLoop 自带 20 个原生驱动，包括 OPC UA、Modbus TCP 和 RTU、MQTT 和 Sparkplug B、EtherNet/IP、S7comm、MTConnect、BACnet/IP 和 SNMP。每个驱动都会列出它测试过的对象。
+是的。HotLoop 自带 21 个原生驱动，包括 OPC UA、Modbus TCP 和 RTU、MQTT 和 Sparkplug B、EtherNet/IP、S7comm、MTConnect、BACnet/IP 和 SNMP。每个驱动都列出它针对什么做过测试。

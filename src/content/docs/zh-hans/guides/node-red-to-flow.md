@@ -9,7 +9,7 @@ sidebar:
 
 ## 可以直接投入生产的 Node-RED 替代方案
 
-Node-RED 越铺越散，正在消耗您的成本。HotLoop 把同样的连接收进一个归您所有的系统，带有 20 个原生驱动和 HotLoop Glass 画面。[设置免费演示](https://hotloop.io/free-demo/)。
+Node-RED 的泛滥正在让您付出代价。HotLoop 把同样的连接带进一个归您所有的系统，带有 21 个原生驱动和 HotLoop Glass 界面。[设置免费演示](https://hotloop.io/free-demo/)。
 
 ## 可以直接投入生产的 Node-RED HMI
 

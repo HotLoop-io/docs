@@ -156,11 +156,11 @@ EmberNET App Store परिभाषाओं का **कैटलॉग** प
 
 | परिवार | कैसे बात करता है |
 |---|---|
-| Denon AVR (`denon-avr-telnet`) | ASCII, CR, TCP 23 |
+| Denon AVR (`denon-avr-telnet`) | ASCII, CR, TCP 23, `PW`, `MV` और उसके आधे कदम, `MU`, `SI`, `ZM` और `MS` के साथ |
 | Marantz AVR (`marantz-avr-telnet`) | Denon जैसा ही कमांड सेट |
 | Onkyo, Integra, Pioneer (`onkyo-eiscp`) | eISCP, TCP 60128, 16 बाइट का हेडर, एक छोटी स्क्रिप्ट |
 | Yamaha YNCA (`yamaha-ynca`) | `@SUBUNIT:FUNCTION=VALUE`, CRLF, TCP 50000 |
-| PJLink (`pjlink`) | ASCII, TCP 4352, md5 पासवर्ड हैंडशेक के साथ |
+| PJLink (`pjlink`) | ASCII, TCP 4352, md5 पासवर्ड हैंडशेक, `POWR`, `AVMT` और `ERRA` त्रुटि जवाब के साथ |
 | Epson ESC/VP21 (`epson-escvp21`) | ASCII, CR, RS-232 |
 | Sony ADCP (`sony-adcp-projector`) | ASCII, TCP 53595 |
 | BenQ (`benq-projector-rs232`) | `\r*pow=on#\r` |

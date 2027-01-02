@@ -60,6 +60,8 @@ Esto es exactamente lo que ocurre cuando un destino está caído, porque esta es
 
 Una base de datos que no deja entrar a HotLoop en absoluto está **caída**, y nunca «rechazando». Eso abarca una contraseña incorrecta, la falta de permiso de inserción y una tabla a la que le falta una columna. Las lecturas esperan, y en cuanto alguien lo arregla, llegan. HotLoop solo renuncia a una lectura cuando el rechazo es sobre la propia lectura.
 
+Una base de datos que acepta la conexión y nunca responde también está **caída**, y HotLoop mantiene como máximo tres intentos en espera sobre ella. El estado dice por qué, y el siguiente intento empieza en el momento en que termina uno de los tres. Una caja de planta con una base de datos que se cuelga durante un día mantiene tres conexiones abiertas constantes y ninguna pila que crece.
+
 Cada paso queda en el registro del sistema, bajo el asunto `historian/<id>`:
 
 ```

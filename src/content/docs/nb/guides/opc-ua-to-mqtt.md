@@ -7,7 +7,7 @@ sidebar:
 
 Maskinen din kjører en OPC UA-server, og resten av anlegget vil ha verdiene på MQTT. HotLoop abonnerer på serveren, publiserer hver verdi på nytt som Sparkplug B og serverer den tilbake som OPC UA.
 
-Tjue innebygde drivere samler OPC UA, Modbus og Sparkplug B i ett navnerom du eier. Det er gratis, uten lisensnøkler. [Sett opp en gratis demo](https://hotloop.io/free-demo/) på din egen OPC UA-server.
+Tjueen innebygde drivere samler OPC UA, Modbus og Sparkplug B i ett navnerom du eier. Det er gratis, uten lisensnøkler. [Sett opp en gratis demo](https://hotloop.io/free-demo/) på din egen OPC UA-server.
 
 ## Ha OPC UA PubSub i samme strøm som resten av anlegget
 

@@ -13,7 +13,7 @@ Un espacio de nombres unificado es un único lugar, normalmente un broker MQTT, 
 | Centro | [El broker integrado](/es/iot/broker/), o el suyo | Transporta el espacio de nombres. |
 | Host primario | [Gateway](/es/gateway/overview/) | Sigue los nacimientos y las muertes, guarda el historial, genera alarmas y escribe las lecturas en su base de datos. |
 
-## Software de espacio de nombres unificado, alimentado por 20 controladores nativos
+## Software de espacio de nombres unificado, alimentado por 21 controladores nativos
 
 Deje de dejar los datos en flujos separados: HotLoop los escribe en un único espacio de nombres que es suyo. [Configure una demo gratis](https://hotloop.io/free-demo/).
 

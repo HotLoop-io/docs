@@ -31,7 +31,7 @@ HotLoop leser Modbus TCP- og RTU-enheter og publiserer dem til MQTT-megleren din
 
 ## En PLS-gateway for hele anlegget
 
-Modbus har vært arbeidshesten for anleggsdata siden 1979. HotLoop er en PLS-gateway med tjue innebygde drivere. Den samme boksen leser OPC UA, EtherNet/IP, S7comm, MTConnect og mer ved siden av Modbus. Modbus-driveren ble verifisert mot ekte Modbus-servere over TCP på bare metal, testet 2026-11-17. Hver driver oppgir hva den ble testet mot. Legg til historikken og alarmene i HotLoop Gateway, så dekker ett verktøy hele anlegget.
+Modbus har vært arbeidshesten for anleggsdata siden 1979. HotLoop er en PLS-gateway med tjueen innebygde drivere. Den samme boksen leser OPC UA, EtherNet/IP, S7comm, MTConnect og mer ved siden av Modbus. Modbus-driveren ble verifisert mot ekte Modbus-servere over TCP på bare metal, testet 2026-11-17. Hver driver oppgir hva den ble testet mot. Legg til historikken og alarmene i HotLoop Gateway, så dekker ett verktøy hele anlegget.
 
 [Se HotLoop Gateway.](https://hotloop.io/gateway/)
 
@@ -112,4 +112,4 @@ HotLoop poller Modbus TCP- og RTU-enheter og publiserer dem til en MQTT-megler, 
 
 ### Er HotLoop en PLS-gateway for mer enn Modbus?
 
-Ja. HotLoop leveres med tjue innebygde drivere. De omfatter OPC UA, Modbus TCP og RTU, MQTT og Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP og SNMP. Hver driver oppgir hva den ble testet mot.
+Ja. HotLoop leveres med tjueen innebygde drivere. De omfatter OPC UA, Modbus TCP og RTU, MQTT og Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP og SNMP. Hver driver oppgir hva den ble testet mot.

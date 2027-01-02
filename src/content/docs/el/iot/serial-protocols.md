@@ -156,11 +156,11 @@ tests:
 
 | Οικογένεια | Πώς μιλά |
 |---|---|
-| Denon AVR (`denon-avr-telnet`) | ASCII, CR, TCP 23 |
+| Denon AVR (`denon-avr-telnet`) | ASCII, CR, TCP 23, με `PW`, `MV` και το μισό βήμα του, `MU`, `SI`, `ZM` και `MS` |
 | Marantz AVR (`marantz-avr-telnet`) | το ίδιο σύνολο εντολών με το Denon |
 | Onkyo, Integra, Pioneer (`onkyo-eiscp`) | eISCP, TCP 60128, κεφαλίδα 16 byte, ένα σύντομο script |
 | Yamaha YNCA (`yamaha-ynca`) | `@SUBUNIT:FUNCTION=VALUE`, CRLF, TCP 50000 |
-| PJLink (`pjlink`) | ASCII, TCP 4352, με χειραψία κωδικού md5 |
+| PJLink (`pjlink`) | ASCII, TCP 4352, με χειραψία κωδικού md5, `POWR`, `AVMT` και την απάντηση σφάλματος `ERRA` |
 | Epson ESC/VP21 (`epson-escvp21`) | ASCII, CR, RS-232 |
 | Sony ADCP (`sony-adcp-projector`) | ASCII, TCP 53595 |
 | BenQ (`benq-projector-rs232`) | `\r*pow=on#\r` |

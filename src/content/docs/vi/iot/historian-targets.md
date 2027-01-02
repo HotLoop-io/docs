@@ -60,6 +60,8 @@ Khóa chính là `(device_id, tag_name, ts)`. Thiết bị và tag đứng trư�
 
 Cơ sở dữ liệu không cho HotLoop vào được là **ngừng hoạt động**, không bao giờ là "từ chối". Gồm sai mật khẩu, không có quyền chèn và bảng thiếu cột. Số đọc chờ, và ngay khi có người sửa, chúng được ghi vào. HotLoop chỉ bỏ một số đọc khi việc từ chối là về chính số đọc đó.
 
+Cơ sở dữ liệu nhận kết nối mà không bao giờ trả lời cũng là **ngừng hoạt động**, và HotLoop giữ tối đa ba lần thử đang chờ trên đó. Trạng thái nói lý do, và lần thử kế tiếp bắt đầu ngay khi một trong ba lần kết thúc. Một hộp nhà máy có cơ sở dữ liệu treo cả ngày giữ đều ba kết nối mở và không có đống nào phình ra.
+
 Mỗi bước đều vào nhật ký hệ thống, dưới chủ đề `historian/<id>`:
 
 ```
