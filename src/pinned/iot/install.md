@@ -1,5 +1,5 @@
 ---
-reviewed: hotloop=4.33.1
+reviewed: hotloop=4.34.9
 title: "Install HotLoop IoT {{hotloop}}"
 description: "Install HotLoop IoT on k3s with Helm, or run it on a small PC with Podman Quadlet. Use PostgreSQL or a SQLite file, no license key."
 sidebar:

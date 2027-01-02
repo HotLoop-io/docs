@@ -1,5 +1,5 @@
 ---
-reviewed: hotloop=4.33.1
+reviewed: hotloop=4.34.9
 title: "HotLoop IoT: the automation base for one box"
 description: "Run entities, automations, Glass screens, alarms, MQTT discovery and native drivers on one box. HotLoop IoT runs on SQLite or Postgres."
 sidebar:

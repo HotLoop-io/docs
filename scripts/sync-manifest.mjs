@@ -125,7 +125,7 @@ export const PAGES = [
   { product: 'iot', group: 'Screens and alerts', slug: 'iot/notifications', repo: 'hotloop', file: 'docs/NOTIFY.md', title: 'Alarm notifications', description: 'Send alarms to ntfy, Gotify, Discord, webhooks and email, and acknowledge them from your phone with a signed, single-use link.' },
   { product: 'iot', group: 'Screens and alerts', slug: 'iot/mcp', repo: 'hotloop', file: 'docs/MCP.md', title: 'Agent access', description: 'Let an agent read the whole plant and touch only what you armed, through the write gate, with a stated reason logged next to every write.' },
 
-  { product: 'iot', group: 'Devices and data', slug: 'iot/protocols', repo: 'hotloop', file: 'docs/PROTOCOLS.md', title: 'Native Drivers for a PLC Gateway', linkLabel: 'Native drivers', description: 'A PLC gateway with twenty native drivers: OPC UA gateway, Modbus TCP gateway, MQTT Sparkplug B, EtherNet/IP gateway, S7comm, MTConnect and HTTP.' },
+  { product: 'iot', group: 'Devices and data', slug: 'iot/protocols', repo: 'hotloop', file: 'docs/PROTOCOLS.md', title: 'Native Drivers for a PLC Gateway', linkLabel: 'Native drivers', description: 'A PLC gateway with twenty-one native drivers: OPC UA gateway, Modbus TCP gateway, MQTT Sparkplug B, EtherNet/IP gateway, S7comm, MTConnect and HTTP.' },
   { product: 'iot', group: 'Devices and data', slug: 'iot/serial-protocols', repo: 'hotloop', file: 'docs/SERIAL-PROTOCOLS.md', title: 'Serial and text protocol devices', description: 'Bring AV receivers, projectors, displays, matrix switchers, lighting and pool gear online with one driver. Write, test and share definitions yourself.' },
   { product: 'iot', group: 'Devices and data', slug: 'iot/firmata', repo: 'hotloop', file: 'docs/FIRMATA.md', title: 'Arduino I/O', description: 'Plug in an Arduino and its pins become tags. Read a switch, drive a relay, dim an LED, turn a servo or read I2C, over USB or TCP.' },
   { product: 'iot', group: 'Devices and data', slug: 'iot/onvif', repo: 'hotloop', file: 'docs/ONVIF.md', title: 'ONVIF cameras', description: 'Add any ONVIF camera, encoder or NVR with its address and login. Get streams, snapshots, pan tilt zoom, and motion and tamper events as tags.' },
@@ -253,8 +253,9 @@ export const SLUG_RULES = {
   ],
   // The write gate paragraphs in the Flow README run past 20 words a sentence, which the Language Guide caps. Same facts, shorter sentences.
   'flow/write-gate': [
-    [ws("Every Modbus and Siemens S7 write a flow makes goes through the same write gate HotLoop Gateway uses, so a value never reaches your equipment without a record. The gate checks the master switch, then the target's writable flag and range, writes an audit row before the value is sent and completes it after, and records a refusal as a refusal. A write request is one audit row, whatever number of registers it carries, and the row names the device (the unit for Modbus, the rack and slot for S7), the target (such as `holding:100:float32` or `DB2.DBW50`), the value or list, and the flow and node that asked."),
-      "Every Modbus and Siemens S7 write a flow makes goes through the write gate HotLoop Gateway uses. No value reaches your equipment without a record. The gate checks the master switch, then the target's writable flag and range. It writes an audit row before the value is sent, completes it after, and records a refusal as a refusal. A write request is one audit row, whatever number of registers it carries. The row names the device: the unit for Modbus, the rack and slot for S7. It names the target, such as `holding:100:float32` or `DB2.DBW50`, and the value or list. It also names the flow and node that asked."],
+    // Flow main writes the S7 sentence, and v2.23.2 (the committed pin) says Modbus only, so the rule takes both and says only what the source says.
+    [/Every\s+Modbus(\s+and\s+Siemens\s+S7)?\s+write\s+a\s+flow\s+makes\s+goes\s+through\s+the\s+same\s+write\s+gate\s+HotLoop\s+Gateway\s+uses,\s+so\s+a\s+value\s+never\s+reaches\s+your\s+equipment\s+without\s+a\s+record\.\s+The\s+gate\s+checks\s+the\s+master\s+switch,\s+then\s+the\s+target's\s+writable\s+flag\s+and\s+range,\s+writes\s+an\s+audit\s+row\s+before\s+the\s+value\s+is\s+sent\s+and\s+completes\s+it\s+after,\s+and\s+records\s+a\s+refusal\s+as\s+a\s+refusal\.\s+A\s+write\s+request\s+is\s+one\s+audit\s+row,\s+whatever\s+number\s+of\s+registers\s+it\s+carries,\s+and\s+the\s+row\s+names\s+the\s+device(\s+\(the\s+unit\s+for\s+Modbus,\s+the\s+rack\s+and\s+slot\s+for\s+S7\)|\s+and\s+unit),\s+the\s+target\s+\(such\s+as\s+`holding:100:float32`(\s+or\s+`DB2\.DBW50`)?\),\s+the\s+value\s+or\s+list,\s+and\s+the\s+flow\s+and\s+node\s+that\s+asked\./g,
+      (m, s7, dev, db2) => `Every Modbus${s7 ? ' and Siemens S7' : ''} write a flow makes goes through the write gate HotLoop Gateway uses. No value reaches your equipment without a record. The gate checks the master switch, then the target's writable flag and range. It writes an audit row before the value is sent, completes it after, and records a refusal as a refusal. A write request is one audit row, whatever number of registers it carries. The row names the device${dev.includes('rack') ? ': the unit for Modbus, the rack and slot for S7' : ' and unit'}. It names the target, such as \`holding:100:float32\`${db2 ? ' or \`DB2.DBW50\`' : ''}, and the value or list. It also names the flow and node that asked.`],
     [ws("The state database holds the two tables: `write_tag` (set `writable` to 0 to switch a target off, or set `has_range`, `min_value` and `max_value` to refuse a number outside its limits) and `write_audit`."),
       "The state database holds two tables: `write_tag`, which keeps each target's switch and limits, and `write_audit`. In `write_tag`, set `writable` to 0 to switch a target off. Set `has_range`, `min_value` and `max_value` to refuse a number outside its limits."],
   ],
@@ -309,25 +310,20 @@ Object.assign(SLUG_RULES, {
   'iot/mcp': [
     [/mcp:pat@example\.com/g, 'mcp:support@example.com'],
   ],
-  // Public copy never names n8n (Sentry voice-hotloop-brand).
-  'iot/notifications': [
-    [ws('Node-RED, n8n,\n  or a'), 'Node-RED, or a'],
-  ],
   'iot/api': [
     [/ana@plant\.test/g, 'support@plant.test'],
     [/shift-lead@example\.com/g, 'dispatch@example.com'],
   ],
   // Core's source now carries the measured queue figures itself, so the old rewrites are gone. It still ends the paragraph on the estimate the 4.18.10 notes quoted, which is a past figure told for its own sake, so that sentence comes off.
   'edge/edge-publish': [
-    [ws(" The 4.18.10 release notes quote about two and three quarter minutes and about 180 bytes a reading; those were an estimate, and these are measured."), ''],
   ],
   'flow/durable-state': [
-    [ws("A historian going down for an hour shouldn't cost you an hour of readings. A counter in a flow"), "A historian going down for an hour shouldn't cost you an hour of readings, as long as the outage fits the disk quota (256 MiB by default: about an hour at 100 readings a second for a 120-byte reading, measured on 2.13.1). A counter in a flow"],
+    [/A\s+historian\s+going\s+down\s+for\s+an\s+hour\s+shouldn't\s+cost\s+you\s+an\s+hour\s+of\s+readings(?:\.\s+A|,\s+and\s+a)\s+counter\s+in\s+a\s+flow/g, "A historian going down for an hour shouldn't cost you an hour of readings, as long as the outage fits the disk quota (256 MiB by default: about an hour at 100 readings a second for a 120-byte reading, measured on 2.13.1). A counter in a flow"],
   ],
   // The queue behind "backfilled, not a hole" is bounded, and the overview sentence did not say so. Say how long the default holds at a stated rate.
   // The sync refuses the license name on purpose. These sentences are about libraries Flow links, not about a HotLoop product, so they say permissive and keep the facts.
   'flow/plugins': [
-    [ws('both MIT or Apache-2.0. They compile into'), 'both permissively licensed. They compile into'],
+    [/both\s+MIT\s+or\s+Apache-2\.0(?:\.\s+They\s+compile|,\s+compiled)\s+into/g, 'both permissively licensed. They compile into'],
   ],
   'flow/mcp': [
     [ws('Apache-2.0 with some files still MIT while the project finishes relicensing'), 'permissively licensed, with some files still MIT while the project finishes relicensing'],

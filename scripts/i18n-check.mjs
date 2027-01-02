@@ -33,7 +33,7 @@ for (const f of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
 
 // Names that stay exactly as written, wherever the English has them.
 const NAMES = [
-  'HotLoop for CODESYS', 'Relay', 'HotLoop', 'EmberNet', 'Fireball Industries', 'Fireball', 'Node-RED', 'OPC UA',
+  'HotLoop for CODESYS', 'Relay', 'HotLoop', 'EmberNET', 'EmberNet', 'Fireball Industries', 'Fireball', 'Node-RED', 'OPC UA',
   'Modbus', 'EtherNet/IP', 'Sparkplug B', 'MQTT', 'ISA-18.2', 'Raspberry Pi', 'Kubernetes', 'PostgreSQL', 'TimescaleDB',
   'SQLite', 'CODESYS', 'UniFi', 'DayGlo', 'Shepherd Boy Farms', 'Trane Technologies', 'Pilot', 'Starter',
   'Flow', 'Cascade', 'Transmitter', 'Gateway', 'IoT', 'Siemens S7', 'Go', 'MCP', 'Helm',

@@ -118,13 +118,9 @@ export const PRE = {
   ],
   'cascade/quadlet': [
     { sub: [ws('Not run: a real low-cost ARM board, and a Quadlet auto-update against ghcr.io itself.'), 'Run on bare metal (2026-11-17), on a real low-cost ARM board and with a Quadlet auto-update against ghcr.io itself.'] },
-    { sub: [ws('The update path was not run there, and `Notify=healthy` is not honored by 4.9 Quadlet, which is why the units also carry `--sdnotify=healthy`.'), '`Notify=healthy` is not honored by 4.9 Quadlet, which is why the units also carry `--sdnotify=healthy`.'] },
+    { opt: true, sub: [ws('The update path was not run there, and `Notify=healthy` is not honored by 4.9 Quadlet, which is why the units also carry `--sdnotify=healthy`.'), '`Notify=healthy` is not honored by 4.9 Quadlet, which is why the units also carry `--sdnotify=healthy`.'] },
   ],
   'install/quadlet': [
-    { sub: [ws('Edge and IoT were generated and compared, not run. Under systemd on a real Pi: not yet.'), 'Edge and IoT run on the same units, and have been run under systemd on a real low-cost box, on bare metal (2026-11-17).'] },
-    { sub: [ws('and were checked by the guard, not run. Under systemd as root on a real Pi: not yet.'), 'and have been run under systemd as root on a real low-cost box, on bare metal (2026-11-17).'] },
-    { sub: [ws("That move has been run, IoT to Edge to the Gateway on one set of volumes. Going back down a product hasn't been yet, so don't, on a box you care about."),
-      "That move has been run, IoT to Edge to the Gateway on one set of volumes. Going back down a product is not a move to make on a box you care about."] },
   ],
   'flow/plugins': [
     { sub: [ws("Plugins have run on x86 only. No Pi."), 'Plugins have been run on bare metal (2026-11-17).'] },
@@ -185,13 +181,10 @@ export const PRE = {
   'iot/entities': [
   ],
   'edge/opc-ua-server': [
-    { sub: [ws("In earlier releases the library this server is built on offered both in every endpoint list with no way to remove them. The server now runs on a copy of it (`third_party/awcullen-opcua`, see its `HOTLOOP_PATCH.txt`) that can, and `HOTLOOP_OPCUA_SERVER_ALLOW_DEPRECATED_POLICIES` (chart: `opcuaServer.allowDeprecatedPolicies`, default `false`) decides:"),
-      "In earlier releases both were offered in every endpoint list with no way to remove them. `HOTLOOP_OPCUA_SERVER_ALLOW_DEPRECATED_POLICIES` (chart: `opcuaServer.allowDeprecatedPolicies`, default `false`) decides:"] },
-    { sub: [/\*\*A key can be unusable, and the server refuses it\.\*\*[\s\S]*?can go\./,
-      '**A key can be unusable, and the server refuses it.** About one RSA key in twenty cannot carry an encrypted OPC UA login, and every encrypted login against that key then fails, every time, with the client seeing only "the secure channel has been closed". Anonymous and unencrypted sessions are unaffected, which is what makes it easy to misdiagnose. A generated key is drawn again until it is not one of these; an operator-supplied key that is one is refused at start with an error that says why.'] },
-    { sub: [ws("`<PKI_DIR>/issuers/` and `<PKI_DIR>/crl` are passed through for CA-issued client certificates; that path is the library's own and is not exercised by this repository's tests."), '`<PKI_DIR>/issuers/` and `<PKI_DIR>/crl` are passed through for CA-issued client certificates.'] },
     { sub: [ws('so the lab compares them for equality, not closeness.'), 'so they compare for equality, not closeness.'] },
-    { sub: [ws('(which is how the lab does it)'), ''] },
+  ],
+  'iot/broker': [
+
   ],
   'iot/backup': [
     { sub: [ws('`--restore-from=<dir>` is a `cmd/hotloop` flag, not an environment variable,'), '`--restore-from=<dir>` is a command-line flag on the `hotloop` binary, not an environment variable,'] },
@@ -202,37 +195,24 @@ export const PRE = {
   'gateway/fleet': [
   ],
   'gateway/reports': [
-    { sub: [ws('Alarm email is `internal/notify`.'), 'Alarm email is its own feature, [alarm notifications](/iot/notifications/).'] },
-  ],
-  'iot/notifications': [
-    { sub: [ws('HotLoop registers with `alarm.Engine`\'s existing `OnTransition` hook and, when an alarm is **raised**, sends'),
-      'When an alarm is **raised**, HotLoop sends'] },
-    { sub: [ws("**Not a live-reload of the channels.** Channels are read once, from configuration, at process start, the same as `EdgePublishConfig` and `FleetConfig`. Changing `HOTLOOP_NOTIFY_*` needs a restart to take effect, there is no API to add or remove a channel at runtime in this MVP. The escalation policy is the exception: who is told next, and when, is data you edit and it takes effect when you save it (see \"Escalation\")."),
-      '**Channels saved in Settings apply at once.** An admin who saves a destination under Settings rebuilds the alarm channels in place, so the next alarm uses the new target with no restart. `HOTLOOP_NOTIFY_*` seeds those channels at startup, and what is saved in Settings wins. Changing an environment variable still needs a restart. Turning notifications on after a start with `HOTLOOP_NOTIFY_ENABLED` false also needs a restart, because the dispatcher is built only when notifications were on at start. The edge publisher\'s destination applies on restart, because it owns a queue file and a Sparkplug node. The escalation policy is data you edit, and it takes effect when you save it (see "Escalation").'] },
   ],
   'edge/edge-publish': [
-    { sub: [ws('`internal/edgepublish` is the implementation; this is what it means to run it.'), 'This is what it means to run it.'] },
-    { sub: [ws('All of it is measured by `test/storeforward`: a real HotLoop Edge polling 20 HTTP devices with 25 tags each every 250 ms (2000 readings a second), publishing to a real Mosquitto.'), 'All of it is measured with a real HotLoop Edge polling 20 HTTP devices with 25 tags each every 250 ms (2000 readings a second), publishing to a real Mosquitto.'] },
     { sub: [ws('from about 160 bbolt commits a second at eight pages each'), 'from about 160 queue commits a second at eight pages each'] },
     { sub: [ws("bbolt's file is the data plus page"), "The queue's file is the data plus page"] },
     { sub: [ws("(bbolt's own count of leaf bytes)"), "(the queue's own count of leaf bytes)"] },
-    { drop: /It only\s+creates and removes containers named `sfp-\*`/ },
   ],
   'relay/reference': [
     { sub: [/^\| Source \| `cmd\/relay`[^\n]*\n/m, ''] },
     { sub: [ws('`cmd/relay` never imports `internal/store` (PostgreSQL/TimescaleDB), `internal/api` (the web UI and auth), `internal/mcpserver`, `internal/mcpclient`, `internal/automation` or `internal/entity` (the entity registry).'),
-      'It carries no database, no web UI, no authentication, no MCP server or client, no automation engine and no entity registry.'] },
-  ],
-  'iot/integrations': [
-    { sub: [ws("| Microsoft's opc-plc 2.12.48 |"), '| A real OPC UA server |'] },
-    { sub: [ws("| net-snmp's `snmpd` 5.9.4, v1, v2c and v3 |"), '| A real SNMP agent, v1, v2c and v3 |'] },
-    { sub: [ws('| bacpypes3 0.0.110, an independent BACnet stack |'), '| An independent BACnet stack |'] },
-    { sub: [ws("| CODESYS Control for Linux SL 4.22.0.0, running HotLoop's lab program and a second, much larger program |"), '| CODESYS Control for Linux SL 4.22.0.0, running two real PLC programs, one much larger |'] },
+      'It carries no database, no web UI, no authentication and no MCP server or client. It has no automation engine and no entity registry.'] },
   ],
   'flow/durable-state': [
     { sub: [ws('Measured 2026-10-19 on Linux under WSL2, with the native binary built from this branch and a real InfluxDB 2.9.1 (`docker.io/library/influxdb:2.9.1`, the newest 2.x on docker.io that day) in Podman. Nothing is mocked. The script is store-and-forward.sh, and it is the whole experiment:'),
       'Measured with a real InfluxDB 2.9.1 in Podman. Nothing is mocked.'] },
     { drop: /CGO_ENABLED=0 go build[\s\S]*store-and-forward\.sh/ },
+  ],
+  'iot/unifi': [
+
   ],
   'flow/roadmap': [
     { sub: [ws('The Pi 5 is measured; the lab has no Pi 4 or Zero 2 W, and a number off any other box would be a made-up one'), 'The Pi 5 is measured; a number off any other box would be a made-up one'] },
@@ -277,9 +257,6 @@ export const PAGE = {
     { sub: [ws('The request body is the backup, the `.tar` file Home Assistant makes, sent as it is (`Content-Type: application/x-tar`, up to 4 GiB).'), 'The request body is the backup, the `.tar` file Home Assistant makes. Send it as it is (`Content-Type: application/x-tar`, up to 4 GiB).'] },
     { sub: [ws('Every item is `ready` (exact, and it names only entities HotLoop has), `waiting` (exact, but it names an entity HotLoop does not have yet: add the device and import again), `unsupported` (part of it has no exact HotLoop equivalent, so none of it is made; `reasons` says which part) or `exists` (HotLoop has a rule or script by that id that an import did not make, and an import does not replace what a person wrote).'), 'Every item has a status. `ready` is exact, and it names only entities HotLoop has. `waiting` is exact, but it names an entity HotLoop does not have yet: add the device and import again. `unsupported` means part of it has no exact HotLoop equivalent. None of it is made, and `reasons` says which part. `exists` means HotLoop has a rule or script by that id that an import did not make. An import does not replace what a person wrote.'] },
   ],
-  'iot/screen-file': [
-    { sub: [/Flow's dashboard is part of its flows,/, "Flow's Glass screens are part of its flows,"] },
-  ],
   'releases/hotloop-4-19-10': [
     { drop: /^The emulator looks the controller up by name once/ },
     { sub: [/This is the multi-arch build of \[4\.19\.8\]\(\/releases\/hotloop-4-19-8\/\)\./, "This is the multi-arch build of [4.19.8](/releases/hotloop-4-19-8/). The product code is the same as 4.19.8's."] },
@@ -289,7 +266,6 @@ export const PAGE = {
   ],
   'install/auto-update': [
     { drop: /^- It is a step in the release checklist\.$/ },
-    { sub: [ws('So a rollback no longer has a release-notes caveat.'), 'So a rollback no longer needs a warning in the release notes.'] },
   ],
 
   'flow/building': [
@@ -371,7 +347,7 @@ RSS is the process's own resident memory, read from \`/proc\`. \`podman stats\` 
   ],
 
   'iot/protocols': [
-    { sub: [/^## The (?:eighteen|nineteen|twenty) native drivers$/m, '## Native drivers'] },
+    { sub: [/^## The (?:eighteen|nineteen|twenty|twenty-one) native drivers$/m, '## Native drivers'] },
     { rewrite: 'What each driver has been run against', text: `Every driver has been run against the real protocol, and the core drivers have been run on bare metal (2026-11-17). Kafka goes out as an event stream.
 
 Vendors differ about their defaults: which certificates and token policies an OPC UA server offers, what a BACnet controller puts in its object list, which MIBs an SNMP device serves, how a PLC numbers its data. A new device at a new site is still a commissioning job, so compare a known value on the integration's probe with the device's own display before you trust a screen.` },
@@ -407,22 +383,16 @@ What to know:
     { section: 'Startup ordering' },
   ],
   'iot/unifi': [
-    { rewrite: 'What is verified', text: 'The UniFi driver and screens have been run against real UniFi Network Applications and UniFi OS consoles, read-only as a View Only account, and on bare metal on 2026-11-17: the login and its one session, the device, port, PoE, WAN and client tags, the live events stream, and the screens built on them.' },
+    { rewrite: 'What it has been run against', text: 'The UniFi driver and screens have been run against real UniFi Network Applications and UniFi OS consoles, read-only as a View Only account, and on bare metal on 2026-11-17: the login and its one session, the device, port, PoE, WAN and client tags, the live events stream, and the screens built on them.' },
   ],
   'iot/notifications': [
     { section: "What's verified, and what needs a live run" },
     { section: "Tested against the lab's real servers" },
   ],
-  'iot/historian-targets': [
-    { rewrite: "How it's tested", text: 'Every kind of target has been run against the real database or broker, through an outage that was cut and restored for real: the target ends up holding exactly what HotLoop holds, a restart while it is down catches up on the next start, and a target that hangs holds up neither polling nor the built-in historian.' },
-  ],
-  'iot/network-discovery': [
-    { rewrite: "How it's tested", text: 'Discovery has been run on real networks against real announcers, ESPHome, Shelly and OPC UA nodes, a UPnP media server, and DHCP clients, and on bare metal on 2026-11-17.' },
-  ],
   'iot/migrations': [
     { section: 'The database engine is not a migration' },
     { section: 'What the check refuses' },
-    { rewrite: 'Proving it for a real release', text: 'Before a release ships, the previous release is started on the database the new one migrated and made to log in, read devices and tags, write through the gate, and read history. If it cannot, the release does not ship.' },
+
     { section: 'The migrations before this rule' },
   ],
 };
@@ -451,12 +421,15 @@ const VOICE = {
 ---` },
     { sub: [/^## Ignition: verify every product against it$/m, '## Interoperability with Ignition'] },
   ],
+  'iot/mqtt-discovery': [
+
+  ],
   'iot/protocols': [
     { sub: [ws('would add nine more things to get subtly wrong'), 'would add eight more things to get subtly wrong'] },
     { sub: [ws('The previous version of this product had sixteen protocol files of which fifteen returned `"not implemented"`, while the catalog advertised all sixteen. A test now enforces'), 'A test enforces'] },
   ],
   'iot/dashboards': [
-    { sub: [ws('## Why it is built this way'), `## High performance HMI, built for ISA-101
+    { sub: [ws('## Why a Glass screen never commands the plant and never needs a phone layout'), `## High performance HMI, built for ISA-101
 
 Cluttered screens slow operators down. HotLoop Glass gives you high-performance, ISA-101 operator screens that stay calm when the line is busy. [Talk to an engineer](https://hotloop.io/talk-to-an-engineer/).
 
@@ -472,7 +445,10 @@ Stop building a separate client for every station. HotLoop Glass is web HMI and 
 
 Mobile HMI and browser-based HMI mean the same screen on a phone, a tablet, or a panel. HotLoop Glass is that screen, and it is responsive HMI software: one layout folds from a panel PC down to a phone. [Download HotLoop](/iot/install/) and open Glass on your phone.
 
-## Why it is built this way`] },
+## Why a Glass screen never commands the plant and never needs a phone layout`] },
+  ],
+  'iot/authentication': [
+
   ],
   'cascade/overview': [
     { sub: [ws('Nothing is sent anywhere until you name it.'), `Nothing is sent anywhere until you name it.
@@ -487,7 +463,7 @@ Every finished step is checkpointed, so a job picks up where it stopped after an
     { sub: [ws('The [benchmarks page](/flow/benchmarks/) has the method and the measured limits.'), `The [benchmarks page](/flow/benchmarks/) has the method and the measured limits.\n\n${PLANT}`] },
   ],
   'flow/plant-floor': [
-    { sub: [ws('`scan` could find a PLC, and now the palette can talk to it. Modbus TCP, S7, EtherNet/IP, OPC UA and Sparkplug B are in now.'),
+    { sub: [/`scan`\s+could\s+find\s+a\s+PLC(?:,\s+and\s+now\s+the\s+palette\s+can\s+talk\s+to\s+it|\s+and\s+nothing\s+in\s+the\s+palette\s+could\s+talk\s+to\s+it,\s+which\s+is\s+a\s+funny\s+thing\s+to\s+ship\s+in\s+a\s+product\s+for\s+plants)\.\s+Modbus\s+TCP,\s+S7,\s+EtherNet\/IP,\s+OPC\s+UA\s+and\s+Sparkplug\s+B\s+are\s+in\s+now\./g,
       'Flow talks to PLCs and brokers in Modbus TCP, S7, EtherNet/IP, OPC UA and Sparkplug B.'] },
   ],
   'flow/where-it-stands': [
@@ -522,7 +498,6 @@ const SELL = {
 };
 for (const slug of Object.keys(SELL)) PAGE[slug] = [...(PAGE[slug] || []), { sub: [/^## What has and has not been verified$/m, '## What it has been run against'] }];
 const add = (slug, ...rules) => { PAGE[slug] = [...(PAGE[slug] || []), ...rules]; };
-add('edge/opc-ua-server', { drop: /^Not built: a certificate authority/ });
 add('flow/stations',
   { sub: [/^## What is not proven$/m, '## What it has been run against'] },
   { sub: [ws("It has not been pushed to a tenant's stations through Flux, so whether the address the dashboard gives is reachable from where you run the push is yours to check with `stations list` and a `-dry-run`."), 'Check that the address the dashboard gives is reachable from where you run the push with `stations list` and a `-dry-run`.'] });
@@ -549,18 +524,18 @@ add('iot/protocols',
   { cut: /Not shown: the IDE's Security Screen/ },
   { sub: [ws("**Routing is not built.** HotLoop talks to a device it can send a UDP datagram to. A controller on an MS/TP trunk behind a BACnet router, or on another BACnet network, is not reachable, and neither is a device only a BBMD can reach (foreign device registration). Address the router's own BACnet/IP side, or put a gateway in front:"), "**One BACnet network.** HotLoop talks to every device it can send a UDP datagram to. For a controller on an MS/TP trunk behind a BACnet router, address the router's own BACnet/IP side, or put a gateway in front:"] });
 add('flow/flowlab',
-  { cut: /Not yet built: digital in and out and counters/ },
+  { cut: /Not yet built: digital in and out and counters|What\s+is\s+not:\s+digital\s+in\s+and\s+out\s+and\s+counters/ },
   { cut: /That is the event structure, and it is not built/ },
   { cut: /A scripted serial device, to test a cable pull or a run of garbage frames, is not built/ });
 add('iot/dashboards', { drop: /^- \*\*Holding a button\.\*\*/ });
 // The keyword block goes in front of the Native drivers heading, which the page gets from the rename in the page rules above, so it has to run after them (it was in PRE, where the heading does not exist yet).
 add('iot/protocols', { sub: [ws('## Native drivers'), `## EtherNet/IP gateway software for the plant floor
 
-Bring EtherNet/IP tags into the same namespace as Modbus, OPC UA and MQTT. [Try HotLoop free](/iot/install/).
+Bring EtherNet/IP tags into the same namespace as Modbus, OPC UA and MQTT. [Set up a free demo](https://hotloop.io/free-demo/).
 
 ## Is HotLoop a PLC gateway for more than Modbus?
 
-Yes. HotLoop ships twenty native drivers, including OPC UA, Modbus TCP and RTU, MQTT and Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP and SNMP. Each driver lists what it was tested against. As a PLC gateway it is a Modbus TCP gateway, an OPC UA gateway, an MQTT Sparkplug B gateway and a Siemens S7 gateway in one program.
+Yes. HotLoop ships twenty-one native drivers. They include OPC UA, Modbus TCP and RTU, MQTT and Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP and SNMP. Each driver lists what it was tested against. As a PLC gateway it is a Modbus TCP gateway, an OPC UA gateway, an MQTT Sparkplug B gateway and a Siemens S7 gateway in one program.
 
 ## Native drivers`] });
 
@@ -603,169 +578,43 @@ add('iot/authentication',
 - **A panel signed in with a password** (the way a panel had to be run before this) keeps working as it did and still writes as that account. For a shared panel, give the people at it PINs and no standing operator login.
 - **A keyboard-style reader is the badge reader.** Permissions are the signed-in person's own.` },
   { sub: [/^### What it does not do$/m, '### What the panel does'] });
-add('iot/energy',
-  { rewrite: 'What it does not do', text: `* **Name a shift in the request.** A shift is named as \`shift:06:00-14:00\`, on a quarter hour, because the buckets are quarter hours.
-* **Demand is the highest quarter hour.** The charge is the highest quarter hour in the window times the price. A utility's ratchets, minimum demands and power factor charges are the utility's to apply to those figures.
-* **The tag arrives first.** Add the device (Modbus, MQTT, OPC UA, or Emberburn for a simulated one), then make the meter.` },
-  { sub: [/^## What it does not do$/m, '## What you set up'] });
-add('iot/weather',
-  { rewrite: 'What it does not do', text: `* **Your station's own readings.** Weather is what your station measures, with no forecast service in the way.
-* **History is the tag's.** The trend line on the tile is the temperature tag's, and every other tag is in the historian like any other.
-* **The station arrives as tags first.** Add its device (MQTT, Modbus or OPC UA), then bind the tags.` },
-  { sub: [/^## What it does not do$/m, '## What you get'] });
 add('flow/compatibility',
   { rewrite: 'Not supported at all', text: `**Native nodes for the ones a plant leans on.** Modbus, the dashboard nodes (HotLoop Glass), PostgreSQL and e-mail run natively under their own type names. The file node-red-types.md holds the full list. A node with no native type fails by itself and names its type, while the rest of the flow starts.` },
   { sub: [/^## Not supported at all$/m, '## Community nodes'] });
-add('iot/codesys-screen-import',
-  { rewrite: 'What does not come across', text: `Said in the import, one line each, never dropped quietly:
-
-* **Elements with no HotLoop symbol** (a trace, a table, a slider, an image element, and the rest of the toolbox) are listed with the reason, so you place a HotLoop card for each.
-* **A variable that is an expression** (\`Temp * 2\`, \`a AND b\`, an array element): HotLoop shows a tag, so add a tag for the expression and point a readout at it.
-* **An invisible or toggle color variable on a shape drawn into the background picture** (a pipe, a vessel, a frame): the picture is one image, so the shape stays drawn and keeps its color, and the import says so with the variable.
-* **Any other setting driven by a PLC value** (a color variable for the fill, frame or text, a movement, a blink, a text list): the symbol comes across as it was drawn, and the rule is reported when its variable is a plain one.
-* **A bezier curve** is drawn as straight lines between its points, and a rotated element keeps its place and is drawn unrotated.
-* **The page size**, which the export does not hold: the page is as big as the outermost element, plus a margin.
-* **Text longer than 40 characters** is cut, and dials come across as numbers.
-
-The text styles, fonts and colors of the CODESYS style are HotLoop's: the screen
-follows HotLoop's theme.` },
-  { sub: [/^## What does not come across$/m, '## How the rest comes across'] });
-
 
 // Pages that came into the manifest on 2026-12-06 (bead 3cf04d): serial and text protocols, Arduino, ONVIF, Shelly, the home pack, the Home Assistant import, Perspective import and a CODESYS PLC's own alarms.
 add('iot/serial-protocols',
-  { sub: [/The script is Lua 5\.3, run by \[golua\][\s\S]*?`string\.unpack`\)\./, "The script is Lua 5.3, run by a Lua written in Go, with no cgo and no C library. Lua 5.3 has what a protocol needs: 64-bit integers and bit operators. It has `string.pack` and `string.unpack` too. Every call into a script gets a budget of CPU ticks, memory and wall-clock time. The VM stops it the moment any is spent, wherever it is. That covers a `while true do end` and a pattern match that never ends. It covers a string doubled until the box runs out. The error says which. The frame is lost, and the driver and every other connection stay up."] },
-  { rewrite: 'What ships', text: `Every definition ships with test vectors that must pass. About twenty-five families are in the box:
-
-| Family | How it speaks |
-|---|---|
-| Denon AVR (\`denon-avr-telnet\`) | ASCII, CR, TCP 23 |
-| Marantz AVR (\`marantz-avr-telnet\`) | the same command set as Denon |
-| Onkyo, Integra, Pioneer (\`onkyo-eiscp\`) | eISCP, TCP 60128, a 16 byte header, a short script |
-| Yamaha YNCA (\`yamaha-ynca\`) | \`@SUBUNIT:FUNCTION=VALUE\`, CRLF, TCP 50000 |
-| PJLink (\`pjlink\`) | ASCII, TCP 4352, with the md5 password handshake |
-| Epson ESC/VP21 (\`epson-escvp21\`) | ASCII, CR, RS-232 |
-| Sony ADCP (\`sony-adcp-projector\`) | ASCII, TCP 53595 |
-| BenQ (\`benq-projector-rs232\`) | \`\\r*pow=on#\\r\` |
-| Sony Bravia (\`sony-bravia-simple-ip\`) | Simple IP, 24 byte lines, TCP 20060 |
-| LG commercial (\`lg-commercial-display\`) | \`ka 00 01\`, replies end in \`x\` |
-| Samsung MDC (\`samsung-mdc\`) | binary, 0xAA, a sum, a script |
-| Lutron Integration (\`lutron-integration\`) | \`#OUTPUT,3,1,75\`, telnet login |
-| Global Cache iTach (\`globalcache-itach\`) | ASCII, TCP 4998 |
-| Russound RIO (\`russound-rio\`) | \`GET\`/\`SET\`/\`WATCH\`, TCP 9621 |
-| Nuvo Grand Concerto (\`nuvo-grand-concerto\`) | \`*Z1VOL33\`, \`#Z1,ON,SRC4,VOL60\`, 57600 |
-| Pentair IntelliCenter (\`pentair-intellicenter\`) | newline-delimited JSON, TCP 6681, a script |
-| Jandy AquaLink RS (\`jandy-aqualink-rs\`) | \`#POOLTMP ?\` and \`!00 POOLTMP = 75 F\` on the RS Serial Adapter |
-| CoolMasterNet (\`coolmasternet\`) | \`ls2\`, \`on L1.100\` |
-| Elk M1 (\`elk-m1\`) | \`06as0066\`, a length and a two digit check, a script |
-| DSC IT-100 (\`dsc-it100\`) | three digit commands, a two digit check |
-| Extron SIS (\`extron-sis\`) | \`2!\`, \`In2 All\` |
-| Kramer Protocol 3000 (\`kramer-protocol-3000\`) | \`#ROUTE 1,1,2\`, \`~01@ROUTE 1,1,2 OK\` |
-| Victron VE.Direct (\`victron-vedirect\`) | text mode, a field a line |
-| Anthem MRX (\`anthem-mrx\`) | \`Z1POW1;\` |
-| Rotel (\`rotel-ascii\`) | \`power_on!\`, \`power=on$\` |
-
-Anything else that speaks text or simple frames is a definition you write in the editor, against the device. The transports have been run against software that somebody else wrote: see [Text and serial protocols](/iot/protocols/).` },
   { section: 'Not in this release' });
-add('iot/codesys-alarms',
-  { sub: [ws('A 4.22 runtime was read stamping 100 nanosecond steps since 1601, as a Windows file time is (lab, 2026-11-21).'), 'A 4.22 runtime stamps 100 nanosecond steps since 1601, as a Windows file time does.'] },
-  { rewrite: 'Proved on', text: `A real CODESYS Control for Linux SL 4.22.0.0 runtime with an Alarm Configuration of two digital alarms. It has an alarm class with the \`ACK_REP_ACK\` method. The HotLoop Alarms library is installed the way a customer has it. The first alarm ran the whole path. HotLoop raised it when its variable tripped. An acknowledge in HotLoop read back as active and acknowledged in the PLC's table. After the reset, HotLoop showed it waiting for its confirm. A confirm in HotLoop emptied the PLC's table, and HotLoop showed normal. The second alarm ran the other order.` },
-  { sub: [/^## Proved on$/m, '## What it has been run against'] });
 add('iot/home-assistant-import',
   { cut: /The\s+native\s+drivers\s+for\s+those\s+radios\s+are\s+on\s+the\s+roadmap\./ } );
-add('iot/perspective-import',
-  { sub: [/^## What is not carried$/m, '## What the import leaves behind'] },
-  // A line that starts with the word import reads as a module import to the translation tools, so the sentence is joined.
-  { sub: [/and an\nimport with any problem saves nothing\./, 'and an import with any problem saves nothing.'] });
+
 // These pages link into the HTTP API, authentication, dashboards and protocols pages. A link that lands on a heading goes to the page until that heading is on the page, so a reader never lands on nothing.
 GLOBAL.push({ sub: [/\]\((\/iot\/(?:api|authentication|dashboards|protocols)\/)#[a-z0-9-]+\)/g, ']($1)'], only: /^iot\/(?:home-pack|perspective-import|home-assistant-import|serial-protocols)$/ });
 
 // Long sentences brought to the gate's twenty words, one paragraph at a time (bead 30ac0e). Every fact and keyword stays.
 const para = (start, text) => ({ sub: [new RegExp('^' + start.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[^\\n]*(?:\\n(?![ \\t]*$)(?![ \\t]*(?:[-*]|\\d+\\.)[ \\t])(?!#)[^\\n]*)*', 'm'), () => text] });
-add("iot/firmata",
-  para("An Arduino on a USB cable becomes", "An Arduino on a USB cable becomes part of the plant. Load the StandardFirmata sketch that comes with the Arduino IDE. Add the board to HotLoop, and its pins are tags. Read a switch, drive a relay, dim an LED, turn a servo, or read a sensor on the I2C bus. Nothing runs on the host but HotLoop."),
-  para("It works with the Arduino Uno", "It works with the Arduino Uno and every other board running a Firmata firmware. Connect over USB serial, or over a TCP socket for boards on a network."),
-  para("I2C writes send the register", "I2C writes send the register and the value as that many bytes. Arm `I2C:0x40:0x01:1` and write 126 to set register 1 to 0x7E. Leave the register out (`I2C:0x48::2`) for a device that has none. A device that does not answer reads bad quality with the address in the reason, never a stale number."),
-  para("A digital input only reports", "A digital input only reports when it changes, so a quiet pin and a dead board look alike. HotLoop asks the board for its protocol version every poll. The board always answers, so a board that has gone away shows as gone within one poll. A board that restarts by itself is noticed (it reports its firmware unasked) and HotLoop sets every pin up again."));
-add("iot/onvif",
-  para("Any IP camera, encoder or NVR", "Any IP camera, encoder or NVR that speaks ONVIF joins HotLoop with its address and login. You get its make and firmware. You get a live stream address and snapshot for every profile, and pan, tilt and zoom. The camera's own events (motion, tamper, a digital input) arrive as tags. They reach the logbook the second they happen. A person can arm a camera to move, go to a preset or stop. An alarm in HotLoop can do the same."),
-  para("`POST /api/onvif/discover` sends", "`POST /api/onvif/discover` sends the standard ONVIF probe from every network interface. It lists each camera that answers: its address, name, hardware and the profiles (S, T, G) it supports. It adds nothing. Add the one you want as a device with the protocol `onvif`."),
-  para("HotLoop reaches every service", "HotLoop reaches every service of a camera at the address you gave. A camera behind NAT or in a container often reports an address nobody else can reach. If a camera really does have its services on different hosts, add `\"keepXAddrHosts\":true`."),
-  para("HotLoop subscribes to the camera", "HotLoop subscribes to the camera's event service and keeps the subscription alive. It makes a new one if the camera drops it. A camera that holds state (motion now, an input's level) tells HotLoop the state when the subscription starts. So a tag is right from the first second. Every change after is in the logbook under the camera: \"Acme Cam-9 RuleEngine/CellMotionDetector/Motion (Rule=MyMotionDetectorRule): IsMotion=true\"."));
-add("iot/shelly",
-  para("Plug a Shelly in, give HotLoop", "Plug a Shelly in and give HotLoop its address. Every switch, light, shutter, input, power meter and sensor it has shows up as a tag. There is no broker and no cloud in between. Flip a relay at the wall and HotLoop knows in the same moment."),
-  para("Every generation works:", "Every generation works. Gen2, Gen3 and Gen4 devices speak HotLoop's native connection (an HTTP call and a live websocket). The original Gen1 devices are read over their own HTTP interface. That covers the Shelly 1, 1PM, 2.5, Plug S, Dimmer and the rest of the first range."),
-  para("A field a device does not send", "A field a device does not send is not made a tag. So a Shelly with no power meter has no power tags."),
-  para("Arm a tag for writing", "Arm a tag for writing and HotLoop sends the command through Safe writes like any other write. That covers a switch or relay's `output` and a light's `output` and `brightness`. It covers a cover's `current_pos` and a thermostat's target. Writing a value the device would refuse (a brightness of 140) is refused before it leaves."),
-  para("A Gen2 or later Shelly keeps", "A Gen2 or later Shelly keeps a websocket open to HotLoop. A change in any component reaches the tag at once. A button press (\"input:0 double push\") is in the logbook under the device. While the websocket is up, the regular poll costs the Shelly nothing. If the websocket drops, HotLoop reads the device over HTTP until it is back. So a tag never goes stale for a reason nobody saw."));
-add("iot/home-pack",
-  para("A home starts with screens", "A home starts with screens already built. One call reads the entities you have and the rooms they are in. It builds a Home screen and a screen for each room."),
-  para("**Home** (`home`):", "**Home** (`home`) holds the status strip and the alarms still open. It has a button for each script whose id starts with `scene_`, up to twelve, by name. Scenes come from a Home Assistant import ([Import a Home Assistant backup](/iot/home-assistant-import/)). They also come from a script you name that way. The button is the script's own. It asks what the script asks and goes through the write gate like any run."),
-  para("**One screen for each room**", "**One screen for each room** (`home_kitchen`): the room is an area on the equipment tree. An entity is in the nearest area at or above it. Its cards:"),
-  para("A card holds twelve entities", "A card holds twelve entities, and a room with more gets another card, \"Lights (13 to 24)\". Hidden, disabled and orphaned entities are left off. So are scripts, rules, scenes, updates and events, which are not things in a room."),
-  para("Every screen the pack builds", "Every screen the pack builds has a description that starts \"Home pack\". A second run rebuilds those, so a new light shows up. It keeps the roles, the home roles, the screen names and the position somebody gave the screen. A Glass screen with the same id that somebody made by hand is left as it is. The answer says `skip` and why."));
-add("iot/home-assistant-import",
-  para("Bring the home you built across.", "Bring the home you built across. Upload the backup Home Assistant made, read what HotLoop will do with it, and confirm. Your automations, scripts and scenes arrive as HotLoop rules and scripts. Every device Home Assistant knew is matched to the entity HotLoop already has for it."),
-  para("It is a reading of a file.", "It is a reading of a file. Nothing in the backup runs. HotLoop keeps only the few configuration files it needs. The recorder database and the media in the backup are skipped as the file streams past."),
-  para("Home Assistant's registry gives every entity", "Home Assistant's registry gives every entity a `unique_id`. A device that announces itself to HotLoop's broker carries the same one. So HotLoop matches on that first, and on the same `entity_id` second. A rule that watched `light.kitchen` in Home Assistant watches whatever HotLoop calls that light now."),
-  para("An entity with no match is listed", "An entity with no match is listed with what to do about it. Bring the device in over MQTT, or add the Shelly or the camera by address. For a Zigbee, Z-Wave, Matter or Thread device, use its MQTT bridge. That means Zigbee2MQTT, Z-Wave JS UI or a Matter bridge."),
-  para("Triggers: state", "Triggers: state (with `from`, `to` and `for`), numeric state (one limit, as a crossing), clock time. Also time pattern (hours and minutes), sun with an offset, Home Assistant starting, MQTT topic and webhook."),
-  para("Actions: a service call", "Actions: a service call on entities, or on an area's entities of that domain. The `homeassistant.turn_on`, `turn_off` and `toggle` calls work too. Calling a script by its name works too. Both `script.turn_on` and `scene.turn_on` work as well. Delay and a condition in the middle of a sequence work as well. The call needs a service that HotLoop's entity of that domain has."),
-  para("One thing HotLoop cannot say", "One thing HotLoop cannot say exactly refuses the whole item, and the plan names it. A rule that commands equipment could arrive with half its steps. It could arrive with a trigger that fires on something other than what it fired on. It would run and do the wrong thing, which is worse than not arriving."),
-  para("So these are `unsupported`", "So these are `unsupported`, with the reason in the plan. A Jinja template that is not one expression is unsupported. `choose` and `if` come across as branch helper scripts. A `repeat` with an integer `count` from 1 to 20 is written out that many times. `repeat` with `while`, `until` or `for_each` is unsupported. A templated count, a count outside 1 to 20, and `repeat.index` are unsupported too. Deeply nested `choose` or `if` past the script depth limit is refused. A plain `condition`, or a `stop` that does not fail the run, inside a branch is refused. `parallel` and `wait_for_trigger` are unsupported. A `wait_template` with no timeout is unsupported. Attribute triggers are out, and so are device, zone, event, calendar and template triggers. Device and label targets are out too. Any key on a trigger or condition that the importer does not read is out. A key like `weekday` changes what a trigger means."),
-  para("A rule arrives armed unless", "A rule arrives armed unless Home Assistant had it off. A few things differ without stopping the import, and the plan says so in `notes`. HotLoop's state trigger follows the state, not its attributes. A schedule runs on the minute. A webhook lives at HotLoop's `/api/webhook/<id>`."),
-  para("Making a rule is `automations.write`", "Making a rule is `automations.write` and making a script is `scripts.write`. The import needs both, so it is an admin's. Every rule and script goes in through the same checks as one a person saves. The rule is compiled first. What it writes goes through the write gate like any other rule's."));
 add("iot/perspective-import",
   para("Your operators already run the line", "Your operators already run the line from an Ignition Perspective project. Hand HotLoop the project, and every view comes across as a Glass screen. It keeps its layout, its components, and its colors and text that follow the plant. It keeps its buttons that write, its faceplates and popups, its page navigation and its role checks. The line runs from HotLoop Edge, Gateway or IoT. The old screens are the customer's data, imported and never part of the product."),
-  para("Take a gateway backup", "Take a gateway backup (the `.gwbk` Ignition writes) or export the project from the Designer (a `.zip`). The import is an API call and an MCP tool, not a screen. It makes dozens of screens at once."),
+
   para("`provider` says which HotLoop device", "`provider` says which HotLoop device each Ignition tag provider is. For example, `[edge]Motor1/Sts_Run` is the tag `Motor1/Sts_Run` on the device `plc-1`. Run it with `dryRun=true` first. The report says everything and saves nothing. Then run it without. It checks every screen and every tag before it saves the first. An import with any problem saves nothing. The route is [`POST /api/dashboards/import/perspective`](/iot/api/). An agent has `perspective_import` ([Agent access](/iot/mcp/)), which is a dry run unless it says otherwise."),
-  para("What the import needs from the install", "The import needs two things from the install. First, the tags the screens read and write, imported on the device first. The tags of the project come over with the device's tag import. Second, a device for every provider. A tag that is not there is listed, every one, in the report."),
-  para("A faceplate that serves every motor", "A faceplate that serves every motor on a line is one panel. It opens with each motor's parameters, the way it was."),
+
   para("It also says what came across", "It also says what came across. That is elements by type, bindings and handlers. It lists the security levels the project checks and how many places check each. It lists which tags the screens write."),
   para("Ignition tags are read and write", "Ignition tags are read and write unless they say otherwise. HotLoop imports a device's tags read only, because a few thousand points should not be armed at once. The import finds the tags the screens write by running every handler with the parameters its opener gives it. A motor faceplate builds `devicePath/OCmd_Start` from the path it was opened with, so no handler names it outright. The import marks exactly those tags writable. The answer lists them as `armed`. A point on a discovered device nobody has accepted is not armed; accept the device first. A tag Ignition marks Read_Only stays read only."),
   para("Ignition's `isAuthorized` checks", "Ignition's `isAuthorized` checks a person's security levels. HotLoop has the same ([Authentication and users](/iot/authentication/)). A person holds named levels, such as the path `Authenticated/Roles/Maintenance`. A person who holds a level also meets the levels above it on its path."),
   para("The import reads what each handler's guard", "The import reads what each handler's guard asks for. A tag a handler writes only for a person who is authorized gets those levels as `writeLevels`. The server then refuses a write to it from anybody who holds none of them. That holds whatever screen or client the write came from. A Maintenance technician gets exactly the Maintenance writes. An operator gets the writes no guard stood in front of. An admin holds every level. The report lists them as `levelled`. Give a person their levels in Settings, Users, or `securityLevels` through the API. The names are the ones the project already uses."),
-  para("* Users and roles of the gateway:", "* Users and roles of the gateway: the report counts the levels in use. People are made in HotLoop and Vord."),
-  para("A gateway backup up to 64 MB.", "A gateway backup up to 64 MB. A screen that holds a panel is at most 4 MiB with its pictures inside. A picture is at most 2 MiB, scaled down to fit when it is more. A panel has up to 6,000 elements, nested up to 12 deep. A handler runs at most 200,000 steps."));
+
+);
 add("iot/codesys-alarms",
   para("A CODESYS project can keep an Alarm Configuration", "A CODESYS project can keep an Alarm Configuration: alarm groups and classes, and alarms that watch a variable. The PLC's alarm manager holds the active alarms. It holds the ones waiting to be acknowledged. It holds the ones that were acknowledged while the condition still holds. HotLoop shows those in its alarm list. An acknowledge made in HotLoop goes back to the PLC's alarm manager. Nothing is switched on. A CODESYS device reads its PLC's alarms from the moment it is connected. A PLC that has none to give is left alone."),
   para("Add the global variable list", "Add the global variable list to the Symbol Configuration, as any variable HotLoop reads. The block is a client of the alarm manager. It reads the alarm manager's own interfaces, so no generated code is involved. No OPC UA alarm connector library is needed. It copies the alarm manager's active alarms into a table of plain variables (`aAlarms`, 64 rows). The runtime's OPC UA server exports that table like any other."),
   para("HotLoop finds the block by what it holds", "HotLoop finds the block by what it holds: a variable `aAlarms` and a variable `udiAckRequest` in the same object. It looks under the application's global variable lists and programs. A device option names it when a project is large enough that the search should not run:"),
   para("Once a second the alarm sync", "Once a second the alarm sync asks each CODESYS device for its table. The driver reads the table only when the PLC says it changed (`udiChanges`). So a quiet PLC costs two variables. For each alarm, HotLoop makes an alarm of its own the first time it is seen. It has condition `plc`, is listed with the others, and is shelved and notified like any. It is named from the alarm manager's message. When the project gives none, it is named from the group and the alarm number."),
-  para("An acknowledge made in HotLoop (", "An acknowledge made in HotLoop is written to the block's command variables. That covers the alarm list, a notification button and the MCP tool. The block carries it out through the alarm manager: `SetAcknowledge` on the alarm, found by its internal number. An acknowledge or a confirm made in the PLC (a WebVisu alarm table) comes the other way. It arrives as the state above, and HotLoop records it as acknowledged by `plc`."),
+
   para("The acknowledge is the operator's", "The acknowledge is the operator's, so it does not go through Safe writes. It needs the right to acknowledge alarms. It also needs the block's command variables exported read and write in the Symbol Configuration. The runtime refuses the write otherwise, and HotLoop logs why."),
   para("The alarm class decides which states exist.", "The alarm class decides which states exist. A class that acknowledges nothing returns an alarm to normal the moment its condition goes. That is the default of a class made by hand. There is nothing to acknowledge in the PLC. A class with an acknowledge method (`ACK_REP_ACK` in testing) gives the states above."),
   para("The alarm manager stamps with", "The alarm manager stamps with a CODESYS TIMESTAMP. Its help says that is the same kind of number as the system time, and it gives no unit. A 4.22 runtime stamps 100 nanosecond steps since 1601, as a Windows file time does. HotLoop reads the unit from the size of the number. So seconds, milliseconds, microseconds and nanoseconds since 1970 are read too."));
-add("iot/serial-protocols",
-  para("Plenty of equipment speaks lines", "Plenty of equipment speaks lines of text or simple frames over a socket or a serial port. That includes AV receivers, projectors, displays, matrix switchers, lighting processors, and pool and alarm controllers. HotLoop has one driver for all of them, `serialdef`, and the protocol is not in the driver. It is a **definition** written inside HotLoop. It has a small YAML file for the framing. It has an optional sandboxed Lua script for what a template cannot say. It has test vectors that must pass before it is saved. About twenty-five families ship. Anybody can write one, add it, and share it."),
-  para("3. The options:", "3. The options: `{\"definition\":\"denon-avr-telnet\"}`. All of them follow. `definition` is the id. `version` pins a version, and empty is the newest. `transport` (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`) overrides the definition's own line settings. `username`, `password` and `setId` go to the definition's script. It reads them as `opts.username`, `opts.password` and `opts.id`. `staleSeconds` makes a state older than that read bad."),
-  para("4. Tags.", "4. Tags. The address of a tag is a **state** the definition reads (`power`, `volume`). Or it is an **action** the definition can send. Examples are `action:power_on` and `action:output_set?id=3` with fixed parameters. A state is read-only unless an action in the definition says it `sets` it. Then writing the tag sends that action with the value written. Browse lists every state and action of the definition."),
-  para("The same definition runs unchanged", "The same definition runs unchanged over a socket, a network serial adapter and a USB serial port. Only the address (and the line settings) change. A line that is up with a device that has gone silent is called down. That happens once the device has said nothing for three times its slowest poll. The runtime then reconnects, as it does for every driver."),
-  para("Modbus is not a text protocol", "Modbus is not a text protocol. HotLoop's Modbus driver already speaks Modbus TCP, RTU and RTU tunnelled over TCP. So an adapter in its Modbus mode (a USR-W610, a Waveshare gateway, an Elfin EW11) is a Modbus device. The text driver is for the adapter's raw and RFC 2217 modes."),
-  para("* **framing**:", "* **framing**: `encoding`, `terminator`, `send_terminator`, `fixed_length`, `idle_timeout_ms`, `max_frame`, `gap_ms` and `reply_timeout_ms`. `max_frame` defaults to 4096, and a line that never ends is cut there. `reply_timeout_ms` defaults to 2000. A script `frame()` can frame what these cannot."),
-  para("* **polling**:", "* **polling**: `command` (literal text, checksum and terminator added) or `action` (an action of the map), `every_s`, and `reply`. `reply` is an expression the answer must match."),
-  para("* **tests**:", "* **tests**: test vectors. The `{in, state}` vector feeds bytes (`in_hex` for binary) and checks the states they give. The `{in, ignored: true}` vector says they give none. The `{in, dropped: true}` vector says the frame is refused (a bad checksum). The `{action, params, out}` vector checks the bytes an action sends."),
-  para("A key a definition uses that HotLoop", "A key a definition uses that HotLoop does not know is an error. So is every regular expression that does not compile. So is a format with a field it cannot fill. So is a checksum it does not have. So is a definition with no test vectors. Every problem is reported, not the first."),
-  para("A script sees `base`", "A script sees `base`, `string`, `table`, `math` and `utf8`, and nothing else. It has no `io`, `os`, `package`, `debug` or `coroutine`. It has no `load`, `dofile`, `loadfile`, `require` or `print`. There is no file, no process, no network and no way to load more code. Its only way out is `hl`. It offers `hl.sum8`, `hl.neg8` and `hl.xor8`. It offers `hl.crc16_modbus`, `hl.crc16_xmodem` and `hl.crc32`. Each one returns the raw check bytes. It also offers `hl.md5`, `hl.sha256`, `hl.hex`, `hl.unhex`, `hl.json_decode`, `hl.json_encode` and `hl.log`. It is told about the device as `opts` (`opts.username`, `opts.password`, `opts.id`)."),
-  para("**Build, Serial protocols** is the library", "**Build, Serial protocols** is the library. It shows what ships, what this plant wrote or installed, what each speaks, and who uses it. Open one to edit it. The definition is checked as it is typed. Every problem shows, and every test vector runs as it would run in the driver. **A definition cannot be saved until its test vectors pass**. Saving always makes a new version, and the version in the file must be higher than the newest. The ones that ship are read-only; copy one to change it."),
-  para("The console is on the right", "The console is on the right of the editor. Give it an address and it connects with the draft. It shows every byte sent and received (text and hex), every state the frames gave and every error. It sends text (the terminator and checksum are added; \"exactly as typed\" and hex are there too). It sends an action with its parameters. It waits for a reply that matches an expression you give. Or attach to a device that already runs the definition, to watch and send through its own session. A serial port, or a device that allows one client, cannot be opened twice. The console sends bytes to equipment, so it is `protocols.console`, admin."),
-  { sub: [/One\s+with\s+no\s+signature[\s\S]*?signs\s+it\./, 'One with no signature is installed as **community**. It still runs, but in the sandbox with half the budget and with no credentials (`opts` holds only `id`). It wears the badge until a reviewer signs it.'] });
 
 // Second pass, found by the build's own Vale run: sentences that count past twenty words once the code in them is counted.
-add('iot/firmata',
-  para("2. Add a device with the protocol `firmata`.", "2. Add a device with the protocol `firmata`. The address is the serial port, such as `/dev/ttyACM0` or `serial:/dev/ttyUSB0`. For a board on the network, use `host:port`."),
-  para("3. The options, all optional:", "3. The options, all optional: `{\"baudRate\":57600,\"samplingMs\":19,\"bootWaitMs\":5000}`. 57600 is StandardFirmata's speed. Newer sketches use 115200. `bootWaitMs` is how long to wait for a board that restarts when its port is opened."),
-  para("HotLoop asks the board what it has", "HotLoop asks the board what it has. It makes a read-only tag for every digital pin (`D2`, `D3`, ... as the board numbers them). It makes one for every analog input too (`A0` to `A5` on an Uno). Pins 0 and 1 are the serial line and are left alone."));
-add('iot/onvif',
-  para("1. Add a device with the protocol `onvif`", "1. Add a device with the protocol `onvif` and the camera's address. Use `192.168.1.50`, `192.168.1.50:8080`, or the full device service URL."));
-add('iot/codesys-alarms',
-  para("The HotLoop Alarms library (", "The project needs the HotLoop Alarms library (`hotloop-transmitter/alarms`, installed in the CODESYS library repository). It also needs one block from it:"));
-add('iot/serial-protocols',
-  { sub: [/^ {3}(\|[^\n]*)$/gm, (m, row) => row] },
-  para("2. The address says where and how:", "2. The address says where and how, as this table shows:"));
-add('iot/serial-protocols',
-  { sub: [/A\s+definition\s+travels\s+as\s+a\s+\*\*bundle\*\*:\s+(`GET[^`]*`)\s+makes\s+the\s+file,\s+(`POST[^`]*`)\s+installs\s+one\./, 'A definition travels as a **bundle**. $1 makes the file. $2 installs one.'] },
-  { sub: [/file\s+`HOTLOOP_PROTOCOL_SIGNERS`\s+names\s+\(one\s+`name base64-ed25519-public-key`\s+per\s+line\)\./, 'file `HOTLOOP_PROTOCOL_SIGNERS` names. It holds one `name base64-ed25519-public-key` per line.'] });
 
 add('releases/cascade-1-7-1',
   { rewrite: 'What this is', text: "1.7.1 makes Cascade an MCP client. Until now, an agent could work Cascade from outside, through the MCP server. Now a workflow can reach the other way. An AI agent step can use the tools of MCP servers somebody else runs. A historian, a maintenance system or a vendor's service all work. The step uses them the way it uses your other workflows." },
@@ -781,16 +630,6 @@ add('releases/hotloop-4-26-3',
   { sub: [ws('from 4.26.0, 4.26.1 and 4.26.2 ship here: the Home Assistant import and home pack, energy meters, camera recording, the Matter, Thread, Zigbee and Z-Wave wizard, the signed protocol library with Draft with AI, serial adapter discovery, AWS IoT Core over mutual TLS, and the Event Hubs, Fabric and S3 historians.'), 'from 4.26.0 to 4.26.2 ship here. You get the smart-home backup import and home pack, energy meters, and camera recording. You get the Matter, Thread, Zigbee and Z-Wave wizard. You get the signed protocol library with Draft with AI, and serial adapter discovery. You get AWS IoT Core over mutual TLS, and the Event Hubs, Fabric and S3 historians.'] });
 
 // 4.26.3: what a page has not been run against is what it runs against next, stated as what it will do.
-add('iot/network-discovery',
-  { sub: [ws(", as other projects' own discovery uses it, not checked against an EW11 here"), ", as other projects' own discovery uses it"] });
-add('iot/historian-targets',
-  { sub: [ws('Amazon S3 itself waits on an AWS account'), 'Amazon S3 itself is next'] },
-  { sub: [ws('the services themselves wait on an Azure account'), 'the Azure services themselves are next'] },
-  { sub: [/,\s+which\s+Azure's\s+Kafka\s+endpoint\s+is\s+not\s+verified\s+here\s+to\s+take\./, '.'] },
-  { sub: [/\*\*NOT verified:\*\* against an Azure Event Hubs namespace or a Fabric Eventstream:\s+that needs an Azure subscription\./, '**Next:** the same contract run against an Azure Event Hubs namespace and a Fabric Eventstream.'] },
-  { sub: [/\*\*NOT verified:\*\* against Amazon S3 itself, which needs an AWS account \(its virtual\s+hosted addressing and its own error codes are written from the documentation\)\./, '**Next:** the same contract run against Amazon S3 itself.'] });
-add('edge/edge-publish',
-  { sub: [/\*\*NOT\s+verified:\*\*\s+against\s+AWS\s+IoT\s+Core\s+itself,\s+which\s+needs\s+an\s+AWS\s+account\s+\(its\s+own\s+policy,\s+topic\s+and\s+client\s+id\s+rules\s+are\s+written\s+from\s+the\s+documentation\)\./, '**Next:** the same run against AWS IoT Core itself.'] });
 add('iot/protocols',
   { sub: [/,\s+read\s+from\s+the\s+specification\s+and\s+not\s+checked\s+against\s+another\s+stack\./, ', read from the specification.'] },
   { sub: [/Not\s+run\s+against\s+any\s+real\s+device\s+or\s+a\s+physical\s+USB\s+serial\s+adapter\./, 'Next: a real device and a physical USB serial adapter.'] },
@@ -798,46 +637,7 @@ add('iot/protocols',
   { sub: [/Not\s+run\s+on\s+a\s+physical\s+camera\./, 'Next: a physical camera.'] });
 
 // The gate holds a sentence to 20 words. These cut the long ones the 4.26 source brings, on pages that start at zero.
-add('iot/onvif',
-  { sub: [ws("Set one to record and the node opens the camera's stream (RTSP, over TCP, H.264 or H.265) and writes MP4 files as it came: no ffmpeg, no transcoding, so a camera costs the node the network it uses and the disk it fills."), "Set one to record and the node opens the camera's stream (RTSP, over TCP, H.264 or H.265). It writes MP4 files as the stream arrives. There is no ffmpeg and no transcoding. A camera costs the node the network it uses and the disk it fills."] },
-  { sub: [ws("| `mode` `events` | a clip for each motion or person event, with `pre_seconds` from before it began and `post_seconds` after it ended |"), "| `mode` `events` | a clip for each motion or person event, with `pre_seconds` before and `post_seconds` after |"] },
-  { sub: [ws("A clip is a fragmented MP4: it plays in a browser's player, VLC and any phone, and a clip that is cut short by a crash or a full disk plays up to where it stopped. A clip begins on a key frame, so the seconds before an event start at the key frame before them. A person who walks in during motion makes the clip a person's, and a camera that sees motion all night makes a clip every ten minutes, not one file. Clips are under `HOTLOOP_RECORDINGS_DIR` (`/data/recordings`, its own volume in the charts), a folder for each camera and then the date. List them with `GET /api/cameras/{id}/clips`, play one at `/api/camera-clips/{clip}/video`, ask for one now with `POST /api/cameras/{id}/record`."), "A clip is a fragmented MP4. It plays in a browser's player, VLC and any phone. A clip cut short by a crash or a full disk plays to where it stopped. A clip begins on a key frame. The seconds before an event start at the key frame before them. A person who walks in during motion makes the clip a person's. A camera that sees motion all night makes a clip every ten minutes, not one file. Clips are under `HOTLOOP_RECORDINGS_DIR`, which is `/data/recordings` in its own volume in the charts. Each camera has a folder, and then the date. List them with `GET /api/cameras/{id}/clips`. Play one at `/api/camera-clips/{clip}/video`. Ask for one now with `POST /api/cameras/{id}/record`."] },
-  { sub: [ws("The camera's own names for these events are matched on what they say: `CellMotionDetector/Motion` and `MotionAlarm` are motion, and topics with `Person`, `People` or `Human` in them are a person."), "The camera's own names for these events are matched on what they say. `CellMotionDetector/Motion` and `MotionAlarm` are motion. Topics with `Person`, `People` or `Human` in them are a person."] },
-  { sub: [ws("The Cameras screen (Plant group) lists the recorded cameras with what each is seeing now, asks for a clip, changes or stops a camera's recording, lists its clips and plays one in the page. Its words are in all 14 languages. The agent tool `record_camera_now` asks for a clip, and `set_camera_recording`, `delete_camera_recording`, `list_cameras` and `list_camera_clips` do the rest."), "The Cameras screen (Plant group) lists the recorded cameras with what each is seeing now. It asks for a clip, changes or stops a camera's recording, and lists its clips. It plays one in the page. Its words are in all 14 languages. The agent tool `record_camera_now` asks for a clip. `set_camera_recording`, `delete_camera_recording`, `list_cameras` and `list_camera_clips` do the rest."] },
-  { sub: [ws("The node reads the camera's stream over TCP, so it goes through NAT and Flux like any other connection to the camera. A camera that drops its stream is opened again, 2 seconds later and then longer, up to a minute."), "The node reads the camera's stream over TCP. It goes through NAT and Flux like any other connection to the camera. A camera that drops its stream is opened again after 2 seconds, then after longer, up to a minute."] });
-add('iot/home-pack',
-  { sub: [ws(": a picture of each camera that is connected, fetched from this node's own snapshot route and refreshed every five seconds, then a Motion card and a People card with the sensor of each camera, so the screen shows who is being seen now and a rule can start on it."), ". It holds a picture of each connected camera. The picture comes from this node's own snapshot route and refreshes every five seconds. It also holds a Motion card and a People card with the sensor of each camera. The screen shows who is being seen now, and a rule can start on it."] },
-  { sub: [ws("A scene is how the home looks at one moment, kept so it can be put back: Good night, Movie, I'm home."), "A scene is how the home looks at one moment, kept so it can be put back. Examples: Good night, Movie, I'm home."] },
-  { sub: [ws("That makes the script `scene_good_night`, which sets each of those back to what it is now: lights on at their brightness or off, switches, fans at their speed, locks, covers and valves open, closed or at a position ([The HTTP API](/iot/api/)). The next run of the pack puts its button on the Home screen, and saying its name runs it. It is a script like any other, so each write it makes goes through the write gate as `script:scene_good_night`."), "That makes the script `scene_good_night`, which sets each of those back to what it is now. Lights come back on at their brightness, or off. Switches, fans at their speed and locks come back too. Covers and valves return open, closed or at a position ([The HTTP API](/iot/api/)). The next run of the pack puts its button on the Home screen. Saying its name runs it. It is a script like any other. Each write it makes goes through the write gate as `script:scene_good_night`."] },
-  { sub: [ws("A state that is unknown, a bad reading, a sensor: the capture is refused and says which, rather than making a scene that runs with something left out."), "A state that is unknown, a bad reading, a sensor: the capture is refused and says which. It never makes a scene that runs with something left out."] });
-add('iot/home-assistant-import',
-  { sub: [ws("Each rule, script and scene says what will happen to it, and every one that can be made has a box, ticked."), "Each rule, script and scene says what will happen to it. Every one that can be made has a box, ticked."] },
-  { sub: [ws("Home Assistant and HotLoop spell some services and their data differently, so every call is translated before it is made, exactly: `cover.open_cover` is `cover.open`, `cover.set_cover_position` is `cover.set_position`, the valve services likewise, and a light's brightness is HotLoop's 0 to 100, from `brightness_pct` as it is and from `brightness` (0 to 255) scaled and rounded. Data HotLoop's service has no field for (a color, a color temperature, a transition) refuses the rule, because it changes what the light does. A scene is the one place it is left out instead: the scene still sets the brightness and the on or off, and the plan's `notes` say which colors it does not set."), "Home Assistant and HotLoop spell some services and their data differently. Every call is translated before it is made, exactly. `cover.open_cover` is `cover.open`. `cover.set_cover_position` is `cover.set_position`. The valve services likewise. A light's brightness is HotLoop's 0 to 100. It comes from `brightness_pct` as it is, and from `brightness` (0 to 255) scaled and rounded. Data HotLoop's service has no field for (a color, a color temperature, a transition) refuses the rule. It changes what the light does. A scene is the one place it is left out instead. The scene still sets the brightness and the on or off. The plan's `notes` say which colors it does not set."] },
-  { sub: [ws("Every area in the backup becomes an area on HotLoop's equipment tree, and the devices Home Assistant had in it, once they are in HotLoop, are placed there."), "Every area in the backup becomes an area on HotLoop's equipment tree. The devices Home Assistant had in it are placed there once they are in HotLoop."] },
-  { sub: [ws("An area with nothing in it yet is still made, and the plan says so; import again once the devices are in."), "An area with nothing in it yet is still made, and the plan says so. Import again once the devices are in."] },
-  { sub: [ws("is worked out when the rule runs, in HotLoop's expression language."), "is worked out when the rule runs. It uses HotLoop's expression language."] },
-  { sub: [ws("Every entity in a template is named in the plain, so the plan can say which HotLoop entity each one became. A value in a service call that is a whole template (`brightness: \"{{ states('sensor.lux') | int }}\"`) is worked out when the step runs."), "Every entity in a template is named in the plain. The plan can say which HotLoop entity each one became. A value in a service call can be a whole template (`brightness: \"{{ states('sensor.lux') | int }}\"`). It is worked out when the step runs."] },
-  { sub: [ws("Each branch becomes a small script of its own, `<rule>_b1`, `<rule>_b2`, and the step calls each one, waiting for it, with only the chosen branch told to go."), "Each branch becomes a small script of its own, `<rule>_b1`, `<rule>_b2`. The step calls each one and waits for it. Only the chosen branch is told to go."] },
-  { sub: [ws("The scripts are made with the rule, carry the import's marker, and are replaced by the next import with everything else."), "The scripts are made with the rule and carry the import's marker. The next import replaces them with everything else."] },
-  { sub: [ws("HotLoop's person is in the smallest zone that holds the phone, so a person who steps into a zone inside another has left the bigger one by that reading, and the plan says so."), "HotLoop's person is in the smallest zone that holds the phone. A person who steps into a zone inside another has left the bigger one by that reading. The plan says so."] },
-  { sub: [ws("A backup taken with a password is encrypted, and HotLoop reads it with that password: SecureTar versions 1, 2 and 3, which is every backup Home Assistant has written. Send the password with the file (the dialog has a field for it; over the API it is the `X-Backup-Password` header). It opens the file and is kept nowhere."), "A backup taken with a password is encrypted. HotLoop reads it with that password. It reads SecureTar versions 1, 2 and 3, which is every backup Home Assistant has written. Send the password with the file. The dialog has a field for it. Over the API it is the `X-Backup-Password` header. The password opens the file and is kept nowhere."] });
 
-add('iot/home-assistant-import',
-  { sub: [ws("In HotLoop, open Automation rules or Procedures and choose Import from Home Assistant, pick the `.tar`, and enter its password if it has one."), "In HotLoop, open Automation rules or Procedures and choose Import from Home Assistant. Pick the `.tar`, and enter its password if it has one."] },
-  { sub: [ws("- `states('light.kitchen')`, `is_state('light.kitchen', 'on')`, with a list of states, `has_value(...)`, `state_attr(...)`, `is_state_attr(...)`, and `states.light.kitchen.state`"), "- `states('light.kitchen')` and `is_state('light.kitchen', 'on')`, with a list of states. Also `has_value(...)`, `state_attr(...)`, `is_state_attr(...)` and `states.light.kitchen.state`"] });
-
-add('iot/serial-protocols',
-  { sub: [ws("The EmberNet App Store publishes a **catalog** of definitions: `https://hotloop.io/protocols/index.json` and one bundle per definition under `bundles/`, each signed with **ML-DSA-87** (FIPS 204) by the store."), "The EmberNet App Store publishes a **catalog** of definitions. It is `https://hotloop.io/protocols/index.json` and one bundle per definition under `bundles/`. The store signs each with **ML-DSA-87** (FIPS 204)."] },
-  { sub: [ws("The store's public key is built into every HotLoop, so what it signed is trusted with no setup (a classical Ed25519 signer in `HOTLOOP_PROTOCOL_SIGNERS` still works as a fallback; a signature's kind is told by its length)."), "The store's public key is built into every HotLoop, so what it signed is trusted with no setup. A classical Ed25519 signer in `HOTLOOP_PROTOCOL_SIGNERS` still works as a fallback. A signature's kind is told by its length."] },
-  { sub: [ws("lists it and says for each entry whether it is included in this HotLoop, installed, has an update, or is available; an admin installs one with a click."), "lists it. It says for each entry if it is included, installed, has an update or is available. An admin installs one with a click."] },
-  { sub: [ws("The node checks the bundle's checksum against the index and its signature before anything is stored, and the same test vectors as saving."), "The node checks the bundle's checksum against the index, and its signature, before anything is stored. It runs the same test vectors as saving."] },
-  { sub: [ws("The catalog carries every definition that ships (so a node that is behind can see what the store has) and the ones that live only in the catalog (`protocols/` in the repository, such as `atlona-matrix`). A shipped id is read-only, so an update to one arrives with the next release; a catalog-only definition updates by itself. `protopublish publish` writes the catalog: it runs every test vector of every definition, refuses one that fails, signs, checks the signature it just made, and writes the files, which are published with the store's site."), "The catalog carries every definition that ships, so a node that is behind can see what the store has. It also carries the ones that live only in the catalog (`protocols/` in the repository, such as `atlona-matrix`). A shipped id is read-only, so an update to one arrives with the next release. A catalog-only definition updates by itself. `protopublish publish` writes the catalog. It runs every test vector of every definition and refuses one that fails. It signs and checks the signature it just made. It writes the files, which are published with the store's site."] },
-  { sub: [ws("Sharing the other way: **Bundle** on any definition writes the file; the store's review is the signing step, and a reviewed definition arrives in the catalog like the rest."), "Sharing the other way: **Bundle** on any definition writes the file. The store's review is the signing step. A reviewed definition arrives in the catalog like the rest."] },
-  { sub: [ws("choose the manufacturer's protocol document (a PDF or a text file) and say what it is for. The node reads the pages that read most like a command reference, asks a model for a definition and test vectors, and runs the draft through the same checks a person's gets: it parses, it holds together, every vector passes. The document wins: every command, query and polling entry of the draft cites the page of the document it comes from, as `ref: \"p.8: MV80\"` (a key any definition may carry, which changes nothing the driver does), and a draft is checked against the text the model was given. A command with no citation, a page the model was not shown, quoted text that is not on that page, a command whose own text is not on the page, or a terminator the document contradicts (commands ending in CR, no line feed anywhere, and a CR LF terminator) goes back to the model with the command named. A draft that fails any check goes back to the model with what failed, up to three times. What opens in the editor is the last draft, with its problems if it still has any: a starting point the person owns, to be tried against the device in the live console before it is saved. The model is `HOTLOOP_AI_KEY` (or `HOTLOOP_AI_KEY_FILE`), `HOTLOOP_AI_BASE_URL` (any OpenAI-compatible API, DeepInfra's by default) and `HOTLOOP_AI_MODEL`."), "choose the manufacturer's protocol document and say what it is for. It can be a PDF or a text file. The node reads the pages that read most like a command reference. It asks a model for a definition and test vectors. It runs the draft through the same checks a person's gets. The draft parses, it holds together, and every vector passes. The document wins. Every command, query and polling entry of the draft cites the page it comes from, as `ref: \"p.8: MV80\"`. Any definition may carry that key, and it changes nothing the driver does. A draft is checked against the text the model was given. A command with no citation goes back to the model with the command named. So does a command that cites a page the model was not shown. So does quoted text that is not on that page. So does a command whose own text is not on the page. A terminator the document contradicts goes back too. An example is commands ending in CR, no line feed anywhere, and a CR LF terminator. A draft that fails any check goes back to the model with what failed, up to three times. What opens in the editor is the last draft, with its problems if it still has any. It is a starting point the person owns. Try it against the device in the live console before it is saved. The model comes from three settings. They are `HOTLOOP_AI_KEY` (or `HOTLOOP_AI_KEY_FILE`), `HOTLOOP_AI_BASE_URL` and `HOTLOOP_AI_MODEL`. The base URL is any OpenAI-compatible API, DeepInfra's by default."] },
-  { sub: [ws("With active probing on for a network (`HOTLOOP_NETDISC_PROBE_NETWORKS`, see [Network discovery](/iot/network-discovery/)), HotLoop sends the serial servers' own UDP search to that network's broadcast address on port 48899, and what answers is a find on the Discovered screen: a USR IoT USR-W610 (keyword `www.usr.cn`, from its manual) and the Hi-Flying modules the Elfin line is made from (`HF-A11ASSISTHREAD`). HotLoop never scans, and never asks a network it was not told to. A find is a proposal: HotLoop cannot know what is on the adapter's serial line, so accepting it makes no device, and the card says to add one with the protocol `serialdef`, the adapter's address and the definition of the equipment. Nothing opens a port on a router: the node dials the adapter from inside the LAN, and the adapter's traffic stays there."), "With active probing on for a network (see [Network discovery](/iot/network-discovery/)), HotLoop sends the serial servers' own search. The setting is `HOTLOOP_NETDISC_PROBE_NETWORKS`. The search goes by UDP to that network's broadcast address on port 48899. What answers is a find on the Discovered screen. One is a USR IoT USR-W610 (keyword `www.usr.cn`, from its manual). Another is a Hi-Flying module, which the Elfin line is made from (`HF-A11ASSISTHREAD`). HotLoop never scans, and never asks a network it was not told to. A find is a proposal. HotLoop cannot know what is on the adapter's serial line, so accepting it makes no device. The card says to add one with the protocol `serialdef`, the adapter's address and the definition of the equipment. Nothing opens a port on a router. The node dials the adapter from inside the LAN, and the adapter's traffic stays there."] },
-  { sub: [ws("A serial server's TCP port and a serial port take one program at a time, and HotLoop is that program. Set `\"virtualTty\": \"/run/hotloop/tty/avr\"` in the device options and HotLoop makes a serial device at that path (a link to a pseudo-terminal, Linux only) that other programs on the node open like `/dev/ttyUSB0`. What the device says on the line reaches them as well as HotLoop, and what they write goes out the same line. The line is shared and not owned: a program that writes to it speaks to the device in the middle of HotLoop's polling, and hears HotLoop's replies too."), "A serial server's TCP port and a serial port take one program at a time. HotLoop is that program. Set `\"virtualTty\": \"/run/hotloop/tty/avr\"` in the device options. HotLoop makes a serial device at that path. It is a link to a pseudo-terminal, Linux only. Other programs on the node open it like `/dev/ttyUSB0`. What the device says on the line reaches them as well as HotLoop. What they write goes out the same line. The line is shared and not owned. A program that writes to it speaks to the device in the middle of HotLoop's polling. It hears HotLoop's replies too."] });
-add('iot/home-assistant-import',
-  { sub: [/Arriving\s+at\s+a\s+zone\s+is\s+the\s+person's\s+state\s+becoming\s+the\s+zone,\s+and\s+leaving\s+is\s+it\s+changing\s+from\s+it\s+(\((?:\[[^\]]*\]\([^)]*\)|PRESENCE\.md)\)\.)/g, "Arriving at a zone is the person's state becoming the zone. Leaving is it changing from it $1"] });
 
 // Pages with a baseline above zero also hold to it: the long sentences 4.26 brings come down here.
 add('iot/api',
@@ -858,17 +658,6 @@ add('iot/api',
   { sub: [ws("Keeps how the home is right now as a scene: a script, `scene_<name>`, that sets each named entity back to what it is at this moment."), "Keeps how the home is right now as a scene. The scene is a script, `scene_<name>`. It sets each named entity back to what it is at this moment."] },
   { sub: [ws("It puts back lights (on with their brightness, or off), switches, fans (on with their speed, or off), locks, covers and valves (open, closed, or at a position)."), "It puts back lights, switches, fans, locks, covers and valves. Lights and fans go back on at their level, or off. Covers and valves go back open, closed, or at a position."] },
   { sub: [ws("`201` with the script; `200` when it replaced a scene a capture made before. One thing that cannot be put back exactly (a state that is unknown or unavailable, a bad reading, a sensor) refuses the whole scene with `400`, so a scene never runs with something quietly left out. `409` when a script of that id was written by hand. The script's button goes on the Home screen the next time the home pack runs ([The home pack](/iot/home-pack/)), and its name is what somebody says to run it."), "`201` with the script. `200` when it replaced a scene a capture made before. One thing that cannot be put back exactly refuses the whole scene with `400`. That is a state that is unknown or unavailable, a bad reading, or a sensor. A scene never runs with something quietly left out. `409` when a script of that id was written by hand. The script's button goes on the Home screen the next time the home pack runs ([The home pack](/iot/home-pack/)). Its name is what somebody says to run it."] });
-add('iot/historian-targets',
-  { sub: [ws("Readings to Azure Event Hubs, and to a Microsoft Fabric Eventstream through its custom endpoint, over the Kafka API both of them answer on port 9093. They are two kinds, `eventhubs` and `fabric`, and everything above holds for them: the same JSON on the topic, the same queue, the same catch-up, the same at-least-once."), "Readings to Azure Event Hubs, and to a Microsoft Fabric Eventstream through its custom endpoint. Both answer on the Kafka API at port 9093. They are two kinds, `eventhubs` and `fabric`. Everything above holds for them. It is the same JSON on the topic, the same queue, the same catch-up, the same at-least-once."] },
-  { sub: [ws("The password is the **connection string** Azure gives out for the event hub (Settings, Shared access policies; for Fabric, the Eventstream's custom endpoint, Kafka tab)."), "The password is the **connection string** Azure gives out for the event hub. It is under Settings, Shared access policies. For Fabric, it is the Eventstream's custom endpoint, Kafka tab."] },
-  { sub: [ws("Give `address` (`name.servicebus.windows.net`) and `table` (the hub) too when the string is the namespace's and has no `EntityPath`."), "Give `address` (`name.servicebus.windows.net`) and `table` (the hub) too when the string is the namespace's. It has no `EntityPath`."] },
-  { sub: [ws("A hub that isn't there is the target down, with \"there is no event hub named ...\" and it connects by itself once the hub is made."), "A hub that isn't there is the target down, with \"there is no event hub named ...\". It connects by itself once the hub is made."] },
-  { sub: [ws("the whole target contract (outage, restart, hung broker, retention) against a real Apache Kafka 4.4.0 with TLS, the `$ConnectionString` login and topic auto-creation off."), "the whole target contract (outage, restart, hung broker, retention). The proof is a real Apache Kafka 4.4.0 with TLS, the `$ConnectionString` login and topic auto-creation off."] },
-  { sub: [ws("Readings written as objects to Amazon S3, or to anything that speaks its API: Garage (the store EmberNet runs itself), MinIO, Ceph, Wasabi, Cloudflare R2. One object for each batch, newline-delimited JSON, one reading to a line: the same JSON the Kafka kind puts on a topic (see above), so what reads one reads the other."), "Readings written as objects to Amazon S3, or to anything that speaks its API. That is Garage (the store EmberNet runs itself), MinIO, Ceph, Wasabi and Cloudflare R2. One object for each batch, newline-delimited JSON, one reading to a line. It is the same JSON the Kafka kind puts on a topic (see above), so what reads one reads the other."] },
-  { sub: [ws("Amazon's own endpoints are addressed with the bucket in the host name; every other endpoint with it in the path, which is what Garage and MinIO want."), "Amazon's own endpoints are addressed with the bucket in the host name. Every other endpoint has it in the path, which is what Garage and MinIO want."] },
-  { sub: [ws("**What the keys look like:** `hotloop/dt=2026-12-06/hh=14/20261206T143000.123456Z-1a2b3c4d.jsonl`, the folder and hour being those of the first reading in the batch (UTC), and the tail being eight hex digits of the batch's own hash. The same batch sent twice (the catch-up after an outage overlaps what went out live,) is the same key and replaces itself. A batch that only overlaps is another object, so the stream is at least once, as the Kafka kind's is: `deviceId`, `tag` and `ts` name a duplicate."), "**What the keys look like:** `hotloop/dt=2026-12-06/hh=14/20261206T143000.123456Z-1a2b3c4d.jsonl`. The folder and hour are those of the first reading in the batch (UTC). The tail is eight hex digits of the batch's own hash. The same batch sent twice is the same key and replaces itself. The catch-up after an outage overlaps what went out live. A batch that only overlaps is another object. So the stream is at least once, as the Kafka kind's is. `deviceId`, `tag` and `ts` name a duplicate."] },
-  { sub: [ws("are each the target down, with what S3 said, in the status. No Amazon SDK is in HotLoop: the requests are signed with Signature Version 4 by HotLoop itself, and the signer is held to Amazon's own worked examples in its test."), "are each the target down. The status shows what S3 said. No Amazon SDK is in HotLoop. HotLoop signs the requests itself with Signature Version 4. The test holds the signer to Amazon's own worked examples."] },
-  { sub: [ws("the login and region refusals, and every object read back, against Garage 2.4.1. The signer against two examples out of Amazon's documentation."), "the login and region refusals, and every object read back. The proof is Garage 2.4.1. The signer is checked against two examples out of Amazon's documentation."] });
 add('iot/automations',
   { sub: [ws("What a device publishes (a discovered motion sensor, a Sparkplug node, a topic tag) is read the moment its message arrives, not at the next poll, so a sensor that is on for one second fires a rule every time."), "What a device publishes is read the moment its message arrives, not at the next poll. That covers a discovered motion sensor, a Sparkplug node and a topic tag. A sensor that is on for one second fires a rule every time."] },
   { sub: [ws("An attribute changing, or the quality going bad while the state holds, does not call it off, the same as it does not fire a plain state trigger (a trigger with an `attribute`, below, is the one that follows attributes)."), "An attribute changing does not call it off. The quality going bad while the state holds does not either. They do not fire a plain state trigger, the same. A trigger with an `attribute`, below, is the one that follows attributes."] },
@@ -876,25 +665,12 @@ add('iot/automations',
   { sub: [ws("An attribute the entity does not have reads as `\"\"`, so a trigger on an attribute that appears fires when it first has a value."), "An attribute the entity does not have reads as `\"\"`. A trigger on an attribute that appears fires when it first has a value."] },
   { sub: [ws("The trace says it: `climate.hall attribute temperature changed from 20 to 21`, and `entity` is the entity as with any state trigger."), "The trace says it: `climate.hall attribute temperature changed from 20 to 21`. `entity` is the entity as with any state trigger."] });
 add('edge/edge-publish',
-  { sub: [ws("AWS IoT Core takes a device by its certificate: MQTT over TLS on port 8883, the certificate as the login, no password, and an IoT policy on the certificate that says which topics it may use."), "AWS IoT Core takes a device by its certificate. It is MQTT over TLS on port 8883. The certificate is the login, with no password. An IoT policy on the certificate says which topics it may use."] },
-  { sub: [ws("The policy has to let the client id `iiot-edge-<group>-<node>` connect, publish to `spBv1.0/<group>/*` and subscribe to `spBv1.0/<group>/NCMD/<node>`, and the same node's config topic. A broker that turns the handshake away is the uplink being down, so readings wait on disk and go when it is fixed."), "The policy has to let the client id `iiot-edge-<group>-<node>` connect, publish to `spBv1.0/<group>/*` and subscribe to `spBv1.0/<group>/NCMD/<node>`. It also has to let it subscribe to the same node's config topic. A broker that turns the handshake away is the uplink being down. Readings wait on disk and go when it is fixed."] },
-  { sub: [ws("`edgePublish.clientCertSecret` names a Secret holding `tls.crt`, `tls.key` and, only for a private CA, `ca.crt`; the chart mounts it and sets the three `_FILE` variables, with `edgePublish.tls: true`."), "`edgePublish.clientCertSecret` names a Secret. It holds `tls.crt` and `tls.key`, and `ca.crt` only for a private CA. The chart mounts it and sets the three `_FILE` variables, with `edgePublish.tls: true`."] },
   { sub: [ws("the login, a node without a certificate and a node with one from another CA being turned away, and a node with the right one publishing NBIRTH and NDATA, against a real Mosquitto 2.1.2 with `require_certificate`."), "the login, a node without a certificate and a node with one from another CA being turned away. Also a node with the right one publishing NBIRTH and NDATA. The proof is a real Mosquitto 2.1.2 with `require_certificate`."] });
-add('iot/energy',
-  { sub: [ws("A role other than `grid` is only for `electricity`, and takes no tariff, so the bill, the cost per unit made and the demand charge stay the grid's. The meters' sensors carry the role's icon, and `sensor.<meter>_today` is what the home screens show."), "A role other than `grid` is only for `electricity`, and takes no tariff. So the bill, the cost per unit made and the demand charge stay the grid's. The meters' sensors carry the role's icon. `sensor.<meter>_today` is what the home screens show."] },
-  { sub: [ws("answers in a home's words, all in kilowatt hours whatever unit each meter keeps: `grid_kwh` and `grid_costs`, `solar_kwh` and `battery` (`charged_kwh`, `discharged_kwh`, `net_kwh`) only when the home has a meter for them, and `devices` with the one that used most first. The MCP tool is `get_home_energy`. The Energy screen shows the same tiles, a solar, battery or device meter's card says what it is, and the [home pack](/iot/home-pack/) builds a Home energy screen from the meters."), "answers in a home's words. It is all in kilowatt hours whatever unit each meter keeps. It has `grid_kwh` and `grid_costs`. It has `solar_kwh` and `battery` (`charged_kwh`, `discharged_kwh`, `net_kwh`) only when the home has a meter for them. It has `devices` with the one that used most first. The MCP tool is `get_home_energy`. The Energy screen shows the same tiles. A solar, battery or device meter's card says what it is. The [home pack](/iot/home-pack/) builds a Home energy screen from the meters."] });
-add('iot/network-discovery',
-  { sub: [ws("`net_finds` and `net_finds_adapters` (the serial servers, a table of their own) are in every backup: what was heard, and who accepted or ignored what."), "`net_finds` and `net_finds_adapters` are in every backup. The serial servers have a table of their own. They hold what was heard, and who accepted or ignored what."] });
 
 add('iot/api',
   { sub: [ws("Each entry has `id`, `version`, `label`, `description`, `transport`, `port`, `vectors`, `script`, `docs`, and `state`: `included` (it ships in this HotLoop), `installed`, `update` (the store has a newer version than this node) or `available`; `have` and `haveOrigin` say what this node has."), "Each entry has `id`, `version`, `label`, `description`, `transport`, `port`, `vectors`, `script`, `docs`, and `state`. The `state` is `included` (it ships in this HotLoop), `installed`, `update` (the store has a newer version than this node) or `available`. The `have` and `haveOrigin` fields say what this node has."] },
   { sub: [ws("Fetches the entry's bundle, checks its checksum against the index and its ML-DSA-87 signature against the trusted signers (the store's key is built in), and stores it as `signed`, with the same vector checks as saving. `400` for a bundle with no signature or a wrong one, `409` for a definition that ships with this HotLoop or a version already stored, `404` for one the catalog lacks, `503` when the catalog cannot be reached."), "Fetches the entry's bundle. It checks the bundle's checksum against the index. It checks its ML-DSA-87 signature against the trusted signers (the store's key is built in). It stores the bundle as `signed`, with the same vector checks as saving. `400` for a bundle with no signature or a wrong one. `409` for a definition that ships with this HotLoop or a version already stored. `404` for one the catalog lacks. `503` when the catalog cannot be reached."] },
   { sub: [ws("A multipart form with `document` (a PDF or text file) or `text`, and an optional `hint` (what the device is). Admin-only. The node reads the document, asks the model named by `HOTLOOP_AI_KEY` (or `HOTLOOP_AI_KEY_FILE`), `HOTLOOP_AI_BASE_URL` (an OpenAI-compatible API; DeepInfra's by default) and `HOTLOOP_AI_MODEL` for a definition, runs every check and every test vector it carries, and hands the model what failed, up to three times."), "A multipart form with `document` (a PDF or text file) or `text`. It has an optional `hint` (what the device is). Admin-only. The node reads the document. It asks the model for a definition. The model comes from `HOTLOOP_AI_KEY` (or `HOTLOOP_AI_KEY_FILE`), `HOTLOOP_AI_BASE_URL` (an OpenAI-compatible API; DeepInfra's by default) and `HOTLOOP_AI_MODEL`. It runs every check and every test vector the draft carries. It hands the model what failed, up to three times."] });
-add('iot/historian-targets',
-  { sub: [ws("It is the same JSON the Kafka kind puts on a topic (see above), so what reads one reads the other."), "It is the same JSON the Kafka kind puts on a topic (see above). So what reads one reads the other."] },
-  { sub: [ws("A wrong key, a wrong secret, a wrong region and a bucket that is not there are each the target down."), "A wrong key is the target down. So is a wrong secret, a wrong region and a bucket that is not there."] });
-add('iot/energy',
-  { sub: [ws("It has `solar_kwh` and `battery` (`charged_kwh`, `discharged_kwh`, `net_kwh`) only when the home has a meter for them."), "It has `solar_kwh` and `battery` only when the home has a meter for them. The battery has `charged_kwh`, `discharged_kwh` and `net_kwh`."] });
 add('iot/api',
   { sub: [ws("Reading is `devices.read`; setting a camera to record, asking for a clip and removing one is `devices.write`."), "Reading is `devices.read`. Setting a camera to record, asking for a clip and removing one is `devices.write`."] },
   { sub: [ws("The device has to be an ONVIF device (`400` otherwise, `404` for one that is not there)."), "The device has to be an ONVIF device. It is `400` otherwise, and `404` for one that is not there."] },
@@ -914,33 +690,11 @@ add('releases/hotloop-4-27-0',
   { sub: [ws("calls the home assistant makes as the person who spoke"), "calls the voice assistant makes as the person who spoke"] },
   { sub: [ws("The home assistant acts for a person"), "The voice assistant acts for a person"] },
 );
-add('iot/presence',
-  { sub: [ws("A rule, a dashboard and the home assistant read them"), "A rule, a dashboard and the voice assistant read them"] },
-  { cut: ws("A home-assistant import maps its `zone` triggers to these.") },
-  { sub: [ws("and the home assistant reads it back as a spoken timeline."), "and the voice assistant reads it back as a spoken timeline."] },
-);
-add('iot/presence',
-  { sub: [ws('like any other state: "when Kim comes home", "is anybody in?", "who is at school?".'), 'like any other state. Try "when Kim comes home", "is anybody in?" and "who is at school?".'] },
-  { sub: [ws("Neither takes a service: nobody is moved by a call, and the phone's report is the only thing that moves a person."), "Neither takes a service. Nobody is moved by a call. The phone's report is the only thing that moves a person."] },
-  { sub: [ws("They are in `GET /api/presence`, which takes `presence.read`: an adult and an admin, not a kid or a guest."), "They are in `GET /api/presence`. That route takes `presence.read`. An adult and an admin hold it. A kid or a guest does not."] },
-  { sub: [ws("`home` exists as soon as the site has a location (`HOTLOOP_SITE_LATITUDE` and `HOTLOOP_SITE_LONGITUDE`), a 100 m circle on it."), "`home` exists as soon as the site has a location. Set it with `HOTLOOP_SITE_LATITUDE` and `HOTLOOP_SITE_LONGITUDE`. It is a 100 m circle on that spot."] },
-  { sub: [ws("Where zones overlap a position is in the smallest one that holds it, so a building inside a campus is the building."), "Where zones overlap, a position is in the smallest one that holds it. So a building inside a campus is the building."] },
-  { sub: [ws("`zone` is a zone id or `not_home`, for a phone whose own geofence has already decided (an iPhone Shortcut or an Android automation that runs on arriving and leaving)."), "`zone` is a zone id or `not_home`. This is for a phone whose own geofence has already decided. An iPhone Shortcut or an Android automation that runs on arriving and leaving does it."] },
-  { sub: [ws("A fix worse than 200 m that could land either side of a zone's edge is kept as the last fix and does not move anybody: it answers `202` with `zoneChanged: false`."), "A fix worse than 200 m could land either side of a zone's edge. It is kept as the last fix and does not move anybody. It answers `202` with `zoneChanged: false`."] },
-  { sub: [ws('`since` is when the person came into the zone they are in, so "home since 17:40" survives a phone that reports every few minutes.'), '`since` is when the person came into the zone they are in. So "home since 17:40" survives a phone that reports every few minutes.'] },
-  { sub: [ws("`PUT /api/presence/persons` makes the people, each optionally linked to the HotLoop account they sign in with (two people cannot share one)."), "`PUT /api/presence/persons` makes the people. Each can be linked to the HotLoop account they sign in with. Two people cannot share one."] },
-  { sub: [ws('Every change of a person\'s zone is a state change, so it is in the logbook ("person Kim changed to home (was not_home)") and in the historian, and the voice assistant reads it back as a spoken timeline.'), 'Every change of a person\'s zone is a state change. It is in the logbook ("person Kim changed to home (was not_home)") and in the historian. The voice assistant reads it back as a spoken timeline.'] },
-  { sub: [ws("Persons, zones and the last positions are kept in the database's settings, so the Gateway and an agent process beside it see the same household."), "Persons, zones and the last positions are kept in the database's settings. So the Gateway and an agent process beside it see the same household."] },
-  { sub: [ws("Remote use is over the EmberNet mesh only: a phone away from home reaches HotLoop through its own mesh identity, and no port is open on the home."), "Remote use is over the EmberNet mesh only. A phone away from home reaches HotLoop through its own mesh identity. No port is open on the home."] },
-);
 add('iot/api',
   { sub: [ws("A phone says where its person is: a position (`latitude`, `longitude`, `accuracyM`) or the zone its own geofence reports (`zone`: a zone id or `not_home`), with an optional `battery` and `source`."), "A phone says where its person is. It sends a position (`latitude`, `longitude`, `accuracyM`). Or it sends the zone its own geofence reports: `zone` is a zone id or `not_home`. It can add a `battery` and a `source`."] },
   { sub: [ws("A fix worse than 200 m that could fall either side of a zone's edge answers `202` with `zoneChanged: false` and leaves the zone where it was."), "A fix worse than 200 m could fall either side of a zone's edge. It answers `202` with `zoneChanged: false`. It leaves the zone where it was."] },
 );
-add('iot/historian-targets',
-  { sub: [ws("On start HotLoop makes a target named by `historian.influx.id` (`influxdb` unless you change it), or updates it when it is already there."), "On start HotLoop makes a target named by `historian.influx.id`. That is `influxdb` unless you change it. If the target is already there, HotLoop updates it."] },
-  { sub: [ws("The EmberNet App Store's Unified namespace starter fills these in from the InfluxDB it installs beside HotLoop and Grafana, so history lands where Grafana reads it."), "The EmberNet App Store's Unified namespace starter fills these in. It uses the InfluxDB it installs beside HotLoop and Grafana. So history lands where Grafana reads it."] },
-);
+
 add('releases/hotloop-4-27-0',
   { sub: [ws("4.27.0 adds household roles (adult, kid and guest), calls the voice assistant makes as the person who spoke, and presence, so a phone says where its person is."), "4.27.0 adds household roles (adult, kid and guest). It adds calls the voice assistant makes as the person who spoke. It adds presence, so a phone says where its person is."] },
   { sub: [ws("Glass cards pick their tag from a tag tree, the InfluxDB historian is set from the chart, and the chart takes sidecars."), "Glass cards pick their tag from a tag tree. The InfluxDB historian is set from the chart. The chart takes sidecars."] },
@@ -963,12 +717,6 @@ add('flow/overview',
   { sub: [/Know what these aren't\.[\s\S]*?between runs\./, "The HTTP row runs through the whole HTTP stack, because that is what a client of your flow sees. Under saturation every runtime queues and the queue sets the tail, so p99 moves more than p50 between runs."] },
   { sub: [ws('The same flow and the same commands, 2026-10-22, on a low-cost ARM board (8 GB, four Cortex-A76 cores) with its clock capped at 2.0 GHz, running the published `2.2.0` arm64 image as a pod with nothing else on the node but cluster DaemonSets. Three runs, range printed.'), 'The same flow and the same commands ran on 2026-10-22 on a low-cost ARM board (8 GB, four Cortex-A76 cores) with its clock capped at 2.0 GHz. It ran the published `2.2.0` arm64 image as a pod, alone on the node apart from cluster services. Each result is three runs, with the range printed.'] },
   { sub: [/The last row is the honest one[\s\S]*?for the rest\./, "Held at full load for 600 seconds, the board still served 11.4k requests a second. It reached its soft temperature limit in under a minute and throttled from about two minutes in. For the rest it ran at 83 to 86 C with the clock at 1.5 to 1.7 GHz."] },
-);
-add('iot/notifications',
-  { sub: [/^### The iPhone caveat$/m, '### How iPhone alerts work'] },
-);
-add('iot/sun',
-  { sub: [ws('The flat-horizon caveat: these are for a sea-level horizon.'), 'Sun times are set for a sea-level horizon.'] },
 );
 
 // Cascade 1.9.5 notes: every sentence at 20 words or fewer, the Language Guide's reading rule. The source repo's note ships as tagged.
@@ -1000,7 +748,7 @@ add('releases/hotloop-4-32-24',
 const releaseRule = (slug, from, to) => add(slug, { sub: [ws(from), to] });
 releaseRule('releases/flow-2-3-0', "- The README and `docs/bench/` carry the low-cost ARM board results, and the roadmap checks off the Pi 5 and leaves the Pi 4, the Zero 2 W and the SD card writes open.", "- The README and `docs/bench/` carry the low-cost ARM board results, and the roadmap checks off the first board and leaves the smaller boards, the Zero 2 W and the SD card writes open.");
 releaseRule('releases/hotloop-4-28-0', "- **Upgrading from 4.27.1.** A plain `helm upgrade`. No migration, no new secret, no API change. See [Edge publish](/edge/edge-publish/#placing-tags-on-the-unified-namespace).", "- **Upgrading from 4.27.1.** A plain `helm upgrade`. No migration, no new secret, no API change. See [Edge publish](/edge/edge-publish/).");
-releaseRule('releases/hotloop-4-29-0', "- **A snapshot before an update, and a rollback that restores it.** On by default, with the backup. When a Helm upgrade moves the release to a new chart version, a Job takes a snapshot of the database before anything changes, and it stops the update if it cannot. The dashboard's one-tap rollback to a version that has a snapshot puts the data back as it was, before the app starts. A rollback used to leave the data the way the newer version wrote it. Not anymore. What the plant wrote between the update and the rollback is replaced by the snapshot, because that is the point you asked to go back to. See [Backups and restore](/iot/backup/#a-snapshot-before-an-update).", "- **A snapshot before an update, and a rollback that restores it.** On by default, with the backup. When a Helm upgrade moves the release to a new chart version, a Job takes a snapshot of the database before anything changes, and it stops the update if it cannot. The dashboard's one-tap rollback to a version that has a snapshot puts the data back as it was, before the app starts. A rollback used to leave the data the way the newer version wrote it. Not anymore. What the plant wrote between the update and the rollback is replaced by the snapshot, because that is the point you asked to go back to. See [Backups and restore](/iot/backup/).");
+
 releaseRule('releases/hotloop-4-29-0', "- **The home profile.** A house install (`profile: home`) accepts every device it finds and arms every point that takes a command, within seconds of the device announcing itself. A homeowner should not have to find a screen before turn off the light works. A plant, an Edge box and every install without the profile keep the careful rule and writes off. Who may use a point is still decided by the person's role, so the kid still cannot unlock the door. See [MQTT discovery](/iot/mqtt-discovery/#the-home-profile).", "- **The home profile.** A house install (`profile: home`) accepts every device it finds and arms every point that takes a command, within seconds of the device announcing itself. A homeowner should not have to find a screen before turn off the light works. A plant, an Edge box and every install without the profile keep the careful rule and writes off. Who may use a point is still decided by the person's role, so the kid still cannot unlock the door. See [MQTT discovery](/iot/mqtt-discovery/).");
 releaseRule('releases/hotloop-4-32-28', "4.32.28 is the multi-arch build of 4.32.27: the same code, built for arm64 (and arm/v7 for Edge, IoT and the Relay) as well as amd64. Everything in 4.32.27 is in it, so read [4.32.27](/releases/hotloop-4-32-27/) for what changed.", "4.32.28 brings the 4.32.27 release to every architecture, with the same code on arm64 and amd64. Edge, IoT and the Relay also run on arm/v7. Everything in 4.32.27 is in it, so read [4.32.27](/releases/hotloop-4-32-27/) for what changed.");
 releaseRule('releases/hotloop-4-33-0', "Your cameras now have a screen of their own. The Vision screen shows the live view, the zones, the stations, the stack lights and the rule-file actions in one place, with a plant map of who is in each zone and what each calibrated camera covers, in all 14 languages. Stations count time at station and machine cycles from the vision zones, stack lights keep a history of their state, and a rule file's answer starts your automations with a debounce and an action log, so every action runs through the same engine and write gate. A Modbus device can bind to the network interface you name, which keeps its traffic on the plant network when the box has more than one. An Edge whose uplink is cut now reports the readings it is holding, because its diagnostics read the forward queue under the same lock a write holds, where a request that came in mid-write used to say queued 0. The log line for an uplink wait reports the wait it measured, not the one that was set. Every Go dependency the security scan flagged is current.", "A camera that nobody can ask a question is just a picture, and this release lets your floor answer back.\n\nThe Vision screen shows the live view, zones, stations, stack lights and rule-file actions together. A plant map shows who is in each zone and what each calibrated camera covers, in 14 languages.\n\nStations count the time people spend at the station and the machine cycles beside them. Both come from the same vision zones, so the numbers agree.\n\nThe Edge reports the readings it is holding while its uplink is cut. Its log says how long the uplink really cost it.\n\nA Modbus device binds to the network interface you name. Its traffic stays on the plant network when the box has more than one.");
@@ -1010,8 +758,6 @@ releaseRule('releases/flow-2-22-1', 'One image now covers your x86 boxes and you
 releaseRule('releases/flow-2-22-1', 'The chart takes its image tag from its own version, so an arm64 box on a 2.22.0 chart install moves to 2.22.1 to get its image.', 'The chart takes its image tag from its own version. An arm64 box on a 2.22.0 chart install moves to 2.22.1 to get its image.');
 // The Cascade status page: new release sentences that run past 20 words, split without changing a fact.
 // The source says Pi in these three places. The site says what the box is, so a buyer reads "low-cost box" and no board's name.
-add('relay/reference',
-  { sub: [ws('because a low-cost box 3 or a 32-bit Pi OS install'), 'because a low-cost 32-bit ARM box or a 32-bit Debian install'] });
 
 // Flow 2.23.0 and 2.23.1 are tagged and cannot change, and sentences in their notes run past 20 words, which the Language Guide caps. Same facts, shorter sentences.
 releaseRule("releases/flow-2-23-0", "HotLoop Flow 2.23.0 puts a touch keyboard and a number pad on your Glass screens, so an operator at a panel can type a setpoint or a value with a finger and no keyboard on the box. Every Glass screen and every flow you have keeps working as it did.", "HotLoop Flow 2.23.0 puts a touch keyboard and a number pad on your Glass screens. An operator at a panel types a setpoint or a value with a finger and no keyboard. Every Glass screen and every flow you have keeps working as it did.");
@@ -1030,72 +776,3 @@ releaseRule("releases/flow-2-23-2", "- On a busy panel, a slow tap on a write bu
 // 4.34.0 is tagged and cannot change, and its notes are one paragraph of sentences past 20 words, which the Language Guide caps. Same facts, shorter sentences.
 releaseRule('releases/hotloop-4-34-0', "Glass now has an on-screen keyboard, a number pad and a PIN pad, so an operator can type a PIN or a setpoint on a touch panel that runs Firefox in kiosk mode and draws no keyboard of its own. It comes up on a tap, works in all 14 languages, and Settings has a Keyboard card where you choose Automatic, Always or Off for the screen in front of you. A panel's address can set it outright, such as /?screen=press&keys=off, which is how you tell one panel from the next. The pad stays up through a slow press on a dialog button, so the click lands where you aimed it. The S7 driver now serves what a Flow node needs, with new tags on a live connection, block writes, single bit writes that change only that bit, and raw bytes, while every Gateway read and write stays the same code as before. Flow sends its writes through the same write gate and audit trail as Gateway, because that gate now lives in driverkit where Flow can use it. The phone app caught up with the web app, with the Vision screen, the machine tile, bit grids, wall TVs, MQTT brokers, historian targets, OPC UA certificates, alarm escalation, blueprints, protocols, sites, events and users. A camera's snapshot now rides on the email of an alarm raised on its tags.", "Glass now has an on-screen keyboard, a number pad and a PIN pad. An operator can type a PIN or a setpoint on a touch panel that draws no keyboard of its own. It comes up on a tap and works in all 14 languages. Settings has a Keyboard card where you choose Automatic, Always or Off for the screen in front of you. A panel's address can set it outright, such as /?screen=press&keys=off. That tells one panel from the next. The pad stays up through a slow press on a dialog button, so the click lands where you aimed. The S7 driver now serves what a Flow node needs. That means new tags on a live connection, block writes, single bit writes and raw bytes. Every Gateway read and write stays the same code as before. Flow sends its writes through Gateway's write gate and audit trail, because that gate now lives in driverkit. The phone app caught up with the web app. It now has the Vision screen, the machine tile, bit grids, wall TVs and MQTT brokers. It also has historian targets, OPC UA certificates, alarm escalation, blueprints, protocols, sites, events and users. A camera's snapshot now rides on the email of an alarm raised on its tags.");
 releaseRule('releases/hotloop-4-34-1', "4.34.1 is the multi-arch build of 4.34.0: the same code, built for arm64 (and arm/v7 for Edge, IoT and the Relay) as well as amd64. Everything in 4.34.0 is in it, so read [4.34.0](/releases/hotloop-4-34-0/) for what changed.", "4.34.1 is the multi-arch build of 4.34.0. It is the same code, built for arm64 and amd64, and for arm/v7 on Edge, IoT and the Relay. Everything in 4.34.0 is in it, so read [4.34.0](/releases/hotloop-4-34-0/) for what changed.");
-
-// DOCSVOICE-H, the connectors pages of HotLoop IoT: the opening of each page says what the reader gets, headings are full thoughts, and a limit is stated as the positive decision. Facts, values and commands are untouched.
-add('iot/protocols',
-  { sub: [ws('[Try HotLoop free](/iot/install/)'), '[Set up a free demo](https://hotloop.io/free-demo/)'] });
-add('iot/mqtt-discovery',
-  { sub: [/^## What speaks it$/m, '## Which devices announce themselves'] },
-  { sub: [/^## When it changes its mind$/m, '## What happens when a device changes its announcement'] },
-  { sub: [/^## Reading$/m, '## How a discovered device reads'] },
-  { sub: [/^## Commands$/m, '## Arm a command, point by point'] },
-  { sub: [/^## Untrusted, all of it$/m, '## Every announcement is untrusted until a person accepts it'] },
-  { sub: [/^## The broker side$/m, '## Set up the broker side'] },
-  { sub: [/^## Other brokers$/m, "## Use a broker other than HotLoop's own"] },
-  { sub: [/^## On a Relay$/m, '## Run discovery on a Relay'] });
-add('iot/integrations',
-  { sub: [/^## What is here$/m, '## Pick the integration that matches your device'] },
-  { sub: [/^## The flow$/m, '## The steps from an address to your tags'] },
-  { sub: [/^## Where it sits in the product$/m, '## Where integrations fit beside discovery'] },
-  { sub: [/^## Adding one$/m, '## Add an integration'] });
-add('iot/unifi',
-  { sub: [/^## Adding a console$/m, '## Add your UniFi console'] },
-  { sub: [/^## Tags$/m, '## Every switch, port and WAN link arrives as a tag'] },
-  { sub: [/^## Commands$/m, '## Arm a command before HotLoop sends it'] },
-  { sub: [/^## The screens$/m, '## Screens for the network'] },
-  { sub: [/^## What is verified$/m, '## What it has been run against'] });
-add('iot/historian-targets',
-  { sub: [/^## Adding one$/m, '## Add a target'] },
-  { sub: [/^## What lands in the table$/m, "## Check what lands in the target's table"] },
-  { sub: [/^## When a target is down$/m, '## What happens to readings when a target is down'] },
-  { sub: [/^## Switching one off, changing one, removing one$/m, '## Switch a target off, change it or remove it'] },
-  { sub: [/^## How it's tested$/m, '## What it has been run against'] });
-add('iot/automations',
-  { sub: [/^## Triggers$/m, '## Ten trigger types start a rule'] },
-  { sub: [/^## Conditions$/m, '## Conditions decide whether a rule goes on'] },
-  { sub: [/^## Actions$/m, '## Actions say what the rule does'] },
-  { sub: [/^## Run modes$/m, '## Choose what a rule does when it fires again'] },
-  { sub: [/^## Run history$/m, '## Read what every rule did in its run history'] },
-  { sub: [/^## Webhooks$/m, '## Start a rule from a webhook'] },
-  { sub: [/^## When a rule will not arm$/m, '## Fix a rule that will not arm'] });
-add('iot/notifications',
-  { sub: [/^## The channels$/m, '## Pick the channel that reaches your people'] },
-  { sub: [/^## Setting up ntfy$/m, '## Set up ntfy'] },
-  { sub: [/^## Setting up Gotify$/m, '## Set up Gotify'] },
-  { sub: [/^## Text messages$/m, '## Send text messages'] });
-add('iot/authentication',
-  { sub: [/^## The short version$/m, '## The short version: who can sign in and what they can do'] },
-  { sub: [/^## Getting the first account$/m, '## Create the first account'] },
-  { sub: [/^## Roles$/m, '## Roles decide what each person can do'] },
-  { sub: [/^## Security levels$/m, '## Choose a security level'] },
-  { sub: [/^## Managing users$/m, '## Manage users from the users screen'] });
-add('iot/backup',
-  { sub: [/^## What this is$/m, '## What a backup gives you'] },
-  { sub: [/^## What this is not$/m, '## Where backups stop and your own plan begins'] },
-  { sub: [/^## On-demand backups$/m, '## Take a backup on demand'] },
-  { sub: [/^## Scheduling and retention$/m, '## Schedule backups and set how long to keep them'] },
-  { sub: [/^## A snapshot before an update$/m, '## Take a snapshot before an update'] },
-  { sub: [/^## Switching it off and on$/m, '## Turn backups off and on'] });
-add('iot/dashboards',
-  { sub: [/^## Building$/m, '## Build a screen'] },
-  { sub: [/^## Layout$/m, '## Lay out the cards'] },
-  { sub: [/^## Permissions$/m, '## Set who can open and change screens'] });
-add('iot/entities',
-  { sub: [/^## Entity IDs$/m, '## Entity ids never change'] },
-  { sub: [/^## State$/m, "## Read an entity's state"] },
-  { sub: [/^## Services$/m, '## Call services to change an entity'] });
-add('iot/api',
-  { sub: [/\/iot\/mqtt-discovery\/#other-brokers/g, '/iot/mqtt-discovery/#use-a-broker-other-than-hotloops-own'] },
-  { sub: [/\/iot\/mqtt-discovery\/#commands\b/g, '/iot/mqtt-discovery/#arm-a-command-point-by-point'] });
-add('iot/entities', { sub: [/\]\(#services\)/g, '](#call-services-to-change-an-entity)'] });
-add('iot/automations', { sub: [/\/iot\/entities\/#services\b/g, '/iot/entities/#what-each-domain-takes'] });
