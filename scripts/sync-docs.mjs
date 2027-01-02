@@ -37,6 +37,7 @@ import { dirname, join, posix, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import GithubSlugger from 'github-slugger';
 import { IMAGE_ROOT, imageTarget } from './sync-images.mjs';
+import { EMBERNET_SPELLING } from './spelling.mjs';
 import { render as renderLegal, status as legalStatus } from './sync-legal.mjs';
 import { oxfordHeadings } from './oxford.mjs';
 import { scan } from './forbidden.mjs';
@@ -149,8 +150,8 @@ const AMERICAN = [
   [/\b([Uu]n)?(normal|synchron|custom|serial|recogn)is(e|es|ed|ing|ation|ations)\b/g, '$1$2iz$3'],
   [/\blicences\b/g, 'licenses'], [/\bartefacts?\b/g, (m) => (m.endsWith('s') ? 'artifacts' : 'artifact')],
   [/\btravell(ed|ing|er|ers)\b/g, 'travel$1'], [/\blabelled\b/g, 'labeled'], [/\bneighbour(s|ing)?\b/g, 'neighbor$1'],
-  // The official spelling is EmberNet. A word boundary leaves EmberNETEndpoint alone, and code is masked.
-  [/\bEmberNET\b/g, 'EmberNet'],
+  // Eric's Language Guide spells the product EmberNET in prose (scripts/spelling.mjs). Hosts, paths and longer identifiers are left alone, and code is masked.
+  EMBERNET_SPELLING,
 ];
 
 // Mask fenced code and inline code so no rewrite touches them, and give them back after.
@@ -484,7 +485,7 @@ function banner(slug, st, entry) {
     return `:::caution[Coming in the next release]\n${what}${extra}\n:::\n\n`;
   }
   if (st === 'changed') {
-    return `:::note[Covers what is coming]\nThis page also covers a few things that are newer than ${name} ${rel.version}, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.${extra}\n:::\n\n`;
+    return `:::note[Covers what is coming]\nThis page is partly newer than ${name} ${rel.version}, so the [release notes](/releases/) say what your install holds.${extra}\n:::\n\n`;
   }
   return extra ? `:::note\n${extra.trim()}\n:::\n\n` : '';
 }

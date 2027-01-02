@@ -125,7 +125,7 @@ export const PAGES = [
   { product: 'iot', group: 'Screens and alerts', slug: 'iot/notifications', repo: 'hotloop', file: 'docs/NOTIFY.md', title: 'Alarm notifications', description: 'ntfy, Gotify, Discord, webhooks and email. Press Acknowledge on your phone and the alarm is acknowledged, signed and single use.' },
   { product: 'iot', group: 'Screens and alerts', slug: 'iot/mcp', repo: 'hotloop', file: 'docs/MCP.md', title: 'Agent access', description: 'Let an agent read the whole plant and touch only what you armed, through the write gate, with a stated reason logged next to every write.' },
 
-  { product: 'iot', group: 'Devices and data', slug: 'iot/protocols', repo: 'hotloop', file: 'docs/PROTOCOLS.md', title: 'Native Drivers for a PLC Gateway', linkLabel: 'Native drivers', description: 'A PLC gateway with twenty native drivers: OPC UA gateway, Modbus TCP gateway, MQTT Sparkplug B, EtherNet/IP gateway, S7comm, MTConnect and HTTP.' },
+  { product: 'iot', group: 'Devices and data', slug: 'iot/protocols', repo: 'hotloop', file: 'docs/PROTOCOLS.md', title: 'Native Drivers for a PLC Gateway', linkLabel: 'Native drivers', description: 'A PLC gateway with twenty-one native drivers: OPC UA gateway, Modbus TCP gateway, MQTT Sparkplug B, EtherNet/IP gateway, S7comm, MTConnect and HTTP.' },
   { product: 'iot', group: 'Devices and data', slug: 'iot/serial-protocols', repo: 'hotloop', file: 'docs/SERIAL-PROTOCOLS.md', title: 'Serial and text protocol devices', description: 'Bring AV receivers, projectors, displays, matrix switchers, lighting and pool gear online with one driver. Write, test and share definitions yourself.' },
   { product: 'iot', group: 'Devices and data', slug: 'iot/firmata', repo: 'hotloop', file: 'docs/FIRMATA.md', title: 'Arduino I/O', description: 'Plug in an Arduino and its pins become tags. Read a switch, drive a relay, dim an LED, turn a servo or read I2C, over USB or TCP.' },
   { product: 'iot', group: 'Devices and data', slug: 'iot/onvif', repo: 'hotloop', file: 'docs/ONVIF.md', title: 'ONVIF cameras', description: 'Add any ONVIF camera, encoder or NVR with its address and login. Get streams, snapshots, pan tilt zoom, and motion and tamper events as tags.' },
@@ -309,20 +309,15 @@ Object.assign(SLUG_RULES, {
   'iot/mcp': [
     [/mcp:pat@example\.com/g, 'mcp:support@example.com'],
   ],
-  // Public copy never names n8n (Sentry voice-hotloop-brand).
-  'iot/notifications': [
-    [ws('Node-RED, n8n,\n  or a'), 'Node-RED, or a'],
-  ],
   'iot/api': [
     [/ana@plant\.test/g, 'support@plant.test'],
     [/shift-lead@example\.com/g, 'dispatch@example.com'],
   ],
   // Core's source now carries the measured queue figures itself, so the old rewrites are gone. It still ends the paragraph on the estimate the 4.18.10 notes quoted, which is a past figure told for its own sake, so that sentence comes off.
   'edge/edge-publish': [
-    [ws(" The 4.18.10 release notes quote about two and three quarter minutes and about 180 bytes a reading; those were an estimate, and these are measured."), ''],
   ],
   'flow/durable-state': [
-    [ws("A historian going down for an hour shouldn't cost you an hour of readings. A counter in a flow"), "A historian going down for an hour shouldn't cost you an hour of readings, as long as the outage fits the disk quota (256 MiB by default: about an hour at 100 readings a second for a 120-byte reading, measured on 2.13.1). A counter in a flow"],
+    [/A\s+historian\s+going\s+down\s+for\s+an\s+hour\s+shouldn't\s+cost\s+you\s+an\s+hour\s+of\s+readings(?:\.\s+A|,\s+and\s+a)\s+counter\s+in\s+a\s+flow/g, "A historian going down for an hour shouldn't cost you an hour of readings, as long as the outage fits the disk quota (256 MiB by default: about an hour at 100 readings a second for a 120-byte reading, measured on 2.13.1). A counter in a flow"],
   ],
   // The queue behind "backfilled, not a hole" is bounded, and the overview sentence did not say so. Say how long the default holds at a stated rate.
   // The sync refuses the license name on purpose. These sentences are about libraries Flow links, not about a HotLoop product, so they say permissive and keep the facts.
