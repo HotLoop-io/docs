@@ -19,7 +19,7 @@ Bring EtherNet/IP tags into the same namespace as Modbus, OPC UA and MQTT. [Set 
 
 ## Is HotLoop a PLC gateway for more than Modbus?
 
-Yes. HotLoop ships twenty-one native drivers, including OPC UA, Modbus TCP and RTU, MQTT and Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP and SNMP. Each driver lists what it was tested against. As a PLC gateway it is a Modbus TCP gateway, an OPC UA gateway, an MQTT Sparkplug B gateway and a Siemens S7 gateway in one program.
+Yes. HotLoop ships twenty-one native drivers. They include OPC UA, Modbus TCP and RTU, MQTT and Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP and SNMP. Each driver lists what it was tested against. As a PLC gateway it is a Modbus TCP gateway, an OPC UA gateway, an MQTT Sparkplug B gateway and a Siemens S7 gateway in one program.
 
 ## Native drivers
 
@@ -921,9 +921,33 @@ A float reads as itself, and an integer or bool reads as a number. A double poin
 
 ### Bambu Lab printer
 
-A Bambu Lab X1, P1, A1 or H2 printer spoken to directly over its own local MQTT, with no cloud and no broker of ours between. Add a device with the protocol `bambu`, the printer's address, and `{"serial":"<serial number>","accessCode":"<LAN access code from the printer's screen>"}`. The driver connects to port 8883 as `bblp`, checks the printer's certificate against Bambu's CA with the serial as the server name, asks for the whole state once, and keeps a merged copy of every report, so a P1's partial reports and an X1's full ones read the same. Tags add themselves: State (0 idle, 1 preparing or printing, 2 paused, 3 failed, 4 finished, the printer's own word beside it), Tool0Temp and Tool0Target, BedTemp and BedTarget, ChamberTemp, Progress, Layer and LayerTotal, PrintTimeLeft (minutes), File, SpeedLevel, the three fans, WifiSignal, ErrorCode, HmsList, AmsActiveTray, DeveloperMode (from the printer's own `fun` field), Notice (the printer's HMS messages in plain words) and Job (the job's name, or "No job"), and for every AMS unit the printer reports, and every slot it has, a Filament tag that says what is in it in words ("PLA, red", or "Empty") beside the raw material, color and percent left, and for every AMS unit the printer reports its humidity, temperature and each slot's Type, Color and Remain. State names match the EmberNET dashboard's printer collector, so one Glass card fits both.
+HotLoop talks to a Bambu Lab X1, P1, A1 or H2 over the printer's own local MQTT. No cloud and no broker of ours sits between. Add a device with the protocol `bambu`, the printer's address, and `{"serial":"<serial number>","accessCode":"<LAN access code from the printer's screen>"}`.
 
-Bambu's authorization notice says status pushes need no authorization while starting a print, motion, temperatures, fans and AMS settings do, unless the printer is in LAN Only mode with Developer Mode on. Control tags are JobControl (pause, resume, stop), NozzleSet (0 to 300), BedSet (0 to 120), SpeedSet (1 to 4) and LightSet (the chamber light). They are read-only until a person arms them, they go through the write gate like any tag, and each waits for the printer's own answer. The G-code for a temperature is built from a checked number: no tag takes G-code from a person. When the printer is connected the driver sends one request, for the whole state (`pushall`), and nothing that needs Bambu's command verification; a printer with Developer Mode off answers such a command with HMS 0500-0500-0001-0007 on its screen. If that message is listed, Notice says so in plain words and says to turn on LAN Only and Developer Mode, or, when Developer Mode is already on, to restart the printer to clear it. Starting a print (an FTPS upload and `project_file`) is the next step and is not in this driver yet.
+The driver connects to port 8883 as `bblp`. It checks the printer's certificate against Bambu's CA, with the serial as the server name. It asks for the whole state once and keeps a merged copy of every report. That way a P1's partial reports and an X1's full ones read the same.
+
+Tags add themselves:
+
+- State: 0 idle, 1 preparing or printing, 2 paused, 3 failed, 4 finished. The printer's own word sits beside it.
+- Tool0Temp and Tool0Target, BedTemp and BedTarget, ChamberTemp.
+- Progress, Layer, LayerTotal, PrintTimeLeft (minutes), File and SpeedLevel.
+- The three fans, WifiSignal, ErrorCode, HmsList and AmsActiveTray.
+- DeveloperMode, from the printer's own `fun` field.
+- Notice: the printer's HMS messages in plain words.
+- Job: the job's name, or "No job".
+- Filament says what is in an AMS slot in words, such as "PLA, red" or "Empty". You get one for every slot the printer reports.
+- Type, Color and Remain for every slot, and humidity and temperature for every AMS unit.
+
+State names match the EmberNET dashboard's printer collector, so one Glass card fits both.
+
+Bambu's authorization notice says status pushes need no authorization. Starting a print, motion, temperatures, fans and AMS settings do. The exception is a printer in LAN Only mode with Developer Mode on. The control tags are:
+
+- JobControl: pause, resume or stop.
+- NozzleSet: 0 to 300.
+- BedSet: 0 to 120.
+- SpeedSet: 1 to 4.
+- LightSet: the chamber light.
+
+They are read-only until a person arms them. They go through the write gate like any tag, and each waits for the printer to answer. The G-code for a temperature is built from a checked number: no tag takes G-code from a person. When the printer connects, the driver sends one request, for the whole state (`pushall`). It sends nothing that needs Bambu's command verification. A printer with Developer Mode off answers one with HMS 0500-0500-0001-0007 on its screen. When that message is listed, Notice says so in plain words. It says to turn on LAN Only and Developer Mode. When Developer Mode is already on, it says to restart the printer to clear the message. Starting a print (an FTPS upload and `project_file`) is the next step and is not in this driver yet.
 
 ### Shelly
 

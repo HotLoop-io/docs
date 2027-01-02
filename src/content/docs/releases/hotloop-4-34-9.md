@@ -7,4 +7,4 @@ sidebar:
   label: "4.34.9"
 ---
 
-4.34.9 is the multi-arch build of 4.34.8: the same code, built for arm64 (and arm/v7 for Edge, IoT and the Relay) as well as amd64. Everything in 4.34.8 is in it, so read [4.34.8](/releases/hotloop-4-34-8/) for everything that changed.
+4.34.9 is the multi-arch build of 4.34.8, with the same code. It is built for arm64 as well as amd64. Edge, IoT and the Relay also get arm/v7. Everything in 4.34.8 is in it, so read [4.34.8](/releases/hotloop-4-34-8/) for everything that changed.

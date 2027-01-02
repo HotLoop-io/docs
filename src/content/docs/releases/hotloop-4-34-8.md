@@ -7,12 +7,12 @@ sidebar:
   label: "4.34.8"
 ---
 
-The Flux tunnel that runs beside HotLoop keeps its post-quantum certificate through every restart. It now runs from a small volume of its own, so the ML-DSA certificate it is issued stays with it when the pod is recreated, and every link signs in with post-quantum keys.
+The Flux tunnel that runs beside HotLoop keeps its post-quantum certificate through every restart. It now runs from a small volume of its own. The ML-DSA certificate it is issued stays with it when the pod is recreated. Every link signs in with post-quantum keys.
 
-A historian target whose database takes connections and never answers holds at most three waiting attempts, stays Down and says why, where a plant box used to add one about every minute for as long as the outage lasted.
+A historian target whose database takes connections and never answers holds at most three waiting attempts. It stays Down and says why. A plant box used to add one about every minute for as long as the outage lasted.
 
-The alarm list reads in plain English: "active, not acknowledged" and "cleared, not acknowledged" where it used to print the state word the server sends.
+The alarm list reads in plain English. You see "active, not acknowledged" and "cleared, not acknowledged", not the server's state word.
 
-HotLoop adds a Bambu Lab printer driver over the printer's own local MQTT, checked against Bambu's CA, with every state, temperature, job and AMS slot as a tag and five control tags that arm on demand. A printer's job, filament and notice show as text on every Glass card, and an AMS slot says what is in it in words.
+HotLoop adds a Bambu Lab printer driver over the printer's own local MQTT. It checks the printer against Bambu's CA. Every state, temperature, job and AMS slot is a tag, and five control tags arm on demand. A printer's job, filament and notice show as text on every Glass card. An AMS slot says what is in it in words.
 
 Upgrade in one command with `helm upgrade`, and every setting and reading carries over. There are no new migrations.
