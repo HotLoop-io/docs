@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-2つの導入方法が、アップリンクが切れても機械の値を転送し続けます。HotLoop Relayは、クラスターではHelmチャートから、クラスターのない機器ではPodman Quadletユニットから動きます。どちらも起動時に立ち上がり、停止すれば再起動します。SSHセッションからの単純な`podman run`は、Relayを手早く試す方法です。誰かがログアウトするとコンテナもセッションとともに消え、ヒストリアンには誰も気づかない穴が残るので、重要なRelayにはHelmかQuadletを使ってください。
+インストール方法は 2 つあり、アップリンクが落ちても、マシンの読み取り値は転送され続けます。HotLoop Relay は、クラスター上では Helm チャートから動きます。クラスターの外のボックスでは、Podman Quadlet ユニットから動きます。どちらも起動時に始まり、死ねば再起動します。SSH セッションからの素の `podman run` は、Relay を手早く試す方法です。誰かがログアウトすると、コンテナはセッションと一緒に消えます。すると、ヒストリアンに、誰も気づかない穴が空きます。だから、大事な Relay には Helm か Quadlet を使ってください。
 
 どちらの方法でも、Relayに必要なものは2つです。発行先のブローカーと、Sparkplugのグループidです。イメージはログインなしで取得できます。
 
@@ -16,7 +16,7 @@ editUrl: false
 Edge RelayはHotLoop Relayになりました。すでに動いている導入は動き続けます。イメージ`ghcr.io/hotloop-io/hotloop-edge-relay`は、`:stable`を含めて同じイメージです。ポッドのセレクターが変わらないよう、既存のHelmリリースはチャート`hotloop-edge-relay`でアップグレードしてください。新規導入は`hotloop-relay`を使います。`/edge-relay`バイナリは`/relay`と同じファイルです。`HOTLOOP_RELAY_*`が未設定のとき、`HOTLOOP_EDGE_RELAY_*`が読まれます。Quadletファイル`edge-relay.container`は、今も`edge-relay.service`を導入します。`edge-relay.container`と`relay.container`のどちらか1つだけを導入してください。設定トピック`hotloop/edge-relay-config/<group>/<node>`は変わりません。
 
 :::note[4.17.0 または 4.16.0 から移行する場合]
-チャートは`--reset-then-reuse-values`でアップグレードし、Quadletを使う方は、リリースを固定せず`:stable`に追従する新しい`relay.container`を使ってください。[4.18.10からのアップグレード](/ja/gateway/upgrading/#quadlet-と-relay)にRelayの部分があります。
+チャートのアップグレードは `--reset-then-reuse-values` で行います。Quadlet の利用者は、リリースを固定する代わりに `:stable` に追従する新しい `relay.container` を取り込みます。[4.18.10 からのアップグレード](/ja/gateway/upgrading/#quadlet-と-relay)に、Relay の分があります。
 :::
 
 ## デバイスとタグを1つのデバイスファイルに記述する
@@ -47,13 +47,13 @@ Edge RelayはHotLoop Relayになりました。すでに動いている導入は
 }
 ```
 
-これらはGatewayのAPIが受け付けるのと同じデバイスとタグの形で、同じルールで検査されます。デバイスにはHotLoopが知っているプロトコルが必要で、タグには存在するデバイスが必要です。加えて、Relayは手で編集したファイルが起こしがちな、データベースなら捕まえていた2つの間違いを捕まえます。2回宣言されたデバイスidと、宣言されたことのないデバイスを指すタグを拒否します。
+これらは、Gateway の API が取るのと同じデバイスとタグの形で、同じルールで確認されます。デバイスには HotLoop が知っているプロトコルが必要で、タグには存在するデバイスが必要です。さらに Relay は、手で編集したファイルが起こす 2 つの間違いを捕まえます。データベースなら捕まえていたはずのものです。2 回宣言されたデバイス ID と、宣言されたことのないデバイスを指すタグを、拒否します。
 
-Relayは起動時と、プッシュが解除されたときにローカルファイルを読むので、変更したらRelayを再起動してください。Gatewayからプッシュされたデバイスファイルが即時に適用されるもので、存在する間はローカルファイルより優先されます。
+Relay は、起動時と、プッシュがクリアされたときに、ローカルのファイルを読みます。変更したら Relay を再起動してください。Gateway からプッシュされたデバイスファイルは、その場で適用されます。存在する間は、ローカルのファイルより優先されます。
 
-ファイルには、自ら名乗り出るデバイスを探すためにRelayが待ち受けるMQTTブローカーの`discovery`リストも入れられます。読み取り専用です。形式は[リファレンス](/ja/relay/reference/)にあります。
+ファイルには、MQTT ブローカーの `discovery` リストも持たせられます。Relay は、名乗り出るデバイスのために、読み取り専用でそれらを待ち受けます。形式は[リファレンス](/ja/relay/reference/)にあります。
 
-デバイスの`config`ブロックには、OPC UAの`username`と`password`のような認証情報を入れられます。それらはそのファイルに平文で置かれ、Relayにはそれを隠すAPIがないので、ファイルをどこに置くかが重要です。下の2つの方法はどちらもそれに対応しています。
+デバイスの `config` ブロックには、OPC UA の `username` と `password` のような認証情報を入れられます。それらは、そのファイルに平文で入ります。Relay には、それを隠せる API がないので、ファイルの置き場所が大切です。以下の 2 つの方法は、どちらもそれに対応しています。
 
 ## Helmでクラスターに導入する
 
@@ -68,7 +68,7 @@ helm install press-line-3 hotloop/hotloop-relay \
   -f devices.yaml
 ```
 
-`edgePublish.broker`と`edgePublish.group`を設定してください。チャートはこれらがないとレンダリングを拒否します。`edgePublish.node`も設定してください。空のままだとポッドのホスト名になり、Deploymentのポッドは置き換えられるたびに新しい名前になります。次のノードのドレインのあと、Gatewayのフリートと上流のすべてのSparkplugホストには、まったく新しいエッジノードに見え、登録したノードはオフラインに見えます。
+`edgePublish.broker` と `edgePublish.group` を設定してください。チャートは、これがないとレンダリングを拒否します。`edgePublish.node` も設定してください。空のままだと、ポッドのホスト名になり、Deployment がポッドを置き換えるたびに変わります。次のノードのドレイン後に、Gateway のフリートと、上流のすべての Sparkplug ホストが、新しいエッジノードを見ることになります。登録したものはオフラインに見えます。
 
 ブローカーのパスワードは `edgePublish.password` に入れるか、`edgePublish.existingSecret` に `password` キーを持つ Secret の名前を指定します。ブローカーが TLS を使う場合は `edgePublish.tls` をオンにしてください。
 
@@ -90,7 +90,7 @@ tags:
     enabled: true
 ```
 
-これらはConfigMapとHelmのリリース記録に残ります。ネームスペースのConfigMapを読める人なら誰でも読めます。デバイスにパスワードがある場合は、デバイスファイル全体をキー`devices.json`でSecretに入れ、その名前を指定してください。SecretはConfigMapの代わりにマウントされ、`devices`と`tags`は無視されます。
+これらは ConfigMap と Helm のリリース記録に入ります。名前空間で ConfigMap を読める人は、誰でも読めます。デバイスにパスワードがあるなら、デバイスファイル全体を、キー `devices.json` で Secret に入れてください。代わりにその Secret の名前を指定します。Secret は ConfigMap の代わりにマウントされ、`devices` と `tags` は無視されます。
 
 ```bash
 kubectl -n hotloop create secret generic press-devices --from-file=devices.json
@@ -98,9 +98,9 @@ helm upgrade press-line-3 hotloop/hotloop-relay --version 4.33.1 \
   --reset-then-reuse-values --set devicesSecret=press-devices
 ```
 
-`--reuse-values`は使わず、`--reset-then-reuse-values`を使ってください。通常のものは、リリースがすでに持つ値をそのまま再適用し、新しいチャートが追加した既定値を飛ばします。4.16.0で導入したRelayでは`pushedDevicesFile`が落ち、プッシュがまた読み取り専用マウントで失敗し、知らせる失敗は何も出ません。
+`--reset-then-reuse-values` を使い、`--reuse-values` は使わないでください。後者は、リリースがすでに持つ値を再生し、新しいチャートが加えた既定値を飛ばします。4.16.0 でインストールした Relay では、`pushedDevicesFile` が落ちます。すると、プッシュは読み取り専用のマウントで死ぬ状態に戻り、何も失敗を知らせません。
 
-導入メモは、そのあとデバイスが設定されていないと警告します。空のままにしたチャートの`devices`リストを数えているからです。代わりに`/status`を確認してください。
+そのあと、インストールの注意書きが、デバイスが設定されていないと警告します。それは、空のままにしたチャートの `devices` リストを数えています。代わりに `/status` を確認してください。
 
 ```bash
 kubectl -n hotloop logs deploy/press-line-3
@@ -112,11 +112,11 @@ curl localhost:8081/status
 
 転送キューは専用のPVCにあり、既定は256Mi(`persistence.size`)なので、バッファされた値は、ポッドが移動しても残ります。同じボリュームが、`/data/opcua-client-pki`にOPC UAクライアント証明書とその信頼ストアを保持します。そのため、セキュアなサーバーは再起動のたびにではなく、1回だけRelayを信頼します。
 
-`edgePublish.queueMaxBytes`は既定で64 MiB(`67108864`)で、以前は無制限の`0`でした。上限を超えると、最も古い値が破棄されて数えられます。約248,000個の値で、毎秒2,000個なら約2分なので、ご自身の速度から見積もってください。短いタグ名で1つの値は約240バイト(Edge 4.21.1の同じキューで測定)で、`persistence.size`より十分小さくします。`0`にすると再び無制限になり、十分に長いブローカー停止は、古い値を捨てる代わりにボリュームを満たします。満杯のボリュームは最初の停止に重なる2つ目の停止で、導入メモがそう伝えます。`--reuse-values`でアップグレードしたRelayは、持っていた値を保ちます。
+`edgePublish.queueMaxBytes` の既定は 64 MiB(`67108864`)で、以前は `0`、つまり無制限でした。上限を超えると、最も古い読み取り値が落とされ、数えられます。それは約 248,000 件の読み取り値で、毎秒 2,000 件なら約 2 分です。ご自身の速度から決めてください。読み取り値は、短いタグ名で約 240 バイトで、Edge 4.21.1 の同じキューで測りました。`persistence.size` を十分に下回らせてください。`0` にすると、再び無制限です。ブローカーの停止が十分に長いと、古い読み取り値を落とす代わりに、ボリュームが埋まります。ボリュームが満杯になるのは、最初の障害に重なる 2 つ目の障害で、インストールの注意書きもそう伝えます。`--reuse-values` でアップグレードした Relay は、持っていた値のままです。
 
-4.17.0から`persistence.enabled=false`で動かせます(4.16.0では起動時にRelayが落ちました)。その場合Relayは、`persistence.size`で上限を決めた`/data`のemptyDirを使います。ポッドが置き換わるたびに、転送キューとそこにバッファされたすべての値が失われます。ノードのドレイン、エビクション、`kubectl delete pod`、ポッドを入れ替える`helm upgrade`はどれも置き換えにあたります。置き換わったポッドは、プッシュされたデバイスファイルも失うため、Relayはチャートの`devices`に戻り、OPC UAクライアント証明書も失うため、すべてのセキュアなサーバーがRelayを一から信頼し直します。導入メモがこの警告を表示します。試用には十分で、値が重要なRelayにはPVCを保ってください。
+4.17.0 から `persistence.enabled=false` で動かせます(4.16.0 では起動時に Relay が死にました)。その場合、Relay は `/data` に、`persistence.size` を上限とする emptyDir を使います。ポッドが置き換わるたびに、転送キューと、そこに溜まったすべての読み取り値が失われます。ノードのドレイン、退避、`kubectl delete pod`、ポッドを入れ替える `helm upgrade` は、どれもポッドを置き換えます。置き換わると、プッシュされたデバイスファイルも失われるので、Relay はチャートの `devices` に戻ります。OPC UA クライアント証明書も失われるので、保護されたすべてのサーバーが、Relay を最初から信頼し直します。インストールの注意書きが、その警告を出します。試用には向き、読み取り値が大切な Relay は PVC を保ちます。
 
-プッシュされたデバイスファイルは、同じボリュームの`/data/pushed-devices.json`(チャート値の`pushedDevicesFile`)にあります。存在する間は、再起動、再スケジュール、`devices`を変える`helm upgrade`を経ても、チャートの`devices`より優先されます。Relayは、どのファイルから起動したかをログに出します。チャートのリストに戻すには、Relayが接続している間にGatewayで`DELETE /api/fleet/{id}/config`を実行してプッシュを解除すると、その場でチャートのリストに切り替わります。プッシュは再起動なしで即時にも適用されます。
+プッシュされたデバイスファイルは、同じボリュームの `/data/pushed-devices.json`(チャートの値の `pushedDevicesFile`)にあります。存在する間は、チャートの `devices` より優先されます。それは、再起動、再スケジュール、`devices` を変える `helm upgrade` をまたいで続きます。Relay は、どのファイルから起動したかをログに出します。チャートの一覧に戻すには、Relay が接続されている間にプッシュをクリアします。Gateway に `DELETE /api/fleet/{id}/config` を送ります。その場でチャートの一覧に切り替わります。プッシュも、再起動なしでその場で適用されます。
 
 ## Podman Quadletで機器に導入する
 
@@ -200,7 +200,7 @@ TimeoutStartSec=120
 WantedBy=multi-user.target
 ```
 
-そしてこれを `/etc/containers/systemd/relay-data.volume` として保存します。転送キューとプッシュされたデバイスファイルを保持します。`podman system prune` を生き延びるように、また chown なしで所有者がコンテナの非 root ユーザーと一致するように、名前付きボリュームにしています。
+そして、これを `/etc/containers/systemd/relay-data.volume` として置きます。転送キューと、プッシュされたデバイスファイルを保持します。名前つきボリュームなので、`podman system prune` をまたいで残ります。所有者は、chown なしで、コンテナの非 root ユーザーに合います。
 
 ```ini
 [Volume]
@@ -219,7 +219,7 @@ curl localhost:8081/status
 
 ブローカーが匿名接続を受け付けるなら、シークレットを省いて`Secret=`の行を削除してください。隔離されたOTネットワークに向いています。デバイスファイルのマウントの`:Z`はSELinux用で、ない環境でも害はありません。
 
-機器の側でデバイスを変えるには、ファイルを編集して`sudo systemctl restart relay.service`を実行します。Gatewayからプッシュしたデバイスファイルは、即時に適用されるため、そのような作業は不要です。プッシュがある間は、それがRelayの実行と起動の対象なので、ローカルファイルの編集は、Gatewayで`DELETE /api/fleet/{id}/config`を実行してプッシュを解除したあとに有効になります。おかしいと思ったら、何よりも先に`sudo journalctl -u relay.service`を見てください。Relayは、どのファイルを使っているか、デバイスファイルやプッシュをなぜ拒否したかを伝え、それを読むほうが、JSONを疑うより早く済みます。
+ボックスからデバイスを変えるには、ファイルを編集して `sudo systemctl restart relay.service` を実行します。Gateway からプッシュされたデバイスファイルには、それは要りません。その場で適用されるからです。プッシュがある間は、それが Relay の動かすもので、起動元です。ローカルのファイルへの編集は、Gateway で `DELETE /api/fleet/{id}/config` でプッシュをクリアしてから有効になります。何かおかしいときは、まず `sudo journalctl -u relay.service` を見てください。Relay は、どのファイルを使っているか、デバイスファイルやプッシュをなぜ拒否したかを伝えます。それを読むほうが、JSON を疑うより早く済みます。
 
 ### Podmanに、Relayの更新と不良イメージのロールバックを任せる
 
@@ -229,13 +229,13 @@ curl localhost:8081/status
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-タイマーが動くと、Podmanは`:stable`を取得し、ダイジェストが変わっていれば、新しいイメージでユニットを再起動します。Relay自身のヘルスチェックが通るまでユニットは起動済みとみなされないので、新しいイメージが通らなければ、Podmanは前のイメージを戻して起動します。起動できないリリースは、機器1台で数分を失うだけで、Relayは止まったままにはなりません。転送キューとプッシュされたデバイスファイルはデータボリュームにあり、新しいイメージは触れません。Gatewayのフリート一覧は、各Relayのバージョンとイメージダイジェストを表示し、変わると1行をログに出します。
+タイマーが動くと、Podman は `:stable` を取得し、ダイジェストが変わっていれば、新しいイメージでユニットを再起動します。Relay 自身のヘルスチェックが通るまで、ユニットは起動した扱いになりません。新しいイメージが通らなければ、Podman は前のものに戻して、それを起動します。起動できないリリースが 1 台のボックスに与えるのは数分で、Relay は止まったままになりません。転送キューとプッシュされたデバイスファイルはデータボリュームにあり、新しいイメージは触れません。Gateway のフリート一覧は、各 Relay のバージョンとイメージのダイジェストを示し、変わったときにログを 1 行残します。
 
-Podmanは動くとき、その機械のラベル付きコンテナをすべて更新します。このコンテナだけではありません。人がタイミングを決めたい現場には、どちらも`deploy/quadlet/`にある2つのオプトインがあります。`relay-hold.conf`は、Gatewayの管理者が`POST /api/fleet/{id}/update`で承認するまで更新を保留し、機械全体でタイマーをオフにする必要があります。`update-window.conf`は、日曜03:00のような時間帯にだけタイマーが動くようにします。Gatewayは、各Relayがいま何を動かしているかを一覧します。保留は、実際の更新を30秒間保留してから承認で取り込む形で動かしました。リファレンスページの[Relayの更新](/ja/relay/reference/#relay-の更新)に、できることとできないことがすべてあります。
+Podman は、動くときに、このマシン上のラベル付きコンテナをすべて更新します。このコンテナだけではありません。いつかを人に決めさせたいサイトには、`deploy/quadlet/` に 2 つのオプトインがあります。`relay-hold.conf` は、Gateway の管理者が `POST /api/fleet/{id}/update` で承認するまで、更新を保留します。マシン全体でタイマーをオフにする必要があります。`update-window.conf` は、日曜 03:00 のような時間帯にだけ、タイマーを動かします。Gateway は、各 Relay が今動かしているものを一覧にします。保留は、実際の更新を 30 秒保留し、そのあと承認で取り込む形で試しました。リファレンスページの[Relay の更新](/ja/relay/reference/#relay-の更新)に、できることとできないことのすべてがあります。
 
 ## 1つのGatewayからすべてのRelayを管理する
 
-GatewayではFleet managementが既定でオンです。`HOTLOOP_FLEET_BROKER`がなければ、Gateway自身の組み込みブローカーで待ち受けるので、Gatewayを指すRelayは、何も設定しなくても現れます。別のブローカーを使うには、`HOTLOOP_FLEET_BROKER`をRelayが発行するブローカーに向け、必要なら`HOTLOOP_FLEET_USER`、`HOTLOOP_FLEET_PASSWORD`、`HOTLOOP_FLEET_TLS`も設定します。Gatewayのチャートには専用のフリート値がないので、`extraEnv`に入れます。
+Fleet management は Gateway で既定でオンです。`HOTLOOP_FLEET_BROKER` がなければ、Gateway 自身の組み込みブローカーで待ち受けます。Gateway を指す Relay は、何も設定しなくても現れます。別のブローカーを使うには、`HOTLOOP_FLEET_BROKER` を、Relay が発行するブローカーに向けます。必要なら `HOTLOOP_FLEET_USER`、`HOTLOOP_FLEET_PASSWORD`、`HOTLOOP_FLEET_TLS` を加えます。Gateway のチャートには独自のフリートの値がないので、`extraEnv` に入れます。
 
 ```yaml
 extraEnv:
@@ -259,4 +259,4 @@ extraEnv:
 
 `statusUrl`は任意です。なければ、Gatewayはbirthとdeathからオンラインとオフラインを知ります。あれば、Gatewayは、キューの深さとデバイス数のためにRelayの`/status`もポーリングします。届かないRelayは、健全なゼロではなく、到達不能として表示されます。上のQuadletユニットは8081を`127.0.0.1`に公開します。別の機器のGatewayが`/status`に届くよう`PublishPort=`を変えると、そのネットワーク上の誰でも届くようになります。
 
-それ以降、GatewayがRelayを追跡します。`POST /api/fleet/{id}/rebirth`、`POST /api/fleet/{id}/restart`、`POST /api/fleet/{id}/update`、`POST /api/fleet/{id}/config`を送れます。最後のものがプッシュで、4.17.0から使え、4.18.10から即時に適用されます。`DELETE /api/fleet/{id}/config`はプッシュを解除し、Relayはその場でローカルファイルに戻ります。これらはすべてAPIとMCPで操作します。どれかに頼る前に、ブローカーのACLを固めて、Gatewayだけがコマンドとデバイスファイルを発行できるようにしてください。[概要](/ja/relay/overview/#誰が命令できるか)がその理由を説明しています。
+それ以降、Gateway は Relay を追跡します。`POST /api/fleet/{id}/rebirth`、`POST /api/fleet/{id}/restart`、`POST /api/fleet/{id}/update`、`POST /api/fleet/{id}/config` を送れます。最後のものがプッシュで、4.17.0 から使え、4.18.10 からその場で適用されます。`DELETE /api/fleet/{id}/config` はプッシュをクリアし、Relay はその場でローカルのファイルに戻ります。これらすべてを、API と MCP で操作します。どれかに頼る前に、ブローカーの ACL を絞ってください。コマンドとデバイスファイルを発行できるのは、Gateway だけにします。[概要](/ja/relay/overview/#誰が命令できるか)に、その理由があります。

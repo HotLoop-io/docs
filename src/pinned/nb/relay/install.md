@@ -5,7 +5,7 @@ sidebar:
   label: "Installasjon"
 ---
 
-To installasjonsveier holder målingene fra maskinen din videresendt når opplenken faller ut. HotLoop Relay kjører fra Helm-chartet på en klynge eller fra en Podman Quadlet-enhet på en boks som ikke står i en. Begge starter ved oppstart og starter på nytt når de dør. En bar `podman run` fra en SSH-økt er en rask måte å prøve Relay på. Containeren forsvinner med økten når noen logger ut, og historianen ender opp med et hull ingen merker, så bruk Helm eller Quadlet for en Relay som betyr noe.
+To installasjonsveier holder maskinens målinger videresendt når opplenken faller ut. HotLoop Relay kjører fra Helm-chartet på en klynge. På en boks utenfor en klynge kjører den fra en Podman Quadlet-enhet. Begge starter ved oppstart og starter på nytt når de dør. En naken `podman run` fra en SSH-økt er en rask måte å prøve Relay på. Containeren forsvinner med økten når noen logger ut. Historianen ender da opp med et hull ingen merker, så bruk Helm eller Quadlet for en Relay som betyr noe.
 
 Uansett hvilken vei du velger, trenger Relay to ting: en megler å publisere til og en Sparkplug-gruppe-id. Imaget hentes uten innlogging.
 
@@ -14,7 +14,7 @@ Uansett hvilken vei du velger, trenger Relay to ting: en megler å publisere til
 Edge Relay er nå HotLoop Relay. En installasjon som allerede kjører fortsetter å virke. Imaget `ghcr.io/hotloop-io/hotloop-edge-relay` er det samme imaget, `:stable` inkludert. Oppgrader en eksisterende Helm-release med chartet `hotloop-edge-relay`, så pod-selektoren forblir den samme. En ny installasjon bruker `hotloop-relay`. Binærfilen `/edge-relay` er den samme filen som `/relay`. `HOTLOOP_EDGE_RELAY_*` leses når `HOTLOOP_RELAY_*` ikke er satt. Quadlet-filen `edge-relay.container` installerer fortsatt `edge-relay.service`. Installer bare én av de to filene, `edge-relay.container` eller `relay.container`. Konfigurasjons-topicet `hotloop/edge-relay-config/<group>/<node>` er uendret.
 
 :::note[Kommer du fra 4.17.0 eller 4.16.0]
-Oppgrader chartet med `--reset-then-reuse-values`, og Quadlet-brukere tar den nye `relay.container`, som følger `:stable` i stedet for å feste en utgivelse. [Oppgradering fra 4.18.10](/nb/gateway/upgrading/#quadlet-og-relay) har Relays del.
+Oppgrader chartet med `--reset-then-reuse-values`. Quadlet-brukere tar den nye `relay.container`, som følger `:stable` i stedet for å feste en utgivelse. [Oppgradering fra 4.18.10](/nb/gateway/upgrading/#quadlet-og-relay) har Relays del.
 :::
 
 ## Beskriv enhetene og taggene dine i én enhetsfil
@@ -45,13 +45,13 @@ Begge måtene leser det samme dokumentet: enhetene som skal avspørres og taggen
 }
 ```
 
-Dette er de samme enhets- og tag-formene som Gateways API tar imot, sjekket med de samme reglene: en enhet trenger en protokoll HotLoop kjenner, og en tag trenger en enhet som finnes. I tillegg fanger Relay de to feilene en håndredigert fil gjør og som en database ville fanget. Den avviser en enhets-id deklarert to ganger og en tag som peker på en enhet som aldri ble deklarert.
+Dette er de samme enhets- og tagformene Gateways API tar, sjekket med de samme reglene. En enhet trenger en protokoll HotLoop kjenner, og en tag trenger en enhet som finnes. I tillegg fanger Relay de to feilene en håndredigert fil gjør som en database ville fanget. Den avviser en enhets-id deklarert to ganger og en tag som peker på en enhet som aldri ble deklarert.
 
-Relay leser den lokale filen ved oppstart og igjen når en push fjernes, så start Relay på nytt etter at du endrer den. En enhetsfil pushet fra en Gateway er den som gjelder live, og den går foran den lokale filen så lenge den finnes.
+Relay leser den lokale filen ved start og igjen når en push fjernes. Start Relay på nytt etter at du endrer den. En enhetsfil pushet fra en Gateway gjelder live. Den vinner over den lokale filen så lenge den finnes.
 
-Filen kan også bære en `discovery`-liste med MQTT-meglere Relay lytter til for enheter som melder seg selv, bare lesing. [Referansen](/nb/relay/reference/) har formatet.
+Filen kan også ha en `discovery`-liste over MQTT-meglere. Relay lytter til dem, bare lesing, etter enheter som melder seg selv. [Referansen](/nb/relay/reference/) har formatet.
 
-En enhets `config`-blokk kan inneholde legitimasjon, som OPC UA `username` og `password`. De står i den filen i klartekst, og Relay har ingen API å skjule dem bak, så det betyr noe hvor filen ligger. Begge veiene under dekker det.
+En enhets `config`-blokk kan holde legitimasjon, som en OPC UA `username` og `password`. De ligger i den filen i klartekst. Relay har intet API å skjule dem bak, så hvor filen ligger, har betydning. Begge veiene nedenfor dekker det.
 
 ## Installer på en klynge med Helm
 
@@ -66,7 +66,7 @@ helm install press-line-3 hotloop/hotloop-relay \
   -f devices.yaml
 ```
 
-Sett `edgePublish.broker` og `edgePublish.group`, for chartet nekter å rendre uten dem. Sett også `edgePublish.node`. Står det tomt, er det poden sitt vertsnavn, og poden til en Deployment får nytt navn hver gang den erstattes. Etter neste node-drain ville Gateways flåte og hver Sparkplug-vert oppstrøms sett en helt ny edge-node, og den du registrerte ville vist seg frakoblet.
+Sett `edgePublish.broker` og `edgePublish.group`, fordi chartet nekter å rendre uten dem. Sett også `edgePublish.node`. Når den er tom, er den podens vertsnavn, som endres hver gang en Deployment erstatter poden. Etter neste node-drenering ville Gateways flåte og hver Sparkplug-vert oppstrøms sett en ny edge-node. Den du registrerte, ville vist seg offline.
 
 Brokerpassord: legg det i `edgePublish.password`, eller navngi en Secret med en `password`-nøkkel i `edgePublish.existingSecret`. Slå på `edgePublish.tls` hvis brokeren snakker TLS.
 
@@ -88,7 +88,7 @@ tags:
     enabled: true
 ```
 
-Disse havner i en ConfigMap og i Helm-releasens oppføring. Alle som kan lese ConfigMaps i namespacet kan lese dem. Hvis en enhet har et passord, legg hele enhetsfilen i en Secret under nøkkelen `devices.json` og navngi den. Secret monteres i stedet for ConfigMap, og `devices` og `tags` ignoreres:
+Disse havner i en ConfigMap og i Helm-utgivelsesposten. Alle som kan lese ConfigMaps i navnerommet, kan lese dem. Hvis en enhet bærer et passord, legg hele enhetsfilen i en Secret under nøkkelen `devices.json`. Navngi den Secret-en i stedet. Secret-en monteres i stedet for ConfigMap-en, og `devices` og `tags` ignoreres:
 
 ```bash
 kubectl -n hotloop create secret generic press-devices --from-file=devices.json
@@ -96,9 +96,9 @@ helm upgrade press-line-3 hotloop/hotloop-relay --version {{hotloop}} \
   --reset-then-reuse-values --set devicesSecret=press-devices
 ```
 
-Bruk `--reset-then-reuse-values` og hopp over `--reuse-values`. Den vanlige spiller av igjen verdiene releasen allerede har og hopper over enhver standard et nyere chart la til. På en Relay installert på 4.16.0 dropper den `pushedDevicesFile`, så en push går rett tilbake til å dø på den skrivebeskyttede monteringen, og ingenting feiler for å si fra.
+Bruk `--reset-then-reuse-values` og hopp over `--reuse-values`. Den vanlige spiller av verdiene utgivelsen allerede har og hopper over enhver standard et nyere chart la til. På en Relay installert ved 4.16.0 dropper den `pushedDevicesFile`. En push går da rett tilbake til å dø på den skrivebeskyttede monteringen, og ingenting feiler for å si fra.
 
-Installasjonsnotatene advarer deretter om at ingen enheter er konfigurert, fordi de teller chartets `devices`-liste, som du lot stå tom. Sjekk `/status` i stedet:
+Installasjonsmerknadene advarer da om at ingen enheter er konfigurert. De teller chartets `devices`-liste, som du lot stå tom. Sjekk `/status` i stedet:
 
 ```bash
 kubectl -n hotloop logs deploy/press-line-3
@@ -110,11 +110,11 @@ curl localhost:8081/status
 
 Videresendingskøen ligger på sin egen PVC, 256Mi som standard (`persistence.size`), så bufrede målinger overlever at poden flytter seg. Samme volum holder OPC UA-klientsertifikatet og tillitslageret i `/data/opcua-client-pki`. En sikret server stoler da på Relay én gang og ikke etter hver omstart.
 
-`edgePublish.queueMaxBytes` er 64 MiB som standard (`67108864`), der det før var `0`, ubegrenset. Forbi grensen droppes og telles de eldste målingene. Det er rundt 248 000 målinger, rundt to minutter ved 2 000 målinger i sekundet, så dimensjoner den ut fra din egen rate, rundt 240 byte per måling med korte tag-navn (målt på samme kø i Edge 4.21.1), og hold den godt under `persistence.size`. Sett den til `0`, og den er ubegrenset igjen: et langt nok meglerbrudd fyller da volumet i stedet for å droppe gamle målinger, et fullt volum er et nytt brudd oppå det første, og installasjonsnotatene sier det. En Relay oppgradert med `--reuse-values` beholder det den hadde.
+`edgePublish.queueMaxBytes` er 64 MiB som standard (`67108864`), der den pleide å være `0`, ubegrenset. Forbi taket droppes de eldste målingene og telles. Det er omtrent 248,000 målinger, eller omtrent to minutter ved 2,000 målinger i sekundet. Dimensjoner den ut fra din egen rate. En måling tar omtrent 240 byte med korte tagnavn, målt på samme kø i Edge 4.21.1. Hold den godt under `persistence.size`. Sett den til `0`, så er den ubegrenset igjen. Et langt nok meglerbrudd fyller da volumet i stedet for å droppe gamle målinger. Et fullt volum er et andre brudd oppå det første, og installasjonsmerknadene sier det. En Relay oppgradert med `--reuse-values` beholder det den hadde.
 
-Du kan kjøre med `persistence.enabled=false` siden 4.17.0 (på 4.16.0 drepte det Relay ved oppstart). Relay bruker da en emptyDir på `/data` begrenset til `persistence.size`. Hver erstatning av poden mister videresendingskøen og hver måling bufret i den. En node-drain, en eviction, en `kubectl delete pod` og en `helm upgrade` som ruller poden erstatter den alle. Erstatningen mister også enhver pushet enhetsfil, så Relay går tilbake til chartets `devices`, og den mister OPC UA-klientsertifikatet, så hver sikret server stoler på Relay fra scratch igjen. Installasjonsnotatene skriver ut den advarselen. Det passer for en prøve, og en Relay hvis målinger betyr noe beholder PVC-en.
+Du kan kjøre med `persistence.enabled=false` siden 4.17.0 (på 4.16.0 drepte det Relay ved oppstart). Relay bruker da en emptyDir på `/data` begrenset til `persistence.size`. Hver poderstatning mister videresendingskøen og hver måling bufret i den. En node-drenering, en eviction, en `kubectl delete pod` og en `helm upgrade` som ruller poden, erstatter den alle. Erstatningen mister også enhver pushet enhetsfil, så Relay går tilbake til chartets `devices`. Den mister også OPC UA-klientsertifikatet, så hver sikret server stoler på Relay på nytt fra grunnen av. Installasjonsmerknadene skriver ut den advarselen. Det passer for en prøve, og en Relay hvis målinger betyr noe, beholder PVC-en.
 
-En pushet enhetsfil ligger på det samme volumet, på `/data/pushed-devices.json` (`pushedDevicesFile` i chartets verdier). Den går foran chartets `devices` så lenge den finnes, gjennom omstarter, ny planlegging og en `helm upgrade` som endrer `devices`. Relay logger hvilken fil den startet fra. For å gå tilbake til chartets liste, fjern pushen med `DELETE /api/fleet/{id}/config` på Gateway mens Relay er tilkoblet, og den bytter til chartets liste med en gang. En push gjelder også live, uten omstart.
+En pushet enhetsfil ligger på det samme volumet, på `/data/pushed-devices.json` (`pushedDevicesFile` i chartets verdier). Den vinner over chartets `devices` så lenge den finnes. Det gjelder gjennom omstarter, ny planlegging og en `helm upgrade` som endrer `devices`. Relay logger hvilken fil den startet fra. For å gå tilbake til chartets liste, fjern pushen mens Relay er tilkoblet. Send `DELETE /api/fleet/{id}/config` til Gateway. Den bytter til chartets liste på stedet. En push gjelder også live, uten omstart.
 
 ## Installer på en boks med Podman Quadlet
 
@@ -198,7 +198,7 @@ TimeoutStartSec=120
 WantedBy=multi-user.target
 ```
 
-Og dette som `/etc/containers/systemd/relay-data.volume`. Det inneholder videresendingskøen og enhver pushet enhetsfil. Det er et navngitt volum slik at det overlever en `podman system prune`, og slik at eierskapet samsvarer med containerens ikke-root-bruker uten en chown:
+Og dette som `/etc/containers/systemd/relay-data.volume`. Det holder videresendingskøen og enhver pushet enhetsfil. Fordi det er et navngitt volum, overlever det en `podman system prune`. Eierskapet stemmer med containerens ikke-root-bruker uten en chown:
 
 ```ini
 [Volume]
@@ -217,7 +217,7 @@ curl localhost:8081/status
 
 Hvis megleren din tar imot anonyme tilkoblinger, hopp over hemmeligheten og slett `Secret=`-linjen, noe som passer for et isolert OT-nett. `:Z` på monteringen av enhetsfilen er for SELinux, og harmløs på en distribusjon uten.
 
-For å endre enheter fra boksen redigerer du filen og kjører `sudo systemctl restart relay.service`. En enhetsfil pushet fra Gateway trenger ikke noe av det, fordi den gjelder live. Mens en push er på plass, er den det Relay kjører og starter fra, så endringene dine i den lokale filen trer i kraft når du fjerner pushen med `DELETE /api/fleet/{id}/config` på Gateway. Når noe ser galt ut, kjør `sudo journalctl -u relay.service` før noe annet. Relay sier hvilken fil den er på, og hvorfor den avviste en enhetsfil eller en push, og å lese det tar mindre tid enn å tvile på JSON-en din.
+For å endre enheter fra boksen, rediger filen og kjør `sudo systemctl restart relay.service`. En enhetsfil pushet fra Gateway trenger ingenting av det, fordi den gjelder live. Mens en push er på plass, er den det Relay kjører og starter fra. Redigeringene dine i den lokale filen trer i kraft når du fjerner pushen med `DELETE /api/fleet/{id}/config` på Gateway. Når noe ser galt ut, `sudo journalctl -u relay.service` før noe annet. Relay sier hvilken fil den er på og hvorfor den avviste en enhetsfil eller en push. Å lese det tar mindre tid enn å tvile på JSON-en din.
 
 ### La Podman oppdatere Relay og rulle tilbake et dårlig image
 
@@ -227,13 +227,13 @@ Unit-en følger `:stable`, og Podman flytter den når tidtakeren er på:
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Når timeren utløses, henter Podman `:stable`, og hvis digesten endret seg, starter den enheten på nytt på det nye imaget. Enheten er ikke oppe før Relays egen healthcheck består, så hvis det nye imaget aldri gjør det, setter Podman det forrige tilbake og starter det. En utgivelse som ikke kan starte koster noen minutter på én boks, og Relay blir ikke stående nede. Videresendingskøen og en pushet enhetsfil ligger på datavolumet, som et nytt image ikke rører. Gateways flåteliste viser hver Relays versjon og image-digest og logger en linje når en endres.
+Når timeren utløses, henter Podman `:stable`, og hvis digesten endret seg, starter den enheten på nytt på det nye imaget. Enheten er ikke oppe før Relays egen helsesjekk består. Hvis det nye imaget aldri gjør det, legger Podman det forrige tilbake og starter det. En utgivelse som ikke kan starte, koster noen få minutter på én boks, og Relay blir ikke stående nede. Videresendingskøen og en pushet enhetsfil ligger på datavolumet, som et nytt image ikke rører. Gateways flåteliste viser hver Relays versjon og image-digest og logger en linje når en endres.
 
-Podman oppdaterer alle merkede containere på maskinen når den kjører, ikke bare denne. Et anlegg som vil at en person skal si når, har to opt-ins, begge i `deploy/quadlet/`. `relay-hold.conf` holder oppdateringer tilbake til en administrator på Gateway godkjenner dem med `POST /api/fleet/{id}/update`, og den trenger timeren av for hele maskinen. `update-window.conf` lar timeren utløses bare i et vindu, som søndag klokken 03:00. Gateway lister hva hver Relay kjører nå. Tilbakeholdelsen ble kjørt med en ekte oppdatering holdt i 30 sekunder og så tatt imot ved godkjenning, og referansesiden, [Oppdatere en Relay](/nb/relay/reference/#oppdatere-en-relay), har alt den gjør og ikke kan.
+Podman oppdaterer hver merkede container på maskinen når den kjører, ikke bare denne. Et anlegg som vil at et menneske skal si når, har to valgfrie ordninger, begge i `deploy/quadlet/`. `relay-hold.conf` holder oppdateringer til en admin på Gateway godkjenner dem med `POST /api/fleet/{id}/update`. Den trenger timeren av for hele maskinen. `update-window.conf` lar timeren utløses bare i et vindu, som søndag klokka 03:00. Gateway lister hva hver Relay kjører nå. Holdet ble kjørt med en ekte oppdatering holdt i 30 sekunder, så tatt på godkjenning. Referansesiden [Oppdatering av en Relay](/nb/relay/reference/#oppdatere-en-relay) har alt den gjør og ikke kan.
 
 ## Styr hver Relay fra én Gateway
 
-Flåtestyring er på som standard i Gateway. Uten `HOTLOOP_FLEET_BROKER` lytter den på Gateways egen innebygde megler, så en Relay pekt mot Gateway dukker opp uten noe oppsett. For å bruke en annen megler, pek `HOTLOOP_FLEET_BROKER` mot megleren Relay-ene publiserer til, med `HOTLOOP_FLEET_USER`, `HOTLOOP_FLEET_PASSWORD` og `HOTLOOP_FLEET_TLS` hvis den trenger dem. Gateway-chartet har ingen egne flåteverdier, så de går i dets `extraEnv`:
+Flåtestyring er på som standard i Gateway. Uten `HOTLOOP_FLEET_BROKER` lytter den på Gateways egen innebygde megler. En Relay pekt mot Gateway dukker da opp uten at noe er konfigurert. For å bruke en annen megler, pek `HOTLOOP_FLEET_BROKER` mot megleren Relayene publiserer til. Legg til `HOTLOOP_FLEET_USER`, `HOTLOOP_FLEET_PASSWORD` og `HOTLOOP_FLEET_TLS` hvis den trenger dem. Gateway-chartet har ingen egne flåteverdier, så de går i dets `extraEnv`:
 
 ```yaml
 extraEnv:
@@ -257,4 +257,4 @@ Registrer deretter hver Relay med gruppe og node. En Relay som dukker opp på me
 
 `statusUrl` er valgfri. Uten den vet Gateway pålogget og frakoblet fra births og deaths. Med den spør Gateway også Relays `/status` om kødybde og enhetstall. En Relay den ikke når vises som utilgjengelig, aldri som en frisk null. Quadlet-enheten over publiserer 8081 på `127.0.0.1`. Endre `PublishPort=` slik at en Gateway på en annen boks når `/status`, og da når alle på det nettverket den også.
 
-Derfra følger Gateway Relay. Den kan sende `POST /api/fleet/{id}/rebirth`, `POST /api/fleet/{id}/restart`, `POST /api/fleet/{id}/update` eller `POST /api/fleet/{id}/config`. Den siste er pushen, tilgjengelig fra 4.17.0 og gjeldende live fra 4.18.10. `DELETE /api/fleet/{id}/config` fjerner en push, og Relay går med en gang tilbake til sin lokale fil. Du styrer alt dette gjennom API-et og MCP. Før du stoler på noe av det, lås meglerens ACL slik at bare Gateway kan publisere kommandoer og enhetsfiler. [Oversikten](/nb/relay/overview/#hvem-som-kan-kommandere-det) sier hvorfor.
+Fra da av følger Gateway Relay. Den kan sende `POST /api/fleet/{id}/rebirth`, `POST /api/fleet/{id}/restart`, `POST /api/fleet/{id}/update` eller `POST /api/fleet/{id}/config`. Den siste er pushen, tilgjengelig fra 4.17.0 og gjeldende live fra 4.18.10. `DELETE /api/fleet/{id}/config` fjerner en push, og Relay går tilbake til sin lokale fil på stedet. Du styrer alt dette gjennom API-et og MCP. Før du stoler på noe av det, lås meglerens ACL ned. Bare Gateway bør publisere kommandoer og enhetsfiler. [Oversikten](/nb/relay/overview/#hvem-som-kan-kommandere-det) sier hvorfor.

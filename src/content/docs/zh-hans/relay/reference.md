@@ -3,9 +3,13 @@ title: "Relay 参考"
 description: "无界面的 Sparkplug B 轮询转发节点：它做什么、每一项设置、磁盘队列、设备群配置以及如何部署。"
 ---
 
-Edge Relay 现在叫 Relay。产品是 HotLoop Relay。HotLoop Edge 是另一个产品，保持不变。
+:::note[包含即将推出的内容]
+本页的一部分比 HotLoop core 4.34.9 更新，所以您的安装里有什么，请看[发布说明](/zh-hans/releases/)。
+:::
 
-已经在运行的安装会继续工作。这些以前的标识符仍然做它们原来做的事：
+Edge Relay 现在叫 Relay，所以产品是 HotLoop Relay。HotLoop Edge 是另一个产品，保持原样。
+
+已经在运行的安装继续工作，下面这些以前的标识符也仍然照旧起作用：
 
 | <span class="sr-only">详细信息</span> | 现在 | 仍然可用 |
 |---|---|---|
@@ -17,25 +21,25 @@ Edge Relay 现在叫 Relay。产品是 HotLoop Relay。HotLoop Edge 是另一个
 | App Store | 卡片“HotLoop Relay”，chart `hotloop-relay`，标签 `HotLoop-Relay` | chart `hotloop-edge-relay` 仍会升级以该名称安装的应用。它的卡片标题是 HotLoop Relay。它的标签仍是 `HotLoop-Edge-Relay`，以便应用商店找到图标 |
 | 配置主题 | `hotloop/edge-relay-config/<group>/<node>` | 不变。已经部署的 Gateway 和 relay 使用的就是这个主题 |
 
-Relay 自 4.6.0 起是第二个二进制文件，独立运行：一个轮询并转发的 Sparkplug B 边缘节点，没有数据库、没有网页界面、没有认证，也没有写入路径。它用来运行在低成本 ARM 开发板或边缘的小型工业 PC 上，把读到的一切，通过 4.5.0 加入的同一个 Sparkplug B 发布器，转发给运行在别处、带真正数据库的完整 Gateway。
+Relay 在没有数据库的盒子上，在上行链路中断期间也继续转发您的读数。从 4.6.0 起，它是自己独立运行的第二个二进制文件。它是一个轮询并转发的 Sparkplug B 边缘节点，没有数据库、Web 界面、认证和写入路径。它运行在边缘的低成本盒子或小型工业电脑上。它从那里把读到的一切转发给拥有真正数据库的完整 Gateway。发布器就是 4.5.0 新增的 Sparkplug B 发布器。
 
-4.5.0 自己的说明就直接讲过：Edge Publish 是一项可以在完整 Gateway 进程内打开的功能，“还不是独立的、更轻量的 Relay 版本”。这就是那个版本。
+4.5.0 的说明曾说，边缘发布是在完整 Gateway 进程内开启的功能。它把 Relay 称为“还不是独立的轻量版”，而 Relay 正是那个版本。
 
-## 它不是什么
+## Relay 只链接轮询和转发所需要的东西
 
-**不是选项更少的缩小版 Gateway。** 它是另一个二进制文件，依赖少得多。它不含数据库、网页界面、认证、MCP 服务器或客户端、自动化引擎，也没有实体注册表。
+**一个不同的二进制文件，依赖少得多。**它不带数据库、Web 界面、认证，也没有 MCP 服务器或客户端。它没有自动化引擎，也没有实体注册表。Gateway 里没有用来关闭功能的 `HOTLOOP_RELAY_MODE` 开关。一项测试会检查这一点。只要有任何这些包经由共享的包混进来，它就会失败。
 
-**不能提供界面、接受写入或应答 MCP 工具调用。** 这三件事都需要这个二进制文件有意不具备的东西：一个可以把操作记到其名下的已认证身份。Relay 不做任何决定，也不向人确认任何事；它读取并转发。
+**Relay 只读取和转发，别无其他。**提供界面、接受写入或应答 MCP 工具调用，都需要有人来承担这个操作的归属。这个二进制文件有意不带这些，因为 Relay 不做任何决定，也不向人确认任何东西。
 
-**不通过数据库配置，也没有自己的配置 API。** 设备和变量来自启动时读取的本地 JSON 文件，或来自 Gateway 通过代理推送的文件，推送的文件会立即生效（见[配置推送](#配置推送-480)）。Relay 上没有任何东西监听新配置：唯一的入口，是它本来就向外拨出的代理连接。
+**配置来自文件，Relay 没有自己的配置 API。**设备和变量来自启动时读取的本地 JSON 文件。它们也可以来自 Gateway 经由代理推送的文件，这种文件即时生效（见[配置推送](#配置推送-480)）。Relay 上没有任何东西监听新配置。唯一的入口，是它本来就向外拨出的代理连接。
 
 ## 各部分如何配合
 
-内部复用的是 Gateway 真正的轮询引擎，而不是重新实现一份：同样的工作线程、重连与退避、轮询循环代码，作为 Gateway 的一部分已在生产中运行，在这里原样运行。不同的是*配置和历史数据去往何处*。
+在内部，Relay 复用 Gateway 实际的轮询引擎，没有重新实现。worker、重连、退避和轮询循环的代码，就像在 Gateway 里的生产环境中一样，在这里原样运行。不同的是*配置和历史去往何处*。这个二进制文件转发而不存储，所以写历史什么都不做。Gateway 会发往数据库表的系统日志调用，在这里变成一行结构化日志。
 
-轮询之后的一切，即驱动、变量总线、Sparkplug 发布器、磁盘上的转发队列，与设置了 `HOTLOOP_EDGE_PUBLISH_ENABLED` 时 Gateway 所用的代码完全相同。该发布器实际做什么，请看 Edge Publish 页面：Birth、序列号、中断期间的缓冲、重连时的回放。这些在这里都没有变化；这个二进制文件只是到达同一个 `Offer()` 调用的另一条路。
+轮询之后的一切，都与设置了 `HOTLOOP_EDGE_PUBLISH_ENABLED` 时 Gateway 使用的代码完全相同。它涵盖驱动、变量总线、Sparkplug 发布器和磁盘上的转发队列。这个发布器做什么，见 Edge publish 页面。它涵盖 Birth、序列号、中断期间的缓冲和重连时的重放。这里这些都没有改变，因为这个二进制文件只是到达同一个 `Offer()` 调用的另一条路。
 
-## 设备文件
+## 在一个文件里描述您的设备和变量
 
 ```json
 {
@@ -61,13 +65,21 @@ Relay 自 4.6.0 起是第二个二进制文件，独立运行：一个轮询并�
 }
 ```
 
-变量具备 Gateway 变量的一切能力，包括 `noData`：一份表示“没有测量值”的原始值列表（例如记录仪的 0x8005），每个值带一个原因，因此失效的通道在 Relay 上和 Sparkplug 数据流里显示为质量不良，而不是一个数字。见[无数据值](/zh-hans/iot/protocols/#无数据值)。
+变量接受 Gateway 的变量所接受的一切，包括 `noData`。那是一个原始值的列表，这些值表示“没有测量”（比如记录仪的 0x8005），每个带有一个原因。这样，一个死掉的通道在 Relay 和 Sparkplug 流里就读作坏值，而不是一个数字。见[无数据值](/zh-hans/iot/protocols/#无数据值)。
 
-Gateway 的七个协议驱动全部编译在内：OPC UA、Modbus、MQTT/Sparkplug B、EtherNet/IP、S7comm、MTConnect 和 HTTP。设备文件格式中没有任何专属于 Relay 的部分。
+这个文件使用 Gateway 自己的 API 所接受的同样的 `Device` 和 `Tag` JSON 形式。同样的规则会校验它，所以设备需要已知的协议，变量需要一个存在的设备。单个文件可能犯两种数据库本来会抓住的错误，所以 Relay 会检查这两种。它们是声明了两次的设备 id，以及指向从未声明过的设备的变量。
+
+Gateway 全部二十一个协议驱动都已编译进来：
+
+- OPC UA、Modbus、MQTT/Sparkplug B、EtherNet/IP、S7comm、MTConnect、HTTP、BACnet/IP、CODESYS 和 SNMP。
+- OPC UA PubSub、Box health、Shelly、IEC 61850、ONVIF、Bambu Lab、文本和串口协议，以及 Firmata。
+- UniFi Network、UniFi Protect 和 UniFi Access。
+
+设备文件的格式就是 Gateway 自己的格式。
 
 ### 发现 (4.18.10)
 
-Relay 可以像 Gateway 一样监听 MQTT 代理，寻找自行宣告的设备（见 [MQTT 发现](/zh-hans/iot/mqtt-discovery/)），并读取、转发它听到的内容。在设备文件中写明代理：
+Relay 可以像 Gateway 那样监听 MQTT 代理，寻找自行宣告的设备（见 [MQTT 发现](/zh-hans/iot/mqtt-discovery/)）。它读取并转发它听到的一切，所以请在设备文件里写明代理：
 
 ```json
 {
@@ -90,43 +102,49 @@ Relay 可以像 Gateway 一样监听 MQTT 代理，寻找自行宣告的设备�
 
 `id` 为 1 到 63 个小写字母、数字和 `-`，且不能是 `embedded`。`broker`、`username`、`password`、`useTls` 和 `insecureSkipVerify` 与 Gateway 的设置、MQTT 所接受的一致，并由同一份代码检查。`prefix` 默认为 `homeassistant`，`tasmota` 和 `shelly` 默认开启。没有写明任何代理的文件，不会改变 Relay 的运行方式。
 
-它听到的内容会成为设备和变量，由 Gateway 所运行的同一份代码创建（`homeassistant/` 格式、Tasmota 自己的格式、Shelly 的状态），并像其他设备一样被轮询、通过 Sparkplug 转发。设备的 id 由代理的 id 和设备自报的身份生成，每次都相同（`disc-<identity>-<hash>`），所以重启后的 Relay 给指标起的名字不变。设备在宣告后几秒内出现，被撤回的设备会在一次 Rebirth 中从节点的 Birth 里消失，两者都不会影响 Sparkplug 会话或转发队列。增加或移除代理的推送文件同样立即生效。
+Relay 听到的内容，由 Gateway 运行的代码变成设备和变量。那段代码读取 `homeassistant/` 格式、Tasmota 自己的格式和 Shelly 的状态。它们像其他设备一样被轮询，并通过 Sparkplug 转发。设备的 id 来自代理的 id 和设备自称的身份。每次都相同（`disc-<identity>-<hash>`），所以重启的 Relay 给它的指标起同样的名字。设备在宣告后几秒钟就会出现。被撤回的设备会在 Rebirth 里从节点的 Birth 中消失。两者都不会牺牲 Sparkplug 会话或转发队列。增加或移除代理的推送文件，同样即时生效。
 
-**它发现的任何东西都不能被置为可写。** 不是因为某项检查这么说。发现创建的每个变量都与 Gateway 一样是只读的；它创建的每个设备都未被接受；Relay 上没有人去接受；而且 Relay 根本没有写入路径，所以发给被发现点位或任何点位的命令，在接近设备之前就会被拒绝。对此的测试，是让一个允许写入的 Relay 去打开一个被发现的水泵，然后检查水泵的命令主题保持静默。
+**它发现的任何东西都不能被布防，原因并不是某项检查。**发现所生成的每个变量都是只读的，与 Gateway 上一样。它生成的每个设备都是未被接受的，因为 Relay 上没有人能接受设备。Relay 完全没有写入路径。对已发现点位或任何点位的命令，在接近设备之前就被拒绝。测试要求一个允许写入的 Relay 去切换一台已发现的水泵。然后它检查水泵的命令主题是否保持安静。
 
-你可以下命令的设备，是以相反的方向到达 Relay 的：你在 Gateway 上接受它，把要用的点位置为可写，再推送文件。当文件中有一个 Relay 也能听到的设备（相同的代理 id，或相同的地址和相同的身份）时，以文件为准，被发现的副本不会创建，因此同一个设备绝不会被转发两次。
+您能够下达命令的设备，以相反的方向到达 Relay。您在 Gateway 上接受它，把您打算操作的点位布防，然后推送文件。两个设备若共享同一个身份，以及同一个代理 id 或地址，就算同一个。文件里有其中一个时，它的那一份优先。Relay 不生成已发现的那一份，所以一个设备绝不会被转发两次。
 
-`listenOnly` 默认开启，除非你关闭它，开启时 Relay 不会向该代理发布任何东西：不发让发布器重新宣告自己的 Birth 消息，不发 Shelly 的 `status_update`，也不发 Tasmota 的电源查询。只在变化时才发声的设备，在它发声之前读数为未知。关闭后，只有这些内容会被发送，发往 DISCOVERY.md 中指明的主题。
+`listenOnly` 默认开启，所以 Relay 不向那个代理发布任何东西：
 
-Relay 不保存它听到的任何内容。`homeassistant/` 和 Tasmota 的配置以 retained 方式保存在其代理上，Relay 启动时会重新获得；Shelly 在有变化时就会报告状态，所以自 Relay 启动以来一直安静的设备，要等它发声才会出现。这一点，加上没有数据库来记住已接受的设备，就是它与 Gateway 的区别。
+- 没有会让发布方重新自我宣告的 Birth 消息。
+- 没有 Shelly 的 `status_update`。
+- 没有 Tasmota 的电力查询。
 
-`/status` 会在 `discovery` 下为每个代理说明：是否正在监听并已连接，收到、丢弃和拒绝了多少消息，有多少问题，以及发现所创建的设备和变量数量。它不会说明代理在哪里，也不会说明问题出在哪个主题上。
+只在变化时才说话的设备，在它说话之前读作未知。关闭 `listenOnly`，Relay 发送的就只有这些，发往 DISCOVERY.md 点名的主题。
+
+Relay 不保存它听到的任何东西。`homeassistant/` 和 Tasmota 的配置保留在它们的代理上，所以它启动时会回来。Shelly 每当有变化就报告它的状态。自 Relay 启动以来一直安静的设备，在它说话时出现。这一点，加上没有数据库来记住已接受的设备，就是它与 Gateway 的区别。
+
+对每个代理，`/status` 在 `discovery` 下说明它是否在监听并已连接。它还给出收到、丢弃和拒绝的消息数、其上的问题，以及生成的设备和变量。报告里不包含代理所在的位置，也不包含问题出现在哪个主题上。
 
 ### 设备文件中的凭据 (4.15.0)
 
-Relay 的 OPC UA 驱动就是 Gateway 的驱动，所以设备可以在其 `config` 块中携带 OPC UA 的 `username` 和 `password`（以及[原生驱动](/zh-hans/iot/protocols/#opc-ua安全与凭据)中的安全选项），任何其他协议的设备也可以（MQTT 和 HTTP 密码、HTTP 头、地址中的凭据）。这些内容在设备文件里是明文的，而 Relay 没有可用来遮盖它们的 API（4.15.1 为 Gateway 增加的 API 脱敏不适用于它；见[认证与用户](/zh-hans/iot/authentication/#凭据仍是明文的地方)），所以文件放在哪里很重要：
+Relay 的 OPC UA 驱动就是 Gateway 的。设备可以在它的 `config` 块里带上 OPC UA 的 `username` 和 `password`。任何其他协议的设备也一样：MQTT 和 HTTP 的密码、HTTP 头，以及地址里的凭据。安全选项在[原生驱动](/zh-hans/iot/protocols/#opc-ua安全与凭据)里。凭据以明文放在设备文件里，而 Relay 没有可以把它们藏在后面的 API。4.15.1 给 Gateway 增加的 API 脱敏不适用于它（见[认证与用户](/zh-hans/iot/authentication/#凭据仍是明文的地方)）。所以文件放在哪里很重要：
 
-- **在 Helm 图表中，请使用 `devicesSecret`。** 在图表的 `devices` 和 `tags` 值中设置的设备会渲染成 ConfigMap，命名空间内任何有权读取 ConfigMap 的人都能读到，并且它们还会保存在 Helm 发布记录中。对于带凭据的设备，请把整个设备文件放进一个 Secret，键为 `devices.json`，并在 `devicesSecret` 中写上它的名字；Secret 会替代 ConfigMap 被挂载，此时不会创建 ConfigMap。
-- **推送的设备文件同样带有这些凭据。** 用 `POST /api/fleet/{id}/config` 推送的文件，会以 retained 方式发布到一个 MQTT 主题，所以代理必须启用 TLS，并限制谁可以读取 `hotloop/edge-relay-config/#`，否则任何能订阅它的人都能读到其中的每一项凭据。Relay 以 `0600` 权限把推送的文件写到它的数据卷上（图表和 Quadlet 单元里都是 `/data/pushed-devices.json`），所以它也在 PVC 上，而不是在 Secret 里。
-- **启用安全的 OPC UA 设备会保留一份证书和一个信任库。** 它们位于 `/data/opcua-client-pki`（`HOTLOOP_OPCUA_CLIENT_PKI_DIR`），与转发队列在同一个持久卷上。图表的持久化关闭时它是 emptyDir，于是每个新 Pod 都会生成新证书，每台启用安全的服务器都要重新信任它（见下文“关闭持久化”）；使用无安全通道的匿名设备则不受影响。批准服务器证书的操作与 Gateway 上相同，即从 `rejected/` 移到 `trusted/`，在 Relay 的数据卷上进行。
+- **在 Helm chart 里，使用 `devicesSecret`。**chart 把值里的设备和变量渲染进一个 ConfigMap。任何能读取该命名空间里 ConfigMap 的人都能读到它，Helm 还在发布记录里保留一份副本。对带凭据的设备，请把整个设备文件以键 `devices.json` 放进一个 Secret。在 `devicesSecret` 里指定那个 Secret 的名称，它就取代 ConfigMap 被挂载，ConfigMap 则不会被创建。
+- **推送的设备文件也带着它们。**用 `POST /api/fleet/{id}/config` 推送的文件，会以保留消息的方式发布到一个 MQTT 主题。代理必须使用 TLS，并限制谁能读取 `hotloop/edge-relay-config/#`。否则，任何能订阅它的人，都能读到其中的每一项凭据。Relay 把推送的文件以 `0600` 模式写在它的数据卷上。在 chart 和 Quadlet 单元里，那就是 `/data/pushed-devices.json`。所以它也在 PVC 上，而不是在 Secret 里。
+- **受保护的 OPC UA 设备保留一份证书和一个信任库。**它们放在 `/data/opcua-client-pki`（`HOTLOOP_OPCUA_CLIENT_PKI_DIR`）下，与转发队列在同一个持久卷上。chart 的持久化关闭时，它是一个 emptyDir，所以每个新 Pod 都会生成新证书。每个受保护的服务器都要重新信任它（见下面的“不使用持久卷运行”）。不安全通道上的匿名设备不在乎这一点。像在 Gateway 上那样批准服务器的证书，把它从 `rejected/` 移到 `trusted/`。请在 Relay 的卷上做这件事。
 
 ## 远程命令 (4.7.0)
 
-两个 Sparkplug NCMD 命令，都走这个 Relay 本来就向外拨出的同一条连接，不需要入站连接：
+Relay 接受三条 Sparkplug NCMD 命令。三条都经由它本来就向外拨出的连接到达，所以不需要任何入站连接：
 
-- **重启**（`Node Control/Reboot`），自 4.7.0 起：Relay 自己发布一个正常的 NDEATH 然后退出，依靠它的守护者（Quadlet 单元的 `Restart=always`，或 Deployment 默认的 `restartPolicy: Always`）把它重新拉起。
+- **重启**（`Node Control/Reboot`）从 4.7.0 起就有。Relay 发布自己的正常 NDEATH 并退出。它的监管者把它重新拉起：Quadlet 单元的 `Restart=always`，或 Deployment 默认的 `restartPolicy: Always`。
 
-- **更新**（`Node Control/Update`）：由操作员批准 Relay 一直暂挂着的镜像更新。它只对被设置为暂挂更新的 Relay 起作用；见[更新 Relay](#更新-relay)。
+- **更新**（`Node Control/Update`）是操作员批准 Relay 正在扣留的镜像更新。它作用于设为扣留更新的 Relay。见[更新 Relay](#更新-relay)。
 
-Relay 自身一侧没有任何机制决定谁可以发送这些命令；发送它们的 Gateway 一侧的设备群管理器，以及作为真正授权边界的代理 ACL 要求，请看设备群管理页面。
+Relay 自己这一侧没有任何东西决定谁可以发送这些命令。发送它们的 Gateway 侧车队管理器，见 Fleet management 页面。它也写明了代理 ACL 的要求，那才是真正的授权边界。
 
 ## 更新 Relay
 
-Relay 不是由 Gateway 更新的。也做不到：Gateway 没有办法进入那台机器，而 Relay 也不能替换自己的容器，所以“远程更新”对两种安装方式的含义不同，本页会逐一说明，因为平台做不到的承诺，比没有承诺更糟。
+Gateway 不更新 Relay，因为它没有办法进入这个盒子。Relay 无法替换它自己的容器。所以“远程更新”对两种安装方式意味着不同的东西。本页会说明是哪一种，因为平台无法兑现的承诺，比没有承诺更糟。
 
-**规则与每一台 HotLoop 机器所遵循的相同：跟随 `:stable`，绝不固定版本。** 固定在 `4.17.0` 的 Relay，只会和安装它的那天一样旧，没有人会记得回到工厂现场去升级它。所以 Relay 跟随的镜像是 `ghcr.io/hotloop-io/hotloop-relay:stable`，每次发布都会移动这个标签。不同之处在于，由谁来重启 Relay 让它换到这个镜像上。
+**每个 HotLoop 盒子都遵循同一条规则：跟随 `:stable`，绝不固定。**固定在 `4.17.0` 的 Relay，和有人安装它的那天一样旧。没有人会记得回到工厂现场去升级它。所以 Relay 跟随的镜像是 `ghcr.io/hotloop-io/hotloop-relay:stable`，每个版本都会移动这个标签。不同的是，由谁把 Relay 重启到它上面。
 
-### Quadlet（低成本 ARM 开发板或小型工业 PC）：它自己更新
+### 低成本盒子或小型工业电脑上的 Quadlet：它自己更新
 
 [`deploy/quadlet`](/zh-hans/install/quadlet/) 中的单元跟随 `:stable`，并带有 Podman 自动更新所查找的标签。每台机器只需打开一次定时器：
 
@@ -134,90 +152,103 @@ Relay 不是由 Gateway 更新的。也做不到：Gateway 没有办法进入那
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-定时器触发时，Podman 拉取 `:stable`，如果摘要变了，就用新镜像重启该单元。三件事让它可以放心不管，而且三件事都是通过实际运行证明的，不是读文档得出的：
+定时器触发时，Podman 拉取 `:stable`。如果摘要变了，就用新镜像重启单元。有三件事让它可以放心不管，而且三件都已实际运行验证过：
 
-- **无法恢复的 Relay 会被还原。** 该单元有一个健康检查（`/relay --healthcheck`，因为镜像里没有 shell 或 curl 可用来执行检查），并在检查通过之前告诉 systemd 它还没有启动完成。如果新镜像始终通不过，Podman 会把先前的镜像放回 `:stable` 之下并启动它。一个无法启动的版本，代价是一台机器几分钟，而不是一个一直宕着的 Relay。在 Podman 4.9（Ubuntu 24.04）上，单独的 `Notify=healthy` 做不到这一点：它被当成普通的 `true` 读取，容器一启动 Relay 就被认为已就绪，Relay 明明已经挂了，Podman 却报告更新成功。因此该单元明确设置了 `--sdnotify=healthy`。
-- **Gateway 能看到每一次更新。** Relay 在每个 Birth 中都带有它的版本和镜像摘要。Gateway 的设备群列表为每个 Relay 显示这两项，并在其中任何一项变化时向系统日志写一行：原来是什么，现在是什么，以及两个摘要。这就是审计记录，涵盖任何原因引起的更新，包括操作员在机器上的操作。
-- **更新不会动数据。** 转发队列和推送的设备文件位于数据卷上，新镜像不会碰它。损失的只是 Relay 重启期间的轮询，最多几秒钟。
+- **无法回来的 Relay 会被放回去。**单元有一个健康检查（`/relay --healthcheck`，因为镜像里没有可以运行它的 shell 或 curl）。在它通过之前，它告诉 systemd 自己还没起来。如果新镜像始终通不过，Podman 会把前一个镜像移回 `:stable` 之下并启动它。一个无法启动的版本只让一个盒子损失几分钟，Relay 不会一直停着。在 Podman 4.9（Ubuntu 24.04）上，光有 `Notify=healthy` 做不到这一点。Podman 把它读成普通的 `true`，容器一启动就把 Relay 当作已经起来。然后，在 Relay 已经死掉时，它仍把更新报告为成功。出于这个原因，单元明确设置了 `--sdnotify=healthy`。
+- **Gateway 看得到每一次更新。**Relay 在每次 Birth 里带上它的版本和镜像摘要。Gateway 的车队列表为每个 Relay 显示两者。其中一个变化时，它会往系统日志写一行。这一行给出原来是什么、现在是什么，以及两个摘要。这就是审计记录，它涵盖任何原因引起的更新，包括盒子上的操作员所做的更新。
+- **更新不触碰数据。**转发队列和推送的设备文件都在数据卷上，新镜像不会触碰它。代价是 Relay 重启期间的轮询，最多几秒钟。
 
-Relay 报告的摘要，就是在那台机器上 `podman image inspect --format '{{.Digest}}'` 打印的内容，也是自动更新所跟随的东西。当注册表存放的清单格式与 Podman 所使用的不同时，Podman 可能以多个摘要识别同一个镜像（它把它们列在 `RepoDigests` 之下），所以在每个 Relay 上都要用同样的方式比较，不要与注册表的响应头比较。
+Relay 报告的摘要，就是 `podman image inspect --format '{{.Digest}}'` 在那个盒子上打印出来的内容。自动更新跟随的就是这个摘要。Podman 可以用不止一个摘要来认识同一个镜像，并把它们列在 `RepoDigests` 下。当镜像仓库存储的清单格式与 Podman 使用的不同时，就会这样。请在每个 Relay 上用同样的方式比较摘要，不要与镜像仓库的头信息比较。
 
 ### Quadlet，暂挂更新直到操作员批准（可选）
 
-有些现场希望自己决定时间：比如一条在班次期间不能中断的产线上的 Relay。这就是 `relay-hold.conf`，一个 systemd 附加配置，它绝不是默认设置。启用后，Relay 报告 `"updateMode": "approve"`，定时器关闭，直到管理员从 Gateway 发送 `POST /api/fleet/{id}/update` 之前不会有任何更新。随后 Relay 以状态码 75 退出，systemd 用它现有的镜像再次启动它，另一个任务等待它恢复健康后运行 `podman auto-update`：有新镜像就用新镜像，并带有同样的回滚；没有的话，就只是让 Relay 白白中断了一下。已通过一次真实的更新验证：更新被暂挂 30 秒，期间 Relay 未受影响地运行，随后在批准后生效。
+有些站点更愿意自己说什么时候更新，比如一条在班次中间不能闪断的产线上的 Relay。这种选择就是 `relay-hold.conf`，一个 systemd drop-in，而且它绝不是默认值。有了它，Relay 报告 `"updateMode": "approve"`，定时器是关闭的。在管理员从 Gateway 发送 `POST /api/fleet/{id}/update` 之前，什么都不会更新。然后 Relay 以状态 75 退出，systemd 用它现有的镜像重新启动它。另一个作业等它变为健康，然后运行 `podman auto-update`。如果有新镜像，它就带来新镜像，并带有同样的回滚。如果没有，Relay 就白闪了一下。这已经用一次真实的更新验证过：Relay 不受干扰地运行，更新被扣留 30 秒，然后在批准后采用。
 
-要清楚它的代价。定时器必须在整台机器上关闭，因为 Podman 的自动更新作用于每一个带标签的容器，无法让它跳过某一个；一台必须为其他用途运行它的机器，就无法暂挂这个 Relay。而且 Gateway 无法告诉你有更新在等待，只能告诉你每个 Relay 现在运行的是什么，所以在批准之前，请把设备群列表与 `:stable` 当前的内容对比。批准不携带镜像：只能告诉 Relay 更新到它自己的单元所跟随的那个版本。
+这个扣留有两项代价需要知道：
+
+- 定时器必须对整台机器关闭。Podman 的自动更新作用于每个带标签的容器，无法让它跳过某一个。因为别的用途必须运行它的盒子，无法扣留这个 Relay。
+- Gateway 列出每个 Relay 当前运行的版本，所以批准之前，请把车队列表与 `:stable` 现在是什么做比较。批准不带镜像，因为只能告诉 Relay 更新到它自己的单元所跟随的那个。
 
 ### Helm：由你运行 `helm upgrade`
 
-Pod 不能替换自己，而 Deployment 归 Helm 来改，所以图表没有远程更新。图表的 `image.tag` 默认等于它的 `appVersion`，也就是发布版本，因此：
+Pod 无法替换自己，Deployment 由 Helm 来改。所以 chart 没有远程更新。chart 的 `image.tag` 默认是它的 `appVersion`，也就是版本，所以：
 
 ```sh
 helm repo update
 helm upgrade relay hotloop/hotloop-relay --reuse-values
 ```
 
-会把 Pod 滚动到新版本上。图表的策略是在启动新 Pod 之前先停止旧 Pod（`maxSurge: 0`，因为转发队列是一个卷上的单写者文件），所以在新 Pod 启动期间会有一段空档。Gateway 仍会在 Relay 的下一个 Birth 中看到新版本并记录这一变化。在 Helm 下，Relay 不报告镜像摘要（容器看不到自己的摘要，Kubernetes 也不会传下来），只报告版本。`Node Control/Update` 在这里什么也不做，Relay 会在日志里这样说；Helm 本身就是批准。
+这会让 Pod 换到新版本。chart 的策略是在启动新 Pod 之前先停掉旧 Pod（`maxSurge: 0`）。转发队列是一个卷上的单写入者文件，所以新 Pod 启动时会出现一段空档。Gateway 仍会在 Relay 的下一次 Birth 里看到新版本并记录这次变化。在 Helm 下，Relay 报告它的版本，但没有镜像摘要。容器看不到自己的摘要，Kubernetes 也不会把它传下来。`Node Control/Update` 在这里什么都不做，Relay 会在日志里说明这一点，因为 Helm 就是批准。
 
-### 这里没有的，以及原因
+### Relay 留给 Gateway 的部分及原因
 
-- **签名镜像和摘要允许列表。** Gateway 无法在一台它无法进入的机器上强制执行这两者，而 Relay 对自己运行的检查，是被攻破的 Relay 会跳过的检查。Podman 可以在拉取时验证签名（`policy.json`），那才是有效的位置；这里不会为你设置该策略，`:stable` 与任何标签一样被信任。
-- **分阶段发布。** 一台机器上的每个 Relay 都按自己的定时器跟随同一个标签，所以设备群是在定时器的分散范围内更新，而不是分批进行，上述回滚才是限制坏版本影响的手段。若要有意分阶段，用暂挂附加配置把需要等待的现场暂挂起来，然后按你想要的顺序批准它们。
+- **签名镜像和摘要白名单。**Gateway 对一个它无法进入的盒子，两者都无法强制执行。Relay 对自己做的检查，是被攻破的 Relay 会跳过的检查。Podman 在拉取时验证签名（`policy.json`），那才是行得通的地方。这个策略由您来设置，`:stable` 像任何标签一样被信任。
+- **分阶段发布。**一个盒子上的每个 Relay 都按自己的定时器跟随同一个标签。所以车队是在定时器的离散范围内更新，而不是分批次。限制坏版本的是上面的回滚。要有意分阶段，请用扣留 drop-in 扣留应该等待的站点，并按您的顺序批准它们。
 
 ## 配置推送 (4.8.0)
 
-新的设备文件可以通过一个单独的、普通的（非 Sparkplug）retained MQTT 主题推送。Gateway 一侧请看设备群管理页面的“配置推送”一节。在 4.17 之前，推送只是暂存文件，Relay 会继续轮询旧列表，直到有东西把它重启。这使得 Relay 所轮询内容的每一次变化，都要重启 Relay、它的代理会话以及它持有的每一个设备会话，而这台机器本应一待数月而不被碰。现在，推送一到就立即生效。
+新的设备文件可以推送到一个单独的、非 Sparkplug 的、保留的普通 MQTT 主题。Gateway 一侧，见 Fleet management 页面的“配置推送”一节。到 4.17 为止，推送只是暂存文件，所以 Relay 要到重启才会继续轮询旧列表。这使得对 Relay 所轮询内容的每一次更改，都成了 Relay 的一次重启。重启要付出它的代理会话和它持有的每个设备会话。这样的盒子本来应该一连几个月安然不动。现在，推送一到就生效。
 
-- 推送时这个 Relay **正在运行**：字节内容按启动时 `LoadDeviceFile` 所用的同样规则校验，保存到 `HOTLOOP_RELAY_PUSHED_FILE`（未设置时则覆盖 `HOTLOOP_RELAY_DEVICES_FILE`，见下文），然后立即应用。先保存是有意的：一份运行过却从未保存的列表，会在下次启动时悄悄恢复原样。
-- **错误的推送会被拒绝，旧列表继续运行。** 无法解析、无法通过校验（重复的设备、挂在无人声明的设备上的变量、未知协议）或无法保存的推送，什么都不会改变：不会改变运行中的设备，也不会改变磁盘上的文件。日志会说明原因，`/status` 的 `config.rejected` 下也会说明，Gateway 的设备群界面就是从这里取得的。
-- 推送时这个 Relay **处于离线**：在下次启动之前没有谁来接收它，到那时 Relay 会在加载本地设备文件*之前*给 retained 推送几秒钟的时间到达，因此它会直接用它启动。在这几秒之后才到的推送，与其他推送一样立即生效。
-- 代理会在每次重连时把 retained 推送再交还一遍。Relay 通过 sha256 知道自己正在运行的文件，所以相同的字节再次到达不会改变任何东西。
+- **在这个 Relay 运行时推送：**字节会按启动时 `LoadDeviceFile` 应用的同样规则校验。它们保存到 `HOTLOOP_RELAY_PUSHED_FILE`，未设置时覆盖 `HOTLOOP_RELAY_DEVICES_FILE`（见下文），并即时应用。Relay 先保存。运行过却从未保存的列表，会在下次启动时悄悄退回去。
+- **坏的推送会被拒绝，旧列表继续运行。**无法解析、无法校验或无法保存的推送，什么都不会改变。运行中的设备和磁盘上的文件都保持原样。无效指的是重复的设备、指向无人声明的设备的变量，或未知的协议。日志会说明原因。`/status` 的 `config.rejected` 下也一样，Gateway 的车队界面就从那里读取。
+- **在 Relay 离线时推送：**在下次启动之前，没有东西来接收它。那次启动时，Relay 会等几秒钟，看有没有保留的推送，然后加载它的本地设备文件。如果有推送到达，它就直接从中启动。在那几秒之后才出现的推送，像任何其他推送一样即时生效。
+- **代理每次重连都会交还保留的推送。**Relay 通过 sha256 知道它正在运行的文件，所以同样的字节再次到达，不会改变任何东西。
 
 ### 实时应用保留什么，改变什么
 
-Relay 逐个设备算出正在运行的文件与新文件之间的变化，只动变化的部分：
+Relay 逐个设备地算出它正在运行的文件和新文件之间的变化。它只触碰这一部分：
 
-- **没有变化的设备保持它的会话。** 到 PLC 的同一条 TCP 连接，同一个 OPC UA 订阅，读数没有间断。
+- **没有变化的设备保持它的会话。**它保持与 PLC 的同一个 TCP 连接和同一个 OPC UA 订阅。它的读数没有空档。
 - **有变化的设备**（它的地址、协议、轮询间隔、超时、config 块或变量）会用新定义重新连接。
 - **新设备**会被连接并开始轮询。
 - **被移除的设备**（或现在是 `"enabled": false` 的设备）会被断开。
-- **Sparkplug 会话保持不断。** 没有 NDEATH，没有重连，bdSeq 不变，转发队列也不会被动。代理中断期间的一次重新加载，会让每一条缓冲的读数留在队列里；代理恢复后它们就会排空，与没有重新加载时一样。
+- **Sparkplug 会话保持连接。**没有 NDEATH，没有重连，bdSeq 相同，转发队列也不会被触碰。代理中断期间的重新加载，会让每条缓冲的读数都留在队列里。代理恢复后，它们照常排出，与没有重新加载时一样。
 
-在线路上，遵循 Sparkplug B。Relay 是一个边缘节点，每个变量都是名为 `device/tag` 的节点指标，所以变化的是节点的指标集合，而 Sparkplug 只给节点一种改变它的方式：一个新的 NBIRTH，整体替换上一个。因此：
+在线路上，Relay 是一个 Sparkplug B 边缘节点，每个变量都是名为 `device/tag` 的节点指标。变化的是节点的指标集合。Sparkplug 只给节点一种改变它的办法，即一次新的 NBIRTH，它整个取代上一次。所以：
 
-- **消失的指标**（被移除的设备，被移除或被禁用的变量）会在一个 NDATA 中再以 null 发送一次，然后节点在没有它们的情况下 Rebirth：同一个会话，同一个 bdSeq，seq 回到 0，与收到 `Node Control/Rebirth` 时的 Rebirth 相同。之所以有这个 null，是因为主机被允许保留新 Birth 中省略的指标的最后一个值，而 Gateway 自己的 Sparkplug 主机正是这样做的。没有这个 null，你从 Relay 上拿掉的阀门会永远停在它最后一个良好读数上，看起来一切正常。
-- **新增的指标**在其设备的第一次轮询时进入一个 Birth，与启动时每个指标进入的方式相同。Birth 绝不会在读数产生之前就列出一个指标。
-- **已移除变量仍在转发队列中的读数**会在队列排空时被丢弃，并有一行日志统计它们的数量。节点的 Birth 不再携带该指标，而 Sparkplug 没有合法的办法发送它未携带的指标，所以发送它们就意味着使用一个没有主机被告知过的别名。
+- **消失的指标**是被移除的设备，或被移除或被禁用的变量。它们会在一次 NDATA 里以 null 再发送一次。然后节点在没有它们的情况下重新 Birth，会话相同，bdSeq 相同，seq 回到 0。这与 `Node Control/Rebirth` 得到的 Rebirth 相同。主机可以保留新 Birth 省去的指标的最后一个值。Gateway 自己的 Sparkplug 主机正是这样做的，所以才有这个 null。有了它，您从 Relay 上拿掉的阀门，就不会带着最后一次良好读数、一直看起来很健康。
+- **新的指标**在它所属设备的第一次轮询时进入一次 Birth，就像启动时每个指标那样。Birth 绝不会点名一个背后没有读数的指标。
+- **转发队列里仍有的、已移除变量的读数**在队列排空时被丢弃。一行日志会统计它们的数量。节点的 Birth 不再带有那个指标。Sparkplug 没有合法的办法为 Birth 没带的指标发送读数。发送它们，就意味着一个没有任何主机被告知过的别名。
 
-手动编辑本地设备文件仍然需要重启：Relay 在启动时和推送被清除时读取它，并不监视它。在图表下，修改 `devices` 的 `helm upgrade` 本来就会做这件事。
+手工编辑本地设备文件仍然需要重启。Relay 在启动时和推送被清除时读取它，不监视它。在 chart 下，更改 `devices` 的 `helm upgrade` 本来就会这样。
 
 ### 推送的文件放在哪里，以及哪个文件优先
 
-两种受支持的安装方式都以只读方式挂载本地设备文件：图表来自 ConfigMap（或 Secret），Quadlet 单元使用 `:ro` 绑定，而且两者都在只读根文件系统上。在 4.16.0 之前，Relay 把推送写在那个文件的旁边，所以在两种安装方式上，每一次推送都会失败，报错
+两种受支持的安装都以只读方式挂载本地设备文件。chart 从 ConfigMap（或 Secret）挂载，Quadlet 单元用 `:ro` 绑定挂载。两者也都运行在只读根文件系统上。到 4.16.0 为止，Relay 把推送写在那个文件的旁边。在任一种安装上，这都意味着每一次推送都会以下面的错误失败：
 
 ```
 a pushed config was rejected; keeping the current one and continuing to run
 error="write /etc/relay/devices.json.tmp: open /etc/relay/devices.json.tmp: read-only file system"
 ```
 
-而 Relay 继续轮询旧列表。Gateway 说 `config pushed`，重启也成功了，但什么都没有改变。解决办法是给推送一个它自己的位置：
+而 Relay 继续轮询旧列表，尽管 Gateway 说了 `config pushed`，重启也通过了。修复给了推送它自己的位置：
 
-- **`HOTLOOP_RELAY_PUSHED_FILE`** 是推送被写入的位置。图表把它设为 PVC 上的 `/data/pushed-devices.json`（values.yaml 中的 `pushedDevicesFile`），Quadlet 单元在它命名的数据卷上设置同样的路径。两者都比容器活得久，而且 PVC 在重新调度后依然存在。最后这一点是有意的：emptyDir 同样可写，但 Pod 一迁移它就没了，而 Relay 在节点排空之后悄悄回到旧设备列表，就是换了个样子的同一个 bug。
-- **推送的文件优先。** 启动时，Relay 如果存在推送的文件就加载它，只有不存在时才加载本地文件。这在重启之后、重新调度之后、代理丢失 retained 推送之后（没有持久化的 Mosquitto 重启），以及修改 `devices` 或 `tags` 的 `helm upgrade` 之后都成立。推送是更新、更有意的改动，而且代理在下次启动时本来就会把 retained 副本原样交回，所以让本地文件优先只会维持到一次重启。日志的前几行会说明它是从哪个文件启动的：`booting from the pushed device file; the local one is ignored until the push is cleared`
-- **回到本地文件**（图表的 `devices`，或 Quadlet 下的 `/etc/relay/devices.json`）就是在 Gateway 上执行 `DELETE /api/fleet/{id}/config`。删除会清除代理上的 retained 推送，所以之后的启动都不会再应用它，而当时已连接的 Relay 会加载它的本地文件、删除它推送的文件、记录 `the config push was cleared; the local device file takes over`，并像应用推送一样实时应用本地文件。如果本地文件无法加载，Relay 会让推送的文件继续运行并保留在磁盘上，同时在日志和 `/status` 中说明：先删除它，会让 Relay 在下次重启时用一个损坏的文件启动。请修好本地文件，再次发送删除。请在 Relay **在线**时进行。清除不是 retained 的，所以当时离线的 Relay 永远听不到它，并保留它推送的文件；把它启动起来，再次发送删除。重复操作是安全的。
-- 存在但无法加载的推送文件（磁盘故障，或规则更严格的后续版本）会作为错误记入日志，Relay 会用本地文件启动，而不是因此一直宕着。
-- 未设置 `HOTLOOP_RELAY_PUSHED_FILE` 时，推送会覆盖 `HOTLOOP_RELAY_DEVICES_FILE` 本身，这是 4.8.0 的行为。这只对设备文件可写的裸二进制文件有用，而且那时没有单独的副本可供清除操作丢弃。
+- **`HOTLOOP_RELAY_PUSHED_FILE`** 是写入推送的地方。chart 把它设为 PVC 上的 `/data/pushed-devices.json`（values.yaml 里的 `pushedDevicesFile`）。Quadlet 单元在它的命名数据卷上设置同样的路径。两者都比容器活得久，PVC 比重新调度活得久，这是有意的。emptyDir 也可写，但 Pod 一迁移它就没了。一个在节点排空后悄悄退回旧设备列表的 Relay，有着同样的缺陷，只是需要更多步骤。
+- **推送的文件优先。**启动时，Relay 如果存在推送的文件，就加载它，否则加载本地文件。这在重启之后、重新调度之后依然成立。在代理丢掉保留的推送之后也成立（没有持久化的 Mosquitto 重启）。在更改 `devices` 或 `tags` 的 `helm upgrade` 之后也成立。推送是更新的、有意的更改。代理无论如何都会在下次启动时把保留的副本原样交还。让本地文件优先，只能维持一次重启。日志的头几行会说明它从哪个文件启动。推送读作 `booting from the pushed device file; the local one is ignored until the push is cleared`。
+- **回到本地文件**（chart 的 `devices`，或 Quadlet 下的 `/etc/relay/devices.json`）就是在 Gateway 上执行 `DELETE /api/fleet/{id}/config`。删除会清除代理上保留的推送，所以之后的启动不会应用它。当时已连接的 Relay 会加载它的本地文件，并删除它推送的文件。它记录 `the config push was cleared; the local device file takes over`。它即时应用本地文件，就像应用推送那样。如果本地文件无法加载，Relay 会让推送的文件继续运行，并留在磁盘上。它在日志和 `/status` 里这样说明。先删除，会留下一个在下次重启时从损坏文件启动的 Relay。请修好本地文件，再发送一次删除。请在 Relay **在线**时进行，因为清除不会被保留。当时离线的 Relay 永远不会听到它，并保留它推送的文件。请把它拉起来，再发送一次删除，重复是安全的。
+- 存在但无法加载的推送文件，会被记为错误。这发生在磁盘故障，或规则更严格的后续版本时。Relay 从本地文件启动并保持运行。
+- 未设置 `HOTLOOP_RELAY_PUSHED_FILE` 时，推送会覆盖 `HOTLOOP_RELAY_DEVICES_FILE` 本身，这是 4.8.0 的行为。它只适合带有可写设备文件的裸二进制文件。此时没有单独的副本供清除来丢弃。
 
-如果某次推送“没有生效”，请先看 Relay 的日志。它要么说明从哪个文件启动，要么说明推送为什么被拒绝。
+如果推送“没生效”，请先看 Relay 的日志。它会说明它从哪个文件启动，或者说明推送为什么被拒绝。
 
-## HTTP 接口
+## 通过 HTTP 读取 Relay 的健康状况
 
-两个端点，都没有认证，都是只读的：
+Relay 应答两个端点，两者都不需要认证，都是只读的：
 
-- `GET /healthz`，进程在运行。仅此而已。某个设备断开，并不意味着这个进程不健康。
-- `GET /status`，一份快照：按连接状态统计的设备数、变量数、转发队列当前的深度、编译进来的协议列表，以及 `uplink`：代理是否已连接，回放是否在进行，转发队列里有什么、磁盘占用多少，以及在上限处丢弃了多少（见 Edge Publish 页面的“上行链路中断时”）。没有变量值，没有设备地址，没有配置，这是一个监控界面，不是 Gateway Glass 画面的缩小副本。`version`、`imageDigest` 和 `updateMode` 说明这是哪个构建，以及它是否暂挂更新。它还会在 `config` 下说明正在运行哪个设备文件：`source`（`local` 或 `pushed`）、`path`、它的 sha256 `digest`、`appliedAt`，以及 `rejected`，即 Relay 最近一次拒绝的文件及原因，直到其后的推送生效为止。给的是摘要，不是文件：Gateway 可以拿它与自己推送的内容比对，而文件里的地址和凭据不会通过无认证的端口泄露。文件中有 `discovery` 代理时，它还会在 `discovery` 下说明每个代理的状况以及它发现了多少设备（见[发现](#发现-41810)）。
+- `GET /healthz` 说明进程在运行，仅此而已。设备断开，并不意味着这个进程不健康。
+- `GET /status` 是 Relay 正在做什么的快照。它是监控界面，不是 Gateway 的 Glass 界面的缩小副本。它不带变量值、设备地址和配置。
 
-两者前面有意不设认证：Relay 没有用户数据库、会话存储，也没有可据以构建它们的身份系统，而为两个不暴露任何敏感内容的端点加一个共享令牌，只是做样子而不是安全。请把它运行在设备本身所处的任何网络边界之后，这与 Gateway 自己的 `auth.insecure` 模式对部署在可信代理之后所记录的要求相同。
+`/status` 快照会告诉您：
+
+- 按连接状态统计的设备数、变量数、转发队列的深度，以及编译进去的协议列表。
+- `uplink`，说明代理是否已连接，重放是否在运行。它还说明转发队列里有什么、在磁盘上多重，以及在上限处丢弃了多少。见 Edge publish 页面的“上行链路中断时”。
+- `version`、`imageDigest` 和 `updateMode`，说明它是哪个构建，以及它是否扣留更新。
+- `config`，说明正在运行哪个设备文件：`source`（`local` 或 `pushed`）、`path`、它的 sha256 `digest`、`appliedAt` 和 `rejected`。`rejected` 字段是 Relay 最后拒绝的文件及原因，直到其后的推送生效为止。
+- `discovery`，在文件指明了代理时出现。它说明每个代理的状况以及发现了多少设备（见[发现](#发现-41810)）。
+
+`/status` 报告摘要而不是文件，这样 Gateway 就能把它与自己推送的内容比对。文件里的地址和凭据绝不会通过不需要认证的端口发出。
+
+两个端点前面都没有认证。Relay 没有用户数据库、会话存储，也没有可以据以建立它们的身份系统。对两个不暴露任何敏感内容的端点，一个共享令牌只是作秀，不是安全。请把 Relay 运行在设备本身所处的网络边界之后。Gateway 自己的 `auth.insecure` 模式，对在受信任代理之后的部署，记录的也是同样的期望。
 
 ## 配置
 
@@ -232,29 +263,34 @@ error="write /etc/relay/devices.json.tmp: open /etc/relay/devices.json.tmp: read
 | `HOTLOOP_POLL_INTERVAL` | `5s` | 默认轮询间隔；设备自己的 `pollIntervalMs` 会覆盖它 |
 | `HOTLOOP_MIN_POLL_INTERVAL` | `100ms` | 对每个设备强制执行的下限，不论它自己的设置如何 |
 | `HOTLOOP_POLL_TIMEOUT` | `10s` | 默认的单次轮询超时；设备自己的 `timeoutMs` 会覆盖它 |
-| `HOTLOOP_MAX_CONCURRENT_POLLS` | `32` | 可同时处于轮询中的设备数 |
+| `HOTLOOP_MAX_CONCURRENT_POLLS` | `32` | 可同时处于轮询中的设备 |
 | `HOTLOOP_RECONNECT_MIN` / `HOTLOOP_RECONNECT_MAX` | `1s` / `60s` | 重连尝试之间的退避上下限，带随机抖动 |
 | `HOTLOOP_RING_SIZE` | `120` | 为 `/status` 附近的诊断为每个变量保留的采样数 |
 | `HOTLOOP_OPCUA_CLIENT_PKI_DIR` | `/data/opcua-client-pki` | OPC UA 驱动的证书，及其 `trusted/` 和 `rejected/` 存储；设备自己的 `pkiDir` 会覆盖它。只有启用安全的 OPC UA 设备会用到它 |
 
-变量名和默认值与 Gateway 自己的 `RuntimeConfig` 完全相同；同样的设置以 Helm 值表达的形式，请看 k3s 和 Helm 页面的“轮询”一节，因为两个二进制文件都通过同一个 `config.LoadRuntimeConfig()` 函数加载这份配置，而不是两份可能彼此偏离的副本。
+变量名和默认值与 Gateway 自己的 `RuntimeConfig` 相同。同样的设置以 Helm 值表示，见 k3s 和 Helm 页面里它的“Polling”一节。两个二进制文件通过同一个 `config.LoadRuntimeConfig()` 函数加载这份配置，所以不存在可能产生分歧的两份副本。
 
-外加 Edge Publish 页面所记录的每一个 `HOTLOOP_EDGE_PUBLISH_*` 变量，只有一处不同：`HOTLOOP_EDGE_PUBLISH_ENABLED` 被忽略，转发始终开启，因为发布它读到的内容就是这个二进制文件存在的全部意义，而不像在 Gateway 上那样是可选功能。
+Edge publish 页面记录的每个 `HOTLOOP_EDGE_PUBLISH_*` 变量也都适用，只有一处不同。`HOTLOOP_EDGE_PUBLISH_ENABLED` 被忽略，转发始终开启，因为发布它所读取的内容，就是这个二进制文件存在的全部目的。它不像在 Gateway 上那样是需要主动选择的功能。
 
 ## 已运行的对象
 
 HotLoop 已经在真实设备和真实服务器上运行过，并于 2026-11-17 在真实硬件上运行过。
 
-## 部署
+## 用 Helm 或 Quadlet 部署
 
-两种受支持的方式，都是容器，没有从随会话一起消亡的 shell 里直接运行的 `podman run`，也没有 Docker：
+支持两条路径，都是容器，启动 Relay，并在启动它的 shell 消失之后继续运行它：
 
-- **`charts/hotloop-relay`**，一个 k3s Helm 图表，与 Gateway 自己的图表（`charts/hotloop`）分开，因为 Relay 确实是另一种制品，常常运行在与它所转发的 Gateway 不同的、更小的集群里。设备和变量在 `values.yaml` 中声明并渲染成 ConfigMap；转发队列位于一个小的 PVC 上（关闭它之前，请看下文“关闭持久化”）。
-- **`deploy/quadlet`**，一个 Podman Quadlet 单元，适用于完全不属于 k3s 集群的低成本 ARM 开发板或小型工业 PC。Quadlet 把容器变成真正的 systemd 服务：开机启动，失败时重启，日志写入 journald；安装步骤请看该目录自己的 README。
+- **`charts/hotloop-relay`** 是 k3s 的 Helm chart，与 Gateway 自己的 chart（`charts/hotloop`）分开。Relay 是一个真正不同的产物。它常常运行在与它转发到的 Gateway 不同的、更小的集群里。您在 `values.yaml` 里声明设备和变量，chart 把它们渲染进一个 ConfigMap。转发队列放在一个小 PVC 上（在关掉它之前，请看下面的“不使用持久卷运行”）。
+- **`deploy/quadlet`** 是一个 Podman Quadlet 单元。它适合 k3s 集群之外的低成本盒子或小型工业电脑。Quadlet 把容器变成真正的 systemd 服务，开机启动，失败时重启，并把日志写入 journald。安装步骤见那个目录自己的 README。
 
 两者使用同一个镜像和上面记录的同一组环境变量。
 
-从 4.16.0 起，每个发布都会同时发布这两项。镜像是 `ghcr.io/hotloop-io/hotloop-relay`，以发布版本打标签（另有 `major.minor`、`major`、`latest` 和 `stable`；Quadlet 单元跟随 `stable`，参见[更新 relay](#更新-relay)）。它提供 amd64 和 arm64，并且从 4.17.0 之后的第一个发布起提供 32 位 arm（arm/v7），因为低成本的 32 位 ARM 设备或 32 位 Debian 安装正是 relay 最终运行的设备。chart 与 Gateway 的 chart 在同一个 Helm 仓库中：
+每个版本从 4.16.0 起都会同时发布两者。镜像是 `ghcr.io/hotloop-io/hotloop-relay`：
+
+- 标签：版本号，加上 `major.minor`、`major`、`latest` 和 `stable`。Quadlet 单元跟随 `stable`（见[更新 Relay](#更新-relay)）。
+- 架构：amd64 和 arm64，另外从 4.17.0 之后的第一个版本起有 32 位 arm（arm/v7）。安装 32 位操作系统的盒子，正是 Relay 最终落脚的盒子。
+
+chart 与 Gateway 的 chart 在同一个 Helm 仓库里：
 
 ```sh
 helm repo add hotloop https://hotloop.io/hotloop/
@@ -264,23 +300,23 @@ helm install relay hotloop/hotloop-relay \
   --set edgePublish.group=Plant1
 ```
 
-### 关闭持久化
+### 不使用持久卷运行
 
-`persistence.enabled=false` 会得到一个不带 PVC 运行的 Relay，仅此而已。在 4.16.0 上它甚至跑不起来：`/data` 没有挂载任何东西，根文件系统是只读的，Relay 在启动时就以 `open forward queue at /data/forward.db: no such file or directory` 退出了。现在 `/data` 是一个 emptyDir，容量上限为 `persistence.size`，Relay 写入的一切都落在那里。
+`persistence.enabled=false` 让您得到一个不带 PVC 运行的 Relay。在 4.16.0 上，它连运行都不行。`/data` 下什么都没有挂载，根又是只读的。Relay 在启动时死于 `open forward queue at /data/forward.db: no such file or directory`。现在 `/data` 是一个 emptyDir，以 `persistence.size` 为上限，Relay 写的一切都落在那里。
 
-emptyDir 的寿命与 Pod 相同。同一个 Pod 内的容器重启会保留它。新 Pod 则不会，而你会在节点排空、节点故障、驱逐、`kubectl delete pod` 以及任何会滚动 Deployment 的 `helm upgrade` 时得到新 Pod。每一次，你都会丢失：
+emptyDir 的寿命与 Pod 相同。同一个 Pod 里的容器重启会保留它，新 Pod 不会。节点排空、节点故障、驱逐或 `kubectl delete pod` 时，您会得到新 Pod。任何会滚动 Deployment 的 `helm upgrade` 也一样。每一次，您都会失去：
 
 - **转发队列。** 代理宕机期间缓冲的每一条读数都没了，而 Gateway 一侧没有任何东西知道它缺失。
-- **推送的设备文件。** Relay 会毫无怨言地再次用图表的 `devices` 启动，直到 Gateway 再次推送，或代理回放一个 retained 推送。这正是 PVC 要防止的那种故障，关闭它就等于重新选择了这种故障。
+- **推送的设备文件。**Relay 不声不响地再次从 chart 的 `devices` 启动。这会持续到 Gateway 再次推送，或代理重放保留的推送。这正是 PVC 要防止的故障，关掉它就等于主动回到这个故障里。
 - **OPC UA 客户端证书和信任库。** 每台启用安全的服务器都要信任新证书，操作员也必须重新批准每台服务器的证书。
 
-把上限填满（一个设为无限制的队列，即 `queueMaxBytes: 0`，默认值是 64 MiB，在足够长的中断中就会这样），会使 Pod 被驱逐，三样东西同时丢失。这仍然好过在节点上其他所有东西之下把节点的磁盘填满。安装说明在持久化关闭时会打印一条警告。试用时没问题。对于读数重要的 Relay，请给它配上 PVC。
+无界队列（`queueMaxBytes: 0`，默认是 64 MiB）在足够长的中断里会填满上限。那会导致 Pod 被驱逐，三样东西一起丢失。这仍然比在节点上其他一切之下把节点磁盘填满要好。持久化关闭时，安装说明会打印一条警告。这适合试用。对于读数重要的 Relay，请给它 PVC。
 
 ### 来自 EmberNET App Store
 
-应用商店把这个 Relay 列为 HotLoop Relay，每个节点一个。商店部署会把三样东西交给图表：显示名称（发布名称）、一个节点选择器和租户标签。它没有表单可以询问其他任何内容，而没有代理和 Sparkplug 组，Relay 无法运行。所以 Relay 的商店部署会停在渲染阶段，并在 helm-install 任务的日志中给出一条错误，指出缺少什么，并打印出修复所需的确切命令。
+商店把 Relay 列为 HotLoop Relay，每个节点一个。商店部署交给 chart 三样东西。它们是显示名称（发布名）、节点选择器和租户标签。商店没有表单去询问其他任何东西。Relay 没有代理和 Sparkplug 组就无法运行。所以 Relay 的商店部署停在渲染这一步。helm-install 作业日志里的错误会点名缺少什么，并打印修复它的确切命令。
 
-我们没有给它默认的代理，因为不存在一个对任何人的工厂都成立的代理，而指向一个编造地址的 Relay，看上去已经部署了，实际上什么也没转发。它也不能原地等待推送的设备文件：推送要经过它尚未拥有的代理连接才能到达。
+chart 没有默认代理，因为没有哪个代理对每个工厂都成立。指向一个编造地址的 Relay 看起来像是部署好了，实际上什么都不转发。Relay 也无法等待推送的设备文件。推送通过它尚未建立的代理连接到达。
 
 修复方法是把这两个值写进商店写入的内容里，安装会自行重试：
 
@@ -298,6 +334,6 @@ edgePublish:
   group: <sparkplug group id>
 ```
 
-启动之后，它会在 Running Apps 中以商店所给的名称显示，带有 HotLoop 图标，范围限定在部署它的租户，没有 LAUNCH 按钮。最后这一点是有意的：图表给它加了 `embernet.ai/gui-type: none` 标签，因为 `/healthz` 和 `/status` 是给探针和操作员的 curl 用的，不是放在 iframe 里的页面。
+启动之后，它以商店给的名称显示在 Running Apps 里。它带有 HotLoop 图标，范围限于部署它的租户，没有 LAUNCH 按钮。chart 给它打上 `embernet.ai/gui-type: none` 标签。`/healthz` 和 `/status` 是给探针和操作员的 curl 用的，不是 iframe 里的页面。
 
-Relay 与 Gateway 共用一个版本号。除非两个图表都带有该标签的版本，并且 Relay 的 Quadlet 单元跟随 `:stable`，否则发布不会开始，所以不论 Relay 自己的代码是否有变化，它每个版本都会得到新版本号。只需要问一个版本号，也不会有 Relay 图表指向一个没人推送过的 Relay 镜像。Quadlet 单元过去固定发布版本号，这与一台自我更新的机器的工作方式正好相反。
+Relay 和 Gateway 共用一个版本号。除非两个 chart 都带有这个标签的版本，否则版本不会开始发布。Relay 的 Quadlet 单元也必须跟随 `:stable`。所以无论 Relay 自己的代码有没有变化，它每个版本都会得到一个新版本号。您只需要问一个号码，也不会有 Relay chart 指向一个没人推送的 Relay 镜像。
