@@ -7,15 +7,9 @@ sidebar:
   label: "Glass"
 ---
 
-HotLoop Glass is where the plant's screens live, and a Glass screen is a page of cards somebody built. Gauges, trends, lists of
-entities, a button that starts the pump, a floor plan with the temperatures
-sitting where the zones are. Build as many as the plant needs, give each to the
-roles that need it or to the one screen it lives on, and the old Board is just
-one of them.
+A plant with one screen per station ends up with forty screens nobody can change without an engineer. HotLoop Glass replaces them with pages of cards that someone on the floor builds once. Gauges, trends, lists of entities, a button that starts the pump, a floor plan with the temperatures sitting where the zones are. Build as many as the plant needs. Give each one to the roles that need it, or to the one screen it lives on. The old Board is just one of them.
 
-It is in HotLoop IoT, Edge and Gateway. The Relay has no UI and no
-Glass screens. Glass panel mode is built out of this page and nothing else, which is
-the reason the rest of it is the way it is.
+Glass is in HotLoop IoT, Edge and Gateway, and the Relay has no UI and no Glass screens. Glass panel mode is built out of this page and nothing else, so the rest of the page reads the way it does.
 
 ## High performance HMI, built for ISA-101
 
@@ -33,39 +27,19 @@ Stop building a separate client for every station. HotLoop Glass is web HMI and 
 
 Mobile HMI and browser-based HMI mean the same screen on a phone, a tablet, or a panel. HotLoop Glass is that screen, and it is responsive HMI software: one layout folds from a panel PC down to a phone. [Download HotLoop](/iot/install/) and open Glass on your phone.
 
-## Why it is built this way
+## Why a Glass screen never commands the plant and never needs a phone layout
 
-**A card commands nothing.** The first design question for any page of buttons
-is whether the page is a second way to run the plant. It isn't. A card names a
-tag, an entity, a script or a recipe, and the browser does what every other
-screen does with them. A write button posts to `POST /api/write`. An entity's
-controls call `POST /api/services`. A script button opens the Scripts screen's
-run prompt and a recipe card opens the Recipes screen's apply drawer. Every one
-of those has its own permission and meets Safe writes, so a Glass screen can't
-be a way round either. What `dashboards.write` guards is who decides what the
-buttons are, which is an engineer's call and is admin-only for the same reason
-writing a script is.
+**A card commands nothing.** The first design question for any page of buttons is whether the page is a second way to run the plant. It is not. A card names a tag, an entity, a script or a recipe, and the browser does with it what every other screen does. A write button posts to `POST /api/write`. An entity's controls call `POST /api/services`. A script button opens the Scripts screen's run prompt, and a recipe card opens the Recipes screen's apply drawer. Each of those has its own permission and meets Safe writes, so a Glass screen cannot be a way round either. `dashboards.write` guards who decides what the buttons are. That is an engineer's call, and it is admin-only for the same reason writing a script is.
 
-The consequence: a Glass screen saved by an admin does nothing until an operator
-presses something, and what the press does is exactly what pressing it on any
-other screen does, down to the audit row.
+So a Glass screen saved by an admin does nothing until an operator presses something. What the press does is exactly what pressing it on any other screen does, down to the audit row.
 
-**A layout is a flow, not coordinates.** Cards go in reading order. Each says
-how wide it is out of twelve columns and how tall in rows, and knows nothing
-about where it lands. Twelve columns on a panel PC, six on a laptop with another
-window beside it, two on a tablet, one on a phone. A layout of pixel positions
-is right on exactly the screen it was drawn on, and Glass panel mode has to be right
-on whichever screen the machine has.
+**A layout is a flow, not coordinates.** Cards go in reading order. Each says how wide it is out of twelve columns and how tall in rows, and knows nothing about where it lands. You get twelve columns on a panel PC, six on a laptop with another window beside it, two on a tablet and one on a phone. A layout of pixel positions is right on exactly one screen. Glass panel mode has to be right on whichever screen the machine has.
 
-The consequence: nobody ever builds the phone version. There isn't one.
+So nobody ever builds the phone version, because there isn't one.
 
-**Saves name the version.** Two people editing one Glass screen is a thing that
-happens at shift change. A save carries the `version` it was opened at, and a
-stale one is refused with a `409` that says who got there first. Without that
-the second person to press Save deletes the first one's afternoon without
-either of them seeing it.
+**Saves name the version.** Two people editing one Glass screen happens at shift change. A save carries the `version` it was opened at. A stale one is refused with a `409` that says who got there first. Without that, the second person to press Save deletes the first one's afternoon, and neither of them sees it.
 
-## The model
+## The model behind every Glass screen
 
 ```json
 {
@@ -87,33 +61,16 @@ either of them seeing it.
 }
 ```
 
-- **`id`** is lowercase letters, digits, hyphens and underscores, starting with
-  a letter. It is in the address and never changes. `wall` is the wall board's.
+- **`id`** is lowercase letters, digits, hyphens and underscores, starting with a letter. It is in the address and never changes, and `wall` is the wall board's.
 - **`kind`** is `cards`, or `wall` for the wall board.
-- **`roles`** are the roles offered the Glass screen. Empty is every role. Whoever
-  holds `dashboards.write` sees every Glass screen whatever it says, because they
-  have to be able to fix the one nobody else can open. A role that isn't offered
-  one gets a `404` for it by name, so the list of what exists isn't something a
-  viewer can learn by asking.
-- **`homeFor`** are the roles it opens for when they come in with no address
-  asking for anything. A role has at most one; the Glass screen has to be offered
-  to the roles it is home for.
-- **`screens`** are the physical screens it is for. A screen name belongs to one
-  Glass screen.
-- **`position`** orders the switcher. New ones go last.
-- **`cards`** are in reading order, up to 60 per Glass screen, 2 MB for all of
-  them.
+- **`roles`** are the roles offered the Glass screen. Empty means every role. Whoever holds `dashboards.write` sees every Glass screen whatever it says, because they need to fix the one nobody else can open. A role that is not offered a screen gets a `404` for it by name. A viewer cannot learn what exists by asking.
+- **`homeFor`** are the roles it opens for when they arrive with no address asking for anything. A role has at most one, and the Glass screen has to be offered to the roles it is home for.
+- **`screens`** are the physical screens it is for. A screen name belongs to one Glass screen.
+- **`position`** orders the switcher, and new screens go last.
+- **`cards`** are in reading order, up to 60 per Glass screen and 2 MB for all of them.
 - **`version`** goes up by one on every save.
 
-A card is `id` (unique in its Glass screen, made by the page), `type`, an optional
-`title`, `w` (1 to 12) and `h` (1 to 8), and a `config` that depends on the
-type. Leave `w` and `h` out and the type's default is used. A config is checked
-strictly: a key the type doesn't have is an error, and what is stored has every
-default filled in. A card that names a tag, entity, script or recipe that
-doesn't exist is refused when the Glass screen is saved. A button on a tag that
-isn't marked writable, or a button whose number is outside the tag's range, is
-refused too: the gate would refuse every press, and the person building it
-should hear that and not the person pressing it.
+A card has an `id`, unique in its Glass screen and made by the page. It has a `type`, an optional `title`, `w` (1 to 12) and `h` (1 to 8). Its `config` depends on the type. Leave `w` and `h` out and the type's default is used. A config is checked strictly. A key the type does not have is an error, and what is stored has every default filled in. A card that names a tag, entity, script or recipe that does not exist is refused when the Glass screen is saved. So is a button on a tag that is not marked writable, or one whose number is outside the tag's range. The gate would refuse every press, and the person building it should hear that, not the person pressing it.
 
 ## The cards
 
@@ -136,152 +93,58 @@ should hear that and not the person pressing it.
 | `bits` | Alarm or status bits as a compact grid of named cells | `bits`, `tone` | 4 x 2 |
 | `symbols` | A picture of a machine or a process: symbols placed by pixel on a background, joined by pipes, drawn from their tags | `image`, `width`, `height`, `symbols`, `pipes`, `view` | 8 x 5 |
 
-Things worth knowing about the ones that aren't obvious:
+Here is what is worth knowing about the cards that are not obvious:
 
-- **`button`** sends `value` as the type it was saved as. A number is a number,
-  `true` is a boolean, a string is text. `1` and `1.0` are different writes on a
-  PLC and the gate decides by the JSON type, so the card doesn't turn one into
-  the other. `confirm` is on unless it's switched off, and then it asks "this
-  commands real equipment" with the current value and a reason that goes in the
-  audit trail (`Glass screen <id> / <card>` if left empty). Switching it off is for
-  a panel where holding the button is the point; it is an engineer's decision and
-  the Settings screen's "Confirm before writing" overrides it back on.
-- **`alarms`** lists the whole plant's alarms unless you point it somewhere.
-  `devices` is a list of device ids. `equipment` is a list of equipment node ids
-  from `GET /api/equipment`, any level (a site, an area, a line, a cell), and a
-  node stands for every device placed at or under it, so an area's page can show
-  the area's alarms and nobody else's. With both, an alarm is listed when it is on
-  either one. Leave them out, or empty, and the card is the whole plant, which is
-  what every card saved before these fields did. The limit counts what is left
-  after the filter, and `outstanding` still drops what is back to normal and
-  acknowledged. A card limited to a place with no alarms says "here" so nobody
-  reads it as a quiet plant, and a card whose equipment has since been deleted
-  says that instead of showing an empty list. Equipment is stored as the node's
-  id, so renaming or moving a node doesn't break the card. The Glass screen is
-  refused at save if a device or a node isn't there. In the builder you type the
-  path (`Plant 2 / Scrubbers / Kettle 3`) and it keeps the id. This card reads
-  the tree, so a role needs `equipment.read` (operators and viewers have it).
+- **`button`** sends `value` as the type it was saved as. A number is a number, `true` is a boolean and a string is text. `1` and `1.0` are different writes on a PLC and the gate decides by the JSON type, so the card never turns one into the other. `confirm` is on unless it is switched off, and then the card asks "this commands real equipment" with the current value and a reason that goes in the audit trail (`Glass screen <id> / <card>` if left empty). Switching it off is an engineer's decision for a panel where holding the button is the point. The Settings screen's "Confirm before writing" overrides it back on.
+- **`alarms`** lists the whole plant's alarms unless you point it somewhere. `devices` is a list of device ids. `equipment` is a list of equipment node ids from `GET /api/equipment`. A node can sit at any level: a site, an area, a line or a cell. A node stands for every device placed at or under it, so an area's page shows the area's alarms and nobody else's. With both, an alarm is listed when it is on either one. Leave them out, or empty, and the card is the whole plant, which is what every card saved before these fields did. The limit counts what is left after the filter, and `outstanding` still drops what is back to normal and acknowledged. A card limited to a place with no alarms says "here", so nobody reads it as a quiet plant. A card whose equipment has since been deleted says that instead of showing an empty list. Equipment is stored as the node's id, so renaming or moving a node never breaks the card. HotLoop refuses the Glass screen at save when a device or a node is not there. In the builder you type the path (`Plant 2 / Scrubbers / Kettle 3`) and it keeps the id. This card reads the tree, so a role needs `equipment.read`, which operators and viewers have.
 
-  ```json
-  {
-    "id": "kettle-alarms", "type": "alarms", "title": "Scrubber alarms", "w": 6, "h": 3,
-    "config": { "outstanding": true, "limit": 10, "equipment": [14], "devices": ["oven-1"] }
+```json
+{
+  "id": "kettle-alarms", "type": "alarms", "title": "Scrubber alarms", "w": 6, "h": 3,
+  "config": { "outstanding": true, "limit": 10, "equipment": [14], "devices": ["oven-1"] }
+}
+```
+
+- **`trend`** draws the window you asked for, ending now, and not only the span the readings happened to cover. `minutes: 480` is an axis of the last eight hours, with a tick on each round hour in the time zone of whoever is looking. A tag that has not moved is a flat line at its last good reading. That is what a stopped mill or a closed valve looks like. The historian keeps a reading only when a value moves past its deadband, so a window can hold one reading, or none. Nothing on the line is made up. What the tag held when the window began is its last good reading before it (`GET /api/history` says so with `carry=true`). The line is that value from the start of the window to the first reading inside it. After the last reading, it is held to the last time the tag was heard from and never past now. There is no line before the first reading anybody has. A tag whose last reading before the window was bad has no carry at all, because what it held is not known. A stretch of bad readings is a gap, the same as it always was. One reading on its own is a line to now, or a dot if there is nowhere to draw it to.
+
+The legend names each line by the tag's own name, the same name the number card shows, without the device in front. Two lines with the same name from different devices keep their full ids, so you can tell them apart. `labels` is an optional object from a tag in `tags` to the text you want instead, 1 to 80 characters. HotLoop refuses a label for a tag that is not plotted. The hover tooltip always has the full id next to the label.
+
+```json
+{
+  "id": "mills", "type": "trend", "title": "Mill temperatures", "w": 6, "h": 3,
+  "config": {
+    "tags": ["plant-5-temperatures/Large Sand Mill Temperature", "plant-5-temperatures/Small Sand Mill Temperature"],
+    "minutes": 480,
+    "labels": { "plant-5-temperatures/Large Sand Mill Temperature": "Large mill" }
   }
-  ```
-- **`trend`** draws the window you asked for, ending now, and not just the span
-  the readings happened to cover: `minutes: 480` is an axis of the last eight
-  hours with a tick on each round hour, in the time zone of whoever is looking.
-  A tag that hasn't moved is a flat line at its last good reading, because that
-  is what a stopped mill or a closed valve looks like, and the historian only
-  keeps a reading when a value moves past its deadband, so there may be one
-  reading in the window, or none. Nothing on the line is made up. What the tag
-  held when the window began is its last good reading before it (`GET
-  /api/history` says so with `carry=true`), and the line is that value from the
-  start of the window to the first reading inside it. After the last reading it
-  is held on to the last time the tag was heard from, never past now. There is no
-  line before the first reading anybody has, and a tag whose last reading before
-  the window was bad has no carry at all, because what it held is not known. A
-  stretch of bad readings is a gap, the same as it always was. One reading on its
-  own is a line to now, or a dot if there is nowhere to draw it to.
+}
+```
 
-  The legend names each line by the tag's own name, the same name the number
-  card shows, without the device in front. Two lines with the same name from
-  different devices keep their full ids so you can tell them apart. `labels` is
-  an optional object from a tag in `tags` to the text you want instead, 1 to 80
-  characters, and a label for a tag that isn't plotted is refused. The hover
-  tooltip always has the full id next to the label.
+- **`camera`** loads the address in the browser and not on the server. Every role that opens the Glass screen can read a card's config. So HotLoop refuses an address with a login or a token in it when the Glass screen is saved. Use an address on the plant network that needs none, or a proxy that adds the login. A still is fetched again every `refreshSec` seconds with a `_hl` query parameter, so the browser never shows the first one forever.
+- **`map`** is a picture with markers. The picture is an http(s) address, or one uploaded into the card (png, jpeg, webp or gif, up to 500 KB, stored in the card). Markers are tags, placed in percent of the picture's width and height, so they stay where they were put at any size. It is a floor plan and not a street map. A tile map needs a tile server on the internet, and a plant's panel PC usually cannot reach one.
+- **`setpoint`** is for a number somebody types, such as a temperature, a speed or a level. The field knows the tag's unit (or the card's `unit`) and its limits. The limits are `min` and `max` together, or the tag's own range when the card gives none. A card can only narrow the tag's range and never widen it. Safe writes refuses a value outside the tag's range whatever a card says. HotLoop refuses a card that offers more when the Glass screen is saved. It refuses a card on a tag that holds text or a switch too, and a `button` covers those. Outside the limits, off the `step` or not a number, the entry says so under the field and **Set** stays off. ****Set** asks first, with the current value and a reason for the audit trail. It skips the question only when the card was built with `confirm` off and Settings does not override it. Then it goes through `POST /api/write`, with the same master write switch, writable flag, role permission and audit row as every other write. The card then waits for the device's reading to show the value. It watches for two seconds more and says what the device holds:
+- "Read back 70 C from the device: it is the value sent".
+- "The device took 70 C and then changed it to 60 C", when the PLC took the write and pulled it back to its own limit.
+- "The device reports 60 C, not 70 C", when the reading never showed it.
 
-  ```json
-  {
-    "id": "mills", "type": "trend", "title": "Mill temperatures", "w": 6, "h": 3,
-    "config": {
-      "tags": ["plant-5-temperatures/Large Sand Mill Temperature", "plant-5-temperatures/Small Sand Mill Temperature"],
-      "minutes": 480,
-      "labels": { "plant-5-temperatures/Large Sand Mill Temperature": "Large mill" }
-    }
-  }
-  ```
-- **`camera`** loads the address in the browser, not on the server. A card's
-  config is readable by every role that opens the Glass screen, so an address with a
-  login or a token in it is refused when the Glass screen is saved. Use an address
-  on the plant network that needs none, or a proxy that adds the login. A still
-  is fetched again every `refreshSec` seconds with a `_hl` query parameter so the
-  browser doesn't show the first one forever.
-- **`map`** is a picture and markers. The picture is an http(s) address or one
-  uploaded into the card (png, jpeg, webp or gif, up to 500 KB, stored in the
-  card). Markers are tags, placed in percent of the picture's width and height so
-  they stay where they were put at any size. This is a floor plan, not a street
-  map: a tile map needs a tile server on the internet, and a plant's panel PC
-  usually can't reach one.
-- **`setpoint`** is for a number somebody types: a temperature, a speed, a
-  level. The field knows the tag's unit (or the card's `unit`) and its limits:
-  `min` and `max` together, or the tag's own range when the card gives none. A
-  card can only narrow the tag's range, never widen it, because Safe writes
-  refuses a value outside the tag's range whatever a card says; a card that
-  offers more is refused when the Glass screen is saved, and so is a card on a tag
-  that holds text or a switch (use a `button` for those). Outside the limits, off
-  the `step`, or not a number, the entry says so under the field and **Set** stays
-  off. **Set** asks first, with the current value and a reason for the audit
-  trail, unless the card was built with `confirm` off and Settings does not
-  override it, then it goes through `POST /api/write`: the master write switch,
-  the tag's writable flag, the role's permission and the audit row are the same as
-  for every other write. The card then waits for the device's reading to show the
-  value and watches it for two seconds more, and says what the device holds:
-  "Read back 70 C from the device: it is the value sent"; or, if the PLC took the
-  write and brought it back to its own limit, "The device took 70 C and then
-  changed it to 60 C"; or, if the reading never showed it, "The device reports
-  60 C, not 70 C". The "in the device now" line is the live reading all the time,
-  so it also shows a PLC program overwriting the value later. While the device has no good reading (a PLC that is
-  off or unreachable) the field and Set are off and the card says the device is not
-  answering, because a write could only be refused.
-- **`symbols`** is a picture of a machine. `width` and `height` are the page's
-  own size in pixels (800 by 450 if left out), `image` is an optional background
-  (an http(s) address, or a picture uploaded into the card, the same as `map`),
-  and `symbols` is a list of things placed by pixel from the top left corner:
-  `{"id": "p1", "type": "pump", "x": 120, "y": 300, "tag": "plc/bPumpRun"}`. The page is drawn as
-  one scaled picture, so every symbol keeps its place at any card size and on a
-  phone. The types are `pump`, `motor` and `fan` (they turn while the tag is
-  on), `valve` (open or shut), `tank` (filled between `min` and `max`, or the
-  tag's range, or 0 to 100), `heater` and `lamp` (lit while on), `pipe` (what is
-  in it moves while its optional tag is on), `readout` (the number, with `unit`
-  and `decimals`) and `label` (fixed text). `invert` reads a tag the other way up, and a lamp's `tone` (`ok`, `warn`,
-  `bad` or `info`) is the color it lights in: a run lamp is green and a fault
-  lamp is red, and the tag says only when it is lit.
-  Any symbol can carry two rules that read a tag. `show` makes it appear only
-  while the rule holds (`"show": {"tag": "plc/bDoorOpen", "op": "off"}`): while it
-  does not hold the symbol is not drawn, and the builder shows it faded so it can
-  still be picked. `colors` is up to four rules, each with a `tone` (`ok`, `warn`,
-  `bad` or `info`): the first one that holds paints the symbol in that tone,
-  whatever its own tag says, and when none holds it is drawn as it was. A rule is
-  `tag`, an `op` and, for the comparisons that need one, a `value`: `on` (the tag is
-  not 0, the default), `off`, `eq`, `ne`, `gt`, `ge`, `lt` and `le`. A rule whose
-  tag has no good reading holds nothing and hides nothing, so a lost connection
-  never makes a symbol vanish. A rule can instead combine rules: `{"all": [...]}`
-  holds while every one of them holds and `{"any": [...]}` while one does (a PLC's
-  AND and OR), up to three deep and eight parts, and has no tag of its own. A lost tag
-  makes an `all` not hold, and an `any` holds through the others. A lamp can also
-  carry a `lit` rule in place of its tag, for a lamp that is lit by a comparison or a
-  combination (`"lit": {"tag": "plc/Mode", "op": "eq", "value": 3}`); it then needs
-  no tag. The rules' tags are tags the screen names, so a
-  screen file lists them and moves them with the rest.
-  A symbol says its state in words as well as in color (a caption and a title),
-  is drawn red or warm when its tag is in an alarm or has returned from one, and
-  is faded with "no reading" when the tag has no good reading. Motion stops when
-  the person has asked their system for less of it. The symbols are drawn by
-  HotLoop for HotLoop; none is borrowed. A symbol with a tag opens that tag when
-  it is clicked, like a pin on a floor plan. It commands nothing: put a `setpoint`
-  or a `button` card beside it for that. In the builder a symbol is picked up and
-  moved with the pointer, or with the arrow keys (Shift moves ten pixels), or
-  given its pixels by number.
+The "in the device now" line is the live reading all the time. It also shows a PLC program overwriting the value later. While the device has no good reading, because a PLC is off or unreachable, the field and Set are off. The card says the device is not answering. A write would only be refused.
 
-  **Process symbols and pipes.** A symbols card is also a P&ID. Besides the types
-  above it places `controlvalve`, `checkvalve`, `compressor`, `heatexchanger`,
-  `filter`, `vessel`, `flowmeter`, `instrument` (an ISA bubble: its `label` is the
-  letters, and it shows its tag's number), `junction`, `source` and `sink`. A
-  symbol has `rot` (`90`, `180` or `270`) to turn it a quarter at a time about its
-  center; text does not turn. Most symbols have connection points: a pump's `in`
-  and `out`, a tank's `top`, `bottom`, `left-1` to `left-3` and `right-1` to
-  `right-3`, a valve's `w` and `e`, and so on. A pipe joins two of them:
+- **`symbols`** is a picture of a machine. `width` and `height` are the page's own size in pixels (800 by 450 if left out). `image` is an optional background, an http(s) address or a picture uploaded into the card, the same as `map`. `symbols` is a list of things placed by pixel from the top left corner: `{"id": "p1", "type": "pump", "x": 120, "y": 300, "tag": "plc/bPumpRun"}`. The page is drawn as one scaled picture, so every symbol keeps its place at any card size and on a phone. The types are:
+- `pump`, `motor` and `fan`, which turn while the tag is on.
+- `valve`, open or shut.
+- `tank`, filled between `min` and `max`, or the tag's range, or 0 to 100.
+- `heater` and `lamp`, lit while on.
+- `pipe`, where what is in it moves while its optional tag is on.
+- `readout`, the number, with `unit` and `decimals`.
+- `label`, fixed text.
+
+`invert` reads a tag the other way up. A lamp's `tone` (`ok`, `warn`, `bad` or `info`) is the color it lights in. A run lamp is green and a fault lamp is red, and the tag says only when it is lit.
+
+Any symbol can carry two rules that read a tag. `show` makes it appear only while the rule holds (`"show": {"tag": "plc/bDoorOpen", "op": "off"}`). While it does not hold, the symbol is not drawn. The builder shows it faded so it can still be picked. `colors` is up to four rules, each with a `tone` (`ok`, `warn`, `bad` or `info`). The first one that holds paints the symbol in that tone, whatever its own tag says. When none holds, it is drawn as it was. A rule is `tag`, an `op` and, for the comparisons that need one, a `value`. The ops are `on` (the tag is not 0, the default), `off`, `eq`, `ne`, `gt`, `ge`, `lt` and `le`. A rule whose tag has no good reading holds nothing and hides nothing, so a lost connection never makes a symbol vanish. A rule can also combine rules. `{"all": [...]}` holds while every one of them holds, and `{"any": [...]}` holds while one does, like a PLC's AND and OR. They nest up to three deep and eight parts, and have no tag of their own. A lost tag makes an `all` not hold, and an `any` holds through the others. A lamp can carry a `lit` rule in place of its tag. Use it for a lamp lit by a comparison or a combination (`"lit": {"tag": "plc/Mode", "op": "eq", "value": 3}`), and it then needs no tag. The rules' tags are tags the screen names, so a screen file lists them and moves them with the rest.
+
+A symbol says its state in words as well as in color, with a caption and a title. It is drawn red or warm when its tag is in an alarm or has returned from one. It is faded with "no reading" when the tag has no good reading. Motion stops when the person has asked their system for less of it. HotLoop draws the symbols for HotLoop, and none is borrowed. A symbol with a tag opens that tag when it is clicked, like a pin on a floor plan. It commands nothing, so put a `setpoint` or a `button` card beside it for that. In the builder you move a symbol with the pointer or the arrow keys (Shift moves ten pixels), or give its pixels by number.
+
+**Process symbols and pipes.** A symbols card is also a P&ID. Besides the types above it places `controlvalve`, `checkvalve`, `compressor`, `heatexchanger`, `filter`, `vessel`, `flowmeter`, `instrument`, `junction`, `source` and `sink`. An `instrument` is an ISA bubble: its `label` is the letters, and it shows its tag's number. A symbol has `rot` (`90`, `180` or `270`) to turn it a quarter at a time about its center. Text does not turn. Most symbols have connection points. A pump has `in` and `out`. A tank has `top`, `bottom`, `left-1` to `left-3` and `right-1` to `right-3`. A valve has `w` and `e`. A pipe joins two of them:
 
   ```json
   "pipes": [
@@ -290,40 +153,23 @@ Things worth knowing about the ones that aren't obvious:
   ]
   ```
 
-  Only what is joined is stored. The page works out the route wherever it draws
-  the pipe: right angles, round every symbol on the page with clearance, as few
-  corners as it can, and a pipe that leaves a symbol leaves the way its
-  connection point faces. Move a symbol and its pipes re-route as it moves, in the
-  builder and in a saved file. A T is a `junction` symbol with three pipes on it
-  (its points `n`, `e`, `s` and `w` are all at its center), and in the builder
-  dropping a pipe on another pipe splits that pipe with a junction for you.
-  `medium` is one of `process` (the default), `water`, `wastewater`, `fuel`,
-  `oil`, `air`, `steam`, `gas`, `chemical`, `coolant`, `hydraulic`, `vacuum`,
-  `nitrogen`, `power` or `signal`. Each has its color, and signal and power also
-  have their own line pattern, so a pipe is never told apart by color alone.
-  `tag` (with `invert`) says when the medium is moving in the pipe, from `from`
-  to `to`, and `flow` says it with a rule, the same rules a symbol's `show` and
-  `colors` use. A pipe with neither is drawn full and still. `label` is up to 24
-  characters along the pipe. A pipe holds one tag or one rule, not both. A page
-  holds up to 120 symbols and 240 pipes.
+  Only what is joined is stored. The page works out the route wherever it draws the pipe. It uses right angles, leaves clearance round every symbol and takes as few corners as it can. A pipe leaves a symbol the way its connection point faces. Move a symbol and its pipes re-route as it moves, in the builder and in a saved file. A T is a `junction` symbol with three pipes on it (its points `n`, `e`, `s` and `w` are all at its center). In the builder, dropping a pipe on another pipe splits that pipe with a junction for you.
 
-  **The toolbar.** Every symbols card, when it is viewed and when it is built, has
-  a toolbar at its top right: zoom in, zoom out, fit the page, the mini-map, and
-  the high performance view. Zoom is also Ctrl and the wheel (a plain wheel keeps
-  scrolling the Glass screen), `+`, `-` and `0` on the page; drag the page to pan it.
-  Once zoomed in, the mini-map shows the whole page with a frame where you are, and
-  pressing or dragging on it takes you there. The high performance view is the
-  ISA-101 gray page: gray equipment and gray pipes, a darker fill for running
-  or open instead of green, the pipe's medium as a short code beside it (W for
-  water, S for steam, SIG for signal), and a color only on what is in alarm or
-  painted by a rule. `view` set to `hp` makes a page open in it; the toolbar
-  switches either way for whoever is looking, and nothing is stored by that.
-  Flow is animated only when the person has not asked their system for less motion.
-- **`machine`** is one machine on one card, so forty machines are forty tiles, not four hundred cards. The card's title is the machine's name. Its state is the first that fits, in this order. It is **fault** when the `fault` rule holds, and **offline** when a given `online` rule does not hold. It is **running** when the `running` rule holds or, with no `running` rule, the stage is above zero. Otherwise it is **idle**. A machine nobody has heard from yet is idle, which draws calmly and not as an error. A tag with no good reading never makes a machine fault or offline. Rules are the symbol rules: `tag`, `op`, `value`, and `all` or `any` of them. So the same rule that lights a lamp says a machine is running.
+`medium` is one of `process` (the default), `water`, `wastewater`, `fuel`, `oil`, `air`, `steam`, `gas`, `chemical`, `coolant`, `hydraulic`, `vacuum`, `nitrogen`, `power` or `signal`. Each has its color. Signal and power also have their own line pattern, so color never tells two pipes apart alone. `tag` (with `invert`) says when the medium is moving in the pipe, from `from` to `to`. `flow` says it with a rule, the same rules a symbol's `show` and `colors` use. A pipe with neither is drawn full and still. `label` is up to 24 characters along the pipe. A pipe holds one tag or one rule, not both, and a page holds up to 120 symbols and 240 pipes.
 
-  `stage` is a tag, and `names` maps the stage number, as text, to its name. An example is `{"tag": "dryer-5/stage", "names": {"1": "Freeze"}}`. A number with no name reads "Stage 3" in the person's language, and zero reads as no stage. `clock` is the time in cycle, from an `hours`, `minutes` and `seconds` tag (any of them). It shows as `3:25` while a cycle is on. An idle machine's registers hold its last cycle, so it shows none. `readings` are up to six numbers. Each has a `tag`, a `label` (never the raw tag name), an optional `unit` and `decimals`. The tag's own unit applies otherwise. `invalid` lists the values a device sends for "no sensor". A thermocouple that reads open sends 2519 on some PLCs. `min` and `max` give the range that is believable, so a reading outside either shows as a dash. So does one with no good reading, so a sentinel is never read as a temperature. `trend` is a small line of one tag under the readings. It takes `tag` and `minutes` (5 to 10080, 60 if left out). `screen` is the id of the Glass screen a tap opens. It is not looked up when the screen is saved, because screens are saved in any order. A screen that is missing, or not offered to this person, leaves the tile without the link. On a wall display (below) a tile is not a link.
+**The toolbar.** Every symbols card has a toolbar at its top right, when it is viewed and when it is built. It has zoom in, zoom out, fit the page, the mini-map and the high performance view. Zoom is also Ctrl and the wheel, or `+`, `-` and `0` on the page. A plain wheel keeps scrolling the Glass screen. Drag the page to pan it. Once zoomed in, the mini-map shows the whole page with a frame where you are. Press or drag on it to go there.
 
-  A tile commands nothing, so it names no write tag. Its type is sized from the tile's own width (and, on a wall display, its height too). A tile therefore reads the same on a phone and on a TV. Here is one whole machine card:
+The high performance view is the ISA-101 gray page. It draws gray equipment and gray pipes. Running or open gets a darker fill instead of green. The pipe's medium shows as a short code beside it (W for water, S for steam, SIG for signal). Color appears only on what is in alarm or painted by a rule. `view` set to `hp` makes a page open in it. The toolbar switches either way for whoever is looking, and nothing is stored by that. Flow is animated only when the person has not asked their system for less motion.
+
+- **`machine`** is one machine on one card, so forty machines are forty tiles and not four hundred cards. The card's title is the machine's name. Its state is the first that fits, in this order. It is **fault** when the `fault` rule holds, and **offline** when a given `online` rule does not hold. It is **running** when the `running` rule holds or, with no `running` rule, when the stage is above zero. Otherwise it is **idle**. A machine nobody has heard from yet is idle, which draws calmly and not as an error. A tag with no good reading never makes a machine fault or offline. Rules are the symbol rules: `tag`, `op`, `value`, and `all` or `any` of them. So the same rule that lights a lamp says a machine is running.
+
+`stage` is a tag, and `names` maps the stage number, as text, to its name. An example is `{"tag": "dryer-5/stage", "names": {"1": "Freeze"}}`. A number with no name reads "Stage 3" in the person's language, and zero reads as no stage. `clock` is the time in cycle, from an `hours`, `minutes` and `seconds` tag (any of them), and it shows as `3:25` while a cycle is on. An idle machine's registers hold its last cycle, so it shows none.
+
+`readings` are up to six numbers. Each has a `tag`, a `label` (never the raw tag name) and an optional `unit` and `decimals`. The tag's own unit applies otherwise. `invalid` lists the values a device sends for "no sensor", such as the 2519 a thermocouple that reads open sends on some PLCs. `min` and `max` give the range that is believable, so a reading outside either shows as a dash. So does one with no good reading, and a sentinel is never read as a temperature.
+
+`trend` is a small line of one tag under the readings. It takes `tag` and `minutes` (5 to 10080, 60 if left out). `screen` is the id of the Glass screen a tap opens. HotLoop does not look it up when the screen is saved, because screens are saved in any order. A screen that is missing, or not offered to this person, leaves the tile without the link. On a wall display (below) a tile is not a link.
+
+A tile commands nothing, so it names no write tag. Its type is sized from the tile's own width and, on a wall display, its height too. So a tile reads the same on a phone and on a TV. Here is one whole machine card:
 
 ```json
 {
@@ -342,146 +188,84 @@ Things worth knowing about the ones that aren't obvious:
 }
 ```
 
-- **`bits`** is an alarm or status word as named bits, up to 64 of them. Each entry has a `tag` and a `label`. The label is its full name, which is the cell's tooltip and what a screen reader says. An optional `short` of up to six characters is what the cell shows (its number if left out). A cell is lit while its tag is on, in the card's `tone`. The tone is `bad` (the default), `warn`, `ok` or `info`. The cell says "on" or "off" in words as well as color. `invert` reads a bit the other way up. A bit with no
-  good reading is dim with a dashed edge, not lit and not an error. Under the
-  grid it says how many are on and names the first three.
+- **`bits`** is an alarm or status word as named bits, up to 64 of them. Each entry has a `tag` and a `label`. The label is its full name, which is the cell's tooltip and what a screen reader says. An optional `short` of up to six characters is what the cell shows, or its number if left out. A cell is lit while its tag is on, in the card's `tone`: `bad` (the default), `warn`, `ok` or `info`. The cell says "on" or "off" in words as well as color. `invert` reads a bit the other way up. A bit with no good reading is dim with a dashed edge, and it is neither lit nor an error. Under the grid, the card says how many are on and names the first three.
 - **A number never clips.** The `value` card sizes its number to the width of the card. So `-1234.56` and `12345` read whole in a narrow card, and the unit counts toward the width.
-- **`markdown`** is built into DOM nodes and never into HTML, so nothing typed
-  into it can become markup or a script. A link is `[text](https://...)` or `[text](screen:dryer-5)`. The second opens another Glass screen inside HotLoop, and the id after `screen:` is a screen id. It is a link only where this person is offered that screen, and not on a wall display. Anywhere else it reads as its words.
-- **`gauge`, `value`, `map`, `setpoint`** show "not on this gateway any more" if their tag
-  is deleted after the Glass screen was saved, instead of a dial that never moves.
+- **`markdown`** is built into DOM nodes and never into HTML, so nothing typed into it can become markup or a script. A link is `[text](https://...)` or `[text](screen:dryer-5)`. The second opens another Glass screen inside HotLoop, and the id after `screen:` is a screen id. It is a link only where this person is offered that screen, and not on a wall display. Anywhere else it reads as its words.
+- **`gauge`, `value`, `map`, `setpoint`** show "not on this gateway any more" if their tag is deleted after the Glass screen was saved. You never see a dial that never moves.
 
 ## The panel card
 
-A `panel` card is a whole operator screen drawn the way an engineer laid it out:
-elements placed in a box (text, buttons, toggles, entries, bars, pictures, other
-boxes), each with the colors, text and visibility that follow the plant, and
-presses, releases and entries that do things. It is what a Perspective project
-comes across as ([Perspective import](/iot/perspective-import/)), and it is still
-a card: a screen file carries it, the roles that may open the Glass screen see it,
-and a card commands nothing of its own. Every write a button makes is a
-`POST /api/write` as the person who pressed it, and meets the same gate.
+A `panel` card is a whole operator screen drawn the way an engineer laid it out. Elements sit placed in a box (text, buttons, toggles, entries, bars, pictures, other boxes), each with the colors, text and visibility that follow the plant. Presses, releases and entries do things. It is what a Perspective project comes across as ([Perspective import](/iot/perspective-import/)), and it is still a card. A screen file carries it, the roles that can open the Glass screen see it, and a card commands nothing of its own. Every write a button makes is a `POST /api/write` as the person who pressed it, and it meets the same gate.
 
 The config keeps the text people wrote, so a screen file reads like the screen it
 came from:
 
 * `width`, `height`: the box the elements are placed in, scaled to the screen.
-* `root`: a box. A box places its children by fraction (`mode` percent, `pos` x, y,
-  w, h from 0 to 1) or by pixel (`fixed`). Element types: `box`, `text`, `button`,
-  `toggle`, `input`, `number`, `image`, `bar`, `alarms`, `alarmlog`, `view`, `spark`,
-  `flow`, `alarmbanner`.
-* `props`: what the element shows (`text`, `enabled`, `style`, and so on). A style is
-  an allowlist of CSS properties with no address in it.
-* `bind`: a property and the expression that drives it, for example
-  `"style.backgroundColor": "if(tag(\"[edge]M1/Sts_Run\"), \"#D7E5DC\", \"#E1E5E7\")"`.
-  The language has `tag`, `if`, `isGood`, `getBit`, `numberFormat`, `toStr`,
-  `replace`, `now`, `dateExtract`, `dateFormat`, `upper`, `isAuthorized` and a few
-  more, the operators `+ - * / % = != < <= > >= && || !`, and `{view.params.x}`,
-  `{view.custom.x}`, `{page.props.path}` and `{session.props.auth.user.userName}`
-  references. A tag with no good reading is a bad value, and `isGood` tells it apart.
-* `on`: an event (`action`, `press`, `release`, `cancel`, `leave`, `startup`,
-  `shutdown`) and the handler, a small Python: assignment, `if`, `for`, `def`,
-  calls, lists, dicts, slices, the arithmetic and bit operators. It reads and writes
-  tags, opens and closes popups, navigates, checks the person's security levels and
-  queries alarms. A handler that calls anything else cannot be saved.
-* `params`, `custom`: the panel's parameters and its own values, each with an
-  expression that keeps it current. A faceplate takes its parameters from whatever
-  opened it.
-* `path`, `route`, `hidden`, `popup`, `docks`: how the others open it, the address it
-  is a page at, whether the switcher lists it, how a popup opens, and the panels
-  drawn along its top and bottom.
-* `spark`: a small trend of one tag from the history (`props.tag` or a binding on
-  `tag`, `minutes`, `step`, `min`, `max`, `threshold`, `color`, `unit`, `format`), ending
-  at the reading the page holds now. `flow`: a track that moves while its `active`
-  binding is true (`direction` 1 or -1, `thickness`, `color`), still when it is not,
-  and still for a person who asks their device for less motion. `alarmbanner`: the
-  worst alarm standing, its priority by number and shape as well as color, the count
-  at each priority, and Acknowledge for whoever holds `alarms.ack` (`readOnly: true`
-  leaves the button off, for a wall board).
-* `themes`: the CSS custom properties a panel's styles read as `var(--name)`, one set
-  for `light` and one for `dark`, applied as the person switches theme. A panel with
-  one set draws it in both. `phone`: the `path` of the panel a screen under 700
-  pixels wide draws in its place, laid out for a phone at its natural size.
-* `tags`: which device each tag provider is. `[edge]A/B` is the tag `A/B` on the
-  device `tags.edge` names, so moving a panel to another PLC is one entry
-  (`remap.devices`).
+* `root`: a box. A box places its children by fraction (`mode` percent, `pos` x, y, w, h from 0 to 1) or by pixel (`fixed`). The element types are `box`, `text`, `button`, `toggle`, `input`, `number`, `image`, `bar`, `alarms`, `alarmlog`, `view`, `spark`, `flow` and `alarmbanner`.
+* `props`: what the element shows (`text`, `enabled` and `style`, among others). A style is an allowlist of CSS properties with no address in it.
+* `bind`: a property and the expression that drives it, for example `"style.backgroundColor": "if(tag(\"[edge]M1/Sts_Run\"), \"#D7E5DC\", \"#E1E5E7\")"`. The expression language has `tag`, `if`, `isGood`, `getBit`, `numberFormat`, `toStr`, `replace`, `now`, `dateExtract`, `dateFormat`, `upper`, `isAuthorized` and a few more. It has the operators `+ - * / % = != < <= > >= && || !`. It reads `{view.params.x}`, `{view.custom.x}`, `{page.props.path}` and `{session.props.auth.user.userName}`. A tag with no good reading is a bad value, and `isGood` tells it apart.
+* `on`: an event (`action`, `press`, `release`, `cancel`, `leave`, `startup`, `shutdown`) and the handler. The handler is a small Python with assignment, `if`, `for`, `def`, calls, lists, dicts, slices, and the arithmetic and bit operators. It reads and writes tags, opens and closes popups, navigates, checks the person's security levels and queries alarms. A handler that calls anything else cannot be saved.
+* `params`, `custom`: the panel's parameters and its own values, each with an expression that keeps it current. A faceplate takes its parameters from whatever opened it.
+* `path`, `route`, `hidden`, `popup`, `docks`: the address the panel is a page at, whether the switcher lists it, how a popup opens, how the others open it and the panels drawn along its top and bottom.
+* `spark`: a small trend of one tag from the history, ending at the reading the page holds now. It takes `props.tag` or a binding on `tag`, plus `minutes`, `step`, `min`, `max`, `threshold`, `color`, `unit` and `format`.
+* `flow`: a track that moves while its `active` binding is true (`direction` 1 or -1, `thickness`, `color`). It is still when the binding is false, and still for a person who asks their device for less motion.
+* `alarmbanner`: the worst alarm standing, with its priority by number and shape as well as color, the count at each priority, and Acknowledge for whoever holds `alarms.ack`. `readOnly: true` leaves the button off, for a wall board.
+* `themes`: the CSS custom properties a panel's styles read as `var(--name)`, one set for `light` and one for `dark`, applied as the person switches theme. A panel with one set draws it in both.
+* `phone`: the `path` of the panel a screen under 700 pixels wide draws in its place, laid out for a phone at its natural size.
+* `tags`: which device each tag provider is. `[edge]A/B` is the tag `A/B` on the device `tags.edge` names, so moving a panel to another PLC is one entry (`remap.devices`).
 
 Saving parses everything and names every problem by element. A panel screen can be
 4 MiB with its pictures inside.
 
-## The wall board
+## The wall board keeps every gauge you already pinned
 
-The wall board is the Glass screen `wall`, kind `wall`. It is always there, it can't be
-deleted, and it has no cards: its gauges are the tags pinned on the Board
-screen, kept in the board's own setting where they always were. `GET` and `PUT
-/api/board`, the `#board` address, the pin picker and the drag to arrange are
-untouched.
+The wall board is the Glass screen `wall`, kind `wall`. It is always there and cannot be deleted, and it has no cards. Its gauges are the tags pinned on the Board screen, kept in the board's own setting where they always were. `GET` and `PUT /api/board`, the `#board` address, the pin picker and the drag to arrange are untouched.
 
-What it gets from being a Glass screen is the switcher (it is the first pill on
-every Glass screen and the Board has the bar too) and the assignments: it can be
-offered to some roles, be a role's home, and be a physical screen's. A TV on the
-wall opens `/?screen=wall-tv` and gets the Board with the header and tabs gone.
+Being a Glass screen gives it the switcher and the assignments. It is the first pill on every Glass screen, and the Board has the bar too. It can be offered to some roles, be a role's home, and be a physical screen's. A TV on the wall opens `/?screen=wall-tv` and gets the Board with the header and tabs gone.
 
 ## Roles and screens
 
-**Per role.** `roles` decides who is offered a Glass screen. `homeFor` decides where
-a role lands. An operator whose home is `line-2` opens HotLoop on Line 2. With a
-URL fragment in the address (`#alarms`) the page opens where the address says.
+**Per role.** `roles` decides who is offered a Glass screen, and `homeFor` decides where a role lands. An operator whose home is `line-2` opens HotLoop on Line 2. With a URL fragment in the address (`#alarms`), the page opens where the address says.
 
-**Per screen.** A screen is a physical display. Open HotLoop at
-`/?screen=<name>` and it shows the Glass screen whose `screens` has that name with
-no header, no tabs and bigger touch targets, because nobody walking past a panel
-PC has a use for a way out of the page. A name that no Glass screen has says so
-instead of showing something else.
+**Per screen.** A screen is a physical display. Open HotLoop at `/?screen=<name>` and it shows the Glass screen whose `screens` has that name. It has no header, no tabs and bigger touch targets. Nobody walking past a panel PC has a use for a way out of the page. A name that no Glass screen has says so and never shows something else.
 
 **A wall display fits its screen.** On a screen opened this way the cards share the whole height of the display, so nothing scrolls. A board built for a 1920 x 1080 TV is the same board on a 3840 x 2160 one. Rows are equal slices of the screen, and a card's `h` says how many slices it takes. The type in a machine tile, a bit grid and a number card is sized from the card. So a card is as readable at the back of the room as the one beside it. Put the alarms card first
 and it is on top. Add `&theme=dark` to the address (`/?screen=wall-tv&theme=dark`) for a dark display with high contrast. The display keeps it, so the address needs it once, and `&theme=light` sets it back. Nothing on a wall display is a link or a button, so a tile there opens no other screen.
 
-**A panel signs people in, not itself.** With nobody signed in it shows a single
-"PIN or badge" field. An operator types their PIN, or scans their badge (a
-keyboard-wedge reader types it into the field), and the panel opens the
-Glass screen. Their name and a **Sign out** button sit in the corner, since the
-header that would show them is gone. Every write a button on that Glass screen makes
-goes through Safe writes as that person, and the audit trail and the Logbook
-name them: "olga wrote 250 to line-02/Speed", not "panel-3". After fifteen minutes
-of nobody touching the screen (a setting) the panel signs them out and goes back
-to the field, and a write sent after that is refused. An admin gives each person
-a code under **Settings, Users**. The whole of it, what a badge is, how the code
-is stored and what it does not do, is in
-[Authentication and users](/iot/authentication/#kiosk-panels-pin-or-badge-and-an-idle-sign-out).
+**A panel signs people in, not itself.** With nobody signed in, it shows a single "PIN or badge" field. An operator types their PIN or scans their badge, and the panel opens the Glass screen. A keyboard-wedge reader types the badge into the field. Their name and a **Sign out** button sit in the corner, since the header that would show them is gone. Every write a button on that Glass screen makes goes through Safe writes as that person. The audit trail and the Logbook name them: "olga wrote 250 to line-02/Speed", not "panel-3". After fifteen minutes of nobody touching the screen (a setting), the panel signs them out and goes back to the field. A write sent after that is refused. An admin gives each person a code under **Settings, Users**. What a badge is, how the code is stored and what it does not do are in [Authentication and users](/iot/authentication/#kiosk-panels-pin-or-badge-and-an-idle-sign-out).
 
-On your own computer none of this applies: you are signed in with your password,
-a button's write goes straight through the gate and logs you, and there is no
-idle sign-out. A panel that was signed in with a standing operator account, the
-way a panel had to be run before PINs, still works and still writes as that
-account. Give a shared panel no such login.
+On your own computer none of this applies. You sign in with your password, a button's write goes straight through the gate and logs you, and there is no idle sign-out. A panel signed in with a standing operator account, the way a panel had to be run before PINs, still works and still writes as that account. Give a shared panel no such login.
 
-This is what Glass panel mode is: a Glass screen with `screens` set, on a machine that
-opens that address, with the people at it signing in by PIN or badge.
+That is Glass panel mode. It is a Glass screen with `screens` set, on a machine that opens that address, with the people at it signing in by PIN or badge.
 
-## Building
+**A panel types without a keyboard.** The browser on a panel PC is Firefox in kiosk mode on Linux, and it draws no keyboard of its own. A touch screen with nothing plugged in cannot take a PIN or a setpoint. So when you tap a field, HotLoop draws a keyboard along the bottom of the screen:
+
+- a **PIN pad** on the sign-in, up as soon as the panel asks for a PIN (a wrong code puts it back). The PIN shows as dots, and every digit, a leading zero included, is kept as typed
+- a **number pad** for a setpoint, a number box and any field that takes a number, with a sign key where a negative number is allowed and a decimal point where a fraction is. It holds the number to the field's min and max. A digit that would take it past the maximum is refused and the pad says what the limit is. Enter on a number outside the range stays open and says so. The first key after the pad opens on a number replaces that number, so a setpoint is tap, type, Enter
+- a **keyboard** for text, with the letters of the page's language. German, French, Spanish, Italian, Norwegian, Vietnamese, Bulgarian and Greek have their own. It adds a numbers and symbols page for tag names and addresses, Shift and a held Backspace
+
+The pad never covers the field being typed into. A dialog or the sign-in shrinks into the room above it. A page scrolls the field clear. A panel, which does not scroll, is lifted just far enough. Enter does what Enter does on a keyboard (a dialog presses its main button, a form sends), then closes the pad. So do Escape, the hide key and a tap outside, and a tap on the field brings it back. A physical keyboard works as ever with the pad up, and the pad follows what it types.
+
+The pad shows on every panel and on any touch screen with no mouse. On a phone or tablet it is for numbers and PINs, because the phone's own keyboard is better for text. On a computer with a mouse it stays away. It is on unless you turn it off, **per screen**. **Settings, On-screen keyboard** chooses Automatic, Always (a mouse brings it up too) or Off for the screen in front of you. A panel's address can say it outright, which is how each panel is told apart from the next: `/?screen=press&keys=off`, or `keys=always`. The address wins over the stored choice. A field that should never have the pad carries `data-osk="off"`, and `data-osk="pin"` or `data-osk="number"` picks the pad for a field the page draws.
+
+The keyboard has letters for the Latin, Cyrillic and Greek alphabets. On a panel in Arabic, Hindi, Japanese, Korean or Chinese the keys are still the Latin ones. A person writing in that script uses a physical keyboard. Numbers and PINs are the same in every language.
+
+## Build a Glass screen in the browser, with no file to edit
 
 Whoever holds `dashboards.write` (admins) sees **Edit** on a Glass screen and
 **New Glass screen** in the bar. While editing:
 
-- cards are inert, so grabbing a button to move it can't press it;
-- drag a card onto another to put it there, or use the arrows on its toolbar,
-  which are what a phone has, because a touchscreen doesn't start a drag;
-- drag the corner to resize: the width snaps to a column of twelve, the height to
-  a row;
-- the gear edits the card, the copy button duplicates it, the cross deletes it;
-- **Settings** is the name, who it is offered to, who it opens first for, its
-  physical screens and its place in the switcher.
+- cards are inert, so grabbing a button to move it cannot press it
+- drag a card onto another to put it there, or use the arrows on its toolbar, which a phone needs because a touchscreen does not start a drag
+- drag the corner to resize, and the width snaps to a column of twelve and the height to a row
+- the gear edits the card, the copy button duplicates it and the cross deletes it
+- **Settings** is the name, who it is offered to, who it opens first for, its physical screens and its place in the switcher
 
-Nothing is saved until **Save**. **Discard** throws the changes away. A `409` on
-save means somebody saved first: the page offers to load theirs.
+Nothing is saved until **Save**, and **Discard** throws the changes away. A `409` on save means somebody saved first, and the page offers to load theirs.
 
-**Export** (beside Edit) saves the Glass screen on screen as a file, and **Import**
-(in the bar beside New Glass screen, for whoever holds `dashboards.write`) loads one into this install, so a screen
-is a customer's data and moves between installs without anyone rebuilding it.
-See [Screen files](/iot/screen-file/).
+**Export** (beside Edit) saves the Glass screen on screen as a file. **Import** (in the bar beside New Glass screen, for whoever holds `dashboards.write`) loads one into this install. A screen is a customer's data, so it moves between installs without anyone rebuilding it. See [Screen files](/iot/screen-file/).
 
-## Layout
+## Layout: twelve columns that fold down to one
 
 | Width | Columns | A card of `w` takes |
 |---|---|---|
@@ -490,33 +274,15 @@ See [Screen files](/iot/screen-file/).
 | 480 to 700 px | 2 | one, or both when `w` is over 4 |
 | Under 480 px | 1 | all of it |
 
-Rows are 76 px with a 16 px gap on the wide layouts. On a phone a card is as tall
-as its content with a floor from its rows, so nothing is cut off. The switcher
-scrolls sideways inside itself and the page never does.
+Rows are 76 px with a 16 px gap on the wide layouts. On a phone a card is as tall as its content, with a floor from its rows, so nothing is cut off. The switcher scrolls sideways inside itself, and the page never does.
 
 ## On a phone
 
-The web UI installs on a phone and opens with no connection. It's the same page
-with a manifest, icons and a service worker, served by HotLoop itself, so there
-is nothing to build and nothing to install on the server.
+The web UI installs on a phone and opens with no connection. It is the same page with a manifest, icons and a service worker, served by HotLoop itself. There is nothing to build and nothing to install on the server.
 
-**Installing it.** On Android, Chrome's menu has **Install app**. On an iPhone,
-Safari's Share sheet has **Add to Home Screen**. It opens full screen, with the
-plant's name, and on Android a long press on its icon offers Alarms and Glass. A browser
-only installs a page and runs a service worker over **https**, or on `localhost`.
-On a plant's plain `http://` address HotLoop still opens in a tab exactly as it
-always has, but it can't be installed and it won't work offline. Put a
-certificate in front of it for phones (the ingress or the reverse proxy you
-already have). The browser tells you why when it won't install: Chrome's
-developer tools, Application, Manifest.
+**Installing it.** On Android, Chrome's menu has **Install app**. On an iPhone, Safari's Share sheet has **Add to Home Screen**. It opens full screen with the plant's name, and on Android a long press on its icon offers Alarms and Glass. A browser installs a page and runs a service worker only over **https**, or on `localhost`. On a plant's plain `http://` address, HotLoop opens in a tab exactly as it always has. It cannot be installed there, and it does not work offline. Put a certificate in front of it for phones, in the ingress or the reverse proxy you already have. When a browser will not install it, the browser tells you why in Chrome's developer tools, under Application, Manifest.
 
-**What it keeps.** The page itself, and the last answer to the reads a person
-looks at: the alarm list, the Glass screens, the readings and entity states, the
-devices and tags, the status, the equipment tree and the board. While the page is
-open and connected it asks for those once a minute so there is something to open
-to, and not while the phone is in a pocket. Open it with no connection and the
-page loads, the alarm list and the Glass screens show what the phone last saw, and a
-bar across the bottom says so, with the time:
+**What it keeps.** The page itself, and the last answer to the reads a person looks at: the alarm list, the Glass screens, the readings and entity states, the devices and tags, the status, the equipment tree and the board. While the page is open and connected, it asks for those once a minute so there is something to open to. It stops while the phone is in a pocket. Open it with no connection and the page loads. The alarm list and the Glass screens show what the phone last saw. A bar across the bottom says so, with the time:
 
 ```
 Offline. This is what this phone last saw as of 10/22/2026, 05:42:23. Nothing you
@@ -526,60 +292,33 @@ do here is sent until the connection is back.
 When the connection is back, within a few seconds, the bar goes, the screen
 refreshes from live answers and the live feed reconnects.
 
-**Offline and never signed in.** A phone that has the app but isn't signed in
-(it never was, or it signed out, which empties what it kept) has nothing to
-show with no connection, so it shows the sign-in screen and says why: HotLoop
-isn't answering from here, and it keeps trying. The moment HotLoop answers, the
-page reloads by itself into the real sign-in. It never shows an app with nothing
-in it.
+**Offline and never signed in.** A phone that has the app but is not signed in has nothing to show with no connection. It never was signed in, or it signed out, which empties what it kept. So it shows the sign-in screen and says why: HotLoop is not answering from here, and it keeps trying. The moment HotLoop answers, the page reloads by itself into the real sign-in. It never shows an app with nothing in it.
 
-**What it never does.** Nothing that changes anything is sent from an offline
-page. A write, whether it's a value to a tag, a script, a recipe or an
-acknowledgement, is refused before it leaves the page, with the reason:
+**What it never does.** An offline page sends nothing that changes anything. HotLoop refuses a write before it leaves the page, whether it is a value to a tag, a script, a recipe or an acknowledgement. It says why:
 
 ```
 You are offline, so nothing was sent. Everything here is as of 10/22/2026, 05:42:23.
 Try again when the connection is back.
 ```
 
-The service worker doesn't answer, keep or queue a write, and there is no
-background sync in it. A command to equipment is only ever sent by a person looking
-at a live answer, and a button pressed with no connection is not waiting
-somewhere to go out later. Acknowledging from a notification is a separate thing
-and needs the network the same way: the ntfy app presses its own button.
+The service worker does not answer, keep or queue a write, and it has no background sync. Only a person looking at a live answer ever sends a command to equipment. A button pressed with no connection is not waiting somewhere to go out later. Acknowledging from a notification is a separate thing and needs the network the same way, because the ntfy app presses its own button.
 
-**What it doesn't keep.** The live feed, trends and history, the logbook, the
-settings, the users, the escalation policy and anything about notifications. Some
-are too big and different every time to be worth keeping, and some hold things
-(people's ntfy topics, accounts) that don't belong in a phone's cache, so those
-screens need HotLoop to answer.
+**What it doesn't keep.** The live feed, trends and history, the logbook, the settings, the users, the escalation policy and anything about notifications. Some are too big and different every time to be worth keeping. Some hold things, such as people's ntfy topics and accounts, that do not belong in a phone's cache. Those screens need HotLoop to answer.
 
-**On the phone.** What's kept lives in the browser's cache storage on that phone, at
-most 200 answers, oldest dropped first. **Signing out empties it**, and so does a
-session that has expired or been revoked (the first `401` empties it). Only a
-signed-in session is ever kept, so an offline phone never opens to somebody else's
-data. A new HotLoop version gets a page cache of its own and the old one is
-deleted; the page is fetched live whenever there's a connection, so a new version
-or a renamed plant shows on the next open.
+**On the phone.** What it keeps lives in the browser's cache storage on that phone, at most 200 answers, with the oldest dropped first. **Signing out empties it**, and so does a session that has expired or been revoked (the first `401` empties it). Only a signed-in session is ever kept, so an offline phone never opens to somebody else's data. A new HotLoop version gets a page cache of its own, and the old one is deleted. The page is fetched live whenever there is a connection, so a new version or a renamed plant shows on the next open.
 
-The same test takes the server away, for the page and the worker
-alike, and reloads: the page opens, the alarm list and a Glass screen show what was
-kept, a write to a tag and an Acknowledge are both refused, the alarm is still
-unacknowledged and the write audit empty after the connection comes back, and
-signing out empties what was kept. Run on bare metal (2026-11-17), including installing on a real phone, Safari on an iPhone, and a real plant's Wi-Fi dropping out.
+**Where it's tested.** Chrome itself is asked whether the manifest parses and the page is installable. The checks are no manifest errors, no installability errors, and icons that are real PNGs of the size the manifest says. The same test then takes the server away, for the page and the worker alike, and reloads. The page opens, and the alarm list and a Glass screen show what was kept. A write to a tag and an Acknowledge are both refused. After the connection comes back, the alarm is still unacknowledged and the write audit is empty. Signing out empties what was kept. A second test holds the worker's source to the rule above. Run on bare metal (2026-11-17), including installing on a real phone, Safari on an iPhone, and a real plant's Wi-Fi dropping out.
 
-## Permissions
+## Permissions: everyone reads, admins build, the presser's own rights decide a write
 
 | Permission | Viewer | Operator | Admin |
 |---|---|---|---|
 | `dashboards.read` | yes | yes | yes |
 | `dashboards.write` | no | no | yes |
 
-Reading is every role's, filtered by `roles`. Writing is the admin's. What a card
-can do when pressed is the pressing person's own permissions: a viewer sees a
-write button disabled, and the server would refuse it if they got past that.
+Reading is every role's, filtered by `roles`, and writing is the admin's. What a card can do when pressed is the pressing person's own permissions. A viewer sees a write button disabled, and the server would refuse it if they got past that.
 
-## The API
+## The API for reading, saving, and deleting Glass screens
 
 | Method | Route | Permission |
 |---|---|---|
@@ -591,21 +330,13 @@ write button disabled, and the server would refuse it if they got past that.
 | `GET` | `/api/dashboards/{id}/export` | `dashboards.read` |
 | `POST` | `/api/dashboards/import` | `dashboards.write` |
 
-The reference with bodies and errors is in [the HTTP API](/iot/api/#glass). Every
-create, save and delete is on the record as a `config` event on subject
-`dashboard:<id>`, so the Logbook says who changed what a panel shows.
+The reference with bodies and errors is in [the HTTP API](/iot/api/#glass). Every create, save and delete is on the record as a `config` event on subject `dashboard:<id>`. The Logbook says who changed what a panel shows.
 
-The table is `dashboards`, added in migration 0023 for PostgreSQL, TimescaleDB
-and SQLite. It only adds ([Migrations only add](/iot/migrations/)). The wall board's row is
-made by the application when it is first asked for, not by the migration, so a
-database restored from a backup taken before Glass screens has it again.
+The table is `dashboards`, added in migration 0023 for PostgreSQL, TimescaleDB and SQLite. It only adds ([Migrations only add](/iot/migrations/)). The application makes the wall board's row when it is first asked for, and the migration does not. So a database restored from a backup taken before Glass screens has it again.
 
-## What isn't here
+## What Glass leaves to other tools
 
-- **Pixel-exact layouts.** See above. If a machine's HMI really needs a
-  control at a fixed spot, that is a screen built for that machine, and it is not
-  what this is.
-- **Per-card visibility.** A Glass screen is offered to roles; a card isn't. Two
-  audiences with different cards are two Glass screens.
+- **Pixel-exact layouts.** On purpose, as above. If a machine's HMI needs a control at a fixed spot, that is a screen built for that machine.
+- **Per-card visibility.** A Glass screen is offered to roles, and a card is not. Two audiences with different cards are two Glass screens.
 - **A tile map.** See the `map` card.
 - **Glass screens in the Relay.** It has no UI.

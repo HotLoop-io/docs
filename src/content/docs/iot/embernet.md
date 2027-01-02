@@ -7,9 +7,9 @@ sidebar:
 editUrl: false
 ---
 
-HotLoop IoT is the automation base, small enough for any low-cost box next to a machine. EmberNET packages and deploys it from the App Store, and the EmberNET docs cover that side.
+Install HotLoop IoT from the EmberNET App Store and it runs on any low-cost box next to your machine. HotLoop IoT is the automation base, EmberNET packages and deploys it, and the EmberNET docs cover that side.
 
-Where it is on the EmberNET docs:
+Find HotLoop IoT on the EmberNET docs in these pages:
 
 - [HotLoop IoT on EmberNET](https://embernet.ai/docs/app-store/hotloop-iot)
 - [App Store Overview](https://embernet.ai/docs/app-store/overview)

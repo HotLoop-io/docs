@@ -5,47 +5,39 @@ description: "Person and zone entities that follow each phone, zones with a radi
 editUrl: false
 ---
 
-Where the people of the household are. A phone says where its person is, HotLoop
-works out which zone that is, and `person.<id>` and `zone.<id>` entities follow.
-A rule, a dashboard and the voice assistant read them like any other state. Try "when Kim comes home", "is anybody in?" and "who is at school?".
+Where the people of the household are is what a rule wants to know. A phone says where its person is, and HotLoop works out which zone that is. Then `person.<id>` and `zone.<id>` entities follow, and a rule, a dashboard and the voice assistant read them like any other state. Try "when Kim comes home", "is anybody in?" and "who is at school?".
 
-## What there is
+## A person entity and a zone entity say who is where
 
 | Entity | State | Attributes |
 |---|---|---|
 | `person.kim` | the zone Kim is in: `home`, another zone's id, `not_home`, or `unknown` until her phone has reported once | `friendly_name`, `zone_name`, `since`, `last_report`, `gps_accuracy`, `battery`, `source`, `user` |
 | `zone.home` | how many people are in it | `persons` (their ids), `radius` |
 
-Neither takes a service. Nobody is moved by a call. The phone's report is the only thing that moves a person. **Coordinates are not attributes.** Every role that
-reads entities would read where somebody is to the metre. They are in `GET /api/presence`. That route takes `presence.read`. An adult and an admin hold it. A kid or a guest does not.
+Neither takes a service. Nobody is moved by a call, and the phone's report is the only thing that moves a person.
 
-## Zones
+**Coordinates are not attributes.** Every role that reads entities would read where somebody is to the metre. `GET /api/presence` returns them and takes `presence.read`, which an adult and an admin hold. A kid or a guest does not.
 
-`home` exists as soon as the site has a location. Set it with `HOTLOOP_SITE_LATITUDE` and `HOTLOOP_SITE_LONGITUDE`. It is a 100 m circle on that spot. Redraw it, and add the school, the
-office and the cabin, with `PUT /api/presence/zones` ([The HTTP API](/iot/api/#presence)). A
-zone is a center and a radius from 10 m to 100 km. Where zones overlap, a position is in the smallest one that holds it. So a building inside a campus is the building.
+## Zones are circles, and the smallest circle wins
 
-## What a phone sends
+`home` exists as soon as the site has a location. Set it with `HOTLOOP_SITE_LATITUDE` and `HOTLOOP_SITE_LONGITUDE`. It is a 100 m circle on that spot. Redraw it, and add the school, the office and the cabin, with `PUT /api/presence/zones` ([The HTTP API](/iot/api/#presence)). A zone is a center and a radius from 10 m to 100 km. Where zones overlap, a position is in the smallest one that holds it. So a building inside a campus is the building.
 
-`POST /api/presence/report` with either:
+## A phone reports a position or a zone
 
-- **a position**: `latitude`, `longitude` and `accuracyM`. HotLoop works the zone out.
-- **a zone**: `zone` is a zone id or `not_home`. This is for a phone whose own geofence has already decided. An iPhone Shortcut or an Android automation that runs on arriving and leaving does it.
+`POST /api/presence/report` takes either of these:
 
-and optionally `battery` and `source`. A fix worse than 200 m could land either side of a zone's edge. It is kept as the last fix and does not move anybody. It answers `202` with `zoneChanged: false`. A phone reports for the person its account is linked
-to; only an admin reports for somebody else.
+* **A position**: `latitude`, `longitude` and `accuracyM`. HotLoop works the zone out.
+* **A zone**: `zone` is a zone id or `not_home`. This is for a phone whose own geofence has already decided. An iPhone Shortcut or an Android automation that runs on arriving and leaving does it.
+
+It also takes `battery` and `source`, both optional. A fix worse than 200 m cannot say which side of a zone's edge the person is on. It is kept as the last fix and does not move anybody. It answers `202` with `zoneChanged: false`. A phone reports for the person its account is linked to, and only an admin reports for somebody else.
 
 `since` is when the person came into the zone they are in. So "home since 17:40" survives a phone that reports every few minutes.
 
-## Setting up a household
+## Set up a household with one call
 
-`PUT /api/presence/persons` makes the people. Each can be linked to the HotLoop account they sign in with. Two people cannot share one. The account's role decides
-what they may do ([Authentication and users](/iot/authentication/#household-roles)); the link decides whose phone
-reports for them.
+`PUT /api/presence/persons` makes the people, and each can be linked to the HotLoop account they sign in with. Two people cannot share one account. The account's role decides what they can do ([Authentication and users](/iot/authentication/#household-roles)), and the link decides whose phone reports.
 
-## Rules
-
-A person is an entity, so every trigger that reads a state reads a person.
+## A person is an entity, so every state trigger reads a person
 
 | When | Trigger |
 |---|---|
@@ -55,14 +47,12 @@ A person is an entity, so every trigger that reads a state reads a person.
 | anybody arrives | state of `zone.home` from `0` |
 | Ben reaches school | state of `person.ben` to `school` |
 
-## History
+## Every change of zone is in the logbook and the historian
 
-Every change of a person's zone is a state change. It is in the logbook ("person Kim changed to home (was not_home)") and in the historian. The voice assistant reads it back as a spoken timeline. The reports themselves are not stored beyond the
-last one.
+Every change of a person's zone is a state change. It is in the logbook ("person Kim changed to home (was not_home)") and in the historian. The voice assistant reads it back as a spoken timeline. The reports themselves are not stored beyond the last one.
 
-## Where it lives
+## Where HotLoop keeps presence data, and how a phone reaches it
 
-Persons, zones and the last positions are kept in the database's settings. So the Gateway and an agent process beside it see the same household. The Gateway takes the
-reports; every process re-reads every three seconds.
+Persons, zones and the last positions are kept in the database's settings. The Gateway and an agent process beside it see the same household. The Gateway takes the reports, and every process re-reads every three seconds.
 
-Remote use is over the EmberNET mesh only. A phone away from home reaches HotLoop through its own mesh identity. No port is open on the home.
+Remote use is over the EmberNET mesh only. A phone away from home reaches HotLoop through its own mesh identity, and no port is open on the home.

@@ -5,9 +5,15 @@ description: "See a CODESYS PLC's own alarms in HotLoop's alarm list. Acknowledg
 editUrl: false
 ---
 
+:::note[Covers what is coming]
+This page is partly newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
+:::
+
+Your CODESYS PLC already knows which alarms are active and which are waiting for an acknowledge. HotLoop puts them in its alarm list beside every other alarm, so operators work from one list. An acknowledge made in HotLoop goes back to the PLC's alarm manager. A CODESYS device reads its PLC's alarms from the moment it connects, so there is nothing to switch on. A PLC that has none to give is left alone.
+
 A CODESYS project can keep an Alarm Configuration: alarm groups and classes, and alarms that watch a variable. The PLC's alarm manager holds the active alarms. It holds the ones waiting to be acknowledged. It holds the ones that were acknowledged while the condition still holds. HotLoop shows those in its alarm list. An acknowledge made in HotLoop goes back to the PLC's alarm manager. Nothing is switched on. A CODESYS device reads its PLC's alarms from the moment it is connected. A PLC that has none to give is left alone.
 
-## What the PLC needs
+## Add one block to the project and the PLC's alarms reach HotLoop
 
 The project needs the HotLoop Alarms library (`hotloop-transmitter/alarms`, installed in the CODESYS library repository). It also needs one block from it:
 
@@ -30,7 +36,7 @@ HotLoop finds the block by what it holds: a variable `aAlarms` and a variable `u
 { "alarmSymbol": "GVL_HLAL.Alarms" }
 ```
 
-## What HotLoop does with it
+## HotLoop makes an alarm for each one and sends your acknowledge back
 
 Once a second the alarm sync asks each CODESYS device for its table. The driver reads the table only when the PLC says it changed (`udiChanges`). So a quiet PLC costs two variables. For each alarm, HotLoop makes an alarm of its own the first time it is seen. It has condition `plc`, is listed with the others, and is shelved and notified like any. It is named from the alarm manager's message. When the project gives none, it is named from the group and the alarm number.
 
@@ -41,16 +47,16 @@ Once a second the alarm sync asks each CODESYS device for its table. The driver 
 | Waiting for confirmation (3), or inactive and unacknowledged (5) | returned to normal, waiting to be acknowledged, whether or not it was acknowledged while active |
 | not in the table | normal |
 
-An acknowledge made in HotLoop is written to the block's command variables. That covers the alarm list, a notification button and the MCP tool. The block carries it out through the alarm manager: `SetAcknowledge` on the alarm, found by its internal number. An acknowledge or a confirm made in the PLC (a WebVisu alarm table) comes the other way. It arrives as the state above, and HotLoop records it as acknowledged by `plc`.
+An acknowledge made in HotLoop is written to the block's command variables. It can come from the alarm list, a notification button or the MCP tool. The block carries it out through the alarm manager. It calls `SetAcknowledge` on the alarm, found by its internal number. A confirm or an acknowledge made in the PLC arrives as the state above. A WebVisu alarm table is one place it happens. HotLoop records it as acknowledged by `plc`.
 
 The acknowledge is the operator's, so it does not go through Safe writes. It needs the right to acknowledge alarms. It also needs the block's command variables exported read and write in the Symbol Configuration. The runtime refuses the write otherwise, and HotLoop logs why.
 
 The alarm class decides which states exist. A class that acknowledges nothing returns an alarm to normal the moment its condition goes. That is the default of a class made by hand. There is nothing to acknowledge in the PLC. A class with an acknowledge method (`ACK_REP_ACK` in testing) gives the states above.
 
-## Times
+## Timestamps in any unit come across as the right time
 
 The alarm manager stamps with a CODESYS TIMESTAMP. Its help says that is the same kind of number as the system time, and it gives no unit. A 4.22 runtime stamps 100 nanosecond steps since 1601, as a Windows file time does. HotLoop reads the unit from the size of the number. So seconds, milliseconds, microseconds and nanoseconds since 1970 are read too.
 
 ## What it has been run against
 
-A real CODESYS Control for Linux SL 4.22.0.0 runtime with an Alarm Configuration of two digital alarms. It has an alarm class with the `ACK_REP_ACK` method. The HotLoop Alarms library is installed the way a customer has it. The first alarm ran the whole path. HotLoop raised it when its variable tripped. An acknowledge in HotLoop read back as active and acknowledged in the PLC's table. After the reset, HotLoop showed it waiting for its confirm. A confirm in HotLoop emptied the PLC's table, and HotLoop showed normal. The second alarm ran the other order.
+A real CODESYS Control for Linux SL 4.22.0.0 runtime ran two digital alarms. They sit in a class with the `ACK_REP_ACK` method. The HotLoop Alarms library was installed the way a customer has it. The first alarm ran the whole path. HotLoop raised it when its variable tripped. An acknowledge in HotLoop read back as active and acknowledged in the PLC's table. After the reset, HotLoop showed it waiting for its confirm. A confirm in HotLoop emptied the PLC's table while HotLoop showed normal. The second alarm ran the other order.

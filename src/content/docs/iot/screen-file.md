@@ -5,34 +5,23 @@ description: "Export a Glass screen to a file and import it into another install
 editUrl: false
 ---
 
-A screen is a customer's, and it travels as a file. Export a Glass screen from one
-install, import it into another, and nothing about it lives in HotLoop's code:
-not the layout, not the tag names, not the text. The same file works in HotLoop
-IoT, Edge and Gateway, because they run one set of Glass screens
-([HotLoop Glass](/iot/dashboards/)).
+A screen is a customer's, and it travels as a file. Export a Glass screen from one install and import it into another. Nothing about it lives in HotLoop's code: not the layout, not the tag names, not the text. The same file works in HotLoop IoT, Edge and Gateway, because they run one set of Glass screens ([HotLoop Glass](/iot/dashboards/)).
 
-The Relay has no UI and no screens. Flow's Glass screens are part of its flows,
-which have their own Import and Export. For HotLoop for CODESYS the screens are
-the Edge's.
+The Relay has no UI and no screens. Flow's Glass screens are part of its flows, which have their own Import and Export. For HotLoop for CODESYS the screens are the Edge's.
 
-## Use it
+## Export from the Glass screen, import in the bar
 
-On the Glass screen, **Export** (beside Edit, for the Glass screen on screen)
-saves `<id>.hotloop-screen.json`. **Import** (in the bar beside New Glass screen)
-reads a file, tells you what it needs and what is missing here, lets you map
-each missing tag, device, entity, script or recipe to one that exists, checks
-again, and saves it. Importing needs
-`dashboards.write`, so it is an admin's. Exporting needs `dashboards.read` and
-the Glass screen has to be one you are offered.
+On the Glass screen, **Export** (beside Edit) saves `<id>.hotloop-screen.json`. **Import**, in the bar beside New Glass screen, reads a file. It tells you what the file needs and what is missing here. You map each missing tag, device, entity, script or recipe to one that exists. It then checks again and saves.
 
-Through the API, [`GET /api/dashboards/{id}/export`](/iot/api/#get-apidashboardsidexport)
-and [`POST /api/dashboards/import`](/iot/api/#post-apidashboardsimport), which is
-what the screen calls. An import never saves something that building the same
-Glass screen would refuse.
+Importing needs `dashboards.write`, so it is an admin's. Exporting needs `dashboards.read`, and the Glass screen has to be one you are offered.
 
-## The file
+Through the API, use [`GET /api/dashboards/{id}/export`](/iot/api/#get-apidashboardsidexport) and [`POST /api/dashboards/import`](/iot/api/#post-apidashboardsimport). That is what the screen calls. An import never saves something that building the same Glass screen would refuse.
 
-UTF-8 JSON, up to 4 MiB.
+Screens that ship with HotLoop come as screen files too: see SCREEN-TEMPLATES.md.
+
+## The file is plain JSON, up to 4 MiB, with everything the screen needs
+
+The file is UTF-8 JSON, up to 4 MiB.
 
 ```json
 {
@@ -58,106 +47,58 @@ UTF-8 JSON, up to 4 MiB.
 }
 ```
 
-**`format` and `formatVersion`.** `format` is always `hotloop-screen`.
-`formatVersion` is a whole number from 1. A HotLoop reads its own version and
-older, and refuses a newer one by saying which version the file is and which it
-reads. A field added to the file is a new version, because a reader refuses a
-field it does not know: a field dropped without a word is worse than a refusal.
-This is version 1.
+**`format` and `formatVersion`.** `format` is always `hotloop-screen`, and `formatVersion` is a whole number from 1. A HotLoop reads its own version and older. It refuses a newer one and says which version the file is and which it reads. A field added to the file is a new version, because a reader refuses a field it does not know and a field dropped without a word is worse than a refusal. This is version 1.
 
-**`exported`.** Which product and version wrote it, and when. For the person
-reading the file. Nothing is decided from it: the card types decide whether a
-HotLoop can show the screen, and an unknown card type is refused by name.
+**`exported`.** It says which product and version wrote the file, and when. It is for the person reading the file. Nothing is decided from it. The card types decide whether a HotLoop can show the screen, and an unknown card type is refused by name.
 
-**`screen`.** The Glass screen as the Glass screens API holds it, without the
-install's own bookkeeping (`version`, `updatedBy`, `createdAt`, `updatedAt`).
-`description` is left out when empty. Cards are in reading order, each with its
-size (`w` of 12 columns, `h` in rows) and its `config`, exactly as
-[HotLoop Glass](/iot/dashboards/#the-cards) describes each type. The layout is
-that: a flow of cards, never pixel coordinates. A symbols card places its
-symbols by pixel on its own page, inside its config, and its pipes (what joins
-which connection point of which symbol, in what medium, and the tag it flows
-with) are in the config beside them. A route is never in the file: the page works
-it out again wherever the screen opens, so a P&ID comes back drawn as it went.
+**`screen`.** It is the Glass screen as the Glass screens API holds it, without the install's own bookkeeping. That bookkeeping is `version`, `updatedBy`, `createdAt` and `updatedAt`. `description` is left out when empty.
 
-**Assets are inside.** A floor plan on a map card and the background of a
-symbols card are base64 PNG data URLs in the card's `config`, so one file is the
-whole screen, and sending it is sending the picture too. The limits are the
-Glass screen's: 700 KB a picture and 2 MiB a screen.
+Cards are in reading order. Each has its size (`w` of 12 columns, `h` in rows) and its `config`, exactly as [HotLoop Glass](/iot/dashboards/#the-cards) describes each type.
 
-**Links between screens.** A `machine` card's `screen` and a markdown link of the
-form `[text](screen:dryer-5)` name another Glass screen by id. They are not in `requires`, and an import does not check them. That is because the screens of one plant are imported in any order. Where the screen is missing or not offered to the person, the tile and the link read as plain text. A screen file keeps the ids as
-written, so import the screens a tile opens with the same ids.
+The layout is a flow of cards, never pixel coordinates. A symbols card places its symbols by pixel on its own page, inside its config. Its pipes sit in the config beside them. A pipe records what joins which connection point of which symbol, in what medium, and the tag it flows with. A route is never in the file. The page works it out again wherever the screen opens, so a P&ID comes back drawn as it went.
 
-**`requires`.** What the screen needs from the install it lands on, worked out
-from the cards: every tag it reads (with the type and unit it had where it was
-exported, and whether a button or setpoint writes to it) and the entities,
-scripts, recipes, devices and equipment ids the cards name. It is for people and
-for tools that want to look before they import. Import works it out again from
-the cards and never trusts this block. Where a tag's type in the file differs
-from the tag it lands on, that is a warning.
+**Assets are inside.** A floor plan on a map card and the background of a symbols card are base64 PNG data URLs. They sit in the card's `config`. One file is the whole screen, so sending it is sending the picture too. The limits are the Glass screen's: 700 KB a picture and 2 MiB a screen.
 
-**The wall board is not exported.** It is an install's pinned gauges, not a
-layout. Exporting it is a `400`, and a file whose `kind` is `wall` is refused.
+**Links between screens.** A `machine` card's `screen` and a markdown link of the form `[text](screen:dryer-5)` name another Glass screen by id. They are not in `requires`, and an import does not check them. The screens of one plant are imported in any order. Where the screen is missing or not offered to the person, the tile and the link read as plain text. A screen file keeps the ids as written. Import the screens a tile opens with the same ids.
 
-**Assignments.** `roles`, `homeFor`, `screens` and `position` are in the file so a
-screen comes back as it went. They are also the part most tied to one install:
-a panel's name belongs to one Glass screen on an install, and a role has one home.
-An import applies them, and says so (`assignment`) when this install already
-gives that screen name or that role's home to another Glass screen. **Skip the
-assignments** leaves off `screens` and `homeFor` and keeps `roles`.
+**`requires`.** It lists what the screen needs from the install it lands on, worked out from the cards:
 
-## Importing
+* Every tag the screen reads. Each comes with the type and unit it had where it was exported. It also says whether a button or setpoint writes to it.
+* The entities, scripts, recipes, devices and equipment ids the cards name.
 
-The checks run in this order, and nothing is saved until every one passes:
+It is for people and for tools that want to look before they import. Import works it out again from the cards and never trusts this block. Where a tag's type in the file differs from the tag it lands on, that is a warning.
 
-1. **The file.** JSON, the right `format`, a version this build reads, no field
-   it does not know, kind `cards`.
-2. **Your changes to it.** A new id or name, no assignments, and the **map**:
-   `tags` (whole key to whole key, as the file names the tag or as it reads once
-   the device has moved), `devices` (id to id; also moves the device part of every
-   tag the `tags` map does not name, so moving a screen from one PLC to another is
-   one entry), `entities`, `scripts`, `recipes` and `equipment`
-   (ids are numbers that mean something only where they were made, so they are
-   mapped one by one). A trend's legend text moves with its tag. A map entry no
-   card used is a warning, because a mapping that did nothing is how a screen
-   ends up pointing at the old thing.
-3. **The Glass screen's own rules.** Id, name, every card's config, sizes, the
-   byte limit, in the form that is stored.
-4. **Everything the cards name, all of it.** Each missing tag, entity, script,
-   recipe, device and equipment id is listed, not only the first, so one pass
-   says what to map. A button or setpoint on a tag that is not writable is
-   `writable`. A button value or setpoint limit outside the tag's range and a
-   role that does not exist are `screen`.
-5. **The id and the assignments.** An id that is taken is `exists`, unless you
-   asked to **replace** it, which saves over that Glass screen at the version it has
-   now (so a save made while you were looking is a `409`, not an overwrite).
+**The wall board is not exported.** It is an install's pinned gauges, not a layout. Exporting it is a `400`, and a file whose `kind` is `wall` is refused.
 
-A dry run does all of this and saves nothing. The import is logged as a `config`
-event on the Glass screen: who, from which product and version, how many cards.
+**Assignments.** `roles`, `homeFor`, `screens` and `position` are in the file, so a screen comes back as it went. They are also the part most tied to one install. A panel's name belongs to one Glass screen on an install, and a role has one home. An import applies them. It says so (`assignment`) when this install already gives that screen name or that role's home to another Glass screen. **Skip the assignments** leaves off `screens` and `homeFor` and keeps `roles`.
 
-## Moving a screen
+## An import passes five checks before anything is saved
 
-Export on the first install. On the second, make sure the devices and tags the
-screen reads exist (they carry addresses that belong to the plant, so a screen
-file does not carry them). Import. If the tag names differ, map them in the
-dialog, or map the device if only that differs. The screen opens on the second
-install the way it was on the first.
+Nothing is saved until every check passes:
 
-## A Perspective project
+1. **The file.** It is JSON, with the right `format` and a version this build reads. It has no field this build does not know, and its kind is `cards`.
+2. **Your changes to it.** You can give it a new id or name, skip the assignments, and set the **map**. The map has `tags` (whole key to whole key, as the file names the tag or as it reads once the device has moved) and `devices` (id to id, which also moves the device part of every tag the `tags` map does not name, so moving a screen from one PLC to another is one entry). It also has `entities`, `scripts`, `recipes` and `equipment`, which map ids one by one because ids are numbers that mean something only where they were made. A trend's legend text moves with its tag. A map entry no card used is a warning, because a mapping that did nothing is how a screen ends up pointing at the old thing.
+3. **The Glass screen's own rules.** These cover the id, the name, every card's config, the sizes and the byte limit. They are checked in the form that is stored.
+4. **Everything the cards name, all of it.** Each missing tag, entity, script, recipe, device and equipment id is listed, not only the first. One pass says what to map. A button or setpoint on a tag that is not writable is `writable`. A button value or setpoint limit outside the tag's range is `screen`. A role that does not exist is `screen` too.
+5. **The id and the assignments.** An id that is taken is `exists`, unless you asked to **replace** it. Replace saves over that Glass screen at the version it has now. A save made while you were looking is therefore a `409`, not an overwrite.
 
-A whole Ignition Perspective project comes in as panels, many screens at once,
-through [its own import](/iot/perspective-import/) rather than a screen file. A panel
-exports and imports as a screen file like any other card.
+A dry run does all of this and saves nothing. The import is logged as a `config` event on the Glass screen. The event says who imported, from which product and version, and how many cards.
 
-## A CODESYS visualization
+## Move a screen from one install to another in four steps
 
-The same import reads a CODESYS visualization (the IDE's native export) and
-makes the screen from it, saying what it left out:
-[CODESYS screen import](/iot/codesys-screen-import/).
+1. Export on the first install.
+2. On the second, make sure the devices and tags the screen reads exist. They carry addresses that belong to the plant, so a screen file does not carry them.
+3. Import. If the tag names differ, map them in the dialog, or map the device if only that differs.
+4. The screen opens on the second install the way it was on the first.
 
-## What is not in version 1
+## A Perspective project comes in as panels
 
-The devices and tags a screen reads (their addresses are the plant's, not the
-screen's), the wall board, several screens in one file, and a signature on the
-file. A file is plain JSON: read it before you import one you were sent.
+A whole Ignition Perspective project comes in as panels, many screens at once. It uses [its own import](/iot/perspective-import/) and not a screen file. A panel exports and imports as a screen file like any other card.
+
+## A CODESYS visualization comes in the same way
+
+The same import reads a CODESYS visualization, the IDE's native export, and makes the screen from it. It says what it left out: [CODESYS screen import](/iot/codesys-screen-import/).
+
+## Version 1 leaves out devices, tags, the wall board, and signatures
+
+Version 1 leaves out the devices and tags a screen reads. Their addresses are the plant's and not the screen's. It also leaves out the wall board, several screens in one file, and a signature on the file. A file is plain JSON, so read it before you import one you were sent.

@@ -7,9 +7,9 @@ sidebar:
 editUrl: false
 ---
 
-Το HotLoop IoT είναι η βάση αυτοματισμού, αρκετά μικρό για οποιαδήποτε οικονομική πλακέτα δίπλα σε μια μηχανή. Το EmberNET το πακετάρει και το αναπτύσσει από το App Store, και τα έγγραφα του EmberNET καλύπτουν αυτή την πλευρά.
+Εγκαταστήστε το HotLoop IoT από το EmberNET App Store και τρέχει σε οποιοδήποτε κουτί χαμηλού κόστους δίπλα στο μηχάνημά σας. Το HotLoop IoT είναι η βάση αυτοματισμού, το EmberNET την πακετάρει και την αναπτύσσει, και η τεκμηρίωση του EmberNET καλύπτει αυτή την πλευρά.
 
-Πού βρίσκεται στα έγγραφα του EmberNET:
+Βρείτε το HotLoop IoT στην τεκμηρίωση του EmberNET σε αυτές τις σελίδες:
 
 - [Το HotLoop IoT στο EmberNET](https://embernet.ai/docs/app-store/hotloop-iot)
 - [Επισκόπηση του App Store](https://embernet.ai/docs/app-store/overview)

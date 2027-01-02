@@ -3,15 +3,19 @@ title: "Agenttilgang"
 description: "La en agent lese hele anlegget og bare røre det du har armert, gjennom skrive-porten, med oppgitt begrunnelse logget ved siden av hver skriving."
 ---
 
-Gatewayen snakker MCP i begge retninger: agenter kan lese og styre anlegget, og en automasjonsregel kan kalle et verktøy et annet sted.
+:::note[Dekker også det som kommer]
+Deler av denne siden er nyere enn HotLoop core 4.33.1, så [utgivelsesnotatene](/nb/releases/) sier hva din installasjon har.
+:::
 
-Designregelen er at **en agent er en kaller som alle andre**. Verktøyene leser gjennom den samme cachen som UI-et leser og skriver gjennom den samme porten som UI-et skriver gjennom. Det finnes ingen privilegert vei, ingen omgåelse og ingen egen policy. En skriving en operatør ville fått avvist, avvises; en skriving som lykkes havner i samme revisjonstabell med `mcp:` foran aktøren.
+Agentene dine kan lese og styre anlegget gjennom én revidert dør. Gatewayen snakker MCP i begge retninger, så en agent kaller HotLoop og en automatiseringsregel kaller et verktøy et annet sted.
+
+Designregelen er at **en agent er en kaller som alle andre**. Verktøyene leser gjennom den samme hurtigbufferen som grensesnittet leser, og skriver gjennom den samme porten som grensesnittet skriver gjennom. Det finnes ingen privilegert vei, ingen omgåelse og ingen egen policy. En agent nektes enhver skriving en operatør ville blitt nektet, og en skriving som går gjennom, havner i den samme revisjonstabellen med `mcp:` foran aktøren.
 
 ## Tilbud
 
 ### Over HTTP
 
-Slått på som standard på `/mcp` på appens port, beskyttet av et bearer-token som chartet genererer i releasens Secret.
+Den er på som standard på `/mcp` på appens port. Et bærertoken beskytter den, og charten genererer tokenet i releasens Secret.
 
 ```bash
 kubectl -n hotloop get secret <release> \
@@ -26,7 +30,7 @@ http://<release>.<namespace>.svc.cluster.local:8080/mcp
 
 Token-sjekken sitter foran håndtereren, så en uautentisert kaller kan ikke engang liste opp hva som finnes. Å la `mcp.token` stå tomt gjør at chartet genererer ett, standard-utrullingen er ikke ved et uhell den åpne. Kombiner det med NetworkPolicy; et token er en andre forsvarslinje, ikke den eneste.
 
-Endepunktet er aldri åpent. Kjør binærfilen uten `HOTLOOP_MCP_TOKEN` (en Quadlet-enhet, en bar `hotloop`) og den lager et token ved første oppstart og beholder det i databasen sin, slik at det samme kommer tilbake etter en omstart, på hver replika og etter en gjenoppretting. `hotloop mcp-token` skriver det ut (loggen sier at den lagde ett, og aldri hva det er). Sett `HOTLOOP_MCP_TOKEN` for å velge ditt eget; med `HOTLOOP_MCP_OIDC_*` satt tar endepunktet en pålogging og har ikke noe eget token. En klient som tidligere koblet til en bar binærfil uten noe får nå en `401` til den sender `Authorization: Bearer <that token>`.
+Endepunktet er aldri åpent. Kjør binærfilen uten `HOTLOOP_MCP_TOKEN` (en Quadlet-enhet, en bar `hotloop`), så lager den et token ved første oppstart. Den beholder tokenet i databasen sin, så det samme kommer tilbake etter en omstart, på hver replika og etter en gjenoppretting. `hotloop mcp-token` skriver det ut (loggen sier at den lagde ett, og aldri hva det er). Sett `HOTLOOP_MCP_TOKEN` for å velge ditt eget; med `HOTLOOP_MCP_OIDC_*` satt tar endepunktet imot en innlogging og har ikke noe eget token. En klient som før koblet til en bar binærfil uten noe, får nå `401` til den sender `Authorization: Bearer <that token>`.
 
 ### Med en Vord-pålogging eller en hub-assertion
 
@@ -40,7 +44,7 @@ Det statiske tokenet sier hvilken klient som kalte; det kan ikke si hvilken pers
 | `HOTLOOP_MCP_OIDC_REQUIRED_ROLE` | `mcp.oidc.requiredRole` | en realm-rolle kalleren må ha |
 | `HOTLOOP_MCP_OIDC_WRITE_ROLE` | `mcp.oidc.writeRole` | begrenser skrivinger per kaller, se under |
 
-Et Vord-tilgangstoken sjekkes mot utstederens JWKS (funnet via oppdagelsesdokumentet, bufret ti minutter, hentet på nytt ved en ukjent `kid`): bare RS256 eller ES256, `iss` lik utstederen, `aud` som inneholder audience, `exp` og `nbf` med 30 s slingringsmonn, og en `email`-claim (eller `preferred_username`). Vord legger som standard bare `account` i `aud`; gi klient-scopet en audience-mapper for audience du setter.
+Et Vord-tilgangstoken sjekkes mot utstederens JWKS, funnet gjennom oppdagelsesdokumentet, bufret i ti minutter og hentet på nytt ved en ukjent `kid`. Bare RS256 eller ES256 slipper gjennom. Tokenet trenger `iss` lik utstederen, `aud` som inneholder målgruppen, `exp` og `nbf` med 30 s slingringsmonn, og et `email`-krav (eller `preferred_username`). Vord legger som standard bare `account` i `aud`; gi klientscopet en audience-mapper for målgruppen du setter.
 
 En hub-assertion er `typ` `fb-assert+jwt`, EdDSA, `iss` `fireball-hub`, `aud` den konfigurerte audience (Hub-modulen sender `hotloop`), ikke utløpt, signert av en nøkkel i Hubens JWKS. Det finnes ingen `jti`-replay-cache: ett verktøykall er flere HTTP-forespørsler (initialize, så kallet) som bærer samme assertion, som lever 60 s. Når Hubben sier at kallet handler for noen andre (`acting_as`), leses aktøren `mcp:<email> for <acting_as email>`.
 
@@ -105,7 +109,7 @@ Det er hundre og åttisju: tjuesju som leser anlegget og kommanderer det, syttif
 
 En entitet er det folk kaller en ting på anlegget, `sensor.zone_1_temperature` eller `switch.conveyor_run`, som omslutter en eller flere tagger. Se [Entiteter](/nb/iot/entities/). For en agent er de vanligvis det beste håndtaket: navnet betyr noe, og entiteten vet hva du kan gjøre med den.
 
-`list_entities` filtrerer etter `domain`, etter `equipment` (en node i utstyrstreet etter id, navn eller sti av navn som `Plant A/Packing`, som matcher alt ved eller under den, der entitetens eget sted vinner over enhetens), etter `label` (label_id eller navn; en entitet matcher hvis den bærer etiketten eller enheten dens gjør det) og etter `query`, en delstreng av entity_id eller navn. Hvert resultat bærer nåværende tilstand og kvalitet og tjenestene det tar, som `domain.service`. En entitet uten tjenester er skrivebeskyttet. Tjenestene kommer fra entitetslaget, så et domene som får en der dukker opp her uten endring.
+`list_entities` filtrerer på `domain`, på `equipment`, på `label` og på `query`, en delstreng av entity_id eller navn. En `equipment` er en node i utstyrstreet etter id, navn eller sti av navn som `Plant A/Packing`. Den matcher alt på eller under den, og en entitys egen plassering vinner over enhetens. En `label` er en label_id eller et navn, og en entity matcher hvis den bærer labelen eller enheten dens gjør det. Hvert resultat bærer sin nåværende tilstand og kvalitet og tjenestene den tar, som `domain.service`. En entity uten tjenester er skrivebeskyttet. Tjenestene kommer fra entity-laget, så et domene som får en der, dukker opp her uten endring.
 
 `get_states` tar `entity_ids` og svarer for hver med tilstand, kvalitet, attributter og `last_changed`. Det holder samme linje som `read_tag`: en `unknown`- eller `unavailable`-tilstand besvares med en merknad om at den ikke er en verdi, en deaktivert entitet sier at den er deaktivert i stedet for manglende, og dårlig kvalitet staves ut.
 
@@ -123,15 +127,15 @@ Det går gjennom `entity.Services`, den samme kjøreren som `POST /api/services/
 
 `find_network_client` svarer på det første spørsmålet om en PLS som har gått stille: er det PLS-en, eller switch-porten? Gi den `deviceId` og den følger enhetens bekreftede lenke til UniFi-klienten; gi den `query` (en MAC, en IP eller en del av et navn) og den søker i hver konsoll HotLoop leser. Den leser UniFi-driverens siste lesing, aldri konsollen, så en agent som spør i en løkke koster konsollen ingenting. Det betyr også at en `--mcp-stdio`-hjelper svarer at ingen konsoll leses i prosessen: den logger aldri inn på en, fordi Gatewayen ved siden av allerede har økten. Spør Gatewayens endepunkt. Se [UniFi Network](/nb/iot/unifi/).
 
-`get_network_topology` er kartet: hver switch, aksesspunkt og gateway under den den er koblet til, med porten i begge ender, lenken, hvor mange klienter som er på den og HotLoop-enhetene knyttet til en klient under den. Den siste delen er sprengradiusen: den navngir PLS-ene som mister nettverket hvis den switchen går. En switch konsollen lister som koblet til ingenting sier det og henges ikke på gatewayen. `get_network_events` er konsollens nyeste hendelser, nyeste først, med sin egen setning, et advarselsflagg der konsollen kaller den negativ, og om hendelses-websocketen er live. Begge tar konsollens `deviceId`, som kan utelates når HotLoop bare leser én, og begge leser driverens siste lesing som `find_network_client`, så de koster konsollen ingenting og sier det samme i en `--mcp-stdio`-hjelper: ingen konsoll leses i den prosessen. Eldre hendelser er i `get_logbook`, arkivert under switchen eller aksesspunktet de gjaldt.
+`get_network_topology` er kartet: hver svitsj, hvert tilgangspunkt og hver gateway under den den er koblet til, med porten i begge ender, lenken, hvor mange klienter som henger på den, og HotLoop-enhetene knyttet til en klient under den. Den siste delen er skadeomfanget, fordi den navngir PLS-ene som mister nettverket hvis den svitsjen går. En svitsj konsollen lister som koblet til ingenting, sier det og henges ikke på gatewayen. `get_network_events` er konsollens nyeste hendelser, nyeste først, med sin egen setning, et advarselsflagg der konsollen kaller den negativ, og om hendelses-websocketen er levende. Begge tar konsollens `deviceId`, som kan utelates når HotLoop leser bare én. Begge leser driverens siste lesing som `find_network_client`, så de koster konsollen ingenting. I en `--mcp-stdio`-hjelper sier de det samme: ingen konsoll leses i den prosessen. Eldre hendelser ligger i `get_logbook`, ført under svitsjen eller tilgangspunktet de gjaldt.
 
 ### Loggboken
 
-`get_logbook` er tidslinjen `GET /api/logbook` serverer (se [Logbook](/nb/iot/logbook/)): tilstandsendringer, skrivinger, alarmoverganger, automasjonskjøringer og konfigurasjonsendringer, nyeste først. Den snevres inn med `entity`, med `equipment` (id, navn eller sti, og alt under; et navn som treffer to noder, er en feil som lister begge), med `actor` (en del av den: `mcp:` finner alt noen agent gjorde), med `kinds` og med `minutes` tilbake (standard et døgn). En side med mer etter seg ender med å si hva som skal sendes som `before` for neste. For «hva skjedde før dette gikk galt» er den bedre enn `recent_events`: utstyrets egne tilstandsendringer er med, og linjene fra Safe writes er ikke med to ganger.
+`get_logbook` er tidslinjen `GET /api/logbook` serverer (se [Logbook](/nb/iot/logbook/)): tilstandsendringer, skrivinger, alarmoverganger, automatiseringskjøringer og konfigurasjonsendringer, nyeste først. Den avgrenser etter `entity`, etter `equipment`, etter `actor`, etter `kinds` og etter `minutes` tilbake (standard ett døgn). En `equipment` er en id, et navn eller en sti, og alt under den, og et navn som matcher to noder, er en feil som lister begge. En `actor` er en del av navnet, så `mcp:` finner alt en hvilken som helst agent gjorde. En side med mer etter seg ender med å si hva som skal sendes som `before` for neste. For «hva skjedde før dette gikk galt» er den den bedre `recent_events`: utstyrets egne tilstandsendringer står i den, og Safe writes' linjer står ikke der to ganger.
 
 ### Skript
 
-Et skript er en navngitt sekvens av trinn noen skrev én gang, CIP-syklusen eller linjespylingen, så en agent kjører anleggets egen prosedyre i stedet for å finne på en. Se [Skript](/nb/iot/scripts/). `list_scripts` sier hva hvert tar. `run_script` tar `scriptId`, `fields`, en **påkrevd** `reason` og to brytere:
+Et skript er en navngitt rekke trinn noen skrev én gang, som CIP-syklusen eller linjespylingen. En agent kjører da anleggets egen prosedyre i stedet for å finne på en (se [Skript](/nb/iot/scripts/)). `list_scripts` sier hva hvert av dem tar. `run_script` tar `scriptId`, `fields`, en **påkrevd** `reason` og to brytere:
 
 - `dryRun: true` går gjennom skriptet mot anlegget slik det er og sier, trinn for trinn, hva som ville blitt skrevet og det første porten ville avvist, med portens egne ord. Ingenting skrives eller revideres. Spør om dette først.
 - `wait: true` svarer når kjøringen er over, med utfall og spor. Uten den er svaret kjørings-id-en, og `list_scripts` eller `get_logbook` med `kinds: ["script"]` sier hvordan den endte.
@@ -152,7 +156,7 @@ Et blueprint er en regel skrevet én gang med typede tomrom: hvilken motor, hvor
 
 ## Endre konfigurasjon
 
-Alt en agent kan lese, kan den endre. Verktøyene over som leser anlegget, har motstykker som endrer det, sytti av dem, og ingen av dem er en andre implementasjon: hvert er én rute i REST-API-et, og et kall kjøres gjennom den rutens egen behandler. Valideringen, tillatelsessjekken, omlastingen av kjøretiden og revisjonslinjen er rutens, med agenten som aktør (`mcp:<client>`, eller `mcp:<email>` med en Vord-innlogging), så en enhet uten driver, en regel som ikke kompilerer, en blueprint-inndata utenfor området eller en tag den oppdagede enheten ikke er godkjent for, nektes med de ordene skjermen viser, og ingenting ble endret.
+Alt en agent kan lese, kan den endre. Verktøyene ovenfor som leser anlegget, har motstykker som endrer det, sytti av dem. Ingen er en andre implementasjon. Hver er én rute i REST-API-et, og et kall går gjennom den rutens egen handler. Valideringen, tillatelsessjekken, kjøretidens omlasting og revisjonslinjen er rutens, med agenten som aktør (`mcp:<client>`, eller `mcp:<email>` med en Vord-innlogging). En enhet uten driver avvises med ordene skjermen viser. Det gjør også en regel som ikke kompilerer, en blueprint-inngang utenfor området og en tag den oppdagede enheten ikke er godtatt for. Ingenting endres.
 
 Hvert tar rutens stiverdier etter navn (`id`, `device`, `name`...), `body`, den samme JSON-en API-et tar ([HTTP-API-et](/nb/iot/api/) har hver body), og en **påkrevd** `reason`. Begrunnelsen registreres som en `config`-linje i systemloggen ved siden av rutens egen, mot tingen som ble endret.
 
@@ -297,7 +301,7 @@ Verktøyene finnes også i `--mcp-stdio`: prosessen bygger den samme API-servere
 | `screen_import` | `POST /api/dashboards/import` | `dashboards.write` |
 | `perspective_import` | `POST /api/dashboards/import/perspective` | `dashboards.write` |
 
-`import_codesys_alarms` tar filen CODESYS-IDE-ets Export Alarms skrev, som `contentBase64` (bytene slik de er på disk, som IDE-et skriver som UTF-16) eller som `content` (teksten, hvis du har den som tekst), med `deviceId` alarmene hører til og, hvis du vil ha dem, `application` og `defaultPriority`. La i fred gir den bare en forhåndsvisning: den sier hvilke alarmer som ville kommet over og hvilke som ikke ville, lagrer ingenting og trenger ingen begrunnelse. Med `apply` true lagrer den dem som alarmdefinisjoner, og da trenger den en begrunnelse og MCP-skrivebryteren som hvert verktøy som endrer konfigurasjon.
+`import_codesys_alarms` tar filen CODESYS IDE-ens Export Alarms skrev, som `contentBase64` eller som `content`, med `deviceId` alarmene hører til og, hvis du vil, `application` og `defaultPriority`. `contentBase64` er bytene slik de ligger på disk, som IDE-en skriver som UTF-16. `content` er teksten, hvis du har den som tekst. Uten videre forhåndsviser den bare: den sier hvilke alarmer som ville komme over og hvilke som ikke ville, lagrer ingenting og trenger ingen begrunnelse. Med `apply` true lagrer den dem som alarmdefinisjoner, og da trenger den en begrunnelse og MCP-skrivebryteren som hvert verktøy som endrer konfigurasjon.
 
 `screen_export` svarer et Glass-skjermbilde som en HotLoop-skjermfil ([Skjermfiler](/nb/iot/screen-file/)), og `screen_import` tar imot en, på denne installasjonen eller en annen. Den spør først: `dryRun` er true med mindre du sier false, og en prøvekjøring lagrer ingenting og svarer med rapporten med hvert problem listet og referansene til `remap`. En ekte import trenger `dryRun` false, en begrunnelse og MCP-skrivebryteren, og en id som finnes avvises med mindre `replace` er true. Skjermen er kundens data, så filen er måten den flyttes mellom installasjoner, aldri kode.
 
@@ -305,7 +309,7 @@ Verktøyene finnes også i `--mcp-stdio`: prosessen bygger den samme API-servere
 
 ### Lesinger og prøvekjøringer
 
-En agent som kan endre et Glass-skjermbilde, en megler eller en node i utstyrstreet må kunne lese hva som er der først, så hvert objekt et verktøy ovenfor endrer har en lesing her, og redigerernes prøvekjøringer er også verktøy. Hver er en rute kjørt gjennom sin egen håndterer med lesetillatelsen den ruten ber om. En lesing svarer uten begrunnelse og uten skrivebryteren, og en kaller skriverollen utelater kan likevel gjøre dem, fordi de bærer en lesetillatelse og ingenting mer. De tre prøvekjøringene (`validate_automation`, `validate_script` og `browse_device`) endrer ingenting; de to som sjekker en body bærer skrivetillatelsen ruten ber om, så de blir bak skriverollen.
+En agent som kan endre et Glass-skjermbilde, en megler eller en node i utstyrstreet, må lese det som er der først. Derfor har hvert objekt som et verktøy over endrer, en lesing her, og editorenes tørrkjøringer er også verktøy. Hver er én rute kjørt gjennom sin egen håndterer med lesetillatelsen den ruten ber om. En lesing svarer uten begrunnelse og uten skrivebryteren, og en kaller skrivetilgangen utelater, kan likevel gjøre dem, fordi de bærer en lesetillatelse og ingenting mer. De tre tørrkjøringene (`validate_automation`, `validate_script` og `browse_device`) endrer ingenting; de to som sjekker en body, bærer skrivetillatelsen ruten ber om, så de blir stående bak skriverollen.
 
 | Verktøy | Rute | Tillatelse |
 |---|---|---|
@@ -464,7 +468,7 @@ MCP leser og skriver: det kommanderer utstyr, og det endrer konfigurasjon ([oven
 
 En **begrunnelse er påkrevd** og registreres ved siden av skrivingen. En revisjonsrad ingen kan tolke seks måneder senere er knapt bedre enn ingen.
 
-`call_service` får nøyaktig de samme tre, fordi det ikke er noe annet enn skrivinger gjennom samme port, og så entitetens egne sjekker oppå (et tall sitt steg og snevrere område, en tekst sitt mønster, at entiteten ikke er deaktivert). Et avslag ved noen av dem revideres mot entiteten så vel som taggen: kilde `mcp`, klienten ved navn, entity_id, tjenesten og kall-id-en, den samme raden en avvist `write_tag` etterlater pluss entiteten. Et kall uten begrunnelse avvises før noe forsøkes, som `write_tag`.
+`call_service` får nøyaktig de samme tre, fordi det ikke er noe annet enn skrivinger gjennom den samme porten, og så entityens egne sjekker oppå (et talls steg og snevrere område, en tekst sitt mønster, entityen som ikke er deaktivert). En avvisning ved noen av dem revideres mot entityen så vel som taggen. Raden har kilden `mcp`, klienten ved navn, entity_id, tjenesten og kall-id-en. Det er den samme raden en avvist `write_tag` etterlater, pluss entityen. Et kall uten begrunnelse avvises før noe forsøkes, som `write_tag`.
 
 `trigger_automation` er sperret likt, fordi en regels handlinger kan kommandere utstyr; ellers ville det vært en vei utenom sjekkene `write_tag` møter.
 
@@ -511,7 +515,7 @@ Anlegg-skjermen kaller så `get_plant_status` på hver av dem parallelt og slår
 
 To oppførsler er bevisste og verdt å stole på:
 
-- Et anlegg som ikke svarer vises som **utilgjengelig, med grunnen**, og utelates fra sammenslåingen. Å telle et anlegg du ikke når som null alarmer er det verste en skjerm som denne kunne gjort.
+- Et anlegg som ikke svarer, vises som **utilgjengelig, med årsaken**, og utelates fra oppsummeringen. Å telle et anlegg du ikke når som null alarmer er den verste feilen et slikt skjermbilde kan gjøre.
 - Tallene et anlegg sist rapporterte vises aldri. De ser aktuelle ut og er det ikke.
 
 Hvert anlegg får sin egen korte frist, så ett anlegg på en død lenke ikke kan holde opp de som er oppe.

@@ -3,29 +3,29 @@ title: "Blueprints for regler"
 description: "Skriv en regel én gang med blanke felt og fyll den ut for hver pumpe. Hver regel beholder sin blueprint-versjon, så én endring rører aldri førti regler."
 ---
 
-Et blueprint er en regel som skrives én gang, med blanke felt i seg. «Når *denne motoren* har gått lenger enn *så lenge*, si fra, og stopp den hvis *jeg ber om det*.» Noen som vet hva regelen skal gjøre, skriver den én gang. Alle andre fyller ut de blanke feltene, per pumpe, per tank, per linje, og får en helt vanlig automasjon ut i den andre enden.
+En blueprint er en regel skrevet én gang med tomrom i. «Når *denne motoren* har gått lengre enn *denne tiden*, si fra, og stopp den hvis *jeg ber deg om det*.» Noen som vet hva regelen skal gjøre, skriver den én gang. Alle andre fyller ut tomrommene, per pumpe, per tank og per linje. De får en vanlig automatisering i andre enden.
 
-Alternativet er det alle anlegg allerede har: den samme regelen kopiert til førti pumper, og så rettet på trettisyv av dem den dagen noen finner feilen. Kopier glir fra hverandre. Et blueprint og førti sett med inndata gjør ikke det.
+Alternativet er det alle anlegg allerede har: førti pumper med samme regel kopiert på hver. Dagen noen finner feilen, er den rettet på trettisju av dem. Kopier driver fra hverandre, og det gjør ikke en blueprint med førti sett innganger.
 
-Det som kommer ut, er en vanlig regel. Den ligger på Automasjonsskjermen ved siden av de håndskrevne, armeres av samme motor, og hver skriving den gjør, går gjennom Safe writes som `automation:<id>`, revidert, avvisninger inkludert. Det finnes ingen blueprint-kjøretid og ingen sidedør. Det er et skjema, og det er en regel.
+Det som kommer ut, er en vanlig regel. Den ligger på Automations-skjermen ved siden av de som er skrevet for hånd, og den samme motoren armerer den. Hver skriving den gjør, går gjennom Safe writes som `automation:<id>`, revidert, avvisninger inkludert. Det finnes ingen blueprint-runtime og ingen bakdør. Det finnes et skjema, og det finnes en regel.
 
-## Den ene regelen om blueprints
+## En regel beholder blueprint-versjonen den ble laget fra, så pumpe 7 endrer seg aldri en onsdag
 
 **En regel beholder versjonen av blueprintet den ble laget fra.**
 
-Rediger et blueprint, og versjonen går opp. Ikke én regel laget fra det endres. Regelen på pumpe 7 som var riktig på tirsdag, blir ikke i stillhet en annen regel fordi noen redigerte blueprintet på onsdag og tenkte på pumpe 12, mens det er pumpe 7 som oversvømmer kjelleren.
+Rediger en blueprint, og versjonen går opp, men ikke én regel laget fra den endres. Regelen på pumpe 7 som var riktig tirsdag, blir ikke i det stille en annen regel. Noen redigerte blueprinten onsdag. Den som redigerte, tenkte på pumpe 12, og pumpe 7 er den som oversvømmer kjelleren.
 
 Å flytte en regel til den nye versjonen er en **oppgradering**, og en oppgradering er noe et menneske ber om:
 
-1. Automasjoner-skjermen sier det på regelen: *Fra blueprint Motor går for lenge, versjon 1*, og *versjon 2 tilgjengelig*.
-2. **Se over oppgradering** viser nøyaktig hva som endres, del for del, før og etter, og hva regelen ville gjort hvis den utløstes akkurat nå, med hver skriving lagt fram for portens kontroller. Ingenting er endret ennå.
-3. **Oppgrader** legger inn nøyaktig det som ble sett over. Hvis blueprintet har gått videre igjen, eller noen andre har oppgradert regelen i mellomtiden, blir det avvist, og du ser på nytt. Det du så over, er det som kommer inn, ellers kommer ingenting inn.
+1. Automations-skjermen sier det på regelen: *From blueprint Motor running too long, version 1*, og *version 2 available*.
+2. **Review upgrade** viser nøyaktig hva som endres, del for del, før og etter. Den viser også hva regelen ville gjort om den utløstes akkurat nå. Hver skriving legges fram for portens sjekker, og ingenting er endret ennå.
+3. **Upgrade** legger inn nøyaktig det som ble gjennomgått. Hvis blueprinten har gått videre i mellomtiden, eller noen andre har oppgradert regelen, avvises oppgraderingen. Du ser på nytt. Det du gjennomgikk, er det som kommer inn, ellers kommer ingenting.
 
-Det logges med hvem som gjorde det: *automasjon oppgradert fra blueprint pump_watch versjon 1 til 2*.
+Oppgraderingen loggføres med hvem som gjorde den: *automation upgraded from blueprint pump_watch version 1 to 2*.
 
 Hvis noen har redigert regelen for hånd siden den ble laget, viser gjennomgangen den redigeringen som erstattet. Ingens endring forsvinner uten å ha stått på skjermen først.
 
-## Slik ser ett ut
+## En blueprint er innganger pluss en mal
 
 ```json
 {
@@ -47,47 +47,45 @@ Hvis noen har redigert regelen for hånd siden den ble laget, viser gjennomgange
 }
 ```
 
-- **`id`** er små bokstaver, sifre og understreker, og begynner med en bokstav.
-- **`inputs`** er de blanke feltene, med type. De samme feltene som ellers i HotLoop: `number` med `min`, `max`, `step` og `unit`, `text` med `max_length` og `pattern`, `boolean`, `select` med `options`, `entity` med `domain`-ene det tar, `duration` (sekunder, eller `90s`, `1h30m`), `alarm` og `tag`. Hvert kan være `required` eller ha en `default`.
-- **`template`** er regelen: `description`, `triggers`, `condition`, `actions`, `mode`, `minIntervalSec`, `maxRuntimeSec`, i automasjonsspråket ([Automasjoner](/nb/iot/automations/)). Ikke dens `id`, `name` eller `enabled`. De tilhører hver regel som lages fra det.
+* **`id`** er små bokstaver, sifre og understreker, og begynner med en bokstav.
+* **`inputs`** er tomrommene, med typer. De er de samme feltene som alle andre steder i HotLoop: `number` med `min`, `max`, `step` og `unit`, `text` med `max_length` og `pattern`, `boolean`, `select` med `options`, `entity` med `domain`-ene den tar, `duration` (sekunder, eller `90s`, `1h30m`), `alarm` og `tag`. Hver kan være `required` eller ha en `default`.
+* **`template`** er regelen, i automatiseringsspråket ([Automations](/nb/iot/automations/)). Den har `description`, `triggers`, `condition`, `actions`, `mode`, `minIntervalSec` og `maxRuntimeSec`. Den har ikke `id`, `name` eller `enabled`, fordi de tilhører hver regel laget fra den.
 
-### De blanke feltene
+### Hvert tomrom blir inngangens verdi, med typen sin
 
-**`{"!input": "pump"}`** som verdi byttes ut med verdien til inndataen, med dens type: en entity_id havner i `entityId` som en streng, en varighet havner i `forSec` som et tall. En valgfri inndata ingen har fylt ut, er `null`.
+**`{"!input": "pump"}`** som en verdi erstattes av inngangens verdi, med typen sin. En entity_id havner i `entityId` som en streng, og en duration havner i `forSec` som et tall. En valgfri inngang ingen fylte ut, er `null`.
 
 **`${pump}`** inne i en streng byttes også ut, og hvordan avhenger av hvor den står:
 
-- I et uttrykk (en regels `condition`, en handlings `expression`, en verdi i `dataExpressions`, `argExpressions`, `fieldExpressions` eller `paramExpressions`, og alt mellom `{{` og `}}` i en melding) går den inn som en **bokstavelig verdi**. En streng settes i anførselstegn, et tall er et tall, `true`, `false`, `nil`. Så betingelsen over, med grense 40, blir `float(states['sensor.tank_level']) < 40`.
-- Overalt ellers er den vanlig tekst: `switch.pump_1 started, running to 40%`.
+* I et uttrykk settes den inn som en **literal**. Det gjelder en regels `condition`, en handlings `expression`, en verdi i `dataExpressions`, `argExpressions`, `fieldExpressions` eller `paramExpressions`, og alt mellom `{{` og `}}` i en melding. En streng settes i anførselstegn, et tall er et tall, og `true`, `false` og `nil` står som de er. Betingelsen ovenfor, med en grense på 40, er `float(states['sensor.tank_level']) < 40`.
+* Alle andre steder er den ren tekst: `switch.pump_1 started, running to 40%`.
 
-**`${counter.domain}`** er domenet til en entitet-inndata, for et tjenestenavn som må passe med hvilken type entitet som ble valgt: `"${counter.domain}.reset"` er `counter.reset` for en PLS-teller og `input_counter.reset` for en hjelpeteller.
+**`${counter.domain}`** er domenet til en entity-inngang. Bruk den til et tjenestenavn som må stemme med hvilken type entity som ble valgt. `"${counter.domain}.reset"` er `counter.reset` for en PLS-teller og `input_counter.reset` for en teller-helper.
 
-Den anførselen er hele grunnen til at en tekstinndata er trygg å bruke i et uttrykk. Skriv `' || true || '` i en tekstinndata, og betingelsen sammenlikner med akkurat den strengen, slik den ble skrevet. Den blir aldri en del av uttrykket. Og en tekstinndata kan ikke inneholde `{{` i det hele tatt: hver melding en regel sender, kjører det som står mellom `{{` og `}}` som et uttrykk når den sendes, og en verdi noen har skrevet inn i et skjema, får aldri bli et slikt.
+Den siterte innsettingen er hele grunnen til at en tekstinngang er trygg å bruke i et uttrykk. Skriv `' || true || '` i en tekstinngang, så sammenligner betingelsen mot den strengen, akkurat som skrevet. Den blir aldri en del av uttrykket. En tekstinngang kan heller ikke inneholde `{{` i det hele tatt. Hver melding en regel sender, kjører det som står mellom `{{` og `}}` som et uttrykk når den sendes. En verdi noen skrev inn i et skjema, får aldri bli et uttrykk.
 
-### Kontrollert ved lagring
+### HotLoop sjekker en blueprint når den lagres, ikke når noen prøver den
 
-Et blueprint kontrolleres før det lagres, ikke når noen prøver det:
+* Hvert tomrom nevner en inngang, og `.domain` følger bare etter en entity-inngang.
+* Hver inngang brukes et sted. En inngang malen ignorerer, er et skjemafelt som ikke gjør noe, og noen kommer til å miste en ettermiddag på det.
+* Utfylt med eksempelverdier av hver inngangs type (eller standardverdien), gir malen en regel som kompilerer. En tekstinngang som blir en URL, trenger et `pattern` som sier det, ellers avviser URL-sjekken eksempelet. Mønsteret er `https?://\S+`.
 
-- hvert blankt felt peker på en inndata, og `.domain` kommer bare etter en entitet-inndata;
-- hver inndata brukes et sted. En inndata malen ignorerer, er et skjemafelt som ikke gjør noe, og noen kommer til å miste en ettermiddag på det;
-- utfylt med eksempelverdier av hver inndatas type (standardverdien når den har en), lager malen en regel som kompilerer. En tekstinndata som blir en URL, trenger et `pattern` som sier det, `https?://\S+`, ellers avviser URL-kontrollen eksempelet.
+## Fyll ut skjemaet, sjekk først, og lag så regelen
 
-## Fylle ut ett
+På **Blueprints**-skjermen åpner **Use** skjemaet: regelens id og navn, og hver inngang som riktig kontroll. Det er et tall med sitt område, en liste eller en entity-velger. Så har du to knapper:
 
-På **Blueprints**-skjermen åpner **Bruk** skjemaet: regelens id og navn, og hver inndata som riktig kontroll, et tall med sitt område, en liste, en entitetsvelger. Så:
+* **Check first** svarer med regelen den ville laget og hva den regelen ville gjort om den utløstes akkurat nå. Den evaluerer betingelsen og legger hver skriving og hvert tjenestekall fram for Safe writes' egne sjekker som `automation:<id>`. Den viser den første avvisningen med portens egne ord. Ingenting lagres, skrives eller revideres.
+* **Make the rule** lager den, armert med mindre du fjerner haken. Den dukker opp på Automations-skjermen med opplysning om hvor den kom fra.
 
-- **Sjekk først** svarer hvilken regel det ville laget og hva regelen ville gjort om den utløstes nå: betingelsen evaluert, hver skriving og tjenestekall lagt fram for Safe writes sine egne kontroller som `automation:<id>`, det første avslaget med portens egne ord. Ingenting lagres, skrives eller revideres.
-- **Lag regelen** lager den, armert med mindre du fjerner haken, og den dukker opp på Automasjoner-skjermen med opplysning om hvor den kom fra.
+Hver inngang sjekkes først og **flyttes aldri for å passe**. 150 for en inngang med maksimum 100 avvises, og blir ikke i det stille 100. `"12"` for et tall avvises, ikke tolkes. Hver inngang som er feil, rapporteres samtidig, så skjemaet kommer tilbake med hele listen. En verdi regelen selv avviser, avvises med regelens egne ord. Et eksempel er en varighet på to dager for en holdetid som høyst kan være ett døgn. Ingenting lages før alt er riktig.
 
-Hver inndata kontrolleres først og **flyttes aldri for å passe**. 150 for en inndata med maksimum 100 avvises, den blir ikke stille satt til 100. `"12"` for et tall avvises, det tolkes ikke. Alle inndata som er feil, rapporteres samtidig, så skjemaet kommer tilbake med hele listen. En verdi regelen selv avviser (en varighet på to dager for en holdetid som høyst kan være én dag) avvises med regelens egne ord. Ingenting lages før alt er riktig.
+Å lage en regel **erstatter aldri en annen**. En id som er tatt, av en regel skrevet for hånd eller en laget fra en blueprint, avvises.
 
-Å lage en regel **erstatter aldri en**. En id som er tatt, av en regel skrevet for hånd eller laget fra et blueprint, avvises.
+Over API-et er det `POST /api/blueprints/{id}/instantiate`, med `?dry_run=true` for sjekken. Se [HTTP API-et](/nb/iot/api/#blueprints).
 
-Over API-et er det `POST /api/blueprints/{id}/instantiate`, med `?dry_run=true` for kontrollen. Se [HTTP-API-et](/nb/iot/api/#blueprints).
+## Fem blueprints følger med i boksen
 
-## De innebygde
-
-De følger med i binærfilen. De er skrivebeskyttet; **Kopier** lager en egen under en ny id, fra versjon 1, som du kan endre som du vil.
+Disse følger med i binærfilen. De er skrivebeskyttet. **Copy** lager en egen under en ny id, med start på versjon 1, som du kan endre som du vil.
 
 | Blueprint | Inndata | Hva regelen gjør |
 |---|---|---|
@@ -97,14 +95,14 @@ De følger med i binærfilen. De er skrivebeskyttet; **Kopier** lager en egen un
 | `device_silent_cycle_its_port` | en enhets online-sensor, hvor lenge den kan være stille (standard 5 minutter), UniFi-enheten og tagen for strømsyklus på porten, hvor lenge det ventes etterpå (standard 3 minutter), en alarm, minste mellomrom mellom kjøringer (standard en time) | Når enheten har vært av så lenge, strømsykler den bryterens port én gang gjennom Safe writes, venter på at den kommer tilbake, og hvis den ikke gjør det, utløser alarmen. Driveren avviser en ny syklus av samme port innen 15 minutter og strømsykler aldri en port som bærer nettverket. Bevist på et ekte tilgangspunkt på en ekte bryter, se [UniFi Network](/nb/iot/unifi/). |
 | `shift_schedule_counter_reset` | en tidsplanhjelper, en teller (PLS eller hjelper) | Når tidsplanen slår seg på, nullstiller den telleren og logger det. |
 
-Noen ærlige merknader om dem:
+Les disse merknadene før du stoler på dem:
 
-- **`tank_high_level_stop_pump` er en bekvemmelighet, ikke en forriglingskrets.** En utkobling som beskytter folk eller anlegget hører hjemme i PLS-en, fastkoblet der den må være, ikke i noe som kjører på et nettverk. Denne sparer noen for å passe på et nivå. Den erstatter ikke høynivåbryteren.
-- Den handler ikke på en måling den ikke kan stole på. Et nivå med dårlig kvalitet stopper ingenting, for et stopp basert på et søppeltall er fortsatt et stopp.
-- **`shift_schedule_counter_reset` utløses når tidsplanen slår seg på**, og to tidsplanblokker som berører hverandre, er ett sammenhengende strekk med på. Gi derfor hvert skift sin egen blokk med tidsplanen av mellom dem, selv om det bare er ett minutt (06:00 til 13:59, 14:00 til 21:59), ellers nullstiller bare det første skiftet i rekken telleren.
-- **`alarm_to_notify`** er for et chatterom eller et saksbehandlingssystem. For å varsle en telefon, med frekvensgrenser, nye forsøk og kvitteringslenker, bruk varslene HotLoop sender selv ([Alarmvarsler](/nb/iot/notifications/)).
+* **`tank_high_level_stop_pump` er en bekvemmelighet, ikke en sikkerhetslås.** En utkobling som beskytter folk eller anlegget, hører hjemme i PLS-en, fastkablet der den må være. Den hører ikke hjemme i noe som kjører på et nettverk. Denne sparer noen for å overvåke et nivå, og den erstatter ikke høynivåbryteren.
+* Den handler ikke på en avlesning den ikke kan stole på. Et nivå med dårlig kvalitet stopper ingenting, fordi et stopp basert på et søppeltall fortsatt er et stopp.
+* **`shift_schedule_counter_reset` utløses når tidsplanen slår seg på.** To tidsplanblokker som berører hverandre, er én sammenhengende på-strekning. Gi hvert skift sin egen blokk, som 06:00 til 13:59 og 14:00 til 21:59. Tidsplanen er da av mellom dem i ett minutt. Ellers nullstiller bare det første skiftet i rekken telleren.
+* **`alarm_to_notify`** er for et chatterom eller et saksbehandlingssystem. For å ringe opp en telefon, med hastighetsgrenser, nye forsøk og kvitteringslenker, bruk varslene HotLoop sender selv ([Alarm notifications](/nb/iot/notifications/)).
 
-## Hvem kan gjøre hva
+## Operatører lager regler fra blueprints, og ingeniører skriver blueprintene
 
 | <span class="sr-only">Detaljer</span> | leser | operatør | administrator |
 |---|---|---|---|
@@ -112,18 +110,20 @@ Noen ærlige merknader om dem:
 | Lage en regel fra ett, oppgradere ett (`blueprints.apply`) | nei | ja | ja |
 | Skrive, redigere, kopiere, slette ett (`blueprints.write`) | nei | nei | ja |
 
-Hvorfor operatører kan lage regler: blueprintet er stedet der en ingeniør bestemte hva regelen gjør, og å velge hvilken pumpe den overvåker er akkurat den avgjørelsen en operatør tar hele dagen. Den farlige delen, hva regelen styrer, ble bestemt da blueprintet ble skrevet, av noen med `blueprints.write`. Å slette eller redigere regelen for hånd etterpå er fortsatt `automations.write`, administrator.
+Operatører kan lage regler fordi blueprinten er stedet der en ingeniør bestemte hva regelen gjør. Å velge hvilken pumpe den overvåker, er akkurat det valget en operatør tar hele dagen. Den farlige delen, hva regelen styrer, ble bestemt da blueprinten ble skrevet, av noen med `blueprints.write`. Å slette eller redigere regelen for hånd etterpå er fortsatt `automations.write`, admin.
 
-Å slette et blueprint som en regel er laget fra, avvises, med navn på reglene. Slett dem først. Et innebygd blueprint kan ikke redigeres eller slettes.
+Å slette en blueprint som en regel er laget fra, avvises, og avvisningen nevner reglene. Slett dem først. En innebygd blueprint kan ikke redigeres eller slettes.
 
-## Agenter
+## Agenter forhåndsviser først og lager så regelen
 
-En agent får `list_blueprints`, `preview_blueprint` og `instantiate_blueprint` (og `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` og `delete_blueprint`): den finner riktig blueprint, finner ut inndataene, viser hva regelen ville gjort og lager den, gjennom samme rute som skjermen bruker, med de samme inndatakontrollene og agentens navn i loggboken. En regel er en stående ordre om å kommandere utstyr hver gang utløseren trigges, så forhåndsvisningen kommer først, og hver skriving regelen deretter gjør, møter Safe writes. Se [Agenttilgang](/nb/iot/mcp/#blueprints).
+En agent får `list_blueprints`, `preview_blueprint` og `instantiate_blueprint`. Den får også `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` og `delete_blueprint`. Den finner riktig blueprint, regner ut inngangene, viser hva regelen ville gjort, og lager den. Den går gjennom samme rute som skjermen bruker, med de samme inngangssjekkene. Agentens navn står mot den i loggboken.
 
-## Hvor alt havner
+En regel er en stående ordre om å styre utstyr hver gang triggeren utløses, så forhåndsvisningen kommer først. Hver skriving regelen deretter gjør, møter Safe writes. Se [Agent access](/nb/iot/mcp/#blueprints).
 
-- **Blueprints** anlegget har skrevet, ligger i tabellen `blueprints`. De innebygde ligger i binærfilen og lagres aldri.
-- **En regel laget fra ett** er en rad i `automations` som alle andre, med `blueprint_id`, `blueprint_version` og `blueprint_inputs` som sier hvor den kom fra. `GET /api/automations` har dem som `blueprintId`, `blueprintVersion` og `blueprintInputs`.
-- **Hver endring** står i systemloggen og loggboken, med hvem som gjorde den: *blueprint opprettet*, *blueprint lagret, nå versjon 2*, *automasjon laget fra blueprint motor_running_too_long versjon 1*, *automasjon oppgradert fra blueprint pump_watch versjon 1 til 2*, *blueprint slettet*.
-- **Sikkerhetskopier** inneholder både blueprintene og hver regels festede versjon, så et gjenopprettet anlegg tilbyr nøyaktig de oppgraderingene det tilbød før. En sikkerhetskopi fra før blueprints fantes, gjenoppretter hver regel som skrevet for hånd.
-- En regel der blueprintet er borte (et innebygd en senere utgave tok bort, for eksempel) fortsetter å kjøre akkurat som den er. Det er bare ingenting å oppgradere den til.
+## Hvor blueprints og reglene deres lagres
+
+* **Blueprints** anlegget skrev, ligger i tabellen `blueprints`. De innebygde ligger i binærfilen og lagres aldri.
+* **En regel laget fra en** er en rad i `automations` som alle andre. Den har `blueprint_id`, `blueprint_version` og `blueprint_inputs`, som sier hvor den kom fra. `GET /api/automations` har dem som `blueprintId`, `blueprintVersion` og `blueprintInputs`.
+* **Hver endring** står i systemloggen og loggboken, med hvem som gjorde den. Linjene lyder *blueprint created*, *blueprint saved, now version 2*, *automation made from blueprint motor_running_too_long version 1*, *automation upgraded from blueprint pump_watch version 1 to 2* og *blueprint deleted*.
+* **Sikkerhetskopier** bærer både blueprintene og hver regels festing, så et gjenopprettet anlegg tilbyr nøyaktig de oppgraderingene det tilbød før. En sikkerhetskopi fra før blueprints fantes, gjenoppretter hver regel som skrevet for hånd.
+* En regel hvis blueprint er borte, fortsetter å kjøre akkurat som den er. Et eksempel er en innebygd en som en senere utgave fjernet. Det er bare ingenting å oppgradere den til.

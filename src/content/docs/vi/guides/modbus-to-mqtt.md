@@ -31,7 +31,7 @@ HotLoop đọc các thiết bị Modbus TCP và RTU rồi phát hành lên broke
 
 ## Cổng PLC cho cả nhà máy
 
-Modbus là "con ngựa thồ" của dữ liệu nhà máy từ năm 1979. HotLoop là một cổng PLC với hai mươi trình điều khiển gốc. Cùng một thiết bị đọc OPC UA, EtherNet/IP, S7comm, MTConnect và nhiều loại khác bên cạnh Modbus. Trình điều khiển Modbus đã được kiểm chứng với các máy chủ Modbus thật qua TCP trên máy thật, kiểm thử ngày 2026-11-17. Mỗi trình điều khiển đều nêu rõ nó đã được kiểm thử với gì. Thêm lịch sử và báo động trong HotLoop Gateway, và một công cụ bao phủ cả site.
+Modbus là con ngựa thồ năm 1979 của dữ liệu nhà máy. HotLoop là cổng PLC với hai mươi mốt trình điều khiển gốc. Cùng một hộp đọc OPC UA, EtherNet/IP, S7comm, MTConnect và hơn thế nữa bên cạnh Modbus. Trình điều khiển Modbus được kiểm chứng với máy chủ Modbus thật qua TCP trên bare metal, kiểm thử ngày 2026-11-17. Mỗi trình điều khiển liệt kê những gì nó đã được kiểm thử. Thêm lịch sử và báo động trong HotLoop Gateway và một công cụ bao trọn nhà máy.
 
 [Xem HotLoop Gateway.](https://hotloop.io/gateway/)
 
@@ -112,4 +112,4 @@ HotLoop thăm dò các thiết bị Modbus TCP và RTU rồi phát hành lên m�
 
 ### HotLoop có phải là cổng PLC cho nhiều thứ hơn Modbus không?
 
-Có. HotLoop đi kèm hai mươi trình điều khiển gốc. Chúng gồm OPC UA, Modbus TCP và RTU, MQTT và Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP và SNMP. Mỗi trình điều khiển đều nêu rõ nó đã được kiểm thử với gì.
+Có. HotLoop đi kèm hai mươi mốt trình điều khiển gốc. Chúng gồm OPC UA, Modbus TCP và RTU, MQTT và Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP và SNMP. Mỗi trình điều khiển liệt kê những gì nó đã được kiểm thử.

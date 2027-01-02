@@ -1,38 +1,42 @@
 ---
 title: "Sikkerhetskopier og gjenoppretting"
-description: "Logiske øyeblikksbilder av databasen, gjenopprettinger som avviser et nyere skjema, og hvorfor nøkkelen til enhetspassordene må sikkerhetskopieres for seg."
+description: "Ta logiske øyeblikksbilder av databasen, gjenopprett dem med vern mot et nyere skjema, og sikkerhetskopier passordnøkkelen til enhetene adskilt fra dem."
 ---
 
-HotLoop tar logiske øyeblikksbilder av historikeren, bare tabelldata, og gjenoppretter dem, siden 4.12.0. På som standard, daglig (`HOTLOOP_BACKUP_ENABLED`, `HOTLOOP_BACKUP_INTERVAL` 24h), i binærfilen og i Helm-chartet. Sikkerhetskopier går under `HOTLOOP_BACKUP_DIR`, som som standard er `backups` i HotLoops datakatalog (`HOTLOOP_DATA_DIR`, ellers `/data` når den kan skrives til, ellers `~/.local/share/hotloop`): en utrulling som ikke har konfigurert et sikkerhetskopivolum bør ikke ha denne prosessen til å skrive i det stille inn i en containers flyktige filsystem.
+:::note[Dekker også det som kommer]
+Noe av denne siden er nyere enn HotLoop core 4.33.1, så [utgivelsesnotatene](/nb/releases/) sier hva installasjonen din inneholder.
+:::
 
-## Hva dette er
+HotLoop sikkerhetskopierer dataene fra fabrikken din hver dag og gjenoppretter dem med én kommando. En død disk koster deg da en gjenoppretting, ikke en gjenoppbygging. Det tar logiske øyeblikksbilder av historian, med bare tabelldata, og gjenoppretter dem, siden 4.12.0. Sikkerhetskopier er på som standard, daglig (`HOTLOOP_BACKUP_ENABLED`, `HOTLOOP_BACKUP_INTERVAL` 24h), i binærfilen og i Helm-chartet. De havner under `HOTLOOP_BACKUP_DIR`, som som standard er `backups` i datamappen til HotLoop. Det er `HOTLOOP_DATA_DIR`, ellers `/data` når den er skrivbar, ellers `~/.local/share/hotloop`. En installasjon uten konfigurert sikkerhetskopivolum skriver derfor aldri sikkerhetskopier i stillhet inn i det flyktige filsystemet til en container.
 
-En sikkerhetskopi er en katalog: én fil per tabell pluss en liten `manifest.json` (HotLoop-versjon, skjemamigreringene databasen hadde kjørt, tidsstempel, og hver tabells radantall og kolonner med typene deres).
+## Hva en sikkerhetskopi gir deg
 
-## Hva dette ikke er
+En sikkerhetskopi er et øyeblikksbilde av hver rad i hver tabell med brukerdata. Hver sikkerhetskopi er en mappe med én fil per tabell og en liten `manifest.json`. Manifestet holder HotLoop-versjonen, migreringene databasen hadde kjørt og tidsstempelet. Det holder også radantallet og kolonnene med typene deres for hver tabell.
 
-- **Ikke `pg_dump`/`pg_restore`.** Gateways kjøretidsbilde (`gcr.io/distroless/static-debian12:nonroot`) er med vilje en statisk binærfil og ingenting mer: ingen shell, ingen pakkebehandler, ingen eksterne binærfiler av noe slag. Alt her går over den samme databaseforbindelsen som appen allerede har.
+## Der sikkerhetskopiene slutter og din egen plan begynner
+
+- **Ikke `pg_dump`/`pg_restore`.** Kjøretidsbildet til Gateway (`gcr.io/distroless/static-debian12:nonroot`) er bevisst en statisk binærfil og ingenting annet. Det har ikke noe skall, ingen pakkebehandler og ingen eksterne binærfiler av noe slag. Alt her går over den samme databasetilkoblingen appen allerede har.
 - **Ikke en skjemasikkerhetskopi.** Skjemaet bygges automatisk opp igjen ved hver oppstart (`HOTLOOP_DB_MIGRATE`, på som standard). En sikkerhetskopi tar bare med *dataene* i tabellene, og en gjenoppretting forutsetter alltid at skjemaet først er bygd opp av disse migreringene.
-- **Ikke gjenoppretting til et bestemt tidspunkt.** Her finnes ingen WAL-arkivering og ingen kontinuerlig replikering. En sikkerhetskopi er et øyeblikksbilde fra det den kjørte; alt som skrives etter det og før neste sikkerhetskopi, er ikke dekket.
-- **Ikke lagring utenfor enheten.** Sikkerhetskopikatalogen (`HOTLOOP_BACKUP_DIR`, ment å ligge på PVC-en `backup.persistence` som dette chartet setter opp) er fortsatt ett enkelt volum i samme klynge. Å få sikkerhetskopiene over på lagring som er virkelig varig, replikert eller frakoblet (kopiere volumet til objektlagring, ta øyeblikksbilde av PVC-en, det driftspersonellets faktiske infrastruktur tilbyr) er driftspersonellets jobb, på samme måte som dette prosjektet allerede behandler varig lagring som infrastrukturens ansvar og ikke noe appen finner opp en multiskybasert sikkerhetskopiadapter for.
+- **Ikke gjenoppretting til et vilkårlig tidspunkt.** Det finnes ikke WAL-arkivering og ingen kontinuerlig replikering her, så en sikkerhetskopi er et øyeblikksbilde fra det øyeblikket den kjørte. Alt som er skrevet etter den og før den neste, er ikke dekket.
+- **Ikke lagring utenfor boksen.** Sikkerhetskopimappen (`HOTLOOP_BACKUP_DIR`, støttet av `backup.persistence`-PVC-en i chartet) er fortsatt ett volum i samme klynge. Å få sikkerhetskopiene over på varig, replikert eller frakoblet lagring er driftsansvarliges jobb. Kopier volumet til objektlagring, ta et øyeblikksbilde av PVC-en, eller bruk det infrastrukturen din tilbyr. HotLoop ser på varig lagring som infrastrukturens ansvar og finner ikke opp en flerskyadapter for det.
 
 ## Beskytt sikkerhetskopifilene
 
-Sikkerhetskopifiler er sensitive. Filen `users.copy` inneholder bcrypt-hasher av passord og kiosk-PIN-koder, og `sessions.copy` og `write_audit.copy` inneholder øktposter og revisjonssporet for skriving. Filer opprettes med modus `0640` (og sikkerhetskopikatalogen med `0750`), og en fil som allerede finnes, er en feil i stedet for å bli overskrevet, men det er et minimum og ingen erstatning for å beskytte volumet: ha sikkerhetskopivolumet på lagring som er kryptert i hvile, begrens hvem og hva som kan lese det, og vis samme omsorg for enhver kopi utenfor enheten som driftspersonell lager.
+Sikkerhetskopifiler er sensitive. Filen `users.copy` holder bcrypt-passord- og kiosk-PIN-hasher. `sessions.copy` og `write_audit.copy` holder sesjonsoppføringer og revisjonssporet for skriving. Filene opprettes med modus `0640` (sikkerhetskopimappen med `0750`). En fil som allerede finnes, er en feil og overskrives aldri. Det er et gulv, ikke en erstatning for å beskytte volumet. Hold sikkerhetskopivolumet på lagring som er kryptert i hvile, og begrens hvem og hva som kan lese det. Gi hver kopi utenfor boksen samme omsorg.
 
-Filen `devices.copy` inneholder adressen og protokollkonfigurasjonen til hver enhet slik de er lagret, inkludert legitimasjonen driverne logger inn med. Hvor lesbare de er, avhenger av nøkkelen, nedenfor. Siden 4.15.1 skjuler API-et all enhetslegitimasjon for alle roller, administrator inkludert; en sikkerhetskopifil ligger ikke bak API-et. Se [Autentisering og brukere](/nb/iot/authentication/#hvor-legitimasjon-fortsatt-ligger-i-klartekst).
+Filen `devices.copy` holder adressen og protokollkonfigurasjonen til hver enhet slik de er lagret. Det inkluderer legitimasjonen driverne logger inn med. Hvor lesbar den er, avhenger av nøkkelen, under. Siden 4.15.1 skjuler API-et all enhetslegitimasjon for alle roller, admin inkludert, men en sikkerhetskopifil ligger ikke bak API-et. Se [Innlogging og brukere](/nb/iot/authentication/#hvor-legitimasjon-fortsatt-ligger-i-klartekst).
 
 ## Enhetslegitimasjon og den hemmelige nøkkelen
 
-En sikkerhetskopi er filen som blir kopiert til en bærbar, en delt mappe og en sak. Derfor er legitimasjonen i den kryptert, med en nøkkel som aldri ligger i databasen og aldri i en sikkerhetskopi.
+En sikkerhetskopi blir kopiert til en laptop, en delt mappe og en sak, så legitimasjonen i den er kryptert. Nøkkelen ligger aldri i databasen og aldri i en sikkerhetskopi.
 
-- **Med `HOTLOOP_SECRET_KEY_FILE` satt** (chartet setter den, med en nøkkel det genererer ved installasjon og beholder gjennom oppgraderinger og avinstallasjoner) er all nøkkelbeskyttet legitimasjon (`password` for OPC UA-, CODESYS-, MQTT-, HTTP-, MTConnect- og UniFi-enheter, `community` og passfraser for SNMP-enheter, HTTP- og MTConnect-hodeverdier som API-nøkler, passordet til hver annen MQTT-broker oppdagelsen lytter til, og passordet til hvert historian-mål) kryptert i databasen, og `devices.copy`, `mqtt_sources.copy` og `historian_targets.copy` inneholder chifferteksten. Manifestet oppgir nøkkelen det ble kryptert med som `secretKeyIds`: en id, aldri nøkkelen.
-- **Uten den** ligger legitimasjonen i databasen og i `devices.copy` i klartekst, og HotLoop sier det i oppstartsloggen. UniFi-konsoller, MQTT-brokere med passord og historian-mål med passord kan ikke lagres i det hele tatt uten nøkkel. Sett en og start på nytt: alt som allerede er lagret, krypteres ved den oppstarten.
-- **Legitimasjon skrevet i en URL eller i tekst forsegles også** (`mqtt://user:pass@host`, en spørringsverdi `?token=` eller `?api_key=`, en HTTP-`body` som nevner et passord). En enhets adresse eller alternativ som har en slik i seg, forsegles hel, og driverne får den tilbake nøyaktig slik den ble skrevet. En URL uten noe hemmelig i seg blir lesbar. Uten nøkkel ligger disse i klartekst som resten, og oppstartsloggen sier det; med nøkkel forsegles alt som allerede er lagret, ved den oppstarten. Passordalternativet er fortsatt det beste stedet for et passord.
+- **Med `HOTLOOP_SECRET_KEY_FILE` satt** (chartet setter den, med en nøkkel det lager ved installasjon og beholder gjennom oppgraderinger og avinstallasjoner) er hver nøklet legitimasjon kryptert i databasen. Det dekker `password` for OPC UA-, CODESYS-, MQTT-, HTTP-, MTConnect- og UniFi-enheter, `community` og passfraser for SNMP-enheter, verdiene i HTTP- og MTConnect-headere som API-nøkler, passordet til hver annen MQTT-megler discovery lytter til, og passordet til hvert historian-mål. `devices.copy`, `mqtt_sources.copy` og `historian_targets.copy` holder chifferteksten. Manifestet lister nøkkelen den ble kryptert med som `secretKeyIds`: en id, aldri nøkkelen.
+- **Uten den** ligger denne legitimasjonen i databasen og i `devices.copy` i klartekst, og HotLoop sier det i oppstartsloggen. Uten nøkkel kan du ikke lagre UniFi-konsoller, MQTT-meglere med passord eller historian-mål med passord. Sett en og start på nytt, så krypteres alt som allerede er lagret, ved den starten.
+- **En legitimasjon skrevet inn i en URL eller en tekst forsegles også**: `mqtt://user:pass@host`, en `?token=`- eller `?api_key=`-spørringsverdi, eller en HTTP-`body` som nevner et passord. En adresse eller et alternativ på en enhet som har en i seg, forsegles helt. Driverne får den tilbake akkurat slik den ble skrevet. En URL uten noe hemmelig i seg forblir lesbar. Uten nøkkel ligger disse i klartekst som resten, og oppstartsloggen sier det. Med nøkkel forsegles alt som allerede er lagret, ved den starten. Passordalternativet er fortsatt det bedre stedet for en.
 
-**Gjenoppretting trenger den samme nøkkelen.** `--restore-from` kontrollerer manifestet før den laster en rad: en sikkerhetskopi kryptert med en nøkkel HotLoop-en som gjenoppretter ikke har, avvises, og feilen oppgir nøkkelen som trengs. Gjenopprett med den nøkkelfilen montert. Hvis nøkkelen er borte for godt, legg til `--restore-keep-unreadable-credentials`: alt annet kommer tilbake, og hver enhet der legitimasjonen ikke kan åpnes, blir stående nede og sier hvilken nøkkel den trenger, til noen legger inn legitimasjonen på nytt. En sikkerhetskopi tatt før det fantes nøkkel, kan gjenopprettes hvor som helst, og legitimasjonen krypteres så snart gjenopprettingen er ferdig.
+**Gjenoppretting trenger samme nøkkel.** `--restore-from` sjekker manifestet før den laster en rad, og avviser en sikkerhetskopi kryptert med en nøkkel HotLoop som gjenoppretter, ikke har. Feilen nevner nøkkelen den trenger. Gjenopprett med den nøkkelfilen montert. Hvis nøkkelen er borte for godt, legg til `--restore-keep-unreadable-credentials`. Alt annet kommer tilbake. Hver enhet der legitimasjonen ikke kan åpnes, forblir nede og sier hvilken nøkkel den trenger, til noen skriver inn legitimasjonen på nytt. En sikkerhetskopi tatt før det fantes en nøkkel, gjenopprettes hvor som helst. Legitimasjonen krypteres så snart gjenopprettingen er ferdig.
 
-**Oppbevar nøkkelen et sted sikkerhetskopien ikke er.** En nøkkel lagret ved siden av sikkerhetskopiene beskytter ingenting. Med chartet er det Secret-en `<release>-secret-key`; ta sikkerhetskopi av den slik du tar sikkerhetskopi av resten av klyngens secrets, hver for seg.
+**Ha nøkkelen et sted sikkerhetskopien ikke er.** En nøkkel som ligger ved siden av sikkerhetskopiene sine, beskytter ingenting. Med chartet er det Secret-en `<release>-secret-key`, som du sikkerhetskopierer separat, som resten av hemmelighetene i klyngen.
 
 ## Hva som sikkerhetskopieres, og i hvilken rekkefølge
 
@@ -47,28 +51,28 @@ energy_buckets → fleet_members → report_definitions →
 report_runs → entity_state_log → tag_history
 ```
 
-(Forkortet; `backup.Tables` er hele listen, med entitets- og utstyrstabellene og `entity_last_state`.) Loggbokens `entity_state_log` er partisjonert per måned i begge historikkmodusene og kommer rett før `tag_history`, den eneste tabellen som er større. En gjenoppretting laster radene før noen av de månedlige partisjonene finnes, så de havner i standardpartisjonen. Loggbokens vedlikehold, når en Gateway som tar opp, starter, lager forrige og denne månedens partisjoner rundt radene som hører hjemme i dem, og sletter eldre rader fra standardpartisjonen etter hvert som de passerer oppbevaringstiden, så oppbevaringen når hver gjenopprettet rad. Se [Loggbok](/nb/iot/logbook/).
+Denne listen er forkortet, og `backup.Tables` er hele listen, med entitets- og utstyrstabellene og `entity_last_state`. `entity_state_log` i loggboken er partisjonert per måned i begge historikkmodusene. Den står rett før `tag_history`, den eneste tabellen som er større. En gjenoppretting laster radene før noen av månedspartisjonene finnes, så de havner i standardpartisjonen. Når en opptakende Gateway starter, lager vedlikeholdet av loggboken partisjonene for forrige og denne måneden rundt radene som hører hjemme der. Det sletter eldre rader fra standardpartisjonen etter hvert som de passerer oppbevaringstiden, så oppbevaringen når hver gjenopprettet rad. Se [Loggbok](/nb/iot/logbook/).
 
-Skript kommer tilbake med historikken sin. En kjøring sikkerhetskopien tok midt i, kommer tilbake som `running`, og Gateways første oppstart markerer den som avbrutt, `interrupted by restart`, på samme måte som en kjøring et krasj kuttet: ingenting gjenopptar en kjøring. Se [Skript](/nb/iot/scripts/).
+Skript kommer tilbake med historikken sin. En kjøring sikkerhetskopien fanget midt i, kommer tilbake som `running`. Den første starten til Gateway markerer den som avbrutt, `interrupted by restart`, på samme måte som en kjøring et krasj kuttet av, fordi ingenting gjenopptar en kjøring. Se [Skript](/nb/iot/scripts/).
 
-Oppskrifter kommer tilbake med hver versjon og hver anvendelse. En anvendelse sikkerhetskopien tok halvveis, kommer tilbake som `applying`, og Gateways første oppstart markerer den som `failed`, med peker til kall-iden i skriverevisjonen: ingenting gjenopptar en, og ingenting angrer en. Se [Settpunktoppskrifter](/nb/iot/recipes/).
+Oppskrifter kommer tilbake med hver versjon og hver anvendelse. En anvendelse sikkerhetskopien fanget halvveis, kommer tilbake som `applying`. Den første starten til Gateway markerer den som `failed`, med henvisning til call-id-en i skriverevisjonen, fordi ingenting gjenopptar en og ingenting angrer en. Se [Settpunktoppskrifter](/nb/iot/recipes/).
 
 `schema_migrations` er med vilje utelatt: `store.Migrate` bygger den opp igjen, sammen med DDL-en til hver tabell, fra de innebygde migreringene. Den er den eneste oppføringen i `backup.ExcludedTables`, som registrerer hvorfor hver utelatt tabell er utelatt.
 
 Listen vedlikeholdes for hånd, og slik kan en tabell bli lagt til av en migrering og i det stille mangle i alle sikkerhetskopier etterpå. To tester verner mot det, og begge kjører mot en ekte database i begge lagringsmodusene. Tabellene for planlagte rapporter (`report_definitions`, `report_runs`) er de første tabellene som er lagt til under disse vernene. Rapportenes utdatafiler ligger på rapportvolumet og er ikke en del av en databasesikkerhetskopi. `tag_history` lastes sist ved gjenoppretting: den har ingen egen fremmednøkkel og er med god margin den største tabellen, så hver liten konfigurasjonstabell feiler raskt, hvis den skal feile, før det lange trinnet i det hele tatt starter.
 
-**`settings` har ett bevisst unntak.** Raden `history_mode` skrives av `store.ensureHistorySchema` selv, én gang, i det øyeblikket `Migrate` bygger et skjema fra ingenting: den registrerer om *denne serveren* bygde `tag_history` som en TimescaleDB-hypertable eller som en nativt partisjonert tabell, noe som er et faktum om databasen `Migrate` nettopp kjørte mot, ikke om anlegget. Den er utelatt fra både sikkerhetskopieringen og gjenopprettingen av `settings`: å gjenopprette en kildeinstallasjons historiske avgjørelse på et mål med andre egenskaper (eller bare på en ny `Migrate`-kjøring mot samme type server) kunne skrive om denne raden til å beskrive en form målet faktisk ikke har. Målets egen `Migrate` har allerede tatt riktig avgjørelse før `Restore` i det hele tatt ser på `settings`, og den avgjørelsen blir latt være.
+**`settings` har ett bevisst unntak.** Raden `history_mode` skrives av `store.ensureHistorySchema` selv, én gang, i det øyeblikket `Migrate` bygger et skjema fra ingenting. Den registrerer om *denne serveren* bygde `tag_history` som en TimescaleDB-hypertabell eller som en nativt partisjonert tabell, noe som er et faktum om databasen `Migrate` nettopp kjørte mot, ikke om fabrikken. Den er utelatt fra både sikkerhetskopien og gjenopprettingen av `settings`: Å gjenopprette den historiske beslutningen til en kildeinstallasjon på et mål med andre egenskaper (eller bare på en fersk `Migrate`-kjøring mot samme type server) ville skrevet om denne raden til å beskrive en form målet ikke har. Målets eget `Migrate` har allerede tatt det riktige valget før `Restore` i det hele tatt ser på `settings`, og det valget blir stående.
 
-## Sikkerhetskopier på forespørsel
+## Ta en sikkerhetskopi på forespørsel
 
 - `POST /api/backup` (`backup.run`, bare administrator) tar en sikkerhetskopi akkurat nå og returnerer manifestet.
 - `GET /api/backup` (`backup.read`, bare administrator) lister det som ligger på sikkerhetskopivolumet: navn, størrelse på disk og manifestet (tabelliste, radantall, HotLoop-versjon, tidsstempel) for hver enkelt.
 
-Begge er bare for administrator ved at de er utelatt fra operatørrollen, den samme innsnevringen som `fleet.restart`/`fleet.config`/`notify.test` allerede bruker på andre driftshandlinger, «gjør det nå»-handlinger eller handlinger med administrativt omfang. Radantallene i en sikkerhetskopiliste, inkludert `users` og `sessions`, ligner mer på en administrativ diagnostikk enn på lesingene fra anleggsgulvet (enheter, tagger, alarmer) operatørrollen skal se, så `backup.read` ble ikke delt ut til en lavere tillatelse slik noen lesinger er; det er en vurdering, ikke en teknisk begrensning, og kan tas opp igjen hvis en reell operatørarbeidsflyt trenger det.
+Begge er bare for admin ved utelatelse fra operatørrollen, den samme innsnevringen `fleet.restart`/`fleet.config`/`notify.test` allerede bruker på andre operative "gjør det nå"-handlinger eller administrativt avgrensede handlinger. Radantallene i en sikkerhetskopiliste, også `users` og `sessions`, ligner mer på en administrativ diagnose enn på lesingene på anleggsnivå (enheter, tagger, alarmer) operatørrollen skal se, så `backup.read` ble ikke delt ut til en lavere tillatelse slik noen lesinger er; det er et skjønn, ikke en teknisk begrensning, og det er åpent for endring når en ekte operatørarbeidsflyt trenger det.
 
-## Tidsplan og oppbevaring
+## Planlegg sikkerhetskopier og bestem hvor lenge de beholdes
 
-`HOTLOOP_BACKUP_INTERVAL` (f.eks. `24h`) kjører en sikkerhetskopi med fast takt. Dette er med vilje et vanlig intervall og ikke en cron-uttrykkstolker: det realistiske behovet er «ta sikkerhetskopi av dette med jevne mellomrom», og dette prosjektets egen konvensjon er å ikke bygge for et behov ingen har ennå. Å la den stå usatt (eller `0`) slår av planleggeren; endepunktet på forespørsel virker fortsatt, for en operatør eller en ekstern cron som heller vil utløse det selv.
+`HOTLOOP_BACKUP_INTERVAL` (f.eks. `24h`) kjører en sikkerhetskopi i et fast tak. Det er bevisst et enkelt intervall og ikke en cron-uttrykksparser, fordi det reelle behovet er "ta sikkerhetskopi av dette iblant", og dette prosjektet bygger ingenting for et behov ingen har ennå. Lar du det stå usatt (eller `0`), er planleggeren av; endepunktet på forespørsel virker fortsatt, for en operatør eller en ekstern cron som heller vil utløse det selv.
 
 `HOTLOOP_BACKUP_RETAIN` (standard `7`) beholder de nyeste N sikkerhetskopikatalogene og sletter eldre etter hver vellykket sikkerhetskopi. `0` eller lavere beholder alt, et valg driftspersonell må ta bevisst på et lite volum.
 
@@ -92,7 +96,7 @@ Hva dette gjør, i rekkefølge:
 4. Laster hver tabell, i avhengighetsrekkefølge, i én enkelt transaksjon, inn i kolonnene manifestet oppgir.
 5. Nullstiller den underliggende sekvensen for hver tabell med `bigserial`-primærnøkkel (`tags`, `alarm_events`, `automation_runs`, `events`, `write_audit`, `sessions`) til én over den høyeste gjenopprettede iden: `COPY FROM STDIN` laster eksplisitte id-verdier uten å røre sekvensen, så å hoppe over dette ville latt den aller neste vanlige innsettingen kollidere med en gjenopprettet rad.
 6. Teller hver tabell på nytt og sammenligner med manifestets radantall, i den samme fortsatt åpne transaksjonen.
-7. Bekrefter bare hvis alle tellingene stemte. En avvikende telling, eller en feil i et tidligere trinn, ruller hele transaksjonen tilbake og lar måldatabasen være akkurat så tom som den var, aldri delvis lastet.
+7. Committer først når hvert antall stemte. En avvikende verdi, eller en feil i et tidligere trinn, ruller hele transaksjonen tilbake. Måldatabasen forblir akkurat så tom som den ble funnet, aldri delvis lastet.
 8. Avslutter. Ingenting annet i prosessen starter: ingen polling-planlegger, ingen alarmmotor, ingen API-server. En gjenoppretting har ingen bruk for noen av dem, og å starte kjøretiden mot en database midt i gjenoppretting ville vært en fare i seg selv.
 
 ### Bytte til PostgreSQL 17
@@ -123,7 +127,7 @@ Restore it with HotLoop <its version> or a later release
 
 - en kolonne den kjørende tabellen ikke har, avvises, med mindre `backup.columnRenames` knytter den til det nye navnet. En migrering som omdøper en kolonne legger til den oppføringen, og en test som gjenoppretter en sikkerhetskopi fra før den, i samme endring. Det finnes ingen omdøpinger i dag, så tabellen er tom;
 - en kolonne der typen er endret, avvises. Binær COPY bærer ingen typer, så bytene ville blitt lest som den nye typen eller avvist halvveis;
-- en kolonne den kjørende tabellen har lagt til som `NOT NULL` uten standardverdi, avvises, fordi ingenting kunne fylle den.
+- en kolonne som den kjørende tabellen har lagt til som `NOT NULL` uten standardverdi, avvises, fordi ingenting kan fylle den.
 
 Utveien er den samme for alle tre: gjenopprett med utgaven som tok sikkerhetskopien, og oppgrader deretter den databasen på stedet, som er måten migreringen var ment å møte de dataene på.
 
@@ -132,7 +136,7 @@ Utveien er den samme for alle tre: gjenopprett med utgaven som tok sikkerhetskop
 **Sikkerhetskopier tatt før manifestene registrerte noe av dette** (hver sikkerhetskopi tatt før denne utgaven) har ingen kolonnelister og intet skjema. De gjenopprettes likevel:
 
 - Uten kolonnelister faller gjenopprettingen tilbake på posisjon. En fil med færre kolonner enn tabellen går inn i tabellens første kolonner, og resten får standardverdiene. Det stemmer for alle skjemaer så langt, fordi hver migrering til nå bare har lagt til kolonner, og `ALTER TABLE ADD COLUMN` legger alltid til sist. En fil med flere kolonner enn tabellen avvises av PostgreSQL selv.
-- Uten skjema antar gjenopprettingen at sikkerhetskopien er så ny som den overhodet kan være: `0007_service_audit.sql`, den nyeste migreringen som fantes da manifestene begynte å registrere den. Den antakelsen kan bare avvise en gjenoppretting som ville fungert, aldri slippe gjennom en som ikke ville. I praksis avviser den ingenting, fordi enhver HotLoop med denne kontrollen allerede har kjørt hver migrering opp til den.
+- Uten skjema antar gjenopprettingen at sikkerhetskopien er så ny den mulig kan være: `0007_service_audit.sql`, den nyeste migreringen det fantes da manifestene begynte å registrere den. Den antakelsen kan bare avvise en gjenoppretting som ville virket, aldri slippe gjennom en som ikke ville. I praksis avviser den ingenting, fordi enhver HotLoop med denne sjekken allerede har kjørt hver migrering fram til den.
 
 Den første sikkerhetskopien denne utgaven tar, registrerer alt, så reserveløsningen betyr bare noe for sikkerhetskopier som allerede ligger på et sikkerhetskopivolum.
 
@@ -148,13 +152,13 @@ Den første sikkerhetskopien denne utgaven tar, registrerer alt, så reserveløs
 
 En sikkerhetskopi er det samme uansett hvilken database som tok den: PostgreSQLs binære COPY-filer og et manifest som navngir hver kolonnes Postgres-type. Å flytte et anlegg fra en database til en annen er derfor en sikkerhetskopi på den gamle og en gjenoppretting inn i den nye. Ingenting mer.
 
-- **SQLite til Postgres eller TimescaleDB.** ARM-boksen som har vokst ut av filen sin. Ta en sikkerhetskopi, pek `HOTLOOP_DB_*` mot den nye serveren (`HOTLOOP_DB_TYPE=postgres`), gjenopprett. På en TimescaleDB-server havner historikken i en hypertable.
-- **Postgres eller TimescaleDB til SQLite.** Et anlegg som går ned på en liten enhet. Det samme motsatt vei, med `HOTLOOP_DB_TYPE=sqlite`.
+- **SQLite til Postgres eller TimescaleDB.** For en boks som har vokst ut av filen sin: ta en sikkerhetskopi, pek `HOTLOOP_DB_*` mot den nye serveren (`HOTLOOP_DB_TYPE=postgres`), gjenopprett. På en TimescaleDB-server havner historikken i en hypertabell.
+- **Postgres eller TimescaleDB til SQLite.** For en fabrikk som går ned på en liten boks, gjør det samme andre veien, med `HOTLOOP_DB_TYPE=sqlite`.
 - **Vanlig Postgres til TimescaleDB, og tilbake.** Historikkmodusen er klebrig, så å peke en Gateway mot en IoT-enhets vanlige Postgres beholder partisjonene. For å få en hypertable, gjenopprett inn i en fersk TimescaleDB. Motsatt vei får du partisjoner.
 
 Det som kontrolleres på vei inn, er det som kontrolleres for enhver gjenoppretting: hver kolonne etter navn og type mot målet, med SQLites kolonner lest som sine Postgres-typer, slik at en sikkerhetskopi fra den ene gjenopprettes inn i den andre eller avvises av samme grunn som ellers. `history_mode` kopieres aldri: målet beholder det sine egne migreringer bestemte. Sekvensene blir riktige på begge: på Postgres flytter `fixSequences` dem, og SQLites AUTOINCREMENT flytter seg selv forbi enhver id gjenopprettet inn i den.
 
-## Et øyeblikksbilde før en oppdatering
+## Ta et øyeblikksbilde før en oppdatering
 
 På som standard (`snapshot.enabled` i chartet, krever `backup.enabled`). Når en Helm-oppgradering flytter releasen til en annen chart-versjon, kjører en Job før oppgradering `hotloop --snapshot-to=/data/backups/snapshots/<the version it left>` før noe endres, og legger igjen en markør-ConfigMap kalt `<release>-snap-<version>` (punktum som bindestrek) når øyeblikksbildet er helt. Øyeblikksbildet er en sikkerhetskopi som alle andre, tatt i én konsistent lesing og lagret i en egen mappe slik at oppbevaringen av de daglige sikkerhetskopiene aldri teller eller sletter det.
 
@@ -163,9 +167,9 @@ På som standard (`snapshot.enabled` i chartet, krever `backup.enabled`). Når e
 - **Tilbakerullingen setter dataene tilbake.** Dashbordets ett-trykks tilbakerulling til en versjon der markøren finnes, setter `snapshot.restore`, og chartet kjører `hotloop --snapshot-restore` i en init-container, etter at databasen svarer og før appen starter, med den nyere poden borte. Den erstatter alle tabeller øyeblikksbildet har i én transaksjon, nøyaktig som API-ets gjenoppretting, og legger igjen `.restored` i øyeblikksbildets mappe med navnet på bildet den satte tilbake, så en pod-omstart aldri legger samme øyeblikksbilde over det anlegget har skrevet siden. Det anlegget skrev etter oppdateringen og før tilbakerullingen, erstattes av øyeblikksbildet: øyeblikksbildet er punktet tilbakerullingen går tilbake til.
 - **Hva den kan nå.** Gjenopprettingen er en del av chartet du ruller tilbake til, så den første tilbakerullingen som bringer data tilbake, går til en versjon som har denne funksjonen.
 
-## Slå den av og på
+## Slå sikkerhetskopier av og på
 
-En administrator slår den av eller på igjen fra Innstillinger, Innebygde tjenester, eller med MCPs `save_settings` (`ui.backupEnabled`, true eller false). Av stopper timeplanen og knappen Kjør sikkerhetskopi (rutene for sikkerhetskopi svarer at sikkerhetskopiering er slått av); på starter en ny timeplan fra det øyeblikket. Sikkerhetskopiene som allerede er tatt, blir på volumet uansett. Valget lagres i databasen, går foran `HOTLOOP_BACKUP_ENABLED` og består gjennom omstart og oppgradering; variabelen er bare standarden for en installasjon som aldri har valgt. Oppføringen viser om den kjører, og når den er på og ikke kjører, hvorfor (en sikkerhetskopi kunne ikke starte). Hver endring står i systemloggen med hvem som gjorde den.
+En admin slår den av eller på igjen under Innstillinger, Innebygde tjenester, eller med `save_settings` i MCP (`ui.backupEnabled`, true eller false). Av stopper planen og knappen Kjør sikkerhetskopi (sikkerhetskopirutene svarer at sikkerhetskopiering er slått av); på starter en ny plan fra det øyeblikket. Sikkerhetskopiene som allerede er tatt, blir liggende på volumet i begge tilfeller. Valget lagres i databasen, går foran `HOTLOOP_BACKUP_ENABLED` og består gjennom en omstart og en oppgradering; variabelen er bare standarden for en installasjon som aldri har valgt. Oppføringen viser om den kjører, og når den er på og ikke kjører, hvorfor (en sikkerhetskopi kunne ikke starte). Hver endring står i systemloggen med hvem som gjorde den.
 
 ## Konfigurasjon
 

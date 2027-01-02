@@ -5,23 +5,13 @@ description: "A roof weather station as one entity, with the dew point, heat ind
 editUrl: false
 ---
 
-A weather station on the roof of the plant, as one thing on the screen. HotLoop
-does not phone anybody to find out it is raining. The station says so: an
-Ecowitt or a Tempest over MQTT, a Davis or a Vaisala over Modbus, anything over
-OPC UA. A reading from any of those is already a tag, and a weather entity is the
-tags of one station, each in its role: the temperature, the humidity, the
-pressure, the wind, the rain and the sunlight.
+A weather station on the roof of the plant shows up as one thing on the screen. HotLoop does not phone anybody to find out it is raining, because the station says so. An Ecowitt or a Tempest reports over MQTT. A Davis or a Vaisala reports over Modbus, and anything else reports over OPC UA. A reading from any of those is already a tag. A weather entity is the tags of one station, each in its role. The roles are the temperature, humidity, pressure, wind, rain and sunlight.
 
-No weather service, no API key, no internet. A site whose uplink died three
-weeks ago still shows the temperature on its own roof. (For where the sun is,
-see [the sun](/iot/sun/); that is worked out from the site's latitude and longitude
-and needs no station at all.)
+No weather service, no API key, no internet. A site whose uplink died three weeks ago still shows the temperature on its own roof. For where the sun is, see [the sun](/iot/sun/). HotLoop works that out from the site's latitude and longitude, so it needs no station at all.
 
-## Building one
+## Build a station by naming its tags
 
-A weather entity is made the way a motor is (see
-[Entities](/iot/entities/#composite-equipment)): an admin names the tags. On the
-Entities screen, New equipment, Weather. Or over the API:
+An admin builds a weather entity the way a motor is built (see [Entities](/iot/entities/#composite-equipment)): by naming the tags. On the Entities screen, choose New equipment, then Weather. Or use the API:
 
 ```json
 POST /api/entities
@@ -37,10 +27,7 @@ POST /api/entities
 }
 ```
 
-Only `temperature` is required. A station with no rain gauge has no `rain_rate`
-and shows no rain row. Every role takes a number tag, and none of them is
-written: a station is read, never commanded, so no tag has to be armed and the
-entity takes no service.
+Only `temperature` is required. A station with no rain gauge has no `rain_rate` and shows no rain row. Every role takes a number tag, and none of them is written. A station is read and never commanded, so no tag has to be armed and the entity takes no service.
 
 | Role | <span class="sr-only">Details</span> | Attribute it makes |
 |---|---|---|
@@ -55,12 +42,11 @@ entity takes no service.
 | `solar_radiation` | sunlight on the sensor, usually W/m² | `solar_radiation` |
 | `uv_index` | the UV index | `uv_index` |
 
-Each attribute also carries `<name>_unit` with the unit of its tag, so a screen
-never has to guess whether the pressure is in hPa or inHg.
+Each attribute also carries `<name>_unit` with the unit of its tag. A screen never has to guess whether the pressure is in hPa or inHg.
 
-## What is worked out on the box
+## Dew point, heat index, and wind chill are worked out on the box
 
-Three values a station rarely sends, worked out from its own readings:
+A station rarely sends three values, so HotLoop works them out from its own readings:
 
 | Attribute | From | How |
 |---|---|---|
@@ -68,48 +54,48 @@ Three values a station rarely sends, worked out from its own readings:
 | `heat_index` | temperature, humidity | The National Weather Service's Rothfusz regression with its two published adjustments. It only exists from 80 °F (26.7 °C) up, because that is where the NWS stops using it |
 | `wind_chill` | temperature, wind speed | The NWS 2001 index. It only exists at or below 50 °F (10 °C) with wind over 3 mph, the range it was fitted to |
 
-They come back in the temperature's own unit, so a station in degrees Fahrenheit
-gets a dew point in degrees Fahrenheit. Temperature units HotLoop converts are
-°C, °F and K, and wind units m/s, km/h, mph, knots and ft/s, read from the tag's
-unit. A temperature tag with no unit is not converted by guessing: the entity's
-own `unit_of_measurement` can say what it is, and without either, nothing is
-worked out from it.
+They come back in the temperature's own unit. A station in degrees Fahrenheit gets a dew point in degrees Fahrenheit. HotLoop converts these units, and it reads them from the tag's unit:
 
-The heat index and the wind chill are not failures when they are missing. Below
-80 °F there is no heat index, and in calm or warm air there is no wind chill, so
-the card has no row for them.
+* Temperature: °C, °F and K.
+* Wind: m/s, km/h, mph, knots and ft/s.
 
-## A missing reading is not zero
+A temperature tag with no unit is not converted by guessing. The entity's own `unit_of_measurement` can say what it is, and without either, nothing is worked out from it.
 
-A weather entity is never optimistic, and never fills a gap with a number.
+A missing heat index or wind chill is not a failure:
+
+* Below 80 °F there is no heat index.
+* In calm or warm air there is no wind chill.
+
+The card has no row for either.
+
+## A missing reading is never shown as zero
+
+A weather entity is never optimistic, and it never fills a gap with a number:
 
 * A sensor that is not bound is not a row.
-* A sensor that is bound and cannot be read right now (its tag is bad, its device
-  is down, nothing has arrived yet) is left out of the attributes and named in
-  `unavailable`. The card says **Unavailable** where its number would be.
-* A reading that cannot be a measurement is treated the same way: a humidity
-  above 105 percent, a bearing outside 0 to 360 degrees, a negative rainfall or
-  wind speed. A humidity of 101 or 102, which a sensor in fog reads, is shown as
-  100. A pyranometer's small negative reading at night is shown as 0.
-* A value worked out from a reading that is unavailable is unavailable too, and
-  is named: no humidity means no `dew_point` and no `heat_index`.
-* If the temperature cannot be read, the state is `unknown` (or `unavailable`
-  when the device is down), with the usual quality, and the rest of the card
-  still shows what the other sensors say.
+* A bound sensor that cannot be read right now is named in `unavailable` and left out of the attributes. Its tag can be bad, its device can be down, or nothing has arrived yet. The card says **Unavailable** where its number would be.
+* A reading that cannot be a measurement is treated the same way. A humidity above 105 percent is one. So are a bearing outside 0 to 360 degrees and a negative rainfall or wind speed.
+* A humidity of 101 or 102, which a sensor in fog reads, is shown as 100. A pyranometer's small negative reading at night is shown as 0.
+* A value worked out from a reading that is unavailable is unavailable too, and it is named. No humidity means no `dew_point` and no `heat_index`.
+* If the temperature cannot be read, the state is `unknown`. It is `unavailable` when the device is down. The rest of the card still shows what the other sensors say.
 
-## On the screen
+## One tile shows every reading the station gives
 
-On the Entities screen a weather station is one tile: the temperature in large
-type, and under it a row for each reading the station gives, in a fixed order
-(humidity, pressure, wind, wind direction, gusts, rain rate, rain today,
-sunlight, UV index, dew point, heat index, wind chill). The temperature has the
-usual trend line. The card reads in every language the UI has, and lays out right
-to left in Arabic.
+A weather station is one tile on the Entities screen. It shows the temperature in large type, then a row for each reading in a fixed order:
 
-## MCP
+* Humidity.
+* Pressure.
+* Wind and wind direction.
+* Gusts.
+* Rain rate and rain today.
+* Sunlight and UV index.
+* Dew point, heat index and wind chill.
 
-Agents read and build a station through the tools every entity has, and one that
-tells them what a station takes:
+The temperature has the usual trend line. The card reads in every language the UI has, and it lays out right to left in Arabic.
+
+## Agents read and build a station through five MCP tools
+
+Agents use the tools every entity has, plus one that lists what a station takes:
 
 | Tool | Does |
 |---|---|
@@ -119,10 +105,10 @@ tells them what a station takes:
 | `list_entities` | Finds stations with `domain: weather` |
 | `delete_entity` | Removes one |
 
-`call_service` on a weather entity is refused: it takes no service.
+`call_service` on a weather entity is refused, because it takes no service.
 
-## What you get
+## What you get from a weather station
 
 * **Your station's own readings.** Weather is what your station measures, with no forecast service in the way.
-* **History is the tag's.** The trend line on the tile is the temperature tag's, and every other tag is in the historian like any other.
+* **History is the tag's.** The trend line on the tile is the temperature tag's. Every other tag is in the historian like any other.
 * **The station arrives as tags first.** Add its device (MQTT, Modbus or OPC UA), then bind the tags.

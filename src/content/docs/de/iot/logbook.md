@@ -3,11 +3,30 @@ title: "Logbuch"
 description: "Zustandsänderungen, Schreibvorgänge, Alarme, Regelläufe und Konfigurationsänderungen auf einer Zeitleiste, für das Werk, einen Bereich oder eine Entität."
 ---
 
-Eine einzige Zeitleiste dessen, was im Werk passiert ist, das Neueste zuerst: Die Pumpe ging an, jemand hat 180 in den Sollwert der Zone 1 geschrieben, der Alarm für hohe Temperatur wurde ausgelöst und quittiert, die Automatisierung zum Abkühlen lief, ein Gerät wurde umkonfiguriert. Für das ganze Werk, eine Stelle im Anlagenbaum samt allem darunter oder eine einzelne Entität. Es ist der Reiter Logbuch, ein Abschnitt in der Schublade jeder Entität, `GET /api/logbook` (siehe [die HTTP-API](/de/iot/api/#logbuch)) und das MCP-Werkzeug `get_logbook` (siehe [Agentenzugriff](/de/iot/mcp/)).
+Wenn etwas schiefgeht, lautet die erste Frage: „Was ist kurz davor passiert?“ Die Antwort lag früher an fünf Stellen:
 
-Die erste Frage, wenn etwas schiefgeht, lautet „Was ist kurz davor passiert?“, und bisher lag die Antwort an fünf Stellen: im Schreibprotokoll, in der Alarmhistorie, in den Läufen der Automatisierungen, im Systemprotokoll und in niemandes Erinnerung daran, was die Anlage selbst getan hat. Das Logbuch sind diese fünf in einer Liste.
+* Im Schreib-Audit.
+* Im Alarmverlauf.
+* In den Automatisierungsläufen.
+* Im Systemprotokoll.
+* In niemandes Erinnerung daran, was die Anlage getan hat.
 
-## Was drinsteht
+Das Logbuch fasst diese fünf in einer Liste zusammen, sodass Sie eine einzige Zeitleiste des Werks lesen, neueste zuerst:
+
+* Die Pumpe ist angegangen.
+* Jemand hat 180 in den Sollwert von Zone 1 geschrieben.
+* Der Alarm für hohe Temperatur wurde ausgelöst und quittiert.
+* Die Abkühl-Automatisierung lief.
+* Ein Gerät wurde neu konfiguriert.
+
+Lesen Sie es für das ganze Werk, für eine Stelle im Anlagenbaum mit allem darunter oder für eine Entität. Sie bekommen es auf vier Wegen:
+
+* Der Reiter Logbuch.
+* Ein Abschnitt in der Schublade jeder Entität.
+* `GET /api/logbook` (siehe [die HTTP-API](/de/iot/api/#logbuch)).
+* Das MCP-Werkzeug `get_logbook` (siehe [Agentenzugriff](/de/iot/mcp/)).
+
+## Eine Liste ersetzt die fünf Stellen, die Sie früher prüfen mussten
 
 | Art | Herkunft | Was eine Zeile sagt |
 |---|---|---|
@@ -19,55 +38,68 @@ Die erste Frage, wenn etwas schiefgeht, lautet „Was ist kurz davor passiert?�
 | `script` | `script_runs` | ein [Skript](/de/iot/scripts/) lief, wie es endete, wer es gestartet hat und was es aufgerufen hat |
 | `recipe` | `recipe_applications` | ein [Rezept](/de/iot/recipes/) wurde angewendet oder abgelehnt: welche Version, von wem, wie viele Ziele den Wert bekamen und zurückgelesen wurden |
 
-Nur `state` ist neu. Die anderen werden dort gelesen, wo sie schon liegen, zum Zeitpunkt der Abfrage, und zusammengeführt. Nichts wird zweimal geschrieben, also kann nichts der Spur widersprechen, aus der es stammt, und jede Spur behält ihre eigene Aufbewahrung (unten).
+Nur `state` ist neu. Die anderen Arten werden dort gelesen, wo sie schon sind, zum Abfragezeitpunkt, und zusammengeführt. Nichts wird doppelt geschrieben, also kann nichts dem Verlauf widersprechen, aus dem es stammt. Jeder Verlauf behält seine eigene Aufbewahrung (siehe unten).
 
-Aus dem Systemprotokoll übernimmt das Logbuch die Kategorie `config` und die eigenen Zeilen der Kategorie `write`: die Zusammenfassung eines Dienstaufrufs, eines Alarm-Dienstaufrufs, den für einen Schreibzugriff angegebenen Grund. Die Zeilen "wrote ..." und "write of ... refused" von Safe writes werden weggelassen, weil sie genau das sagen, was das Schreib-Audit schon enthält, und jeder Schreibzugriff sonst doppelt erschiene.
+Das Logbuch übernimmt zwei Dinge aus dem Systemprotokoll:
 
-### Was bewusst nicht drinsteht
+* Die Kategorie `config`.
+* Die eigenen Zeilen der Kategorie `write`. Das sind die Zusammenfassung eines Dienstaufrufs, eines Alarm-Dienstaufrufs und die Begründung, die zu einem Schreibzugriff angegeben wurde.
 
-**Zahlenmesswerte.** Ein Sensor, eine Zahl, ein Regelkreis oder ein SPS-Zähler ändert sich bei jeder Abfrage, und jeder Messwert steht schon im Historian. Sie noch einmal zu protokollieren, würde jede Zeile, die jemand lesen will, unter einer Million am Tag begraben, die niemand lesen will. Zeigen Sie sie stattdessen als Trend.
+Es lässt die Zeilen weg, die sagen, dass ein sicherer Schreibzugriff geschrieben oder abgelehnt wurde. Das Schreib-Audit hält sie schon, sonst würde jeder Schreibzugriff doppelt erscheinen.
 
-**Taster.** Der Zustand eines Tasters ist der Zeitpunkt seines letzten Drückens, und jedes Drücken ist schon ein Schreibvorgang im Protokoll. Außerdem fällt er bei jedem Neustart auf unbekannt zurück, was pro Taster und Neustart eine Zeile wäre, die nichts sagt.
+### Was draußen bleibt, damit sich die gesuchten Zeilen leicht finden lassen
 
-**Die Zustände von Alarmentitäten.** Die eigene Historie des Alarms steht im Logbuch als `alarm`-Zeilen, mit mehr darin (dem Wert, der Notiz, wer quittiert hat).
+**Zahlenmesswerte.** Ein Sensor, eine Zahl, ein Regelkreis oder ein SPS-Zähler ändert sich bei jeder Abfrage, und der Historian hält jeden Messwert schon. Sie erneut zu protokollieren würde die Zeilen, die jemand will, unter einer Million am Tag begraben. Stellen Sie sie stattdessen als Trend dar.
 
-Alles andere wird aufgezeichnet: binäre Sensoren, Schalter, Text, Auswahlen, Motoren, Ventile, Helfer und Skripte, sobald sie eintreffen.
+**Schaltflächen.** Der Zustand einer Schaltfläche ist der Zeitpunkt ihres letzten Drucks, und jeder Druck ist im Audit schon ein Schreibzugriff. Eine Schaltfläche springt außerdem bei jedem Neustart auf unbekannt, was pro Schaltfläche und Neustart eine Zeile ergäbe, die nichts sagt.
 
-**Helfer werden von dem protokolliert, der sie geändert hat.** Die Änderung eines Helfers wird in derselben Transaktion wie sein Wert ins Logbuch geschrieben, von dem Prozess, der die Änderung vorgenommen hat, mit wer es getan hat, woher und unter welcher Aufruf-ID, und nie in der Häufigkeit begrenzt. Der Rekorder lässt Helfer in Ruhe: Er läuft nur im Gateway, die Änderung eines Agenten über `--mcp-stdio` würde ihm also entgehen, und jeder Prozess, der den Helfer hält, sieht die Änderung, sie würde also einmal pro Prozess protokolliert. Der Zeitplan ist die Ausnahme, denn ihn stellt niemand, die Uhr bewegt ihn: Der Rekorder protokolliert ihn wie jede andere Entität.
+**Zustände von Alarm-Entitäten.** Der eigene Verlauf des Alarms steht im Logbuch als `alarm`-Zeilen. Sie tragen mehr: den Wert, die Notiz und wer quittiert hat.
 
-## Prellen
+Alles andere wird aufgezeichnet: Binärsensoren, Schalter, Text, Auswahlen, Motoren, Ventile, Helfer und Skripte, wie sie eintreffen.
 
-Ein Kontakt, der mit 10 Hz prellt, ist eine einzige Tatsache („er hat so und so oft geprellt“) und nicht sechsunddreißigtausend Zeilen pro Stunde. Jede Entität bekommt zehn Änderungen am Stück, danach eine alle zwei Sekunden. Eine Änderung darüber hinaus wird nicht protokolliert und stattdessen in der nächsten Zeile der Entität mitgezählt:
+**Helfer werden von dem protokolliert, der sie geändert hat.** Die Änderung eines Helfers wird in derselben Transaktion wie sein Wert ins Logbuch geschrieben. Der Prozess, der die Änderung vorgenommen hat, schreibt sie, mit dem, der es getan hat, von wo und unter welcher Aufruf-ID. Sie wird nie in der Häufigkeit begrenzt. Der Recorder lässt Helfer aus zwei Gründen in Ruhe:
+
+* Er läuft nur im Gateway, die Änderung eines Agenten über `--mcp-stdio` würde also verpasst.
+* Jeder Prozess, der den Helfer hält, sieht die Änderung, und jeder würde sie protokollieren.
+
+Der Zeitplan ist die Ausnahme, denn niemand setzt ihn, die Uhr bewegt ihn. Der Recorder protokolliert ihn wie jede andere Entität.
+
+## Ein prellender Kontakt wird zu einer Zeile, nicht zu sechsunddreißigtausend pro Stunde
+
+Ein mit 10 Hz prellender Kontakt ist eine einzige Tatsache: Er hat gespielt, so oft. Es sind nicht sechsunddreißigtausend Zeilen pro Stunde. Jede Entität bekommt zehn Änderungen direkt durch, dann eine alle zwei Sekunden. Eine Änderung darüber hinaus wird nicht protokolliert, sondern auf der nächsten Zeile der Entität mitgezählt:
 
 ```
 changed to closed (was open); 14 changes before this not logged, it was changing faster than the logbook records
 ```
 
-Die Zählung ist exakt: Die Zeilen plus ihre Zählungen sind jede Änderung, die die Entität gemacht hat. Wenn das Prellen aufhört, wird der Endzustand der Entität immer protokolliert, innerhalb von zwei Sekunden, das Logbuch endet also nie auf einem Zustand, den die Anlage schon verlassen hat. Die Zahl der seit dem Start unterdrückten Änderungen steht als `suppressed` in `/api/diagnostics` unter `logbook`.
+Die Zahl ist exakt, denn die Zeilen plus ihre Zählungen sind jede Änderung, die die Entität gemacht hat. Wenn das Prellen aufhört, wird der Endzustand der Entität immer innerhalb von zwei Sekunden protokolliert. Das Logbuch endet nie auf einem Zustand, den die Anlage schon verlassen hat. `/api/diagnostics` zeigt die Zahl der seit dem Start unterdrückten Änderungen als `suppressed` unter `logbook`.
 
-## last_changed überlebt einen Neustart
+## Ein Neustart behält `last_changed`, damit nichts aussieht, als hätte es sich gerade erst geändert
 
-Der Zustand einer Entität wird aus den Live-Tags berechnet und nie gespeichert, daher ließ vor dem Logbuch jeder Neustart jede Entität so aussehen, als hätte sie sich gerade erst geändert. Das Logbuch behält von jeder verfolgten Entität den neuesten Zustand und wann er sich zuletzt geändert hat (`entity_last_state`), und die Entitäts-Engine liest ihn beim Start. Eine Entität, deren Zustand gleich zurückkommt, behält ihr `last_changed`.
+Der Zustand einer Entität wird aus den Live-Tags berechnet und nie gespeichert. Vor dem Logbuch ließ jeder Neustart jede Entität aussehen, als hätte sie sich gerade erst geändert. Das Logbuch behält jetzt den neuesten Zustand jeder verfolgten Entität und wann er sich zuletzt geändert hat (`entity_last_state`). Die Entitäts-Engine liest ihn beim Start. Eine Entität, deren Zustand gleich zurückkommt, behält ihr `last_changed`.
 
-Ein Neustart sieht von innen so aus: Ein Gerät ist noch nicht verbunden, seine Entitäten werden also nicht verfügbar, dann unbekannt, und zeigen dann ihren Messwert. Diese Schritte sind dieser Prozess, der aufholt, nicht das Werk, das sich ändert, also wird sie abgewartet. Ein Zustand, der sich wirklich geändert hat, während das Gateway aus war, bekommt ein frisches `last_changed` und eine Zeile, die sagt, was er vorher war. Aus demselben Grund hält das Logbuch eine Änderung auf nicht verfügbar oder unbekannt in der ersten Minute nach einem Start zurück: Ein Gerät, das danach noch aus ist, wird dann protokolliert, mit dem Zeitpunkt, zu dem es zuerst aus gesehen wurde.
+Von innen sieht ein Neustart so aus. Ein Gerät ist noch nicht verbunden, also werden seine Entitäten nicht verfügbar, dann unbekannt, dann zeigen sie ihren Messwert. Diese Schritte sind dieser Prozess, der aufholt, und nicht das Werk, das sich ändert, darum wartet das Logbuch sie ab. Ein Zustand, der sich wirklich geändert hat, während das Gateway aus war, bekommt ein frisches `last_changed`. Er bekommt auch eine Zeile, die sagt, was er vorher war.
 
-## Filter
+Aus demselben Grund hält das Logbuch eine Änderung zu nicht verfügbar oder unbekannt zurück. Es hält sie in der ersten Minute nach einem Start zurück. Ein Gerät, das danach noch ausgefallen ist, wird dann protokolliert, zu dem Zeitpunkt, an dem es zuerst als ausgefallen gesehen wurde.
 
-- **Wo:** ein Knoten des Anlagenbaums und alles darunter. Ein Ort wird in alle Namen übersetzt, unter denen die Spuren ihn kennen: die Entitäten dort (nach ihrem eigenen Ort, sonst dem ihres Geräts, dieselbe Regel wie auf dem Bildschirm Entitäten), die Geräte dort und jedes Tag darauf, die Alarme auf diesen Tags, die Automatisierungen mit einem Auslöser auf eines davon und der Knoten selbst für seine Konfigurationsänderungen. Der Lauf einer Automatisierung gehört auch zu einem Ort, wenn sie während des Laufs dort geschrieben hat, was auch immer sie ausgelöst hat. Die Ereignisse einer UniFi-Konsole werden über das Netzwerk gefunden, nicht über etwas, das ein Mensch im Baum platziert hat: den Switch, an dem ein verknüpftes Gerät hängt, und jeden Switch zwischen ihm und dem Gateway, sodass ein ausfallender Switch unter jeder Zeile erscheint, die er speist. Eine im Baum platzierte Konsole findet die Ereignisse zu allem, was sie übernommen hat. Siehe [UniFi Network](/de/iot/unifi/#ereignisse).
-- **Entität:** dasselbe für eine Entität: ihre Zustandsänderungen, Schreibvorgänge darauf und auf ihre Tags, ihre Alarme, die Regeln, die sie auslöst oder die darauf geschrieben haben, und Konfigurationsänderungen daran oder an ihren Tags. Eine Entität, die inzwischen gelöscht wurde, wird weiterhin unter dem Namen gefunden, den sie hatte.
-- **Wer:** ein Teil des Akteurs, ohne Beachtung der Groß- und Kleinschreibung: `alice`, `automation:cooldown` (die Läufe der Regel und jeder Schreibvorgang, den sie gemacht hat), `mcp:` (alles, was irgendein Agent getan hat). Eine Zustandsänderung, die die Anlage von selbst gemacht hat, hat keinen Akteur.
-- **Arten:** beliebige der fünf.
-- **Wann:** `from` und `to`.
+## Die Liste nach Ort, Entität, Person, Art oder Zeit eingrenzen
 
-Das Blättern erfolgt über einen Cursor, die Zeit, die Art und die ID der letzten Zeile, sodass sich eine Seite nie durch Zeilen verschiebt, die seit der vorigen hinzugekommen sind.
+* **Wo:** ein Knoten des Anlagenbaums und alles darunter. HotLoop macht aus einem Ort jeden Namen, unter dem die Verläufe ihn kennen: die Entitäten dort (nach ihrem eigenen Platz, sonst dem ihres Geräts, dieselbe Regel wie auf dem Bildschirm Entitäten), die Geräte dort und jedes Tag darauf, die Alarme auf diesen Tags, die Automatisierungen mit einem Auslöser auf irgendetwas davon und den Knoten selbst für seine Konfigurationsänderungen. Ein Automatisierungslauf ist auch an einem Ort, wenn er dort geschrieben hat, während er lief, was immer ihn ausgelöst hat.
+* **UniFi-Ereignisse:** Die Ereignisse einer UniFi-Konsole werden über das Netzwerk gefunden, nicht über etwas, das jemand im Baum platziert hat. Sie gehören zu dem Switch, an dem ein verknüpftes Gerät hängt, und zu jedem Switch zwischen ihm und dem Gateway. Ein ausfallender Switch erscheint daher unter jeder Linie, die er speist. Eine im Baum platzierte Konsole findet die Ereignisse zu allem, was sie übernommen hat. Siehe [UniFi Network](/de/iot/unifi/#ereignisse).
+* **Entität:** dasselbe für eine einzelne Entität: ihre Zustandsänderungen, Schreibzugriffe darauf und auf ihre Tags, ihre Alarme, die Regeln, die sie auslöst oder die darauf geschrieben haben, und Konfigurationsänderungen daran oder an ihren Tags. Eine Entität, die inzwischen gelöscht wurde, wird weiterhin unter dem Namen gefunden, den sie hatte.
+* **Wer:** ein Teil des Akteurs, ohne Beachtung der Groß- und Kleinschreibung: `alice`, `automation:cooldown` (die Läufe der Regel und jeder Schreibzugriff, den sie gemacht hat), `mcp:` (alles, was irgendein Agent getan hat). Eine Zustandsänderung, die die Anlage von selbst gemacht hat, hat keinen Akteur.
+* **Arten:** irgendeine der Arten aus der Tabelle oben.
+* **Wann:** `from` und `to`.
 
-Der Bildschirm aktualisiert sich live. Der Live-Feed schaut einmal pro Sekunde auf die Spuren, solange jemand zusieht, und sendet ein `logbook`-Ereignis mit den Arten, die etwas Neues haben; der Bildschirm fragt dann seine Seite erneut an. Er beobachtet die Tabellen, nicht diesen Prozess, ein Schreibvorgang, den ein Agent über `--mcp-stdio` macht, also einen anderen Prozess, taucht trotzdem auf.
+Das Blättern nutzt einen Cursor: die Zeit, die Art und die ID der letzten Zeile. Eine Seite wird nie durch Zeilen verschoben, die seit der vorigen hinzugekommen sind.
 
-## Wie lange es aufbewahrt
+Der Bildschirm aktualisiert sich live. Solange jemand zusieht, schaut der Live-Feed einmal pro Sekunde in die Verläufe. Er sendet ein `logbook`-Ereignis, das die Arten nennt, in denen es etwas Neues gibt. Der Bildschirm fragt dann seine Seite erneut ab. Der Feed beobachtet die Tabellen und nicht diesen Prozess. Ein Schreibzugriff, den ein Agent über `--mcp-stdio` macht, erscheint daher trotzdem, aus einem anderen Prozess.
 
-`entity_state_log` ist nach Monaten partitioniert, in beiden Verlaufsmodi (es ist eine gewöhnliche partitionierte PostgreSQL-Tabelle, ob `tag_history` nun eine Hypertable ist oder nicht), und ein Monat wird ganz gelöscht, sobald jede Zeile darin älter ist als `HOTLOOP_LOGBOOK_RETENTION_DAYS`. Standard **90**. Einen Monat zu löschen geht sofort; seine Zeilen einzeln zu löschen nicht, und deshalb ist sie partitioniert. Eine Zeile wird also zwischen 90 Tagen und 90 Tagen plus einem Monat aufbewahrt. `0` bewahrt alles auf, und das Gateway sagt das beim Start, denn die Tabelle wächst dann, bis das Volume voll ist.
+## Festlegen, wie lange das Logbuch Zeilen behält: standardmäßig 90 Tage
 
-Die eigene Wartung des Logbuchs macht das, einmal beim Start und danach täglich. Sie legt die Partition des letzten Monats und die der nächsten drei Monate im Voraus an, sodass eine Zeile immer eine zum Landen hat; eine Zeile für einen Monat ohne Partition landet in der Standardpartition, und die Wartung verschiebt sie in ihren Monat, wenn sie ihn anlegt (das passiert nach einer Wiederherstellung, siehe [Sicherung und Wiederherstellung](/de/iot/backup/)) oder löscht sie, sobald sie die Aufbewahrung überschritten haben.
+`entity_state_log` ist in beiden Verlaufsmodi nach Monaten partitioniert. Es ist eine gewöhnliche partitionierte PostgreSQL-Tabelle, egal ob `tag_history` eine Hypertable ist. Ein Monat wird ganz entfernt, sobald jede Zeile darin älter als `HOTLOOP_LOGBOOK_RETENTION_DAYS` ist. Der Standard ist **90**. Einen Monat zu entfernen geht sofort, während das zeilenweise Löschen nicht sofort geht. Deshalb ist die Tabelle partitioniert. Eine Zeile wird also zwischen 90 Tagen und 90 Tagen plus einem Monat behalten. `0` behält alles, und das Gateway sagt das beim Start, denn die Tabelle wächst dann, bis das Volume voll ist.
+
+Die eigene Wartung des Logbuchs erledigt das, einmal beim Start und danach täglich. Sie legt die Partition des letzten Monats und die der nächsten drei Monate im Voraus an. Eine Zeile hat so immer eine, in die sie fallen kann. Eine Zeile für einen Monat ohne Partition landet in der Standardpartition. Die Wartung verschiebt diese Zeilen in ihren Monat, wenn sie diese Partition anlegt. Das geschieht nach einer Wiederherstellung (siehe [Sicherung und Wiederherstellung](/de/iot/backup/)). Sie löscht sie, sobald sie über die Aufbewahrung hinaus sind.
 
 Die anderen Spuren behalten, was sie immer behalten haben:
 
@@ -78,20 +110,31 @@ Die anderen Spuren behalten, was sie immer behalten haben:
 | `automation_runs` | die neuesten 500 Läufe jeder Automatisierung |
 | `events` | die neuesten 100.000 Zeilen |
 
-In einem Werk mit viel Betrieb können also die Schreibvorgänge und Alarme des Logbuchs weiter zurückreichen als seine Zustandsänderungen, und seine Automatisierungsläufe und Konfigurationsänderungen weniger weit. Das Logbuch zeigt, was die Spuren haben.
+In einem ausgelasteten Werk reichen Schreibzugriffe und Alarme weiter zurück als Zustandsänderungen. Automatisierungsläufe und Konfigurationsänderungen reichen weniger weit zurück. Das Logbuch zeigt, was die Verläufe haben.
 
-## Ein Prozess zeichnet auf
+## Ein Prozess zeichnet auf, damit keine Änderung doppelt protokolliert wird
 
-Das Gateway zeichnet auf. Ein zweiter, mit `--mcp-stdio` gestarteter Prozess (der Helfer eines Agenten neben dem Gateway) liest das Logbuch und seine Basislinie, sodass das, was er über `last_changed` sagt, mit dem des Gateways übereinstimmt, aber er schreibt nichts und pflegt nichts: Zwei Rekorder würden jede Änderung doppelt protokollieren.
+Das Gateway zeichnet auf. Der Helfer eines Agenten kann daneben als zweiter Prozess laufen, gestartet mit `--mcp-stdio`. Dieser Prozess liest das Logbuch und seine Basislinie, sodass das, was er über `last_changed` sagt, mit dem des Gateways übereinstimmt. Er schreibt nichts und wartet nichts, denn zwei Recorder würden jede Änderung doppelt protokollieren.
 
-Der Rekorder ist ein Hook an der Entitäts-Engine, der nur einreiht. Einmal pro Sekunde macht eine Goroutine aus dem Eingereihten Zeilen, wendet das Ratenlimit an und schreibt sie mit einem `COPY` und einem Upsert der neuesten Zustände in einer Transaktion. Die Warteschlange fasst 50.000 Änderungen; darüber hinaus werden die ältesten verworfen und gezählt. Eine ausgefallene Datenbank hält die Zeilen bis zur selben Grenze in der Warteschlange, und sie gehen hinein, wenn sie wieder da ist. `/api/diagnostics` zeigt alles unter `logbook`:
+Der Recorder ist ein Haken an der Entitäts-Engine, der nur einreiht. Einmal pro Sekunde nimmt ein Worker, was eingereiht ist:
+
+* Er macht aus der Warteschlange Zeilen und wendet die Ratenbegrenzung an.
+* Er schreibt sie mit einem `COPY` und einem Upsert der neuesten Zustände in einer Transaktion.
+
+Die Warteschlange fasst 50.000 Änderungen, darüber werden die ältesten verworfen und gezählt. Eine Datenbank, die ausgefallen ist, hält die Zeilen bis zur selben Grenze in der Warteschlange. Sie gehen hinein, wenn sie zurückkommt.
+
+`/api/diagnostics` zeigt alles unter `logbook`:
 
 ```json
 {"recording":true,"retentionDays":90,"queued":0,"dropped":0,"written":212,"suppressed":36,"writeErrors":0}
 ```
 
-`dropped` über null bedeutet, dass Änderungen im Logbuch fehlen; `queued`, das immer weiter wächst, bedeutet, dass die Datenbank nicht mithält; `lastError` sagt, warum der letzte Schreibvorgang fehlgeschlagen ist.
+Lesen Sie die Zahlen so:
 
-## Sicherungen
+* `dropped` über null bedeutet, dass Änderungen im Logbuch fehlen.
+* Ein `queued`, das weiter wächst, bedeutet, dass die Datenbank nicht mithält.
+* `lastError` sagt, warum der letzte Schreibvorgang fehlschlug.
 
-Beide Tabellen sind in jeder Sicherung: `entity_last_state` nach den Entitätstabellen, `entity_state_log` direkt vor `tag_history`. Siehe [Sicherung und Wiederherstellung](/de/iot/backup/).
+## Beide Logbuch-Tabellen kommen in jede Sicherung
+
+`entity_last_state` kommt nach den Entitätstabellen, und `entity_state_log` kommt kurz vor `tag_history`. Siehe [Sicherung und Wiederherstellung](/de/iot/backup/).

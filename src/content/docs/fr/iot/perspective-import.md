@@ -3,9 +3,13 @@ title: "Import Perspective"
 description: "Donnez à HotLoop un projet Ignition Perspective. Chaque vue devient un écran Glass avec mise en page, liaisons, boutons, faceplates et contrôles de rôle."
 ---
 
-Vos opérateurs conduisent déjà la ligne depuis un projet Ignition Perspective. Donnez le projet à HotLoop et chaque vue arrive comme un écran Glass. Il garde sa mise en page, ses composants, et ses couleurs et textes qui suivent l'usine. Il garde ses boutons qui écrivent, ses faceplates et fenêtres contextuelles, sa navigation entre pages et ses contrôles de rôle. La ligne tourne depuis HotLoop Edge, Gateway ou IoT. Les anciens écrans sont les données du client, importées et jamais une partie du produit.
+:::note[Couvre aussi ce qui arrive]
+Une partie de cette page est plus récente que HotLoop core 4.33.1 : les [notes de version](/fr/releases/) disent ce que contient votre installation.
+:::
 
-## L'utiliser
+Vos opérateurs conduisent déjà la ligne depuis un projet Ignition Perspective. Remettez le projet à HotLoop et chaque vue arrive sous forme d'écran Glass. Il garde sa mise en page, ses composants, et ses couleurs et ses textes qui suivent l'usine. Il garde ses boutons qui écrivent, ses faces avant et ses fenêtres contextuelles, sa navigation entre pages et ses contrôles de rôle. La ligne tourne depuis HotLoop Edge, Gateway ou IoT. Les anciens écrans sont des données du client, importées et jamais une partie du produit.
+
+## Remettez le projet à HotLoop : un essai à blanc d'abord, puis l'import
 
 Prenez une sauvegarde de la passerelle (le `.gwbk` qu'écrit Ignition) ou exportez le projet depuis le Designer (un `.zip`). L'import est un appel d'API et un outil MCP, pas un écran. Il crée des dizaines d'écrans à la fois.
 
@@ -14,11 +18,11 @@ curl -X POST -H "Authorization: Bearer $TOKEN" --data-binary @gateway.gwbk \
   'https://gateway/api/dashboards/import/perspective?provider=edge:plc-1&dryRun=true'
 ```
 
-`provider` indique quel appareil HotLoop correspond à chaque fournisseur de tags Ignition. Par exemple, `[edge]Motor1/Sts_Run` est le tag `Motor1/Sts_Run` de l'appareil `plc-1`. Lancez-le d'abord avec `dryRun=true`. Le rapport dit tout et ne sauvegarde rien. Lancez-le ensuite sans. Il vérifie chaque écran et chaque tag avant d'enregistrer le premier. Un import qui a le moindre problème n'enregistre rien. La route est [`POST /api/dashboards/import/perspective`](/fr/iot/api/). Un agent dispose de `perspective_import` ([Accès des agents](/fr/iot/mcp/)), qui est un essai à blanc sauf indication contraire.
+`provider` dit quel appareil HotLoop correspond à chaque fournisseur de tags Ignition. Par exemple, `[edge]Motor1/Sts_Run` est le tag `Motor1/Sts_Run` de l'appareil `plc-1`. Lancez-le d'abord avec `dryRun=true` : le rapport dit tout et n'enregistre rien. Lancez-le ensuite sans. Il vérifie chaque écran et chaque tag avant d'enregistrer le premier : un import qui a un problème n'enregistre donc rien. La route est [`POST /api/dashboards/import/perspective`](/fr/iot/api/). Un agent dispose de `perspective_import` ([Accès des agents](/fr/iot/mcp/)), qui est un essai à blanc sauf indication contraire.
 
-L'import a besoin de deux choses dans l'installation. D'abord, les tags que les écrans lisent et écrivent, importés d'abord sur l'appareil. Les tags du projet arrivent avec l'import de tags de l'appareil. Ensuite, un appareil pour chaque fournisseur. Un tag absent est listé, chacun, dans le rapport.
+L'import exige deux choses de l'installation. La première, ce sont les tags que les écrans lisent et écrivent, importés d'abord sur l'appareil : ceux du projet arrivent avec l'import de tags de l'appareil. La seconde, c'est un appareil pour chaque fournisseur. Chaque tag absent figure dans le rapport.
 
-## Ce qui passe
+## Vues, liaisons, gestionnaires et fenêtres contextuelles passent telles qu'elles étaient
 
 | Perspective | Dans HotLoop |
 |---|---|
@@ -40,7 +44,7 @@ L'import a besoin de deux choses dans l'installation. D'abord, les tags que les 
 
 Un faceplate qui sert tous les moteurs d'une ligne est un seul panneau. Il s'ouvre avec les paramètres de chaque moteur, comme avant.
 
-## Le rapport
+## Le rapport nomme chaque vue et chaque élément qui n'est pas passé
 
 Rien n'est abandonné en silence. Le rapport liste, avec la vue et l'élément :
 
@@ -51,28 +55,28 @@ Rien n'est abandonné en silence. Le rapport liste, avec la vue et l'élément :
 * chaque image qui a été réduite pour tenir,
 * chaque fournisseur de tags sans appareil, et chaque tag qui n'est pas là.
 
-Il dit aussi ce qui est passé. Ce sont les éléments par type, les liaisons et les gestionnaires. Il liste les niveaux de sécurité que le projet vérifie et en combien d'endroits chacun est vérifié. Il liste quels tags les écrans écrivent.
+Il dit aussi ce qui est passé : les éléments par type, les liaisons et les gestionnaires. Il liste les niveaux de sécurité que vérifie le projet et combien d'endroits vérifient chacun. Il liste les tags que les écrans écrivent.
 
-## Les tags que les boutons écrivent
+## L'import arme exactement les tags que vos boutons écrivent
 
-Les tags Ignition sont en lecture et écriture sauf mention contraire. HotLoop importe les tags d'un appareil en lecture seule, parce que quelques milliers de points ne doivent pas être autorisés d'un coup. L'import trouve les tags que les écrans écrivent en exécutant chaque gestionnaire avec les paramètres que lui donne celui qui l'ouvre. Un faceplate de moteur construit `devicePath/OCmd_Start` à partir du chemin avec lequel il a été ouvert, donc aucun gestionnaire ne le nomme directement. L'import marque exactement ces tags comme inscriptibles. La réponse les liste comme `armed`. Un point d'un appareil découvert que personne n'a accepté n'est pas autorisé ; acceptez d'abord l'appareil. Un tag qu'Ignition marque Read_Only reste en lecture seule.
+Les tags Ignition sont en lecture et écriture sauf indication contraire. HotLoop importe les tags d'un appareil en lecture seule, parce que quelques milliers de points ne doivent pas être armés d'un coup. L'import trouve les tags que les écrans écrivent en exécutant chaque gestionnaire avec les paramètres que lui donne son ouvreur. Une face avant de moteur construit `devicePath/OCmd_Start` à partir du chemin avec lequel elle a été ouverte : aucun gestionnaire ne le nomme donc en toutes lettres. L'import marque exactement ces tags comme inscriptibles. La réponse les liste sous `armed`. Un point d'un appareil découvert que personne n'a accepté n'est pas armé ; acceptez d'abord l'appareil. Un tag qu'Ignition marque Read_Only reste en lecture seule.
 
-Chaque écriture rencontre toujours la porte d'écriture, la plage du tag, le rôle et la piste d'audit. Un bouton n'est pas un moyen de les contourner.
+Chaque écriture rencontre toujours la porte d'écriture, la plage du tag, le rôle et la piste d'audit. Un bouton n'est jamais un moyen de les contourner.
 
 ## Niveaux de sécurité
 
-Le `isAuthorized` d'Ignition vérifie les niveaux de sécurité d'une personne. HotLoop a la même chose ([Authentification et utilisateurs](/fr/iot/authentication/)). Une personne détient des niveaux nommés, comme le chemin `Authenticated/Roles/Maintenance`. Une personne qui détient un niveau satisfait aussi les niveaux au-dessus sur son chemin.
+L'`isAuthorized` d'Ignition vérifie les niveaux de sécurité d'une personne. HotLoop a les mêmes ([Authentification et utilisateurs](/fr/iot/authentication/)). Une personne détient des niveaux nommés, comme le chemin `Authenticated/Roles/Maintenance`. Une personne qui détient un niveau satisfait aussi les niveaux au-dessus sur son chemin.
 
-L'import lit ce que demande la garde de chaque gestionnaire. Un tag qu'un gestionnaire n'écrit que pour une personne autorisée reçoit ces niveaux comme `writeLevels`. Le serveur refuse ensuite une écriture dessus de la part de quiconque n'en détient aucun. Cela vaut quel que soit l'écran ou le client d'où vient l'écriture. Un technicien de maintenance obtient exactement les écritures de maintenance. Un opérateur obtient les écritures devant lesquelles aucune garde ne se tenait. Un administrateur détient tous les niveaux. Le rapport les liste comme `levelled`. Donnez à une personne ses niveaux dans Paramètres, Utilisateurs, ou par `securityLevels` via l'API. Les noms sont ceux que le projet utilise déjà.
+L'import lit ce que demande la garde de chaque gestionnaire. Un tag qu'un gestionnaire n'écrit que pour une personne autorisée reçoit ces niveaux comme `writeLevels`. Le serveur refuse alors une écriture sur lui de quiconque n'en détient aucun, quels que soient l'écran ou le client d'où vient l'écriture. Un technicien de maintenance obtient exactement les écritures de maintenance. Un opérateur obtient les écritures devant lesquelles aucune garde ne se tenait. Un admin détient tous les niveaux. Le rapport les liste sous `levelled`. Donnez à une personne ses niveaux dans Réglages, Utilisateurs, ou par `securityLevels` dans l'API. Les noms sont ceux que le projet utilise déjà.
 
 ## Ce que l'import laisse de côté
 
 * Utilisateurs et rôles de la passerelle : le rapport compte les niveaux en usage. Les personnes sont créées dans HotLoop et Vord.
 * Scripts de la passerelle (la bibliothèque du projet) : un gestionnaire qui en appelle un est listé.
 * Fenêtres Vision et tags client.
-* Pipelines d'alarmes et profils de notification : HotLoop a sa propre gestion des alarmes et des notifications, réglée sur leurs écrans.
-* Historique des tags : apportez-le avec [l'import d'historique](/fr/iot/api/), depuis l'historien SQL d'Ignition ou depuis un export de celui-ci.
+* Les pipelines d'alarmes et les profils de notification : HotLoop a sa propre gestion des alarmes et ses propres notifications, réglées sur leurs écrans.
+* Historique des tags : reprenez-le avec [l'import d'historique](/fr/iot/api/), depuis l'historien SQL d'Ignition ou un export de celui-ci.
 
-## Limites
+## Limites : la taille d'une sauvegarde, d'un écran et d'un panneau
 
-Une sauvegarde de passerelle jusqu'à 64 Mo. Un écran qui contient un panneau fait au plus 4 Mio avec ses images dedans. Une image fait au plus 2 Mio, réduite pour tenir quand elle est plus grande. Un panneau a jusqu'à 6 000 éléments, imbriqués sur 12 niveaux au plus. Un gestionnaire exécute au plus 200 000 pas.
+Une sauvegarde de gateway peut peser jusqu'à 64 Mo. Un écran qui contient un panneau fait au plus 4 MiB avec ses images dedans. Une image fait au plus 2 MiB, réduite pour tenir quand elle est plus grande. Un panneau a jusqu'à 6 000 éléments, imbriqués sur 12 niveaux au plus. Un gestionnaire exécute au plus 200 000 étapes.

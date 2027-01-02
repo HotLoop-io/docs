@@ -5,20 +5,16 @@ description: "Write a cycle once, name it, and run it from a rule, a screen, MCP
 editUrl: false
 ---
 
-A script is a sequence of steps with a name. The CIP cycle. The line purge.
-The changeover to product B. Every plant has a handful of procedures it runs
-exactly the same way every time, and the day somebody copies one into a
-fourth automation and fixes a step in only three of them is the day it bites
-you. So you write it once, give it a name, and everything that needs it calls
-it by that name: an operator from the Scripts screen, a rule with a
-`call_script` step, an agent with `run_script`, anything at all through
-`POST /api/services/script/turn_on`.
+Every plant has a handful of procedures it runs exactly the same way every time. The CIP cycle, the line purge and the changeover to product B are three. The day a fourth automation gets a copy and only three get the fix is the day it bites you. So you write the procedure once, give it a name, and everything that needs it calls it by that name:
 
-A script speaks the automation language, runs on the same sequence runner a rule's actions do,
-and every write it makes goes through Safe writes. No side door. It
-never had one to begin with.
+* An operator, from the Scripts screen.
+* A rule, with a `call_script` step.
+* An agent, with `run_script`.
+* Anything at all, through `POST /api/services/script/turn_on`.
 
-## What one looks like
+A script speaks the automation language and runs on the same sequence runner a rule's actions do. Every write it makes goes through Safe writes. It has no side door, and it never had one.
+
+## A script is a named sequence with typed inputs
 
 ```json
 {
@@ -42,39 +38,33 @@ never had one to begin with.
 }
 ```
 
-- **`id`** is lowercase letters, digits and underscores, starting with a
-  letter. It is also its entity's object id, so this one is `script.cip_cycle`,
-  and it never changes.
-- **`fields`** are what a run takes. Same typed inputs everywhere in HotLoop
-  (`model.Field`): `number` with `min`, `max`, `step` and `unit`, `text` with
-  `max_length` and `pattern`, `boolean`, `select` with `options`, `entity`
-  with the `domain`s it takes, `duration` (seconds, or `90s`, `1h30m`),
-  `alarm` and `tag`. Each can be `required` or have a `default`, and a default
-  its own field would refuse is refused when you save. A step reads a field as
-  `vars.<name>`.
-- **`sequence`** is the automation language, the whole of it: `call_service`,
-  `write_tag`, `condition`, `wait`, `stop`, `call_script`, `set_variable`,
-  `delay`, `log_event` and the rest. [Automations](/iot/automations/) has
-  every step.
-- **`mode`** and **`maxRuntimeSec`** are below.
+* **`id`** is lowercase letters, digits and underscores, starting with a letter. It is also its entity's object id, so this one is `script.cip_cycle`, and it never changes.
+* **`fields`** are what a run takes. They are the same typed inputs everywhere in HotLoop: `number` with `min`, `max`, `step` and `unit`, `text` with `max_length` and `pattern`, `boolean`, `select` with `options`, `entity` with the `domain`s it takes, `duration` (seconds, or `90s`, `1h30m`), `alarm` and `tag`. Each field can be `required` or have a `default`. A default its own field would refuse is refused when you save. A step reads a field as `vars.<name>`.
+* **`sequence`** is the whole automation language, and [Automations](/iot/automations/) has every step. The step types are `call_service`, `write_tag`, `condition`, `wait`, `stop`, `call_script`, `set_variable`, `delay`, `log_event` and the rest.
+* **`mode`** and **`maxRuntimeSec`** are below.
 
-A script is compiled when it is saved, like a rule: a step that does not
-decode, an expression that does not compile, a wait longer than a run may
-take, a field that makes no sense, all refused at save. You find out in the
-editor, not at 3am with the pump half way through a wash.
+A script is compiled when it is saved, like a rule. These are all refused at save:
 
-## Fields are checked, never fixed
+* A step that does not decode.
+* An expression that does not compile.
+* A wait longer than a run can take.
+* A field that makes no sense.
 
-Before the first step runs, what the run was given is checked against the
-fields: every value must be one its field takes, every required one must be
-there, and a field the script does not have is an error rather than something
-quietly ignored. **A value is never moved to fit.** 70 minutes on a field whose
-maximum is 60 is refused, not trimmed to 60; `"12"` for a number is refused,
-not parsed; 12.5 on a step of 5 is refused, not rounded. The value that goes on
-to command equipment is exactly the one somebody entered, or nothing runs at
-all. A refused run leaves no run behind: nothing started.
+You find out in the editor, not at 3am with the pump halfway through a wash.
 
-## Running one
+## Fields are checked and never fixed, so the value is the one somebody entered
+
+Before the first step runs, HotLoop checks what the run was given against the fields. Every value must be one its field takes, and every required one must be there. A field the script does not have is an error, not something quietly ignored.
+
+**A value is never moved to fit.** These are refused, not corrected:
+
+* 70 minutes on a field whose maximum is 60 is refused, not trimmed to 60.
+* `"12"` for a number is refused, not parsed.
+* 12.5 on a step of 5 is refused, not rounded.
+
+The value that goes on to command equipment is exactly the one somebody entered, or nothing runs at all. A refused run leaves no run behind, because nothing started.
+
+## Run a script from the screen, a tile, the API, a rule, or an agent
 
 | From | How | Needs |
 |---|---|---|
@@ -84,64 +74,35 @@ all. A refused run leaves no run behind: nothing started.
 | A rule | a `call_script` step | the rule's own |
 | An agent | `run_script` over MCP | MCP writes on |
 
-Operators run scripts. Admins write them. Running the CIP cycle is what the
-button is for; deciding which valves the CIP cycle opens is an engineer's call
-and it stays one.
+Operators run scripts and admins write them. Running the CIP cycle is what the button is for. Deciding which valves the CIP cycle opens is an engineer's call, and it stays one.
 
-A run answers as soon as it has started, with its id. Ask it to `wait` and it
-answers when it ends, with its outcome and the trace of every step. **Stop**
-(`POST /api/scripts/{id}/stop`, or `script.turn_off`) cancels every run of it
-where it is, in every process, a wait or a delay included. Whatever a step had
-already written stays written. Undoing is a write too, made without anybody
-asking for it, to equipment that has already moved, and that is the
-operator's decision, not ours.
+A run answers as soon as it has started, with its id. Ask it to `wait` and it answers when it ends. The answer carries its outcome and the trace of every step. **Stop** cancels every run of the script where it is, in every process, including a wait or a delay. Use `POST /api/scripts/{id}/stop` or `script.turn_off`. Whatever a step had already written stays written. Undoing is a write too, made without anybody asking for it, to equipment that has already moved. That is the operator's decision, not ours.
 
 ## Every write goes through the gate
 
-A script runs as **`script:<id>`**. Every write it makes, every service call,
-every log line carries that as its actor, and every write is audited against
-it in `GET /api/writes`, refused or not. The **source** is whoever started it:
-`ui` from the screen, `automation` from a rule, `mcp` from an agent. That
-matters because the gate decides on source. A script an agent starts writes as
-`mcp`, and with `HOTLOOP_ALLOW_WRITES` off every one of its writes is
-refused, exactly as the agent's own `write_tag` would be. `run_script` and an
-agent's `script.turn_on` refuse up front in that case rather than running a
-script whose every write is going to bounce.
+A script runs as **`script:<id>`**. Every write it makes, every service call and every log line carries that as its actor. Every write is audited against it in `GET /api/writes`, refused or not. The **source** is whoever started the run: `ui` from the screen, `automation` from a rule, `mcp` from an agent.
 
-The run records who asked (`actor`), how (`source`), and what called it
-(`parent`: `automation_run:812`, `script_run:77`), so you can walk from a write
-back to the rule, the script and the person or agent behind it.
+That matters because the gate decides on source, so a script an agent starts writes as `mcp`. With `HOTLOOP_ALLOW_WRITES` off, every one of its writes is refused. The agent's own `write_tag` would be refused too. `run_script` and an agent's `script.turn_on` refuse up front in that case. They do not run a script whose every write is going to bounce.
 
-## Ask first: the dry run
+The run records who asked (`actor`), how (`source`) and what called it (`parent`: `automation_run:812`, `script_run:77`). You can walk from a write back to the rule, the script and the person or agent behind it.
 
-`POST /api/scripts/{id}/run?dry_run=true`, **Check first** in the run drawer,
-or `run_script` with `dryRun`. The fields are checked the same way, then every
-step is walked against the plant as it is right now:
+## Check a script against the live plant before you run it
 
-- every `write_tag` and `call_service` is put to Safe writes' own checks
-  (`CheckWrite`, `Services.Check`), the same code the real write runs, so a
-  dry run cannot say yes to something the real write would refuse for a reason
-  the dry run did not check. Nothing is written, nothing is audited;
-- a `condition` is evaluated now, and a false one ends the walk where it would
-  end the run;
-- a `set_variable` is bound, so the steps after it see what they would;
-- a `call_script` walks the script it calls, its steps numbered under the call
-  (`3.1`, `3.2`);
-- a `wait`, a `delay`, and anything that writes to no equipment (a message,
-  an HTTP call, an alarm raised) is `not_checked`. A dry run does not wait
-  fifteen minutes to tell you what the tank will read then.
+Use `POST /api/scripts/{id}/run?dry_run=true`, **Check first** in the run drawer, or `run_script` with `dryRun`. The fields are checked the same way. Then every step is walked against the plant as it is right now:
 
-The first write that would be refused ends the walk, because it would end the
-run, and the answer says so in the gate's words: `step 2 (call_service):
-cip/pump: this tag is not marked writable`. A dry run that comes back clean is
-advice, not a promise. A device can drop, somebody can disarm a tag, and a wait
-gives the plant all the time it needs to change its mind between your check
-and the step.
+* Every `write_tag` and `call_service` is put to Safe writes' own checks. That is the same code the real write runs. A dry run therefore cannot say yes to something the real write would refuse. Nothing is written and nothing is audited.
+* A `condition` is evaluated now, and a false one ends the walk where it would end the run.
+* A `set_variable` is bound, so the steps after it see what they would.
+* A `call_script` walks the script it calls, with its steps numbered under the call (`3.1`, `3.2`).
+* A `wait`, a `delay` and anything that writes to no equipment is `not_checked`. Examples are a message, an HTTP call and an alarm raised. A dry run does not wait fifteen minutes to tell you what the tank will read then.
 
-## Run modes
+The first write that would be refused ends the walk, because it would end the run. The answer says so in the gate's words: `step 2 (call_service): cip/pump: this tag is not marked writable`.
 
-What a run asked for while another run of the same script is going does. The
-same words a rule uses, with one difference.
+A clean dry run is advice, not a promise. A device can drop and somebody can disarm a tag. A wait gives the plant all the time it needs to change its mind between your check and the step.
+
+## Run modes decide what a second run does
+
+The mode says what a run asked for while another run of the same script is going. It uses the same words a rule uses, with one difference.
 
 | Mode | A second run |
 |---|---|
@@ -150,91 +111,52 @@ same words a rule uses, with one difference.
 | `restart` | cancels the one in progress where it is, then starts once it has stopped. Two runs never overlap |
 | `parallel` | runs alongside |
 
-The difference: a rule's queue drops the older pending run in silence, and a
-script's queue refuses the newer one out loud. A rule is fired by a trigger
-that does not care. A script is asked for by somebody, or something, that may
-be waiting on the answer, and "your run quietly never happened" is not an
-answer.
+A rule's queue drops the older pending run in silence, and a script's queue refuses the newer one out loud. A rule is fired by a trigger that does not care. Somebody, or something, asks for a script and can be waiting on the answer. "Your run quietly never happened" is not an answer.
 
-A `call_script` step that waits for a busy script fails (`script busy`); one
-that does not wait notes it in the trace and carries on, because all it was
-ever going to do was start it.
+A `call_script` step that waits for a busy script fails (`script busy`). A step that does not wait notes it in the trace and carries on. All it was ever going to do was start the script.
 
-`maxRuntimeSec` bounds one run, five minutes when it is zero. A run that runs
-out of it is `timed_out`, whether it was between steps or in the middle of a
-wait.
+`maxRuntimeSec` bounds one run, and it is five minutes when it is zero. A run that runs out of it is `timed_out`. That holds between steps and in the middle of a wait.
 
-## Scripts calling scripts
+## Scripts calling scripts stop short of a loop
 
-A `call_script` step runs a script from a rule or from another script. With
-`wait` the step takes the script's outcome as its own, and the script is part
-of the run that called it: cancel the caller, or let it run out of time, and
-the script it is waiting on stops too. Without `wait` the script is started
-and left to finish on its own.
+A `call_script` step runs a script from a rule or from another script. With `wait`, the step takes the script's outcome as its own. The script is part of the run that called it. Cancel the caller, or let it run out of time, and the script it is waiting on stops too. Without `wait`, the script is started and left to finish on its own.
 
-Two limits, both there because the alternative is a script that loops:
+Two limits keep a script from looping:
 
-- **A script that would call itself is refused when it is saved**, directly or
-  through any chain of other scripts: `script b would call itself: b calls a
-  calls b`. The same goes for an edit that closes a loop.
-- **Five deep, at run time.** A sixth script in one chain fails the step that
-  would have called it, and the chain with it. And if a loop ever gets past the
-  save (two processes saving two halves of it at the same moment), the run
-  catches it: a script already running in its own chain is refused, not run a
-  second time.
+* **A script that would call itself is refused when it is saved**, directly or through any chain of other scripts. The refusal reads `script b would call itself: b calls a calls b`. The same goes for an edit that closes a loop.
+* **Five deep, at run time.** A sixth script in one chain fails the step that would have called it, and the chain with it. A loop can get past the save when two processes save two halves of it at the same moment. The run catches it. A script already running in its own chain is refused, not run a second time.
 
-## Its entity
+## Every script is an entity you can see, run, and trigger on
 
-Every script is an entity, `script.<id>`, platform `script`. Its state is
-`on` while a run of it is going, in any process, and `off` when none is; its
-attributes carry its `mode`, how many runs are going (`current`), its
-`fields`, and when it last started and how that ended. It is on the Entities
-screen with a **Run** button, in `list_entities` over MCP, in `/api/states`,
-and a rule can have a state trigger on it: "when the CIP cycle goes off, log
-the batch". Deleting a script orphans its entity, the way deleting an alarm
-definition does: an admin deletes the orphan when nothing refers to it any
-more.
+Every script is an entity, `script.<id>`, platform `script`. Its state is `on` while a run of it is going, in any process, and `off` when none is. Its attributes carry its `mode`, its `fields` and how many runs are going (`current`). They also say when it last started and how that ended.
 
-## The run history
+The entity is on the Entities screen with a **Run** button, in `list_entities` over MCP and in `/api/states`. A rule can have a state trigger on it: "when the CIP cycle goes off, log the batch". Deleting a script orphans its entity, the way deleting an alarm definition does. An admin deletes the orphan when nothing refers to it any more.
 
-Every run is a row in `script_runs`: who, how, the fields it was given after
-they were checked, the trace of every step (resolved inputs, not templates),
-how it ended and why. `GET /api/scripts/{id}/runs`, the run drawer, and the
-[logbook](/iot/logbook/), where script runs are kind `script`, found by the
-script's entity or by anything a run wrote to. The history keeps the newest
-500 runs of each script, the same bound automation runs have.
+## The run history shows who ran what, and how it ended
 
-A run's row is opened before its first step and finished after its last. The
-process stopping cancels every run in progress where it is and records it as
-`cancelled: interrupted by restart`. A run a crash cut off, with nobody left to
-finish its row, is marked the same on the Gateway's next start. **Nothing
-resumes a run.** Carrying on from step four of a CIP cycle an hour later,
-unasked, against a plant that has moved on, is worse than saying it stopped.
+Every run is a row in `script_runs`. The row holds who ran it and how, and the fields it was given after they were checked. It holds the trace of every step, with resolved inputs and not templates. It also holds how the run ended and why.
 
-## More than one process
+You read it through `GET /api/scripts/{id}/runs` and the run drawer. The [logbook](/iot/logbook/) shows script runs as kind `script`. It finds them by the script's entity or by anything a run wrote to. The history keeps the newest 500 runs of each script, the same bound automation runs have.
 
-The Gateway and an `--mcp-stdio` process beside it (or two pods mid-rollout)
-both run scripts. A run's state lives in the database, and every process
-listens for changes on `hotloop_script`, so:
+A run's row is opened before its first step and finished after its last. When the process stops, it cancels every run in progress where it is and records `cancelled: interrupted by restart`. A crash can cut a run off with nobody left to finish its row. The Gateway marks that run the same way on its next start.
 
-- a script started in one process shows `on` in every process's entity;
-- a script saved on one pod is the script on the other, and its runs there
-  are cancelled if its steps changed;
-- **Stop** stops every run of it, in every process.
+**Nothing resumes a run.** Carrying on from step four of a CIP cycle an hour later, unasked, is worse than saying it stopped. The plant has moved on.
 
-A run mode is kept per process. Two processes can each start one run of a
-`skip` script at the same instant. A plant running the same procedure from an
-agent's helper process and the operator's screen in the same second has a
-conversation to have that no lock of ours would settle.
+## More than one process runs scripts, and every one agrees
 
-## Backups
+The Gateway and an `--mcp-stdio` process beside it (or two pods mid-rollout) both run scripts. A run's state lives in the database, and every process listens for changes on `hotloop_script`. So:
 
-`scripts` and `script_runs` are in every backup and come back on a restore,
-with the history. A run the backup caught in the middle comes back `running`
-and is marked `interrupted by restart` on the first start, like any other.
-See [Backups and restore](/iot/backup/).
+* A script started in one process shows `on` in every process's entity.
+* A script saved on one pod is the script on the other. Its runs there are cancelled if its steps changed.
+* **Stop** stops every run of it, in every process.
 
-## The API
+A run mode is kept per process. Two processes can each start one run of a `skip` script at the same instant. When an agent's helper and the operator's screen run one procedure in the same second, your team decides what happens. No lock of ours settles it.
+
+## Scripts and their runs come back with every backup
+
+`scripts` and `script_runs` are in every backup and come back on a restore, with the history. A run the backup caught in the middle comes back `running`. It is marked `interrupted by restart` on the first start, like any other. See [Backups and restore](/iot/backup/).
+
+## Permissions for every script route, by role
 
 Every route, its permission and its answers are in [the HTTP API](/iot/api/#scripts).
 

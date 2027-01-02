@@ -3,19 +3,30 @@ title: "E/S Arduino"
 description: "Branchez un Arduino, ses broches, ce sont des tags. Lisez un interrupteur, pilotez un relais, variez une LED, tournez un servo ou lisez l'I2C, par USB ou TCP."
 ---
 
-Un Arduino sur un câble USB fait partie de l'usine. Chargez le sketch StandardFirmata fourni avec l'IDE Arduino. Ajoutez la carte à HotLoop, et ses broches sont des tags. Lisez un interrupteur, pilotez un relais, variez une LED, tournez un servo ou lisez un capteur sur le bus I2C. Rien ne tourne sur l'hôte à part HotLoop.
+Un Arduino sur un câble USB devient une partie de l'usine. Chargez le croquis StandardFirmata fourni avec l'IDE Arduino et ajoutez la carte à HotLoop : ses broches sont alors des tags. Lisez un interrupteur, pilotez un relais, variez une LED, tournez un servo ou lisez un capteur sur le bus I2C. Rien ne tourne sur l'hôte que HotLoop.
 
 Il fonctionne avec l'Arduino Uno et toute autre carte qui exécute un firmware Firmata. Connectez-vous en série USB, ou par un socket TCP pour les cartes sur le réseau.
 
-## Ajouter une carte
+## Ajouter une carte en trois étapes
 
 1. Mettez StandardFirmata sur la carte (Fichier, Exemples, Firmata, StandardFirmata).
-2. Ajoutez un appareil avec le protocole `firmata`. L'adresse est le port série, comme `/dev/ttyACM0` ou `serial:/dev/ttyUSB0`. Pour une carte sur le réseau, utilisez `host:port`.
-3. Les options, toutes facultatives : `{"baudRate":57600,"samplingMs":19,"bootWaitMs":5000}`. 57600 est la vitesse de StandardFirmata. Les sketches plus récents utilisent 115200. `bootWaitMs` est le délai d'attente pour une carte qui redémarre à l'ouverture de son port.
+2. Ajoutez un appareil avec le protocole `firmata`. L'adresse est l'une de celles-ci :
 
-HotLoop demande à la carte ce qu'elle possède. Il crée un tag en lecture seule pour chaque broche numérique (`D2`, `D3`, ... selon la numérotation de la carte). Il en crée aussi un pour chaque entrée analogique (`A0` à `A5` sur un Uno). Les broches 0 et 1 forment la ligne série et sont laissées de côté.
+* Un port série, comme `/dev/ttyACM0` ou `serial:/dev/ttyUSB0`.
+* `host:port`, pour une carte sur le réseau.
 
-## Broches
+3. Toutes les options sont facultatives. Un jeu complet ressemble à `{"baudRate":57600,"samplingMs":19,"bootWaitMs":5000}`.
+
+`bootWaitMs` est le temps d'attente pour une carte qui redémarre à l'ouverture de son port. StandardFirmata tourne à 57600, alors que les croquis plus récents utilisent 115200.
+
+HotLoop demande à la carte ce qu'elle a et crée un tag en lecture seule pour :
+
+* Chaque broche numérique (`D2`, `D3`, ... comme la carte les numérote).
+* Chaque entrée analogique (`A0` à `A5` sur un Uno).
+
+Les broches 0 et 1 sont la ligne série et sont laissées tranquilles.
+
+## Les adresses de broches disent ce que fait chacune
 
 | Adresse | Ce que c'est |
 |---|---|
@@ -29,8 +40,8 @@ HotLoop demande à la carte ce qu'elle possède. Il crée un tag en lecture seul
 
 Les écritures I2C envoient le registre et la valeur sur ce nombre d'octets. Autorisez `I2C:0x40:0x01:1` en écriture et écrivez 126 pour mettre le registre 1 à 0x7E. Omettez le registre (`I2C:0x48::2`) pour un périphérique qui n'en a pas. Un périphérique qui ne répond pas donne une qualité mauvaise avec l'adresse dans la raison, jamais un chiffre périmé.
 
-## Toujours franc
+## Une carte morte apparaît comme partie dès l'interrogation suivante
 
-Une entrée numérique ne signale que lorsqu'elle change, si bien qu'une broche calme et une carte morte se ressemblent. HotLoop demande à la carte sa version de protocole à chaque interrogation. La carte répond toujours, donc une carte disparue apparaît comme absente en une seule interrogation. Une carte qui redémarre seule est repérée (elle annonce son firmware sans qu'on le lui demande) et HotLoop reconfigure toutes les broches.
+Une entrée numérique ne rapporte que lorsqu'elle change : une broche calme et une carte morte se ressemblent donc. HotLoop demande à la carte sa version de protocole à chaque interrogation. La carte répond toujours : une carte disparue apparaît donc comme partie dès l'interrogation suivante. HotLoop remarque une carte qui redémarre d'elle-même, parce qu'elle annonce son firmware sans qu'on le lui demande. Il reconfigure alors chaque broche.
 
-Toute écriture passe par Safe writes comme les autres, et une broche que vous n'avez pas autorisée n'est jamais pilotée.
+Chaque écriture passe par Safe writes comme toute autre, et une broche que vous n'avez pas armée n'est jamais pilotée.

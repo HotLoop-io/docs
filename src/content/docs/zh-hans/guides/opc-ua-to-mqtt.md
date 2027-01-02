@@ -7,7 +7,7 @@ sidebar:
 
 您的机器上跑着 OPC UA 服务器，而工厂其他部分想通过 MQTT 拿到这些数值。HotLoop 订阅该服务器，把每个值重新发布为 Sparkplug B，并再以 OPC UA 提供回去。
 
-20 个原生驱动把 OPC UA、Modbus 和 Sparkplug B 汇入一个归您所有的命名空间。免费使用，无需许可证密钥。在您自己的 OPC UA 服务器上[设置免费演示](https://hotloop.io/free-demo/)。
+21 个原生驱动把 OPC UA、Modbus 和 Sparkplug B 放进一个归您所有的命名空间。它免费，没有许可证密钥。在您自己的 OPC UA 服务器上[设置免费演示](https://hotloop.io/free-demo/)。
 
 ## 让 OPC UA PubSub 和全厂其他数据走同一条数据流
 

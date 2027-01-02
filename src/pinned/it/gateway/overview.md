@@ -1,6 +1,6 @@
 ---
 title: "Gateway PLC, historian PLC e historian MQTT"
-description: "Conserva ogni lettura con uno storico PLC e MQTT in un solo dispositivo, più la gestione allarmi ISA-18.2 e un gateway PLC con venti driver nativi."
+description: "Conserva ogni lettura con uno storico PLC e MQTT in un solo dispositivo, più la gestione allarmi ISA-18.2 e un gateway PLC con ventuno driver nativi."
 sidebar:
   label: "Panoramica"
 ---
@@ -32,7 +32,7 @@ Queste pagine valgono per {{hotloop}} e per ogni versione fino alla 4.16.0:
 - [Installazione](/it/gateway/install/) copre Helm dal chart pubblicato o Podman Quadlet su un dispositivo. Copre anche la chiave di cui fare il backup e i pochi valori da impostare prima che lo veda un impianto reale.
 - [Aggiornamento](/it/gateway/upgrading/) è la procedura che conserva i tuoi dati dalla 4.17.0, dalla 4.16.0 o dalla 4.3.1. Elenca ogni modifica di API su cui uno script inciamperà.
 - [Il write gate](/it/gateway/write-gate/) elenca ogni controllo tra una richiesta e una macchina, nell'ordine in cui il codice li esegue, e cosa risponde ogni rifiuto.
-- [Driver nativi](/it/iot/protocols/) elenca tutti e venti, e gli altri otto protocolli che arrivano in modalità gateway.
+- [Driver nativi](/it/iot/protocols/) elenca tutti e ventuno, e gli altri otto protocolli che arrivano in modalità gateway.
 - [Automazioni](/it/iot/automations/) copre trigger, condizioni e azioni. Spiega anche perché una regola viene compilata al salvataggio e non quando scatta alle 3 di notte.
 - [Accesso per gli agenti](/it/iot/mcp/) è il Gateway come server e client MCP, e come un solo Gateway legge tutti i siti.
 

@@ -5,16 +5,16 @@ description: "Point ESPHome, Zigbee2MQTT, Tasmota or a Shelly at the broker and 
 editUrl: false
 ---
 
+:::note[Covers what is coming]
+This page is partly newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
+:::
+
 Point a device at HotLoop's broker and it shows up. Its sensors read, its
 switches show their state, its entities have the names, units and classes it
 announced. Nobody types a tag list.
 
-And it can't command anything. Every point discovery makes is read-only, and
-it stays that way until an admin accepts the device and then arms each point by
-hand, looking at the exact topic the command will go to. A device announcing
-itself is a device telling you what it is. That's useful. It is not a device
-earning the right to flip a relay on your plant, and HotLoop doesn't pretend it
-is.
+Discovery never commands anything by itself. Every point it makes is read-only, and it stays that way until an admin accepts the device. Then the admin arms each point by hand, looking at the exact topic the command will go to. A device announcing
+itself is a device telling you what it is. That's useful. It does not earn a device the right to flip a relay on your plant.
 
 That is the rule for a plant, and it is the default. A house is the one place
 it is turned around: see [The home profile](#the-home-profile).
@@ -36,13 +36,12 @@ What it does, exactly:
   person accepted themselves is left to them.
 - Every one of these is an audit line against the device, "home profile armed N point(s)". The writes themselves go through the same write gate, range checks and audit as any other.
 
-What does not change: a plant, an Edge box and every install without the profile keep the rule above. They also keep `safety.allowWrites: false`. What a person may command is still HotLoop's roles. A kid still cannot unlock the door, because the role holds only `light`, `fan` and `switch` ([Authentication and users](/iot/authentication/)). The profile arms the points, and the person's role decides who may use them.
+What does not change: a plant, an Edge box and every install without the profile keep the rule above. They also keep `safety.allowWrites: false`. What a person is allowed to command is still HotLoop's roles. A kid still cannot unlock the door, because the role holds only `light`, `fan` and `switch` ([Authentication and users](/iot/authentication/)). The profile arms the points, and the person's role decides who is allowed to use them.
 
-## What speaks it
+## Which devices announce themselves
 
 The format is the one with topics like `homeassistant/sensor/kitchen/power/config`.
-It carries the name of the project that defined it; HotLoop speaks it because
-the publishers do, and that's the whole relationship.
+It carries the name of the project that defined it. HotLoop speaks it because the publishers do, and that is the whole relationship.
 
 | Publisher | How it gets here | What we test it against |
 |---|---|---|
@@ -54,23 +53,18 @@ the publishers do, and that's the whole relationship.
 
 ESPHome is held to recordings of real nodes, the same as Zigbee2MQTT.
 
-The recordings are messages a real install published, captured by the person running it, with the publisher, version and device noted and nothing changed but JSON whitespace.
+The recordings are messages a real install published. The person running it captured them, with the publisher, version and device noted and nothing changed but JSON whitespace.
 
 ## Tasmota
 
-Current Tasmota doesn't publish the `homeassistant/` format. Its docs say that
-was removed from every build. What it publishes, retained, is its own:
+Current Tasmota doesn't publish the `homeassistant/` format, because its docs say that was removed from every build. What it publishes, retained, is its own:
 
 - `tasmota/discovery/<MAC>/config`: the device (its topic, its full-topic
   pattern, its relays and lights, its on and off words, its last-will words);
 - `tasmota/discovery/<MAC>/sensors`: what its sensors read right then.
 
 Both are written by `TasDiscovery` in Tasmota's `xdrv_12_discovery.ino` (read at
-arendst/Tasmota `development` 5c295fb, 2026-10-12). HotLoop turns the two into
-the same components every other publisher makes, so everything after (the
-Discovered screen, accepting, arming, Safe writes, the reading) is one code
-path. The MAC is the device's identity; a device that is also announcing in the
-`homeassistant/` format (an old firmware with SetOption19) is the same device.
+arendst/Tasmota `development` 5c295fb, 2026-10-12). HotLoop turns the two into the same components every other publisher makes. Everything after that is one code path: the Discovered screen, accepting, arming, Safe writes and the reading. The MAC is the device's identity. A device that also announces in the `homeassistant/` format (an old firmware with SetOption19) is the same device.
 
 | Tasmota says | HotLoop makes |
 |---|---|
@@ -79,37 +73,30 @@ path. The MAC is the device's identity; a device that is also announcing in the
 | every number in the sensors message | a sensor each, read from `tele/<topic>/SENSOR` by its path (`ENERGY` `Power`, `SCD40` `CarbonDioxide`), with the unit and class Tasmota gives that name. A three-phase meter's array is one sensor per phase |
 | its last will | availability: `tele/<topic>/LWT`, with the device's own Online and Offline words |
 
-Topics are built the way Tasmota builds them: its full topic with `%prefix%`
-and `%topic%` filled in, so a device whose owner changed the full topic
-(`tasmota/35D7A0/%prefix%/`, or `bi/test/%topic%/%prefix%`) reads and commands
-on the topics it actually uses.
+Topics are built the way Tasmota builds them: its full topic with `%prefix%` and `%topic%` filled in. A device whose owner changed the full topic reads and commands on the topics it actually uses. Examples are `tasmota/35D7A0/%prefix%/` and `bi/test/%topic%/%prefix%`.
 
-What it doesn't read, it says, in the source's problems and never by silence:
-shutters, a switch input, a button, an iFan, a camera, the colors of a color
-light, and the brightness of a device with more than one light. Nothing in the
+HotLoop says what it does not read, in the source's problems, and never stays silent about it. That covers shutters, a switch input, a button, an iFan and a camera. It also covers the colors of a color light and the brightness of a device with more than one light. Nothing in the
 recordings shows any of those working, so nothing here claims to read them.
 
 **Asking.** Tasmota reports a relay when it changes and everything every five
-minutes. So when a device starts being read, HotLoop sends one empty message to
-`cmnd/<topic>/POWER`, which Tasmota answers with the state of every relay and
-moves nothing; without it a device that hasn't changed reads unknown for up to
-five minutes after HotLoop starts. The message is empty, to a topic that ends
-in `POWER` and nothing else, and a listen-only source sends nothing at all.
+minutes. So when a device starts being read, HotLoop sends one empty message to `cmnd/<topic>/POWER`. Tasmota answers with the state of every relay and moves nothing. Without it, a device that has not changed reads unknown for up to five minutes after HotLoop starts. The message is empty and goes to a topic that ends in `POWER`. A listen-only source sends nothing at all.
 
-**A light's brightness** arrives with Tasmota's telemetry (every five minutes
-unless the device's `TelePeriod` is shorter), not the moment it changes. On
+**A light's brightness** arrives with Tasmota's telemetry, every five minutes unless the device's `TelePeriod` is shorter. It does not arrive the moment it changes. On
 and off arrive at once.
 
 **On each broker** the format is a switch (`tasmota` on the broker, in
-Settings, MQTT). A broker added now has it on; the embedded broker always has
-it; a broker that already existed keeps listening exactly as before, so it's
-off until somebody turns it on. Off means HotLoop doesn't even subscribe to
+Settings, MQTT). A broker added now has it on, and the embedded broker always has it. A broker that already existed keeps listening exactly as before, so it stays off until somebody turns it on. Off means HotLoop doesn't even subscribe to
 `tasmota/discovery/#` there.
 
-A config is untrusted like any other. One published under a MAC that isn't
-the one it says it is, a full topic with no `%topic%` or with a wildcard, a
-topic with a slash in it, an on word with a quote in it, a version it doesn't
-know: each is refused with why, and nothing is made. A sensor name with a
+A config is untrusted like any other. HotLoop refuses each of these with the reason, and makes nothing:
+
+- a message published under a MAC that isn't the one it names;
+- a full topic with no `%topic%`, or with a wildcard;
+- a topic with a slash in it;
+- an on word with a quote in it;
+- a version it doesn't know.
+
+ A sensor name with a
 quote in it never reaches a template.
 
 **What this was tested against.** Nine devices' real messages, captured from Tasmota's own console:
@@ -126,31 +113,16 @@ quote in it never reaches a template.
 | tuyamcu-energy-meter-custom-fulltopic-14.5.0 | TuyaMCU energy meter, full topic changed | github.com/arendst/Tasmota/issues/23165 |
 | wemos-2relay-15.1.0.1 | two relays, from Tasmota's author's own console log | github.com/arendst/Tasmota/issues/24006 |
 
-These are recordings, not a device on the bench. The things the recordings don't have are the
-brightness (the dimmer's own `tele/STATE` line was garbled in its source log;
-its `Dimmer` key is in the same recording's `STATUS11`, which Tasmota builds
-with the same function) and the power query being answered (the recordings
-show the question and the answer, from Tasmota's console, not HotLoop asking).
+Today this is verified against recorded output of real devices. The recordings leave out two things. One is the brightness, because the dimmer's own `tele/STATE` line was garbled in its source log. Its `Dimmer` key is in the same recording's `STATUS11`, which Tasmota builds with the same function. The other is the power query being answered. The recordings show the question and the answer from Tasmota's console. They do not show HotLoop asking, so that step is not proven here.
 
 ## Shelly
 
 A Shelly Gen2, Gen3 or Gen4 announces nothing. There is no config topic to wait
-for. What it does, once MQTT is on and its status notifications are on, is
-publish each component's whole status on `<prefix>/status/<component>`
-(`switch:0`, `cover:0`, `light:0`, `input:0`, a virtual `boolean:200`) every time it changes, and its last will on `<prefix>/online`.
-So HotLoop learns the device from what it says: the components it has
-published, the fields each one has carried, and the MAC from its `sys` status.
-The prefix is the device's id by default (`shellyplus2pm-485519968144`), which
-is its model and its MAC, so a device on its default prefix doesn't even wait
-for `sys`. One on a prefix somebody typed (`ShellyLichtGarten`) has to publish
-`sys` before it can be told apart from another one, and until it does it is
-named in the source's problems and not made.
+for. With MQTT on and status notifications on, the device publishes each component's whole status on `<prefix>/status/<component>` every time it changes. The components are `switch:0`, `cover:0`, `light:0`, `input:0` and a virtual `boolean:200`. Its last will goes on `<prefix>/online`.
+So HotLoop learns the device from what it says. That is the components it has published, the fields each one has carried, and the MAC from its `sys` status.
+The prefix is the device's id by default (`shellyplus2pm-485519968144`), which is its model and its MAC. A device on its default prefix does not wait for `sys`. A device on a prefix somebody typed (`ShellyLichtGarten`) has to publish `sys` first. Until then HotLoop cannot tell it from another one, so the source's problems name it and HotLoop makes nothing.
 
-What was learned is kept, per prefix, and only ever grows. A component that
-goes quiet hasn't been removed, and a status with less in it than the last one
-takes nothing away, so a restart doesn't make a device lose parts. Everything
-after that is the same path as every other publisher: the Discovered screen,
-accepting, arming each point, Safe writes, the reading.
+What was learned is kept, per prefix, and only ever grows. A component that goes quiet has not been removed. A status with less in it than the last one takes nothing away. So a restart does not make a device lose parts. Everything after that follows the path every other publisher takes. That is the Discovered screen, accepting, arming each point, Safe writes and the reading.
 
 | Shelly says | HotLoop makes |
 |---|---|
@@ -163,45 +135,29 @@ accepting, arming each point, Safe writes, the reading.
 | `boolean:n`, `number:n`, `enum:n` (virtual components) | read-only sensors. Setting a virtual component is an RPC call, which this doesn't do, and each one is said in the source's problems |
 | its `online` last will | availability, with Shelly's own `true` and `false` |
 
-The commands are the ones the maker's MQTT page lists under MQTT Control, and
-the tests hold HotLoop to that list: `on`, `off` and `toggle` for a switch;
-`set,<bool>,<brightness>` for a light; `open`, `close`, `stop` and `pos,<n>` for
-a cover. Every one is a write through the gate, armed by a person.
+The maker's MQTT page lists these commands under MQTT Control, and the tests hold HotLoop to that list. A switch takes `on`, `off` and `toggle`. A light takes `set,<bool>,<brightness>`, and a cover takes `open`, `close`, `stop` and `pos,<n>`. Every one is a write through the gate, armed by a person.
 
-**Asking.** A Shelly publishes a component when it changes, so a device that
-hasn't changed would read unknown until it does. When a device starts being
-read, HotLoop sends `status_update` to `<prefix>/command`, which the same page
-says makes the device publish its components' status and moves nothing. It is
-that one word, to a topic that ends in `/command` and nothing else, and a
-listen-only source sends nothing at all. It happens each time the device's
+**Asking.** A Shelly publishes a component when it changes, so an unchanged device would read unknown until then. When a device starts being read, HotLoop sends `status_update` to `<prefix>/command`. The same page says that makes the device publish its components' status and moves nothing. It is that one word, sent to a topic that ends in `/command`, while a listen-only source sends nothing. It happens each time the device's
 reading starts, so arming several points in a row asks several times.
 
-**What the device has to have on.** MQTT enabled, with the broker's address;
-status notifications on (`status_ntf`); and, for commands, control on
-(`enable_control`). HotLoop's own broker has a `shelly` login profile, named
-after the device's prefix, that lets it publish its statuses and hear
-`<prefix>/command` and nothing else.
+**What the device needs switched on.** Switch on MQTT, with the broker's address, and status notifications (`status_ntf`), and for commands switch on control (`enable_control`). HotLoop's own broker has a `shelly` login profile, named after the device's prefix. It lets the device publish its statuses and hear `<prefix>/command`, and nothing else.
 
-**What it doesn't read.** Said, in the source's problems, never by silence: a
-component of a kind it hasn't been shown (`lora:100` on a Gen4 with the LoRa
-add-on, a `pm1`, an `em`), a switch or a cover that has left out the field it is
-read from, and a virtual component's setting. Input events (a double push, a
-long push) arrive on the RPC notification topic, `<prefix>/events/rpc`, and
-aren't read; only an input's `state` is. A prefix with more than two levels
+**What it does not read.** The source's problems say so, and HotLoop never stays silent. That covers a component of a kind it has not been shown. Examples are `lora:100` on a Gen4 with the LoRa add-on, a `pm1` and an `em`. It covers a switch or a cover that has left out the field it is read from. It also covers a virtual component's setting. Input events (a double push, a long push) arrive on the RPC notification topic, `<prefix>/events/rpc`. HotLoop does not read them, and reads only an input's `state`. A prefix with more than two levels
 (`home/garage/boiler`) isn't heard; one or two are. Nothing is sent over RPC.
 
 **On each broker** it's a switch (`shelly` on the broker, in Settings, MQTT).
-A broker added now has it on; the embedded broker always has it; a broker that
-already existed keeps listening exactly as before, so it's off until somebody
-turns it on. It is a switch because the topics it listens on, `+/status/+`, are
-wide, and a broker that carries something else under `*/status/*` wants it off.
+A broker added now has it on, and the embedded broker always has it. A broker that already existed keeps listening exactly as before, so it stays off until somebody turns it on. It is a switch because the topics it listens on, `+/status/+`, are wide. A broker that carries something else under `*/status/*` wants it off.
 Off means HotLoop doesn't subscribe to them there.
 
-It's untrusted like any other topic. A prefix that isn't letters, digits and
-`_.-`, a component that isn't `kind:number`, a payload that isn't an object or
-is over 64 KiB, a device that says more than 64 components, and more than 512
-devices being learned at once are each ignored, and a structure kept under one
-prefix that says it is another is refused.
+It's untrusted like any other topic. HotLoop ignores each of these:
+
+- a prefix that isn't letters, digits and `_.-`;
+- a component that isn't `kind:number`;
+- a payload that isn't an object, or is over 64 KiB;
+- a device that says more than 64 components;
+- more than 512 devices being learned at once.
+
+It refuses a structure kept under one prefix that says it is another.
 
 **What this was tested against.** Fifteen sets of real messages and the maker's own documentation.
 
@@ -223,36 +179,18 @@ prefix that says it is another is refused.
 | official-docs-mqtt-control | the maker's MQTT Control commands | the same |
 | official-docs-mqtt-page, official-docs-notifications | the maker's MQTT page and notification examples | the same |
 
-Two of them can't be built into a device, and the tests say so: the Pro 4PM's
-prefix has the poster's redaction in it (`xxxx`) and no `sys`, and the garden
-light's is a prefix of its own with none either. Both wait for their MAC, as a
+Two of them cannot be built into a device, and the tests say so. The Pro 4PM's prefix has the poster's redaction in it (`xxxx`) and no `sys`. The garden light's is a prefix of its own with no `sys` either. Both wait for their MAC, as a
 real one would.
 
 **This is verified against recordings and the documentation, and not against a
-Shelly on the bench.** None is here yet. The statuses are what real devices
-published, the topics HotLoop reads are topics those devices used, and the
-commands are in the forms the maker documents. What the recordings can't show:
-a command actually moving a relay, a cover actually going to a position, and
-the `status_update` answer. When a Shelly is on the bench, those are the three
-things to try first.
+Shelly on the bench.** None is here yet, so the statuses are what real devices published. The topics HotLoop reads are topics those devices used. The commands are in the forms the maker documents. The recordings do not show a command moving a relay or a cover going to a position. They do not show the `status_update` answer either. When a Shelly is on the bench, those are the three things to try first.
 
 ## What happens when something announces itself
 
-1. **It appears.** On the embedded broker, a device that announces itself is a
-   HotLoop device straight away: protocol `mqtt`, not placed on the tree, named
-   after what it called itself (`kitchen-plug`, then `-2` on a collision),
-   reading. Its tags are named after what it announced (`power`, `relay`). Its
-   entities get the name, device class, state class, unit, category and icon
-   the config gave them, and an entity the config says is off by default starts
-   disabled.
-2. **Nothing is armed.** Every tag is created read-only. A switch, a number or
-   a text gets its control entity at once, unarmed (`armed: false`), so a screen
-   or an automation can name `switch.kitchen_plug_relay` from day one. It starts
+1. **It appears.** On the embedded broker, a device that announces itself is a HotLoop device straight away. It has protocol `mqtt` and is not placed on the tree. It is named after what it called itself (`kitchen-plug`, then `-2` on a collision). It reads. Its tags are named after what it announced (`power`, `relay`). Its entities get the name, device class, state class, unit, category and icon the config gave them. An entity the config says is off by default starts disabled.
+2. **Nothing is armed.** Every tag is created read-only. A switch, a number or a text gets its control entity at once, unarmed (`armed: false`). A screen or an automation can name `switch.kitchen_plug_relay` from day one. It starts
    working the moment a person arms the point, and not before.
-3. **An admin decides.** Devices, Discovered. Who announced it (on the
-   embedded broker, the login and client id that published its config), every
-   component it would make, every topic it reads, every command topic in full,
-   and what to look at:
+3. **An admin decides.** Devices, Discovered. The page shows who announced it (on the embedded broker, the login and client id that published its config). It lists every component the device would make and every topic it reads. It gives every command topic in full, and what to look at:
 
    - a command topic outside the topics the component reads (a "lamp" whose
      commands go to `cmnd/boiler/POWER`);
@@ -262,30 +200,23 @@ things to try first.
      replays every time the device reconnects;
    - templates HotLoop can't evaluate, and config keys the format doesn't define.
 
-   **Accept** keeps it reading and makes its points armable, one at a time, in
-   the tag editor. It arms nothing. If the device suggested an area and a tree
-   node has exactly that name, the accept dialog pre-fills it. A publisher
+   **Accept** keeps it reading and makes its points armable, one at a time, in the tag editor. It arms nothing. If the device suggested an area and a tree node has exactly that name, the accept dialog pre-fills it. A publisher
    doesn't get to file itself under Boiler Room; a person clicks accept.
    **Ignore** drops the device, tags and entities (history stays, like any
    device's) and keeps it dropped when it announces again. Deleting a
    discovered device is the same as ignoring it, because one that keeps
    announcing would just come back.
 
-## When it changes its mind
+## What happens when a device changes its announcement
 
-**A different login is held for review, whatever it says.** On the embedded
-broker, a device remembers the login it was accepted from. The same device announced by another login is held
-for review with the two logins side by side, even when the config is word for
-word the same, and the log gets a warning. Either somebody moved the device to
+**A different login is held for review, whatever it says.** On the embedded broker, a device remembers its accepted login. Another login announcing the same device is held for review, with both logins side by side. That holds even when the config is word for word the same, and the log gets a warning. Either somebody moved the device to
 a new login, or a login is announcing a device that isn't its own. Apply, and
 the new login is the one it's accepted from. Reject, and that login announcing
 the same thing stays rejected.
 
 **A config that changes under an accepted device is held for review.** The
 accepted config keeps running. The Discovered screen shows the change field by
-field, running against announced, and an admin applies or rejects it. A unit
-going from °C to °F, or a state topic pointed somewhere else, is exactly how a
-wrong number gets a trusted face. Applying a change never changes whether a
+field, running against announced, and an admin applies or rejects it. A unit going from °C to °F is how a wrong number gets a trusted face. So is a state topic pointed somewhere else. Applying a change never changes whether a
 point is armed: that was a person's decision and stays one.
 
 A firmware update, a new device name, a new model or a different icon applies by
@@ -294,24 +225,17 @@ itself. Nobody should have to click for a version bump.
 Before anybody accepts a device, the newest announcement always applies:
 nobody has built on it yet.
 
-**An empty config withdraws a component.** Its points read bad, saying
-"withdrawn by the publisher at 14:02", and nothing is deleted. An alarm on that
-point keeps its target and says why it's bad. If the same component comes back,
-it's reinstated, and until it sends a new value it reads "announced again after
-a withdrawal; waiting for its next value" rather than passing off the value from
-before it left. A device nobody accepted that withdraws every component it had
+**An empty config withdraws a component.** Its points read bad, saying "withdrawn by the publisher at 14:02", and nothing is deleted. An alarm on that
+point keeps its target and says why it's bad. If the same component comes back, it is reinstated. Until it sends a new value it reads "announced again after a withdrawal; waiting for its next value". It never passes off the value from before it left. A device nobody accepted that withdraws every component it had
 is gone, because nobody built on it.
 
 **Zigbee2MQTT renaming a device** clears its old config topics and announces
-new ones with the same unique IDs. HotLoop keys components on the unique ID, so
-that's a withdrawal and a reinstatement a second apart, and nothing is lost.
+new ones with the same unique IDs. HotLoop keys components on the unique ID. So that is a withdrawal and a reinstatement a second apart, and nothing is lost.
 
-## Reading
+## How a discovered device reads
 
 A state goes through the component's value template, if it has one, and then
-through the component's own matching: `payload_on`/`payload_off` for a binary
-sensor (`ON`/`OFF` by default), `state_on`/`state_off` for a switch, a number for
-a number, one of the options for a select. **Anything that doesn't fit is a bad
+through the component's own matching: A binary sensor uses `payload_on`/`payload_off` (`ON`/`OFF` by default). A switch uses `state_on`/`state_off`. A number reads as a number, and a select reads as one of its options. **Anything that doesn't fit is a bad
 reading with the reason**, shown on the tile:
 
 - `"CLOSE" is neither payload_on "CLOSED" nor payload_off "OPEN"`
@@ -320,61 +244,34 @@ reading with the reason**, shown on the tile:
 - `the publisher sent no value` (it sent `None`, `null`, nothing, or `unknown`)
 - `no update for 300 s (expire_after)`
 
-The first one is real: Zigbee2MQTT 1.41.0 announces an Avatto TRV07's window
-sensor that way, and the person who captured it opened an issue because the
-window never showed. HotLoop shows it bad and says why instead of guessing.
+The first one is real: Zigbee2MQTT 1.41.0 announces an Avatto TRV07's window sensor that way. The person who captured it opened an issue because the window never showed. HotLoop shows it bad and says why instead of guessing.
 
-**Availability** is the device's link, not a reading. While the device says
-it's offline on its availability topic, it shows disconnected with its own
-words ("the device says it is offline (plug/status = offline)") and its entities
-are unavailable. Until the first availability message arrives, a device with
+**Availability** is the device's link, not a reading. While the device says it is offline on its availability topic, it shows disconnected. It says so in its own words: "the device says it is offline (plug/status = offline)". Its entities are unavailable. Until the first availability message arrives, a device with
 availability configured isn't available. That's the format's rule, and it's the
 right one. The broker session isn't torn down for it: it's shared with every
 other device on that broker.
 
-`expire_after` makes a value bad after that many seconds without an update.
-`off_delay` turns a binary sensor off after that many seconds, because the
-config says the device never sends the off. JSON attributes land on the entity,
-up to 64 keys and 8 KiB, under HotLoop's own (`friendly_name`, `source`,
-`armed` and the rest always win).
+`expire_after` makes a value bad after that many seconds without an update. `off_delay` turns a binary sensor off after that many seconds. The config says the device never sends the off. JSON attributes land on the entity, up to 64 keys and 8 KiB. HotLoop's own attributes (`friendly_name`, `source`, `armed` and the rest) always win.
 
 A component with no state topic reads bad forever. HotLoop never assumes a
 state from a command.
 
-## Commands
+## Arm a command, point by point
 
 Nothing is commanded until three things are true, in this order:
 
-1. **A person accepted the device.** Until then the tag editor won't arm a
-   point on it ("accept the device first"), and Safe writes refuses its
-   commands on its own, so a hand-edited row or an old backup with the point
-   armed gets nowhere either.
+1. **A person accepted the device.** Until then the tag editor will not arm a point on it, saying "accept the device first". Safe writes also refuses its commands, so a hand-edited row or an old armed backup gets nowhere.
 2. **A person armed the point**, in the tag editor, one at a time. Before the
    checkbox, the editor says where the commands go and what they send:
    "Commands go to `plug/relay/set`, sending ON or OFF."
-3. **Safe writes lets the command through**, like every other write: writes
-   switched on, the MCP switch for an agent, the tag's range, the entity's own
-   checks, a live session. Audited with its call id, refused or not. The dry
-   run asks exactly the same questions.
+3. **Safe writes lets the command through**, like every other write. That takes writes switched on and the MCP switch for an agent. It also takes the tag's range, the entity's own checks and a live session. The call is audited with its call id, refused or not, and the dry run asks exactly the same questions.
 
-What goes out is what the config says: `payload_on` and `payload_off` for a
-switch, `payload_press` for a button, the option for a select, the value for a
-number or a text (a whole number as one, `5` not `5.0`), through the config's
-command template when it has one. A button presses once. Its "release" would be a
+What goes out is what the config says. A switch sends `payload_on` and `payload_off`, a button sends `payload_press`, and a select sends the option. A number or a text sends the value. A whole number goes as one (`5` not `5.0`), and the config's command template applies when it has one. A button presses once. Its "release" would be a
 second command the device never asked for, so a discovered button is single
 shot.
 
-A light gets `payload_on`/`payload_off` (a JSON-schema light, `{"state":"ON"}`),
-and a brightness in percent scaled to its own `brightness_scale` and rounded,
-on its brightness command topic (a JSON-schema light, `{"state":"ON",
-"brightness":128}`). A cover gets `payload_open`, `payload_close` or
-`payload_stop`, and a position scaled from percent into its own
-`position_closed`..`position_open` through `set_position_template`. A valve
-gets its open and close payloads (a valve that reports a position, its
-`position_open` and `position_closed`), a position on its command topic, and
-`payload_stop` once: like a button, a discovered valve's stop is single shot.
-A payload the config switches off with `null` (a cover with no stop) is a
-command the gate refuses with why.
+A light gets `payload_on`/`payload_off`, and a JSON-schema light gets `{"state":"ON"}`. Brightness goes on its brightness command topic, in percent, scaled to the light's own `brightness_scale` and rounded. A JSON-schema light gets `{"state":"ON", "brightness":128}`. A cover gets `payload_open`, `payload_close` or `payload_stop`. It also gets a position, scaled from percent into its own `position_closed`..`position_open` through `set_position_template`. A valve gets its open and close payloads. One that reports a position also gets `position_open` and `position_closed`, a position on its command topic, and `payload_stop` once. A discovered valve's stop is single shot, like a button.
+A payload the config switches off with `null` is a command the gate refuses, with the reason. A cover with no stop is one.
 
 The gate refuses a command, with the reason, when:
 
@@ -385,37 +282,22 @@ The gate refuses a command, with the reason, when:
   supported: filter `regex_replace` is not supported at column 12"). It is never
   "send the raw value instead";
 - its config has no command topic;
-- its config has no payload for what was asked: a stop on a cover whose
-  config says `payload_stop: null`, an option a select doesn't have, a
-  brightness above 100%. The payload is rendered in the check, so the dry run
+- its config has no payload for what was asked. Examples are a stop on a cover whose config says `payload_stop: null`. Others are an option a select doesn't have and a brightness above 100%. The payload is rendered in the check, so the dry run
   says no too.
 
-**Retained commands follow the config.** If a config asks for `retain: true`,
-HotLoop publishes that component's commands retained, and says so everywhere a
-person decides about it: the Discovered screen flags it and the tag editor
-says it in plain words. Understand what that means before you arm one: the
-broker keeps the last command and hands it to the device every time the device
-reconnects, at three in the morning, with nobody's hand on anything. The
-command still went through the gate and is still on the audit trail with a name
-against it; it just happens again.
+**Retained commands follow the config.** If a config asks for `retain: true`, HotLoop publishes that component's commands retained. It says so everywhere a person decides about it. The Discovered screen flags it, and the tag editor says it in plain words. Understand what that means before you arm one. The broker keeps the last command and hands it to the device every time the device reconnects. That can be at three in the morning, with nobody's hand on anything. The command still went through the gate and is still on the audit trail with a name against it. It just happens again.
 
 There is no "publish this to that topic" anywhere: not in automations, not in
 scripts, not in MCP. That would be a side door round the gate with a nicer name.
 In the code, two things in discovery publish: the driver's write, which only the
-gate reaches, and the birth. A guard test type-checks the driver package and
-fails the build if anything else calls either, with a planted bypass to prove
-it bites.
+gate reaches, and the birth. A guard test type-checks the driver package. It fails the build if anything else calls either, and a planted bypass proves the test bites.
 
 ## Templates
 
-No Python, no Jinja engine. No loops, so a template costs what its length
+No Python, no Jinja engine. It covers lookups, a conditional, a dict used as a lookup table and a few filters. No loops, so a template costs what its length
 costs.
 
-`{% set name = value %}` is in, and only that shape: Zigbee2MQTT writes every
-thermostat's mode as `{% set values = {'manual':'heat', ...} %}` and then looks
-it up, and a thermostat whose mode can't be read is a thermostat you can't
-trust. No namespace, no unpacking, no block form. `.keys()` is in too, only as
-the right side of `in`, because that's the one place those templates use it.
+`{% set name = value %}` is in, and only that shape. Zigbee2MQTT writes every thermostat's mode as `{% set values = {'manual':'heat', ...} %}` and then looks it up. You can't trust a thermostat whose mode can't be read. There is no namespace, no unpacking and no block form. `.keys()` is in, but only as the right side of `in`, because that is where those templates use it.
 
 | <span class="sr-only">Details</span> | <span class="sr-only">Details</span> |
 |---|---|
@@ -428,30 +310,22 @@ the right side of `in`, because that's the one place those templates use it.
 
 Where the format documents a filter differently from stock Jinja, HotLoop
 follows the format. The one that matters: **`float` and `int` without a default
-fail** on something that isn't a number. Stock Jinja quietly hands back `0`, and
-that's the zero that says the tank is empty when the sensor stopped answering.
+fail** on something that isn't a number. Stock Jinja quietly hands back `0`. That is the zero that says the tank is empty when the sensor stopped answering.
 
 Values render the way Python's `str()` renders them, because that's what every
 publisher's configs were written against: `True`, `None`, `21.0` stays `21.0`.
 It isn't cosmetic. Zigbee2MQTT's contact sensor announces `payload_on: false`
 and matches the rendered `False`.
 
-**A missing key is an error unless you handled it.** `{{ value_json.temperature }}`
-on a payload without one is a bad reading saying so, not an empty string.
-`default`, `is defined` and a bare `{% if value_json.x %}` handle it,
-and are fine.
+**A missing key is an error unless you handled it.** Without `temperature` in the payload, `{{ value_json.temperature }}` is a bad reading that says so. It is never an empty string. Use `default`, `is defined` or a bare `{% if value_json.x %}` to handle it.
 
 **Outside the subset, refused when the config arrives**, with where: "value
 template not supported: filter `regex_findall_index` is not supported at column
 12". The component is still made, so you can see it exists, and it reads bad
 with that reason. There's no best-effort partial render and no "use the raw
-payload instead". Two real templates are refused: `now()` (a value
-that depends on when HotLoop evaluated it isn't a reading of the device), and a
-Zigbee2MQTT event template that builds regex patterns with namespaces and
-`regex_findall`.
+payload instead". Two real templates are refused. `now()` is one, because its value depends on when HotLoop evaluated it, not on the device. Also a Zigbee2MQTT event template that builds regex patterns with namespaces and `regex_findall`.
 
-Limits: 4 KiB of template, nesting 32 deep, 64 KiB of output, 64-bit integers
-(an overflow is an error, not a wrap).
+Limits: The limits are 4 KiB of template, nesting 32 deep, 64 KiB of output and 64-bit integers. An overflow is an error, never a wrap.
 
 The format's own filters, which aren't stock Jinja, have hand-written cases citing
 the documented behavior each one holds us to. Every template in the
@@ -490,20 +364,9 @@ recordings has to parse.
 | `camera` | `string`, a short hash of the latest picture; the picture itself is held in memory | a camera |
 | `image` | the same, for a picture on `image_topic`; or `string`, the URL from `url_topic` | an image |
 
-For a light, a cover, a valve, an event, a trigger and every component in the
-rows after them, the tags' own read entities are made hidden: the thing is
-one entity on the screens. Each tag
-still gets armed on its own, so a cover whose position you trust and whose
-open and close you don't can be exactly that. A thing that gains a value after
-it was accepted (a firmware that starts reporting a brightness) is a change
-for review, and when a person applies it the entity gets the role along with
-the tag.
+A light, a cover, a valve, an event, a trigger and the rows after them hide the tags' own entities. The thing is one entity on the screens. Each tag is still armed on its own. So a cover whose position you trust and whose open and close you don't can be exactly that. A thing that gains a value after it was accepted is a change for review. An example is a firmware that starts reporting a brightness. When a person applies the change, the entity gets the role along with the tag.
 
-A JSON-schema light's state messages are folded together, because the schema
-sends what changed: a message with only a brightness, or Zigbee2MQTT's
-`last_seen` alone, leaves the light on. Its color, color temperature and
-effect are shown as attributes, not commanded; on, off and brightness are,
-and the Discovered screen says so for a light that has color. A default-schema
+A JSON-schema light's state messages are folded together, because the schema sends what changed. A message with only a brightness, or Zigbee2MQTT's `last_seen` alone, leaves the light on. Its color, color temperature and effect are shown as attributes and are not commanded. On, off and brightness are commanded. The Discovered screen says so for a light that has color. A default-schema
 light's color topics are the same: not read, not commanded, and listed. The
 template schema isn't supported and says so. Cover tilt isn't read or
 commanded, and says so.
@@ -512,42 +375,24 @@ A device trigger fires only on its own `payload`: Zigbee2MQTT puts every
 action of a button on one topic, and each trigger is one of them. A trigger
 with no `payload` fires on anything on its topic.
 
-A fan's speed reads on the config's own `speed_range_min`..`speed_range_max`
-the way the format does: the first step above off is the first percent. A
-level the config says can't happen (an ESPHome fan announcing four steps and
-reporting 25) is a bad reading saying so, not 625 percent.
+A fan's speed reads on the config's own `speed_range_min`..`speed_range_max`, the way the format does. The first step above off is the first percent. A level the config says can't happen is a bad reading that says so. An ESPHome fan announcing four steps and reporting 25 is one, and it never reads as 625 percent.
 
-The Discovered screen lists every topic a component's commands can go to: a
-light's brightness topic, a fan's speed topic, as well as the main one, and
-flags each that's outside what the component reads, inside the prefix, or
-claimed by another device.
+The Discovered screen lists every topic a component's commands can go to. That includes a light's brightness topic and a fan's speed topic, as well as the main one. It flags each topic that is outside what the component reads, inside the prefix, or claimed by another device.
 
-A thermostat's or a water heater's setpoint range is the config's own, and the
-format's default when it gives none (7 to 35 °C for a thermostat, 43.3 to 60 °C
-for a water heater, in °F when the config says `temperature_unit: F`). It's the
-tag's range, so the gate refuses 31 °C to a radiator valve that tops out at 30
-before anything is sent. Its modes are the config's list, and a mode it doesn't
+A thermostat's or a water heater's setpoint range is the config's own. When the config gives none, the format's default applies. That is 7 to 35 °C for a thermostat and 43.3 to 60 °C for a water heater. It is in °F when the config says `temperature_unit: F`. It is the tag's range. So the gate refuses 31 °C to a radiator valve that tops out at 30, before anything is sent. Its modes are the config's list, and a mode it doesn't
 list is refused the same way. The screens offer exactly those, and when an
 applied change brings a new mode, the screens get it too.
 
 An alarm panel's `code` is what a consumer's screen asks for before it sends
-anything. In HotLoop, who may arm or disarm is the gate's call, with the tag
-armed by a person and every command audited, so the action goes out as the
-config says. A panel whose command template wants the code itself (`{{ code }}`)
+anything. In HotLoop, the gate decides who is allowed to arm or disarm. A person arms the tag and every command is audited, so the action goes out as the config says. A panel whose command template wants the code itself (`{{ code }}`)
 can't be commanded: HotLoop has no code to put there, and the Discovered
 screen says so. A vacuum's `send_command_topic` isn't used: an arbitrary command is
 exactly what HotLoop can't check against the config.
 
-A camera's or an image's picture is held in memory, the latest one per
-component, up to 4 MiB, and served by `GET /api/entities/{entity_id}/image`.
-HotLoop keeps it only if the bytes are a JPEG, PNG, GIF or WebP, whatever the
-config's `content_type` claims: an SVG is a document that runs script, and a
-"picture" that runs script on whoever opens the Glass screen is a hole. Its tag
+A camera's or an image's picture is held in memory, the latest one per component, up to 4 MiB. It is served by `GET /api/entities/{entity_id}/image`.
+HotLoop keeps it only when the bytes are a JPEG, PNG, GIF or WebP, whatever the config's `content_type` claims. An SVG runs script, and a "picture" that runs script on whoever opens the Glass screen is a hole. Its tag
 holds a short hash, so the history says when the picture changed without a
-database full of JPEGs. An image announced by URL is a link: HotLoop shows it,
-only if it's http or https, and never fetches it, because a server that
-fetches whatever address a device names can be pointed at anything on the
-network. Neither is logged in the logbook; a camera changes every second and
+database full of JPEGs. An image announced by URL is a link, which HotLoop shows only when it is http or https and never fetches. A server that fetches whatever address a device names can be pointed at anything on the network. Neither is logged in the logbook; a camera changes every second and
 tag_history already has every change.
 
 Every component the format defines becomes something. A component it doesn't
@@ -555,41 +400,25 @@ define (a `kettle`) is stored with what it announced and listed as making
 nothing. The format has no date, time or datetime component, so neither does
 this list.
 
-Entity IDs are HotLoop's, made from the device and the tag. A config's
-`object_id` and `default_entity_id` are ignored: a config doesn't get to pick a
-name in HotLoop's namespace, and a hostile one would pick `switch.boiler_main`.
+Entity IDs are HotLoop's, made from the device and the tag. HotLoop ignores a config's `object_id` and `default_entity_id`, because a config does not pick its own name. A hostile one would pick `switch.boiler_main` in HotLoop's namespace.
 
-## Untrusted, all of it
+## Every announcement is untrusted until a person accepts it
 
 Everything a config says came from whoever can publish on the prefix. So:
 
-- names and text are capped and stripped of control characters, and the screen
-  puts them on the page as text, never HTML;
-- a topic with a wildcard, a `$` topic, or a `~` with no base to put there is
-  refused with the reason;
-- a config over 64 KiB is refused; a device can't have more than 512
-  components; no more than 256 devices can wait for a decision on one broker;
-  config messages past 200 a second are dropped and counted. Every refusal is
+- names and text are capped and stripped of control characters, and the screen shows them as text, never HTML;
+- HotLoop refuses a topic with a wildcard, a `$` topic, and a `~` with no base to put there. It gives the reason;
+- HotLoop refuses a config over 64 KiB. A device has at most 512 components, and at most 256 devices wait for a decision on one broker. Config messages past 200 a second are dropped and counted. Every refusal is
   counted and shown on the Discovered screen, never dropped without a word;
-- HotLoop subscribes to `<prefix>/+/+/config` and `<prefix>/+/+/+/config`,
-  never `#` under the prefix, so a stray deep topic can't make it parse anything;
+- HotLoop subscribes to `<prefix>/+/+/config` and `<prefix>/+/+/+/config`, never `#` under the prefix. A stray deep topic cannot make it parse anything;
 - a state payload over 256 KiB, or one that isn't UTF-8, is a bad reading.
 
-With anonymous connections allowed on the embedded broker, anyone on the network
-can announce devices and publish to any command topic, and the Discovered
-screen says so in red. Give each device its own login made in HotLoop, from
-its profile, named after its topic ([The embedded MQTT broker](/iot/broker/)): then it can
-announce itself and nothing else, and it can't touch another device's command
-topic.
+With anonymous connections on the embedded broker, anyone on the network can announce devices and publish to any command topic. The Discovered screen says so in red. Give each device its own login made in HotLoop, from its profile, named after its topic ([The embedded MQTT broker](/iot/broker/)). Then it can announce itself and nothing else, and it cannot touch another device's command topic.
 
-## The broker side
+## Set up the broker side
 
 Discovery runs on the embedded broker (see [the embedded MQTT broker](/iot/broker/)), on by
-default whenever the broker is. HotLoop's own client logs in with a login made
-at every start and held only in memory: there's nothing to configure and
-nothing in a backup to leak. It publishes one thing of its own, the birth
-(`<prefix>/status` = `online`), which makes publishers that listen for it
-announce again.
+default whenever the broker is. HotLoop's own client logs in with a login made at every start and held only in memory. There is nothing to configure and nothing in a backup to leak. It publishes one thing of its own, the birth (`<prefix>/status` = `online`). Publishers that listen for it announce again.
 
 | Variable | Default | <span class="sr-only">Details</span> |
 |---|---|---|
@@ -597,36 +426,26 @@ announce again.
 | `HOTLOOP_BROKER_DISCOVERY_PREFIX` | `homeassistant` | The topic prefix they arrive under |
 
 One client per broker, `hotloop-disc-embedded`, shared by the listener and every
-discovered device's driver. An `--mcp-stdio` helper opens none: a second client
-with the same id would kick the Gateway's off the broker every few seconds. With
+discovered device's driver. An `--mcp-stdio` helper opens none. A second client with the same id would kick the Gateway's off the broker every few seconds. With
 several replicas on one database, only the one holding the discovery lock
 listens.
 
-## Other brokers
+## Use a broker other than HotLoop's own
 
 Plenty of plants already run a broker: a Mosquitto that's the UNS, the one a
-Zigbee2MQTT box brought with it. HotLoop listens to those too. Settings, MQTT,
-add a broker: an id (it names the broker in every device that came from it),
-where it is, a login, and the prefix its publishers announce under. The broker
+Zigbee2MQTT box brought with it, and HotLoop listens to those too. Go to Settings, MQTT, and add a broker. It takes an id, which names the broker in every device that came from it. It also takes the broker's address, a login and the prefix its publishers announce under. The broker
 doesn't have to be on, and HotLoop doesn't need the embedded one to do this.
 
 Three things are different from HotLoop's own broker:
 
-- **Devices wait in the inbox.** On a busy plant broker, "show up on their
-  own" means three hundred devices on the screen before lunch. So an announced
+- **Devices wait in the inbox.** A busy plant broker can show three hundred new devices before lunch. So an announced
   device is listed on the Discovered screen, nothing made and nothing reading,
   until somebody accepts it. Then it's made, it reads, and its points can be
   armed like any other. A broker you trust to dump everything on you can be
   switched to "devices appear on their own".
-- **No last will.** HotLoop connects without one. An `offline` will on a
-  shared broker would tell every other publisher on it that something went
-  away, when it was only HotLoop. The tests check the CONNECT packet itself,
+- **No last will.** HotLoop connects without one. An `offline` will on a shared broker would tell every other publisher on it that something went away. It would only be HotLoop. The tests check the CONNECT packet itself,
   and pull the plug on the connection to prove nothing gets said.
-- **Its ACLs are its own.** HotLoop can't see who published what on somebody
-  else's broker, so there's no "announced by login" there, and what each login
-  may touch is that broker's business. Give HotLoop a login that reads the
-  prefix and the topics of the devices you accept, and writes the birth and
-  the command topics, nothing else. For Mosquitto:
+- **Its ACLs are its own.** HotLoop cannot see who published what on somebody else's broker. So there is no "announced by login" there. What each login is allowed to touch is that broker's business. Give HotLoop a login that reads the prefix and the topics of the devices you accept. It writes the birth and the command topics, and nothing else. For Mosquitto:
 
   ```
   user hotloop
@@ -639,15 +458,9 @@ Three things are different from HotLoop's own broker:
   ```
 
 **Listen-only** is for a broker HotLoop must not speak on: the production UNS,
-somebody else's plant. HotLoop never publishes anything there. No birth, no
-command. That's the session's rule, not the screen's: its publish refuses, and
-Safe writes refuses every command to its devices with "the broker
-plant-uns is listen-only", dry run included, even on a device somebody accepted and a point
-somebody armed. Its login needs nothing but `topic read` lines.
+somebody else's plant. HotLoop never publishes anything there, neither a birth nor a command. That is the session's rule, not the screen's, because its publish refuses. Safe writes refuses every command to its devices with "the broker plant-uns is listen-only". That includes a dry run, and it holds even for a device somebody accepted and a point somebody armed. Its login needs nothing but `topic read` lines.
 
-The password is sealed with the device credential key
-(`HOTLOOP_SECRET_KEY_FILE`), like a UniFi console's, and never comes back out
-of the API. Without a key a broker with a password is refused, not stored in
+The password is sealed with the device credential key (`HOTLOOP_SECRET_KEY_FILE`), like a UniFi console's. It never comes back out of the API. Without a key a broker with a password is refused, not stored in
 the clear. A backup carries it sealed and restores under the same rule as a
 device's credentials ([Backups and restore](/iot/backup/)). A broker whose password can't be
 opened is listed, not connected, and says why.
@@ -657,15 +470,10 @@ the new settings. Switch one off and its devices stay, reading bad and saying
 their broker isn't running here. Removing one takes the inbox with it, and is
 refused, naming them, while devices somebody accepted from it still exist.
 
-## On a Relay
+## Run discovery on a Relay
 
-A Relay discovers too, with the same code, but it has no database to keep
-a decision in and no screen to make one on. So it takes whatever it hears,
-reads it and forwards it over Sparkplug, and nothing it finds can be armed: its
-tags are read-only like every discovered tag, its devices are never accepted,
-and the relay has no write path at all. Name the brokers in its device file; see
-[Relay reference](/relay/reference/#discovery-41810). A device you can command gets
-there the other way: accepted and armed on a Gateway, in a file it pushes. It
+A Relay discovers too, with the same code. It has no database to keep a decision in and no screen to make one on. So it takes whatever it hears, reads it and forwards it over Sparkplug. Nothing it finds can be armed, because its tags are read-only and its devices are never accepted. The relay has no write path at all. Name the brokers in its device file; see
+[Relay reference](/relay/reference/#discovery-41810). A device you want to command takes the other route. You accept and arm it on a Gateway, in a file the Gateway pushes. It
 forgets what it heard when it stops, and hears it again from the broker.
 
 ## Restarts and replays
@@ -676,18 +484,20 @@ retained message to come back up with its plant.
 The embedded broker keeps nothing across a restart, so every config is "missing"
 afterwards. **A missing config is not a withdrawal**: only an explicit empty one
 is. Anything else would withdraw the whole plant every time the box reboots.
-Until a device sends its next state, its entities read unknown, never the value
-from before the restart dressed up as current.
+Until a device sends its next state, its entities read unknown. They never show the value from before the restart dressed up as current.
 
-A broker that replays hundreds of retained configs at once is one batch: two
-seconds of quiet, one pass, one reload. A replay of what's already on record
+A broker that replays hundreds of retained configs at once is one batch. HotLoop waits two seconds of quiet, then does one pass and one reload. A replay of what's already on record
 changes nothing and reloads nothing.
 
 ## Backups
 
-`mqtt_devices` (who accepted and ignored what), `mqtt_configs` (every config as
-it arrived, byte for byte) and `mqtt_discovered` (each component, normalized)
-are in every backup. The decisions are the part no device can announce back.
+Every backup holds three tables:
+
+- `mqtt_devices` records who accepted and ignored what.
+- `mqtt_configs` holds every config as it arrived, byte for byte.
+- `mqtt_discovered` holds each component, normalized.
+
+The decisions are the part no device can announce back.
 
 ## The API
 
@@ -695,6 +505,5 @@ Under `/api/discovery`. See [the HTTP API](/iot/api/#mqtt-discovery).
 
 ## Found on the network
 
-The same screen lists devices HotLoop heard on the plant network over mDNS,
-SSDP and DHCP, decided about the same way. See
+The same screen lists devices HotLoop heard on the plant network over mDNS, SSDP and DHCP. You decide about them the same way. See
 [Network discovery](/iot/network-discovery/).

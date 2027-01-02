@@ -1,15 +1,15 @@
 ---
 title: "Instalar HotLoop IoT {{hotloop}}"
-description: "Instale HotLoop IoT en k3s con Helm, o en un PC pequeño como servicios systemd con Podman Quadlet, con PostgreSQL o un archivo SQLite."
+description: "Instale HotLoop IoT en k3s con Helm, o ejecútelo en un PC pequeño con Podman Quadlet. Use PostgreSQL o un archivo SQLite, sin clave de licencia."
 sidebar:
   label: "Instalación"
 ---
 
-HotLoop IoT se lanzó por primera vez en la 4.18.10. La imagen es `ghcr.io/hotloop-io/hotloop-iot:{{hotloop}}`, compilada para amd64, arm64 y arm/v7, y el chart es `hotloop-iot` en el mismo repositorio Helm que el resto de la gama. Ambos se descargan sin iniciar sesión. No hay camino con Docker ni Compose, y un simple `podman run` desde una shell que muere con la sesión no es una instalación.
+Usted quiere HotLoop IoT funcionando hoy en una caja, sin inicio de sesión y sin clave de licencia. Llegó por primera vez en la 4.18.10. La imagen es `ghcr.io/hotloop-io/hotloop-iot:{{hotloop}}`, construida para amd64, arm64 y arm/v7. El chart es `hotloop-iot` en el mismo repositorio de Helm que el resto de la gama. Ambos se descargan sin iniciar sesión. Helm y Podman Quadlet son las dos vías de entrada, y un simple `podman run` desde una shell que muere con la sesión no es una instalación.
 
-Hay dos vías. Un clúster usa Helm. Una placa, un NUC o un pequeño PC industrial sin clúster usa Podman Quadlet. En ambos casos la base de datos se elige una sola vez: PostgreSQL 17 (la predeterminada) o un archivo SQLite sin contenedor de base de datos.
+Un clúster recibe Helm, y una caja económica, un NUC o un PC industrial pequeño sin clúster recibe Podman Quadlet. En ambos casos elige la base de datos una sola vez: PostgreSQL 17 (la predeterminada), o un archivo SQLite sin ningún contenedor de base de datos.
 
-## Helm
+## Instale en un clúster con Helm
 
 ```bash
 helm repo add hotloop https://hotloop.io/hotloop
@@ -36,7 +36,7 @@ SQLite es un solo escritor en un solo disco local, así que es una réplica, y e
 
 El chart también genera `<release>-secret-key` (`hotloop-secret-key` con los comandos de arriba). Contiene la clave que cifra cada contraseña que HotLoop guarda de un dispositivo. La clave nunca está en la base de datos ni en una copia de seguridad, así que es parte de sus datos: una copia restaura las credenciales solo donde esa clave esté montada. El chart conserva el Secret tras un `helm uninstall`. Guárdela en otro lugar que no sea junto a sus copias, porque una clave junto a las copias que protege no protege nada. [Instalar el Gateway](/es/gateway/install/#haga-copia-de-la-clave-antes-de-necesitarla) cuenta toda la historia, y es la misma clave.
 
-### Iniciar sesión
+### Inicie sesión como admin y abra la interfaz
 
 El usuario es `admin`. Las notas de instalación imprimen el comando que lee la contraseña:
 
@@ -48,7 +48,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 
 Abra `http://localhost:8080`. Esa cuenta de administrador es un arranque, no un interruptor de restablecimiento: una vez que existe, cambiar `auth.admin.password` y actualizar no hace nada, así que una contraseña puesta por alguien en la interfaz nunca la pisa el siguiente despliegue.
 
-Ahora añada un dispositivo, descubra sus tags e intente escribir en uno. No puede. Las escrituras vienen desactivadas, cada tag es de solo lectura hasta que alguien lo arma, y `safety.allowWrites` sigue en `false` hasta que usted decida que este despliegue puede mover maquinaria. [La puerta de escritura](/es/gateway/write-gate/) tiene cada comprobación, en orden.
+Ahora añada un dispositivo y descubra sus tags. Las escrituras vienen desactivadas de fábrica: cada tag es de solo lectura hasta que alguien lo arma, y `safety.allowWrites` se queda en `false` hasta que usted decida que esta instalación puede mover maquinaria. [La puerta de escritura](/es/gateway/write-gate/) tiene cada comprobación, en orden.
 
 ### Qué configurar antes de que lo vea una planta real
 
@@ -69,7 +69,7 @@ Póngalos en un archivo de valores e instale con `-f`.
 | `opcuaClient.persistence.enabled` | `false` | Actívelo antes de añadir un dispositivo OPC UA seguro, para que los certificados del cliente sobrevivan a un reinicio. |
 | `ingress` | activado, cualquier host | El Ingress responde a cualquier host que sirva su clase de ingress. Fije `ingress.hosts[0].host` para limitarlo a un nombre, o `ingress.enabled: false` para no tener ninguno. |
 
-## Podman Quadlet
+## Instale en una caja con Podman Quadlet
 
 Para una caja que no está en un clúster. Quadlet convierte los contenedores en verdaderos servicios de systemd: arrancan al iniciar sin nadie conectado, se reinician cuando mueren y registran en el journal. Necesita **Podman 5.0 o posterior**. Debian Bookworm trae la 4.3, que no tiene Quadlet en absoluto, así que una placa necesita Debian Trixie o posterior. Ponga el volumen de la base de datos en un SSD USB y no en la tarjeta SD, porque el historial escribe todo el día y las tarjetas SD mueren justo de eso.
 
@@ -102,15 +102,15 @@ La unidad sigue `:stable`, y Podman la actualiza cuando el temporizador está ac
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Una imagen nueva migra la base de datos al arrancar, y si no puede arrancar, Podman vuelve a poner la anterior. El contenedor de la base de datos no sigue `:stable`, así que una actualización de la base de datos siempre es un paso que usted da. [Actualizaciones seguras](/es/install/auto-update/) explica qué hace una actualización, qué no puede deshacer un retroceso y cómo retener las actualizaciones hasta que usted diga. Haga una copia de seguridad antes de activar las actualizaciones.
+Una imagen nueva migra la base de datos al arrancar. Si no puede arrancar, Podman vuelve a poner la anterior. El contenedor de la base de datos no sigue `:stable`, así que una actualización de la base de datos es siempre un paso que da usted. [Actualizaciones seguras](/es/install/auto-update/) dice qué hace una actualización, qué no puede deshacer un rollback y cómo retener las actualizaciones hasta que usted lo diga. Haga una copia de seguridad antes de activar las actualizaciones.
 
-## Pasar a un producto superior
+## Suba de producto y conserve cada hora de histórico
 
-De IoT a Edge y al Gateway se conserva cada dispositivo, tag, entidad, automatización, alarma, usuario y hora de historial, y [la gama](/es/products/) explica cómo. El cambio se ha probado en Quadlet y como `helm upgrade` en un clúster real. Volver a un producto inferior no es un cambio que convenga hacer en una caja que le importa, así que haga antes una copia de seguridad.
+Pasar de IoT a Edge y al Gateway conserva cada dispositivo, tag, entidad, automatización, alarma, usuario y cada hora de histórico, y [la gama de productos](/es/products/) explica cómo. El paso se ha ejecutado en Quadlet y como un `helm upgrade` en un clúster real. Bajar de producto es un traslado para una caja de repuesto, así que haga antes una copia de seguridad.
 
-## Hasta dónde se ha probado
+## Prueba: funcionó bajo systemd y en cajas económicas reales
 
-Las unidades Quadlet de IoT con SQLite y con PostgreSQL se han ejecutado bajo systemd, sin root, desde los archivos confirmados, y una placa real bajo systemd como root y las imágenes arm de 32 bits se han ejecutado en hardware real, en bare metal (2026-11-17).
+Las unidades Quadlet de IoT para SQLite y PostgreSQL se han ejecutado bajo systemd, rootless, desde los archivos confirmados. Una caja económica real las ejecutó bajo systemd como root. Las imágenes arm de 32 bits se han ejecutado en hardware real, en bare metal (2026-11-17).
 
 ## Licencia
 

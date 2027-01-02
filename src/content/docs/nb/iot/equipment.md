@@ -3,9 +3,9 @@ title: "Anleggstre"
 description: "Ett ISA-95-tre med foretak, lokasjon, område, linje, celle, enhet og utstyr, pluss etiketter, så regler og agenter snakker om pumpa, ikke register 40001."
 ---
 
-Et anlegg har allerede en måte å organisere seg på, og hvert SCADA-, MES- og historian-system det eier bruker den: ISA-95. Foretak, lokasjon, område, linje, celle, enhet, utstyr. Det er det HotLoop bruker, ett tre, og ikke én liste for etasjer, en annen for områder og en tredje for enheter. Se [Entiteter](/nb/iot/entities/) for det som henger under det.
+Et anlegg organiserer seg allerede selv, og hvert SCADA-, MES- og historian-system det eier, bruker ISA-95. Nivåene er enterprise, site, area, line, cell, unit og equipment. HotLoop bruker akkurat dette ene treet, ikke én liste for etasjer, en annen for områder og en tredje for enheter. Se [Entities](/nb/iot/entities/) for det som henger på det.
 
-## Nivåer
+## Sju nivåer dekker alt fra et selskap til en motor
 
 | Nivå | Hva det vanligvis er |
 |---|---|
@@ -17,46 +17,53 @@ Et anlegg har allerede en måte å organisere seg på, og hvert SCADA-, MES- og 
 | `unit` | En produksjonsenhet: en reaktor, en kjøler, en ovn |
 | `equipment` | En maskin eller en del av en: en pumpe, en skid, en motor |
 
-Et barn er alltid på et lavere nivå enn forelderen, så en lokasjon havner aldri under en linje. Det kan hoppe over nivåer: en enhet rett under et område er greit, og det samme er en linje rett under en lokasjon i et anlegg uten områder. Det eneste unntaket er `equipment` inni `equipment`, fordi en skid inneholder pumper og en pumpe inneholder en motor, og ISA-95 slutter å gi nivåer navn lenge før et anlegg slutter å nøste ting. En node kan stå i roten på hvilket som helst nivå; de fleste anlegg starter på `site`.
+Et barn er alltid et lavere nivå enn forelderen, så en site havner aldri under en line. Nivåer kan hoppes over. En unit rett under en area er helt i orden. Det er en line rett under en site i et anlegg uten areas også. Det ene unntaket er `equipment` inni `equipment`, fordi en skid inneholder pumper og en pumpe inneholder en motor. ISA-95 slutter å navngi nivåer lenge før et anlegg slutter å nøste ting. En node kan ligge i roten på hvilket som helst nivå, og de fleste anlegg starter på `site`.
 
-To søsken med samme nivå og navn er det samme stedet, så treet avviser den andre.
+To søsken med samme nivå og navn er samme sted, så treet avviser den andre.
 
-En node kan aldri bli sin egen forfader: å flytte en node under seg selv eller under noe under den avvises. Den eneste måten å få en løkke på er å redigere tabellen `equipment` for hånd. Hvis noen gjør det, henger ingenting som går gjennom treet seg opp, og en endring av en node i løkka avvises med en melding som nevner nodene og ber deg sette `parent_id` til NULL på en av dem.
+En node kan aldri bli sin egen forfader, så å flytte en node under seg selv eller noe under den avvises. Den eneste måten å få en løkke på er å redigere tabellen `equipment` for hånd. Hvis noen gjør det, henger ingenting som går gjennom treet seg opp. Å endre en node i løkken avvises. Meldingen nevner nodene og ber deg sette `parent_id` på en av dem til NULL.
 
-## Tekst for lokasjon, område og linje virker fortsatt
+## Tekstene for site, area og line virker fortsatt og holdes i takt med treet
 
-Hver enhet har hatt fritekstfeltene `site`, `area` og `line` siden før treet fantes. De forsvinner ikke. Enhetsredigereren i 4.15 skriver dem, `list_devices` og `describe_device` leser dem, og det samme gjør alle agenter og skript noen har skrevet mot dem. Derfor holdes teksten og treet i takt, begge veier, i samme transaksjon som endringen:
+Hver enhet har hatt fritekstfeltene `site`, `area` og `line` siden før treet fantes. De forsvinner ikke. Enhetsredigereren i 4.15 skriver dem. `list_devices` og `describe_device` leser dem, og det samme gjør hver agent og hvert skript noen har skrevet mot dem. Derfor holder HotLoop tekst og tre i takt, begge veier, i samme transaksjon som endringen.
 
-**Å lagre en enhet med tekst og uten `equipmentId`** finner lokasjonen, området og linja teksten nevner, eller oppretter dem, hver under den forrige, og plasserer enheten på den dypeste. To enheter med samme tekst havner på samme node; ingenting dupliseres noen gang. Teksten du sendte er teksten som lagres, nøyaktig: en klient som ikke vet noe om treet får det den alltid har fått, pluss en `equipmentId` den kan ignorere.
+**Å lagre en enhet med tekst og uten `equipmentId`** finner site, area og line teksten nevner, eller oppretter dem. Hver havner under den foregående, og enheten lander på den dypeste. To enheter med samme tekst havner på samme node, og ingenting dupliseres noen gang. Teksten du sendte, er akkurat den som lagres. En klient som ikke vet noe om treet, får tilbake det den alltid har fått, pluss en `equipmentId` den kan ignorere.
 
-**Å lagre en enhet med en `equipmentId` som flytter den** henter teksten fra nodens bane, uansett hvilken tekst som fulgte med. Plasser en enhet på en celle under `Plant A / Packing / Line 2`, og teksten blir `Plant A`, `Packing`, `Line 2`.
+**Å lagre en enhet med en `equipmentId` som flytter den** henter teksten fra nodens sti. Det som fulgte med av tekst, erstattes. Sett en enhet på en cell under `Plant A / Packing / Line 2`. Teksten blir `Plant A`, `Packing` og `Line 2`.
 
 To detaljer gjør dette trygt for klienter som ikke kjenner til treet:
 
-- Tekst som fortsatt sier det enhetens nåværende node sier, lar enheten bli der den er. Teksten har bare tre kolonner, så en enhet på en celle eller en maskin under linja kan bare si linja. Å lagre den med samme tekst flytter den ikke opp til linja.
-- En klient som leser en enhet og sender hele greia tilbake, `equipmentId` og alt, med teksten redigert, får tekstendringen. `equipmentId` den sendte tilbake er den enheten allerede hadde, så det er ikke en flytting, og teksten avgjør.
+* Tekst som fortsatt sier det enhetens nåværende node sier, lar enheten bli der den er. Teksten har bare tre kolonner. En enhet på en cell eller en maskin under linjen sin kan derfor bare si linjen. Å lagre den med samme tekst flytter den ikke opp til linjen.
+* En klient kan lese en enhet og sende hele greia tilbake, `equipmentId` og alt, med redigert tekst. Den får tekstendringen. `equipmentId` den sendte tilbake, er den enheten allerede hadde, så det er ingen flytting. Teksten avgjør.
 
-En lokasjon blir funnet uansett hvor den står, ikke bare i roten, så å legge `Plant A` under et foretak gjør ikke at neste enhet som sier `Plant A` oppretter en til.
+En site blir funnet uansett hvor den ligger, ikke bare i roten. At du legger `Plant A` under en enterprise, gjør ikke at neste enhet som sier `Plant A`, oppretter en til.
 
-**Å gi nytt navn til eller flytte en node** skriver om teksten til hver enhet på eller under den, i samme transaksjon. Hvis noe av det mislykkes, har ingenting skjedd: et tre som sier én ting og enhetstekst som sier noe annet er akkurat det å holde begge i takt skulle hindre. Svaret og systemloggen lister hver enhet der teksten endret seg.
+**Å endre navn på eller flytte en node** skriver om teksten på hver enhet på eller under den, i samme transaksjon. Hvis noe av det feiler, har ingenting skjedd. Å holde begge i takt skulle hindre et tre som sier én ting og en enhetstekst som sier en annen. Svaret og systemloggen lister hver enhet der teksten ble endret.
 
-### Oppgraderingen
+### Oppgraderingen bygger treet fra tekstene du allerede har
 
-Migreringen `0006_hierarchy.sql` bygger treet fra teksten hver eksisterende enhet allerede har: én lokasjon per distinkt lokasjonsnavn, ett område per distinkt områdenavn under lokasjonen, én linje per distinkt linje under området, og hver enhet på den dypeste noden teksten nevner. En enhet med område og uten lokasjon får et område i roten; en med linje og uten område får en linje rett under lokasjonen. Tekst som bare er mellomrom, nevner ingenting. Teksten brukes nøyaktig slik den er lagret, med mellomrom og store og små bokstaver, fordi navnene i treet er det teksten senere skrives om fra, og å trimme under oppgraderingen ville vært en stille omdøping av hver enhet som hadde et ekstra mellomrom. Ingen enhetstekst endres i oppgraderingen.
+Oppgraderingen bygger treet fra teksten hver eksisterende enhet allerede bærer:
 
-Go-siden plasserer en enhet etter de samme reglene, og en test holder de to sammen: hver enhet oppgraderingen plasserte, lagret på nytt uten endring, blir der den er og får ikke treet til å vokse med noe.
+* Én site per distinkte sitenavn.
+* Én area per distinkte areanavn under sin site.
+* Én line per distinkt line under sin area.
+* Hver enhet på den dypeste noden teksten nevner.
 
-## Å slette en node
+En enhet med en area og uten site får en area i roten. En enhet med en line og uten area får en line rett under sin site. Tekst som bare består av mellomrom, nevner ingenting.
 
-**En node med noe under seg avvises**: barnenoder eller enheter plassert på den. Flytt dem først. Avvisningen sier hva som er i veien.
+Oppgraderingen bruker teksten nøyaktig slik den er lagret, med mellomrom og store og små bokstaver. Treets navn er det teksten senere skrives om fra. Å trimme under oppgraderingen ville i det stille gitt nytt navn til hver enhet med et ekstra mellomrom. Ingen enhets tekst endres under oppgraderingen. Hver enhet oppgraderingen plasserte, blir værende der den er om den lagres på nytt uendret, og treet vokser ikke.
 
-Alternativet var å flytte barna over på forelderen til den slettede noden. Det flytter hver enhet under og skriver om teksten deres, under en node ingen har rørt, og kan sette en linje rett under en lokasjon uten område imellom, et tre ingen har tegnet. Å fjerne plasseringen til enhetene i stedet ville latt teksten deres nevne et sted som ikke finnes lenger, og neste lagring av en av dem ville stille opprettet noden på nytt. Begge deler er overraskelser. En avvisning som sier hva som må flyttes, er det ikke.
+## En node med noe under seg kan ikke slettes
 
-Entiteter plassert på en slettet node mister plasseringen og går tilbake til å følge enheten sin.
+**En node med noe under seg avvises**, enten det er barnenoder eller enheter plassert på den. Flytt dem først. Avvisningen nevner hva som er i veien.
 
-## Entiteter i treet
+Alternativet var å flytte barna opp til den slettede nodens forelder. Det flytter hver enhet under den og skriver om teksten deres, under en node ingen rørte. Det kan også sette en line rett under en site uten area imellom, og ingen tegnet det treet. Å fjerne plasseringen til enhetene i stedet ville latt teksten deres peke på et sted som ikke finnes lenger. Neste lagring av en av dem ville i det stille opprettet noden igjen. Begge deler er overraskelser, og en avvisning som sier hva som må flyttes, er det ikke.
 
-Hvert entitetssvar har nå tre felter til:
+Entities plassert på en slettet node mister plasseringen og går tilbake til å følge enheten sin.
+
+## Entities sitter også på treet, så en tag kan ligge i ovnen mens PLS-en ligger i Utilities
+
+Hvert entity-svar bærer tre felt til:
 
 | Felt | Hva |
 |---|---|
@@ -64,27 +71,27 @@ Hvert entitetssvar har nå tre felter til:
 | `area_id` | Nærmeste `area` ved entitetens egen node eller over, eller enhetens node når den ikke har noen. Alt som grupperer etter område, leser dette feltet. Null når det ikke finnes noe område over |
 | `labels` | Entitetens label_ids |
 
-En entitets egen plassering går foran enhetens. Det har betydning for en enhet som er en hel PLS: temperatur-taggen hører hjemme i ovnen, kjøler-taggen i Utilities. Plasser en entitet med `PUT /api/entities/{entity_id}`:
+En entitys egen plassering vinner over enhetens. Det har noe å si for en enhet som er en hel PLS. Temperaturtaggen hører hjemme i ovnen, og kjøletaggen hører hjemme i Utilities. Plasser en entity med `PUT /api/entities/{entity_id}`:
 
 ```json
 { "equipment_id": 42, "labels": ["critical"] }
 ```
 
-`"equipment_id": null` går tilbake til å følge enheten. `labels` erstatter hele settet. Begge krever `entities.write`, som alle andre registerfelt.
+`"equipment_id": null` går tilbake til å følge enheten, og `labels` erstatter hele settet. Begge krever `entities.write`, som alle andre registerfelt.
 
-## Etiketter
+## Labels merker enheter og entities med navn teamet ditt allerede bruker
 
-En etikett er en tag i hverdagslig forstand: `critical`, `line 1 utilities`, `calibrate quarterly`. Enheter og entiteter kan ha så mange du vil.
+En label er en tag i hverdagslig forstand, som `critical`, `line 1 utilities` eller `calibrate quarterly`. Enheter og entities kan bære så mange de vil.
 
-En etikett har en `label_id` og et `name`. `label_id` lages av navnet første gang (små bokstaver, sifre og understreker, `_2`, `_3` ved kollisjon) og endres aldri, for det er det automatiseringer og skjermer refererer til. Navnet kan endres når du vil. Du kan også velge `label_id` selv når du oppretter en.
+En label har en `label_id` og et `name`. HotLoop lager `label_id` fra navnet første gang, med små bokstaver, sifre og understreker. En kollisjon får `_2`, så `_3`. Den endres aldri, fordi automatiseringer og skjermer refererer til den. Navnet kan endres når du vil. Du kan også velge `label_id` selv når du oppretter en.
 
 Å slette en etikett tar den bort fra alt som har den.
 
-Enhetsetiketter settes med `PUT /api/devices/{id}/labels`, ikke gjennom `POST /api/devices`. Alle klienter som lagrer en enhet i dag sender hele enheten uten etiketter, og ville slettet dem ved hver lagring.
+Enhetslabels settes med `PUT /api/devices/{id}/labels`, ikke gjennom `POST /api/devices`. Hver klient som lagrer en enhet i dag, sender hele enheten uten labels. Det ville tømt dem ved hver lagring.
 
-## API
+## Hver rute for equipment og labels, med tillatelsen den krever
 
-Endepunktene for utstyr og etiketter bruker feltnavn i snake_case, som entitetsendepunktene, fordi treet er områderegisteret i entitetsmodellen og er laget for de samme brukerne. Enhetens nye felt er `equipmentId`, i camelCase, som resten av enhets-API-et.
+Endepunktene for equipment og labels bruker snake_case-feltnavn, som entity-endepunktene. Treet er entity-modellens områderegister, formet for de samme forbrukerne. Enhetens nye felt er `equipmentId`, camelCase, som resten av enhets-API-et.
 
 | Endepunkt | Tillatelse | Hva |
 |---|---|---|
@@ -102,24 +109,36 @@ Endepunktene for utstyr og etiketter bruker feltnavn i snake_case, som entitetse
 | `POST /api/devices` | `devices.write` | Får den valgfrie `equipmentId`, som over |
 | `GET /api/devices/{id}` | `devices.read` | Får `labels` ved siden av `device` og `tags` |
 
-Alle roller har `equipment.read`: hvor ting står er det en enhets lokasjon og område allerede fortalte en leser. Bare administratoren har `equipment.write`, fordi å gi nytt navn til eller flytte én node skriver om lokasjon, område og linje på hver enhet under, og det er konfigurasjon.
+To tillatelser styrer rutene:
+
+* Hver rolle har `equipment.read`, fordi en enhets site og area allerede fortalte en seer hvor ting er.
+* Bare admin har `equipment.write`, fordi å endre navn på eller flytte én node er konfigurasjon. Det skriver om site, area og line på hver enhet under den.
 
 Hver endring havner i systemloggen, kategori `config`, emne `equipment:<id>` eller `label:<label_id>`.
 
-## MCP
+## MCP-agenter ser den samme teksten som før, pluss treet
 
-`list_devices` og `describe_device` svarer fra teksten, som de alltid har gjort, og utdataene er uendret. En test fester dem byte for byte til det versjonen før treet svarte, og omorganiserer så treet rundt enheten (et foretak over lokasjonen, en celle under linja, en etikett) og sjekker at ingenting en agent ser har flyttet seg. Når treet endrer teksten, for eksempel ved omdøping, ser agenten den nye teksten, akkurat som om noen hadde skrevet den inn i enheten. `list_entities` er stedet agenter ser treet: den filtrerer på en node og alt under, og gir hver entitets plassering. Se [Agenttilgang](/nb/iot/mcp/#entiteter).
+`list_devices` og `describe_device` svarer fra teksten, som før, og utdataene er uendret. Du kan omorganisere treet rundt en enhet uten å flytte noe en agent ser. Sett en enterprise over sin site, en cell under sin line, eller legg til en label. Når treet endrer teksten, som et nytt navn gjør, ser en agent den nye teksten. Det er det samme som om noen hadde skrevet den inn på enheten.
 
-## Sikkerhetskopi og gjenoppretting
+`list_entities` er der agenter ser treet. Den filtrerer på en node og alt under den, og gir hver entitys plassering. Se [Agent access](/nb/iot/mcp/#entiteter).
 
-`equipment`, `labels`, `entity_labels` og `device_labels` er med i sikkerhetskopien, og det er de nye `equipment_id`-kolonnene også. `equipment` refererer til seg selv (`parent_id`), noe en gjenoppretting ikke kan sortere: etter at en node er flyttet, kan en forelder fint bli lagret etter barnet sitt. Begrensningen er `DEFERRABLE INITIALLY DEFERRED`, så den sjekkes når gjenopprettingen committer, med alle rader på plass, og det samme gjelder alt annet som skriver om treet i mer enn én setning. Vakttesten for sikkerhetskopien tillater at en tabell refererer til seg selv bare når begrensningen er utsatt, og rundturstesten lagrer et barn før forelderen.
+## Sikkerhetskopier bærer treet, og gamle kopier gjenopprettes fortsatt
 
-En sikkerhetskopi tatt før denne versjonen lar seg fortsatt gjenopprette. Filene `devices` og `entities` har én kolonne færre; gjenopprettingen laster dem inn i tabellens første kolonner (en ny kolonne legges alltid til sist), og den nye får standardverdien. Så, i samme transaksjon, plasserer den hver gjenopprettede enhet i treet etter teksten, slik oppgraderingen ville gjort.
+`equipment`, `labels`, `entity_labels` og `device_labels` er med i sikkerhetskopien, og det samme er de nye `equipment_id`-kolonnene. `equipment` refererer til seg selv (`parent_id`), noe en gjenoppretting ikke kan rekkefølgesette. Etter at en node er flyttet, kan en forelder lett være lagret etter barnet sitt. Begrensningen er `DEFERRABLE INITIALLY DEFERRED`, så den sjekkes når gjenopprettingen committer, når hver rad er inne. Det samme gjelder alt annet som skriver om treet i mer enn én setning.
 
-## Skjermen Anlegg
+En sikkerhetskopi tatt før denne versjonen gjenopprettes fortsatt, selv om filene `devices` og `entities` har én kolonne mindre. En ny kolonne legges alltid til sist, så gjenopprettingen laster dem inn i tabellens første kolonner. Den nye får standardverdien. Deretter plasserer gjenopprettingen hver gjenopprettede enhet på treet ut fra teksten, slik oppgraderingen ville gjort.
 
-Treet, nedover siden, med et kort for noden som er valgt: banen, enhetene på den, entitetene plassert på den og det som er under. En administrator kan legge til en node i roten eller under den valgte, gi den nytt navn, endre nivået, flytte den, slette den, plassere en enhet på den eller flytte en bort, og sette etikettene til en enhet. Nivålisten tilbyr bare nivåene reglene tillater, både mot forelderen og mot barna som allerede er under, og en flytting tilbyr bare foreldre en node på det nivået kan havne under, aldri noden selv eller noe under den. Serveren sjekker alt på nytt, og en avvisning (en sletting med noe fortsatt under, for eksempel) vises nøyaktig slik den skrev den. Å flytte en enhet er den samme lagringen enhetsredigereren gjør, med en `equipmentId`, så teksten følger treet som beskrevet over.
+## Bygg treet på Plant-skjermen
 
-Etiketter administreres nederst på skjermen: et navn, en farge og en beskrivelse, med `label_id` valgt én gang og låst. Entiteter får plassering og etiketter fra skuffen sin på skjermen Entiteter.
+Plant-skjermen viser treet nedover langs siden, med et kort for den noden som er valgt. Kortet har stien, enhetene på den, entities plassert på den og det som ligger under. En admin kan:
+
+* Legge til en node i roten eller under den valgte.
+* Gi en node nytt navn, endre nivået, flytte den eller slette den.
+* Plassere en enhet på en node eller flytte en bort.
+* Sette labels på en enhet.
+
+Nivålisten viser bare nivåene reglene tillater, både mot forelderen og mot barna som allerede ligger under. En flytting viser bare foreldrene en node på det nivået kan havne under. Den tilbyr aldri noden selv eller noe under den. Serveren sjekker alt på nytt. En avvisning, som en sletting med noe fortsatt under, vises akkurat slik serveren skrev den. Å flytte en enhet er den samme lagringen enhetsredigereren gjør, med en `equipmentId`. Teksten følger treet som beskrevet ovenfor.
+
+Labels administreres nederst på skjermen. Hver har et navn, en farge og en beskrivelse, og `label_id` velges én gang og ligger fast. Entities får sin plassering og sine labels fra skuffen sin på Entities-skjermen.
 
 Alle andre ser den samme skjermen uten noe å trykke på.

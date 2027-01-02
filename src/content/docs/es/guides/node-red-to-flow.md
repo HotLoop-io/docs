@@ -9,7 +9,7 @@ Lo construyó en Node-RED y funciona. Ejecute el mismo flows.json en HotLoop Flo
 
 ## Una alternativa a Node-RED que puede poner en producción
 
-El desorden de Node-RED le está costando. HotLoop lleva las mismas conexiones a un sistema que es suyo, con 20 controladores nativos y pantallas HotLoop Glass. [Configure una demo gratis](https://hotloop.io/free-demo/).
+El desorden de Node-RED le está costando. HotLoop lleva las mismas conexiones a un sistema que es suyo, con 21 controladores nativos y pantallas HotLoop Glass. [Configure una demo gratis](https://hotloop.io/free-demo/).
 
 ## Un HMI de Node-RED que puede poner en producción
 

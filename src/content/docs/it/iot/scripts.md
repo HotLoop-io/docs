@@ -3,11 +3,16 @@ title: "Script di procedura"
 description: "Scrivi un ciclo una volta, dagli un nome e avvialo da regola, schermata o MCP. La prova a vuoto usa il vero cancello di scrittura prima di muovere nulla."
 ---
 
-Uno script è una sequenza di passi con un nome. Il ciclo CIP. Lo spurgo della linea. Il cambio verso il prodotto B. Ogni stabilimento ha una manciata di procedure che esegue ogni volta esattamente allo stesso modo, e il giorno in cui qualcuno ne copia una in una quarta automazione e corregge un passo solo in tre di esse è il giorno in cui ti morde. Quindi la scrivi una volta, le dai un nome, e tutto ciò che ne ha bisogno la chiama con quel nome: un operatore dalla schermata Script, una regola con un passo `call_script`, un agente con `run_script`, qualunque cosa tramite `POST /api/services/script/turn_on`.
+Ogni stabilimento ha una manciata di procedure che esegue sempre esattamente allo stesso modo. Il ciclo CIP, la pulizia di linea e il cambio verso il prodotto B ne sono tre. Il giorno in cui una quarta automazione riceve una copia e solo tre ricevono la correzione è il giorno in cui ti morde. Scrivi quindi la procedura una volta, le dai un nome, e tutto ciò che ne ha bisogno la chiama con quel nome:
 
-Uno script parla il linguaggio di automazione, gira sullo stesso esecutore di sequenze delle azioni di una regola, e ogni scrittura che fa passa da Safe writes. Nessuna porta laterale. Non ne ha mai avuta una.
+* Un operatore, dalla schermata Script.
+* Una regola, con un passo `call_script`.
+* Un agente, con `run_script`.
+* Qualsiasi altra cosa, tramite `POST /api/services/script/turn_on`.
 
-## Com'è fatto
+Uno script parla il linguaggio delle automazioni e gira sullo stesso esecutore di sequenze delle azioni di una regola. Ogni scrittura che fa passa da Safe writes. Non ha una porta di servizio, e non l'ha mai avuta.
+
+## Uno script è una sequenza con nome e input tipizzati
 
 ```json
 {
@@ -31,18 +36,33 @@ Uno script parla il linguaggio di automazione, gira sullo stesso esecutore di se
 }
 ```
 
-- **`id`** è composto da lettere minuscole, cifre e trattini bassi, e inizia con una lettera. È anche l'id oggetto della sua entità, quindi questo è `script.cip_cycle`, e non cambia mai.
-- **`fields`** sono ciò che prende un'esecuzione. Gli stessi ingressi tipizzati di tutto HotLoop (`model.Field`): `number` con `min`, `max`, `step` e `unit`, `text` con `max_length` e `pattern`, `boolean`, `select` con `options`, `entity` con i `domain` che accetta, `duration` (secondi, oppure `90s`, `1h30m`), `alarm` e `tag`. Ognuno può essere `required` o avere un `default`, e un valore predefinito che il suo stesso campo rifiuterebbe viene rifiutato al salvataggio. Un passo legge un campo come `vars.<name>`.
-- **`sequence`** è il linguaggio delle automazioni, per intero: `call_service`, `write_tag`, `condition`, `wait`, `stop`, `call_script`, `set_variable`, `delay`, `log_event` e il resto. [Automazioni](/it/iot/automations/) ha ogni passo.
-- **`mode`** e **`maxRuntimeSec`** sono più sotto.
+* **`id`** è composto da lettere minuscole, cifre e trattini bassi, e inizia con una lettera. È anche l'id oggetto della sua entità: questo è quindi `script.cip_cycle`, e non cambia mai.
+* **`fields`** sono ciò che un'esecuzione accetta. Sono gli stessi input tipizzati che ci sono ovunque in HotLoop: `number` con `min`, `max`, `step` e `unit`, `text` con `max_length` e `pattern`, `boolean`, `select` con `options`, `entity` con i `domain` che accetta, `duration` (secondi, oppure `90s`, `1h30m`), `alarm` e `tag`. Ogni campo può essere `required` o avere un `default`. Un valore predefinito che il suo stesso campo rifiuterebbe viene rifiutato al salvataggio. Un passo legge un campo come `vars.<name>`.
+* **`sequence`** è l'intero linguaggio delle automazioni, e [Automazioni](/it/iot/automations/) ha ogni passo. I tipi di passo sono `call_service`, `write_tag`, `condition`, `wait`, `stop`, `call_script`, `set_variable`, `delay`, `log_event` e gli altri.
+* **`mode`** e **`maxRuntimeSec`** sono più sotto.
 
-Uno script viene compilato al salvataggio, come una regola: un passo che non si decodifica, un'espressione che non compila, un'attesa più lunga di quanto un'esecuzione possa durare, un campo che non ha senso, tutto viene rifiutato al salvataggio. Lo scopri nell'editor, non alle 3 di notte con la pompa a metà lavaggio.
+Uno script viene compilato al salvataggio, come una regola. Tutto questo viene rifiutato al salvataggio:
 
-## I campi vengono controllati, mai corretti
+* Un passo che non si decodifica.
+* Un'espressione che non compila.
+* Un'attesa più lunga di quanto un'esecuzione possa reggere.
+* Un campo privo di senso.
 
-Prima che giri il primo passo, ciò che è stato dato all'esecuzione viene controllato rispetto ai campi: ogni valore deve essere uno che il suo campo accetta, ogni valore obbligatorio deve esserci, e un campo che lo script non ha è un errore, non qualcosa che si ignora in silenzio. **Un valore non viene mai spostato per adattarlo.** 70 minuti in un campo il cui massimo è 60 vengono rifiutati, non ridotti a 60; `"12"` per un numero viene rifiutato, non interpretato; 12,5 con un passo di 5 viene rifiutato, non arrotondato. Il valore che passa a comandare le apparecchiature è esattamente quello che qualcuno ha inserito, oppure non gira nulla. Un'esecuzione rifiutata non lascia alcuna esecuzione dietro di sé: non è partito nulla.
+Lo scopri nell'editor, non alle 3 di notte con la pompa a metà lavaggio.
 
-## Avviarne uno
+## I campi vengono controllati e mai corretti, quindi il valore è quello che qualcuno ha inserito
+
+Prima che giri il primo passo, HotLoop controlla ciò che l'esecuzione ha ricevuto rispetto ai campi. Ogni valore deve essere di quelli che il suo campo accetta, e ogni campo obbligatorio deve esserci. Un campo che lo script non ha è un errore, non qualcosa che si ignora in silenzio.
+
+**Un valore non viene mai spostato per adattarlo.** Questi vengono rifiutati, non corretti:
+
+* 70 minuti su un campo il cui massimo è 60 viene rifiutato, non ridotto a 60.
+* `"12"` per un numero viene rifiutato, non interpretato.
+* 12,5 su un passo di 5 viene rifiutato, non arrotondato.
+
+Il valore che poi comanda l'apparecchiatura è esattamente quello che qualcuno ha inserito, oppure non gira nulla. Un'esecuzione rifiutata non lascia alcuna esecuzione, perché nulla è partito.
+
+## Esegui uno script dalla schermata, da una tessera, dall'API, da una regola o da un agente
 
 | Da | Come | Richiede |
 |---|---|---|
@@ -52,31 +72,35 @@ Prima che giri il primo passo, ciò che è stato dato all'esecuzione viene contr
 | Una regola | un passo `call_script` | il permesso della regola stessa |
 | Un agente | `run_script` tramite MCP | scritture MCP attive |
 
-Gli operatori eseguono gli script. Gli amministratori li scrivono. Eseguire il ciclo CIP è ciò per cui serve il pulsante; decidere quali valvole apre il ciclo CIP è una scelta da ingegnere e tale resta.
+Gli operatori eseguono gli script e gli admin li scrivono. Eseguire il ciclo CIP è per questo che c'è il pulsante. Decidere quali valvole apre il ciclo CIP è una scelta da ingegnere, e resta tale.
 
-Un'esecuzione risponde appena è partita, con il suo id. Chiedile di attendere (`wait`) e risponde quando finisce, con il suo esito e la traccia di ogni passo. **Ferma** (`POST /api/scripts/{id}/stop`, oppure `script.turn_off`) annulla ogni esecuzione dello script dov'è, in ogni processo, attesa o ritardo compresi. Ciò che un passo aveva già scritto resta scritto. Annullare è anch'esso una scrittura, fatta senza che nessuno la chieda, su apparecchiature che si sono già mosse, e quella è una decisione dell'operatore, non nostra.
+Un'esecuzione risponde appena è partita, con il suo id. Chiedile di `wait` e risponde quando finisce: la risposta porta il suo esito e la traccia di ogni passo. **Ferma** annulla ogni esecuzione dello script dov'è, in ogni processo, compresa un'attesa o un ritardo. Usa `POST /api/scripts/{id}/stop` o `script.turn_off`. Tutto ciò che un passo aveva già scritto resta scritto. Annullare è anch'essa una scrittura, fatta senza che nessuno l'abbia chiesta, su un'apparecchiatura che si è già mossa: è la decisione dell'operatore, non nostra.
 
 ## Ogni scrittura passa dal cancello
 
-Uno script gira come **`script:<id>`**. Ogni scrittura che fa, ogni chiamata di servizio, ogni riga di log porta quel nome come attore, e ogni scrittura viene sottoposta ad audit a suo nome in `GET /api/writes`, rifiutata o no. La **sorgente** è chi l'ha avviato: `ui` dalla schermata, `automation` da una regola, `mcp` da un agente. È importante perché il cancello decide in base alla sorgente. Uno script avviato da un agente scrive come `mcp`, e con `HOTLOOP_ALLOW_WRITES` disattivato ogni sua scrittura viene rifiutata, esattamente come lo sarebbe il `write_tag` dell'agente stesso. `run_script` e il `script.turn_on` di un agente rifiutano subito in quel caso, invece di eseguire uno script le cui scritture rimbalzeranno tutte.
+Uno script gira come **`script:<id>`**. Ogni scrittura che fa, ogni chiamata di servizio e ogni riga di log portano quel nome come attore. Ogni scrittura è registrata a suo nome in `GET /api/writes`, rifiutata o no. La **sorgente** è chi ha avviato l'esecuzione: `ui` dalla schermata, `automation` da una regola, `mcp` da un agente.
 
-L'esecuzione registra chi l'ha chiesta (`actor`), come (`source`) e che cosa l'ha chiamata (`parent`: `automation_run:812`, `script_run:77`), così puoi risalire da una scrittura alla regola, allo script e alla persona o all'agente dietro.
+Conta perché il gate decide in base alla sorgente: uno script che un agente avvia scrive quindi come `mcp`. Con `HOTLOOP_ALLOW_WRITES` disattivato, ogni sua scrittura viene rifiutata, e lo sarebbe anche il `write_tag` dell'agente. `run_script` e il `script.turn_on` di un agente rifiutano subito in quel caso: non eseguono uno script di cui ogni scrittura rimbalzerà.
 
-## Chiedi prima: la prova a vuoto
+L'esecuzione registra chi l'ha chiesta (`actor`), come (`source`) e cosa l'ha chiamata (`parent`: `automation_run:812`, `script_run:77`). Puoi risalire da una scrittura alla regola, allo script e alla persona o all'agente che c'è dietro.
 
-`POST /api/scripts/{id}/run?dry_run=true`, **Controlla prima** nel pannello di esecuzione, oppure `run_script` con `dryRun`. I campi vengono controllati allo stesso modo, poi ogni passo viene percorso rispetto allo stabilimento com'è in questo momento:
+## Controlla uno script contro l'impianto reale prima di eseguirlo
 
-- ogni `write_tag` e `call_service` è sottoposto ai controlli propri di Safe writes (`CheckWrite`, `Services.Check`), lo stesso codice che esegue la scrittura vera, così una prova a secco non può dire sì a qualcosa che la scrittura vera rifiuterebbe per un motivo che la prova non ha controllato. Non si scrive nulla, non si registra nulla in audit;
-- una `condition` viene valutata adesso, e una falsa termina il percorso dove terminerebbe l'esecuzione;
-- un `set_variable` viene associato, così i passi successivi vedono ciò che vedrebbero;
-- un `call_script` percorre lo script che chiama, con i suoi passi numerati sotto la chiamata (`3.1`, `3.2`);
-- un `wait`, un `delay` e qualsiasi cosa che non scriva su alcuna apparecchiatura (un messaggio, una chiamata HTTP, un allarme sollevato) è `not_checked`. Una prova a vuoto non aspetta quindici minuti per dirti che cosa leggerà allora il serbatoio.
+Usa `POST /api/scripts/{id}/run?dry_run=true`, **Controlla prima** nel cassetto di esecuzione, oppure `run_script` con `dryRun`. I campi vengono controllati allo stesso modo. Poi ogni passo viene percorso contro l'impianto com'è adesso:
 
-La prima scrittura che verrebbe rifiutata termina il percorso, perché terminerebbe l'esecuzione, e la risposta lo dice con le parole del cancello: `step 2 (call_service): cip/pump: this tag is not marked writable`. Una prova a vuoto che torna pulita è un consiglio, non una promessa. Un dispositivo può cadere, qualcuno può disarmare un tag, e un'attesa dà allo stabilimento tutto il tempo che gli serve per cambiare idea tra il tuo controllo e il passo.
+* Ogni `write_tag` e `call_service` viene sottoposto ai controlli propri di Safe writes, lo stesso codice che esegue la scrittura vera. Una prova a secco non può quindi dire sì a qualcosa che la scrittura vera rifiuterebbe. Nulla viene scritto e nulla viene registrato.
+* Una `condition` viene valutata adesso, e una falsa termina il percorso dove terminerebbe l'esecuzione.
+* Un `set_variable` viene legato, così i passi successivi vedono ciò che vedrebbero.
+* Un `call_script` percorre lo script che chiama, con i suoi passi numerati sotto la chiamata (`3.1`, `3.2`).
+* Un `wait`, un `delay` e tutto ciò che non scrive su nessuna apparecchiatura è `not_checked`: per esempio un messaggio, una chiamata HTTP e un allarme sollevato. Una prova a secco non aspetta quindici minuti per dirti cosa leggerà il serbatoio allora.
 
-## Modalità di esecuzione
+La prima scrittura che verrebbe rifiutata termina il percorso, perché terminerebbe l'esecuzione. La risposta lo dice con le parole del gate: `step 2 (call_service): cip/pump: this tag is not marked writable`.
 
-Che cosa succede a un'esecuzione richiesta mentre un'altra dello stesso script è in corso. Le stesse parole che usa una regola, con una differenza.
+Una prova a secco pulita è un consiglio, non una promessa. Un dispositivo può cadere e qualcuno può disarmare un tag. Un'attesa dà all'impianto tutto il tempo di cambiare idea tra il tuo controllo e il passo.
+
+## Le modalità di esecuzione decidono cosa fa una seconda esecuzione
+
+La modalità dice cosa chiedeva un'esecuzione mentre un'altra esecuzione dello stesso script è in corso. Usa le stesse parole di una regola, con una differenza.
 
 | Modalità | Una seconda esecuzione |
 |---|---|
@@ -85,46 +109,52 @@ Che cosa succede a un'esecuzione richiesta mentre un'altra dello stesso script �
 | `restart` | annulla quella in corso dov'è, poi parte quando si è fermata. Due esecuzioni non si sovrappongono mai |
 | `parallel` | gira in parallelo |
 
-La differenza: la coda di una regola scarta in silenzio l'esecuzione in attesa più vecchia, e la coda di uno script rifiuta ad alta voce la più recente. Una regola è fatta scattare da un trigger a cui non importa. Uno script è richiesto da qualcuno, o qualcosa, che può restare in attesa della risposta, e «la tua esecuzione semplicemente non è avvenuta» non è una risposta.
+La coda di una regola scarta in silenzio l'esecuzione in attesa più vecchia, e quella di uno script rifiuta ad alta voce la più recente. Una regola è fatta scattare da un trigger a cui non importa. Qualcuno, o qualcosa, chiede uno script e può aspettare la risposta: «la tua esecuzione non è mai avvenuta, in silenzio» non è una risposta.
 
-Un passo `call_script` che attende uno script occupato fallisce (`script busy`); uno che non attende lo annota nella traccia e prosegue, perché tutto ciò che doveva fare era avviarlo.
+Un passo `call_script` che aspetta uno script occupato fallisce (`script busy`). Un passo che non aspetta lo annota nella traccia e prosegue: tutto ciò che doveva fare era avviare lo script.
 
-`maxRuntimeSec` limita un'esecuzione, cinque minuti quando vale zero. Un'esecuzione che lo esaurisce passa a `timed_out`, che fosse tra due passi o nel mezzo di un'attesa.
+`maxRuntimeSec` limita una singola esecuzione, e vale cinque minuti quando è zero. Un'esecuzione che lo supera è `timed_out`, sia tra un passo e l'altro sia nel mezzo di un'attesa.
 
-## Script che chiamano script
+## Gli script che ne chiamano altri si fermano prima del ciclo
 
-Un passo `call_script` esegue uno script da una regola o da un altro script. Con `wait` il passo prende l'esito dello script come proprio, e lo script fa parte dell'esecuzione che l'ha chiamato: annulla il chiamante, o lascia che finisca il tempo, e si ferma anche lo script su cui sta aspettando. Senza `wait` lo script viene avviato e lasciato finire per conto suo.
+Un passo `call_script` esegue uno script da una regola o da un altro script. Con `wait`, il passo assume l'esito dello script come proprio. Lo script fa parte dell'esecuzione che l'ha chiamato: annulla il chiamante, o lascialo scadere, e anche lo script che sta aspettando si ferma. Senza `wait`, lo script viene avviato e lasciato finire da solo.
 
-Due limiti, entrambi presenti perché l'alternativa è uno script che va in ciclo:
+Due limiti impediscono a uno script di andare in ciclo:
 
-- **Uno script che chiamerebbe sé stesso viene rifiutato al salvataggio**, direttamente o attraverso qualsiasi catena di altri script: `script b would call itself: b calls a calls b`. Lo stesso vale per una modifica che chiude un ciclo.
-- **Cinque livelli, a runtime.** Un sesto script in una catena fa fallire il passo che l'avrebbe chiamato, e la catena con esso. E se un ciclo dovesse mai superare il salvataggio (due processi che salvano due metà nello stesso istante), l'esecuzione lo intercetta: uno script già in esecuzione nella propria catena viene rifiutato, non eseguito una seconda volta.
+* **Uno script che richiamerebbe se stesso viene rifiutato al salvataggio**, direttamente o attraverso qualsiasi catena di altri script. Il rifiuto dice `script b would call itself: b calls a calls b`. Lo stesso vale per una modifica che chiude un ciclo.
+* **Cinque livelli di profondità, in esecuzione.** Un sesto script in una catena fa fallire il passo che l'avrebbe chiamato, e la catena con esso. Un ciclo può superare il salvataggio quando due processi salvano le sue due metà nello stesso istante: lo intercetta l'esecuzione. Uno script già in corso nella propria catena viene rifiutato, non eseguito una seconda volta.
 
-## La sua entità
+## Ogni script è un'entità che puoi vedere, eseguire e usare come trigger
 
-Ogni script è un'entità, `script.<id>`, piattaforma `script`. Il suo stato è `on` mentre una sua esecuzione è in corso, in qualsiasi processo, e `off` quando non ce n'è nessuna; i suoi attributi riportano il suo `mode`, quante esecuzioni sono in corso (`current`), i suoi `fields`, e quando è partito l'ultima volta e come è finito. È nella schermata Entità con un pulsante **Esegui**, in `list_entities` tramite MCP, in `/api/states`, e una regola può avere un trigger di stato su di esso: «quando il ciclo CIP passa a off, registra il lotto». Eliminare uno script rende orfana la sua entità, come eliminare la definizione di un allarme: un amministratore elimina l'orfana quando nulla vi fa più riferimento.
+Ogni script è un'entità, `script.<id>`, piattaforma `script`. Il suo stato è `on` mentre una sua esecuzione è in corso, in qualsiasi processo, e `off` quando non ce n'è nessuna. I suoi attributi portano il suo `mode`, i suoi `fields` e quante esecuzioni sono in corso (`current`). Dicono anche quando è partito l'ultima volta e come è finita.
 
-## La cronologia delle esecuzioni
+L'entità è nella schermata Entità con un pulsante **Esegui**, in `list_entities` via MCP e in `/api/states`. Una regola può avere un trigger di stato su di essa: «quando il ciclo CIP va a off, registra il lotto». Cancellare uno script rende orfana la sua entità, come cancellare una definizione di allarme. Un admin cancella l'orfana quando più nulla vi fa riferimento.
 
-Ogni esecuzione è una riga di `script_runs`: chi, come, i campi ricevuti dopo il controllo, la traccia di ogni passo (ingressi risolti, non modelli), come è finita e perché. `GET /api/scripts/{id}/runs`, il pannello di esecuzione e il [registro di bordo](/it/iot/logbook/), dove le esecuzioni degli script sono di tipo `script`, trovate dall'entità dello script o da qualsiasi cosa su cui un'esecuzione ha scritto. La cronologia conserva le 500 esecuzioni più recenti di ogni script, lo stesso limite delle esecuzioni delle automazioni.
+## La cronologia delle esecuzioni mostra chi ha eseguito cosa, e come è finita
 
-La riga di un'esecuzione viene aperta prima del suo primo passo e chiusa dopo l'ultimo. L'arresto del processo annulla ogni esecuzione in corso dov'è e la registra come `cancelled: interrupted by restart`. Un'esecuzione interrotta da un crash, senza nessuno che ne chiuda la riga, viene marcata allo stesso modo al successivo avvio del Gateway. **Nulla riprende un'esecuzione.** Proseguire dal passo quattro di un ciclo CIP un'ora dopo, senza che nessuno lo chieda, su uno stabilimento che è andato avanti, è peggio che dire che si è fermato.
+Ogni esecuzione è una riga di `script_runs`. La riga contiene chi l'ha eseguita e come, e i campi ricevuti dopo il controllo. Contiene la traccia di ogni passo, con gli input risolti e non i template, e come è finita l'esecuzione e perché.
 
-## Più di un processo
+La leggi tramite `GET /api/scripts/{id}/runs` e il cassetto di esecuzione. Il [registro](/it/iot/logbook/) mostra le esecuzioni degli script come tipo `script`, e le trova tramite l'entità dello script o tramite qualsiasi cosa un'esecuzione abbia scritto. La cronologia conserva le 500 esecuzioni più recenti di ogni script, lo stesso limite delle esecuzioni delle automazioni.
 
-Il Gateway e un processo `--mcp-stdio` accanto a esso (o due pod a metà aggiornamento) eseguono entrambi script. Lo stato di un'esecuzione vive nel database, e ogni processo ascolta le modifiche su `hotloop_script`, quindi:
+La riga di un'esecuzione viene aperta prima del suo primo passo e chiusa dopo l'ultimo. Quando il processo si ferma, annulla ogni esecuzione in corso dov'è e registra `cancelled: interrupted by restart`. Un crash può troncare un'esecuzione senza nessuno che ne chiuda la riga: il Gateway la segna allo stesso modo al successivo avvio.
 
-- uno script avviato in un processo mostra `on` nell'entità di ogni processo;
-- uno script salvato su un pod è lo script sull'altro, e le sue esecuzioni lì vengono annullate se i suoi passi sono cambiati;
-- **Ferma** ferma ogni esecuzione dello script, in ogni processo.
+**Nulla riprende un'esecuzione.** Continuare dal passo quattro di un ciclo CIP un'ora dopo, senza che sia stato chiesto, è peggio che dire che si è fermato: l'impianto è andato avanti.
 
-La modalità di esecuzione è mantenuta per processo. Due processi possono avviare ciascuno un'esecuzione di uno script `skip` nello stesso istante. Uno stabilimento che esegue la stessa procedura dal processo ausiliario di un agente e dalla schermata dell'operatore nello stesso secondo ha una conversazione da fare che nessun nostro blocco risolverebbe.
+## Più di un processo esegue script, e tutti sono d'accordo
 
-## Backup
+Il Gateway e un processo `--mcp-stdio` accanto (o due pod durante un rollout) eseguono entrambi script. Lo stato di un'esecuzione vive nel database, e ogni processo ascolta i cambiamenti su `hotloop_script`. Quindi:
 
-`scripts` e `script_runs` sono in ogni backup e tornano con un ripristino, insieme alla cronologia. Un'esecuzione che il backup ha colto a metà torna come `running` e viene marcata `interrupted by restart` al primo avvio, come ogni altra. Vedi [Backup e ripristino](/it/iot/backup/).
+* Uno script avviato in un processo risulta `on` nell'entità di ogni processo.
+* Uno script salvato su un pod è lo script sull'altro. Le sue esecuzioni lì vengono annullate se i suoi passi sono cambiati.
+* **Ferma** ferma ogni esecuzione, in ogni processo.
 
-## L'API
+Una modalità di esecuzione è tenuta per processo. Due processi possono ciascuno avviare un'esecuzione di uno script `skip` nello stesso istante. Quando l'helper di un agente e la schermata dell'operatore eseguono la stessa procedura nello stesso secondo, è il tuo team a decidere cosa succede: nessun nostro lock lo risolve.
+
+## Gli script e le loro esecuzioni tornano con ogni backup
+
+`scripts` e `script_runs` sono in ogni backup e tornano con il ripristino, con la cronologia. Un'esecuzione che il backup ha colto a metà torna `running`. Viene segnata `interrupted by restart` al primo avvio, come ogni altra. Vedi [Backup e ripristino](/it/iot/backup/).
+
+## Permessi di ogni route degli script, per ruolo
 
 Ogni route, il suo permesso e le sue risposte sono in [l'API HTTP](/it/iot/api/#script).
 

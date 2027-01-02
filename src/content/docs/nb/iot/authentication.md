@@ -1,19 +1,27 @@
 ---
-title: "Autentisering og brukere"
-description: "Innlogging, roller, tokens og brukerskjermen, og hva en installasjon bak en klarert proxy må si høyt for å hoppe over dem."
+title: "Innlogging, roller og brukere"
+description: "Sett opp innlogginger, roller, tokens og brukerskjermen, og se hva en installasjon bak en betrodd proxy må oppgi for å hoppe over dem."
+sidebar:
+  label: "Innlogging og brukere"
 ---
 
-HotLoop har sin egen innlogging siden 4.4.0, og hvert produkt krever den som standard. Det er fortsatt mulig å kjøre uten, bevisst, for en installasjon som virkelig er isolert bak dashbordet og vil si det rett ut, se [Kjøre uten innlogging](#kjøre-uten-innlogging), men en vanlig `helm install` eller en Podman Quadlet-enhet starter nå med krav om innlogging.
+:::note[Dekker også det som kommer]
+Noe av denne siden er nyere enn HotLoop core 4.33.1, så [utgivelsesnotatene](/nb/releases/) sier hva installasjonen din inneholder.
+:::
 
-## Kort fortalt
+Hver skriving i fabrikken din bør bære navnet til et menneske, og HotLoops egne innlogginger, roller og tokens gjør det slik. De har vært en del av HotLoop siden 4.4.0, og hvert produkt krever nå innlogging som standard. Før 4.4.0 var reverse proxyen til EmberNET-dashbordet og en NetworkPolicy hele perimeteret. Aktøren som ble registrert på en skriving, kom fra en header proxyen satte. Alt annet på samme segment som når porten, kan forfalske den.
 
-- **Lokale brukere, bcrypt-passord, økter på serveren.** Ingen ekstern identitetsleverandør ennå; se [Agenttilgang](/nb/iot/mcp/) for den separate bearer-token-sikringen rundt agentgrensesnittet, som dette ikke erstatter.
-- **Tre anleggsroller, admin, operator og viewer, og tre husholdningsroller, adult, kid og guest.** Admin kan alt, også administrere brukere. Operator kan lese alt og skrive tagger, kvittere alarmer og utløse automatiseringer. Viewer kan lese alt og ingenting annet. En bruker kan også få en eksplisitt tillatelsesliste i stedet for en rolle, for noe smalere. Husholdningsrollene står i [Husholdningsroller](#husholdningsroller).
+En bar `helm install` eller en Podman Quadlet-enhet kommer nå opp med krav om innlogging. Å kjøre uten er fortsatt mulig, bevisst, for en installasjon som er isolert bak dashbordet: se [Å kjøre uten innlogging](#kjøre-uten-innlogging).
+
+## Kortversjonen: hvem som kan logge inn og hva de kan gjøre
+
+- **Lokale brukere, bcrypt-passord, sesjoner på serveren.** Det finnes ingen ekstern identitetsleverandør ennå. Se [Agenttilgang](/nb/iot/mcp/) for perimeteret med bearer-token som beskytter agentgrensesnittet, som dette ikke erstatter.
+- **Tre anleggsroller, admin, operatør og viewer, og tre husholdningsroller, voksen, barn og gjest.** Admin kan alt, også administrere brukere. Operatør kan lese alt og skrive tagger, kvittere alarmer og utløse automasjoner, mens viewer kan lese alt og ingenting annet. En bruker kan også få en uttrykkelig tillatelsesliste i stedet for en rolle, for alt som er smalere. Husholdningsrollene står under [Husholdningsroller](#husholdningsroller).
 - **En økt er en cookie eller et bearer-token**, det som er enklest for klienten. Nettleserens grensesnitt bruker cookien; et skript eller en annen tjeneste bruker `Authorization: Bearer <token>`.
-- **Et delt panel logger folk inn med PIN eller adgangskort** og logger dem ut når ingen rører det, så hver skriving der har en persons navn. Se [Kioskpaneler](#kioskpaneler-pin-eller-adgangskort-og-utlogging-ved-inaktivitet).
+- **Et felles panel logger folk inn med PIN eller adgangskort** og logger dem ut når ingen rører det. Hver skriving der bærer navnet til et menneske. Se [Kioskpaneler](#kioskpaneler-pin-eller-adgangskort-og-utlogging-ved-inaktivitet).
 - **Økter utløper.** `HOTLOOP_AUTH_SESSION_TTL`, 12 timer som standard. Det finnes ingen «husk meg»: en økt som varer lenger enn et arbeidsskift er en økt ingen følger med på.
 
-## Den første kontoen
+## Lag den første kontoen
 
 Chartet lager én ved første installasjon og viser den én gang, i NOTES-utskriften fra `helm install`:
 
@@ -41,9 +49,9 @@ export HOTLOOP_ADMIN_PASSWORD_HASH='$2a$10$.....................................
 hotloop hash-password -password 'something-long'
 ```
 
-Admin-kontoen som opprettes slik er en **oppstartskonto**, ikke en tilbakestillingsbryter. Når den finnes, gjør det ingenting å endre `HOTLOOP_ADMIN_PASSWORD_HASH` og starte på nytt: `EnsureAdminUser` oppretter bare kontoen hvis brukernavnet ikke finnes fra før, så en verdi her kan aldri overskrive et passord som en operatør har endret i grensesnittet siden. Dette betyr mest ved en Helm-oppgradering: å bruke den samme `values.yaml` på nytt må ikke i det stille gjenopprette noens passord.
+Admin-kontoen dette lager, er en **bootstrap**, ikke en tilbakestillingsbryter. Når den finnes, gjør det ingenting å endre `HOTLOOP_ADMIN_PASSWORD_HASH` og starte på nytt. `EnsureAdminUser` oppretter bare kontoen når brukernavnet ikke finnes. Så en verdi her overskriver aldri et passord en operatør har endret i grensesnittet. Det betyr mest ved en Helm-oppgradering: Å bruke samme `values.yaml` på nytt må ikke stille tilbakestille passordet til noen.
 
-## Roller
+## Roller avgjør hva hver enkelt kan gjøre
 
 | Rolle | Kan |
 |---|---|
@@ -54,13 +62,13 @@ Admin-kontoen som opprettes slik er en **oppstartskonto**, ikke en tilbakestilli
 | **kid** | Leser rommene, entitetene og dashbordene. Styrer lys, vifter og brytere og ingenting annet: ingen lås, dekke, ventil, klima, tall, scene eller skript, ingen rå tag-skriving, ingen loggbok, ingen brukere. Rapporterer stedet til sin egen telefon. |
 | **guest** | Leser rommene og dashbordene, og styrer lys. Ingenting annet: ingen loggbok, ingen tilstedeværelse, ingen brukere. |
 
-En bruker kan få en eksplisitt `permissions`-liste i stedet for en rolle, som **erstatter** rollen helt i stedet for å legges til: en bruker er enten «rollen operator» eller «akkurat disse tillatelsene», aldri begge, så det finnes ett sted å se for å vite hva noen kan gjøre.
+En bruker kan få en uttrykkelig `permissions`-liste i stedet for en rolle. Listen **erstatter** rollen helt og legger aldri til. En bruker er enten "operatørrollen" eller "akkurat disse tillatelsene". Da viser ett sted hva noen kan gjøre.
 
-Tillatelser skrives som `resource.action`, `tags.write`, `alarms.ack`, eller et ressurs-jokertegn, `tags.*`, eller det globale jokertegnet `*`.
+Tillatelser har formen `resource.action`, `tags.write`, `alarms.ack`, eller et ressurs-jokertegn, `tags.*`, eller det globale jokertegnet `*`. Da kan den ikke avvike fra det koden sjekker.
 
 ## Husholdningsroller
 
-En husholdning har tre slags mennesker, og anleggets operator og viewer er ingen av dem. Forskjellen er hvilke slags entiteter en person kan styre, og det er en avgrenset form for `values.write`:
+Et hjem har tre slags mennesker, og operatøren og viewer i fabrikken er ingen av dem. Forskjellen er hvilke typer entiteter en person kan styre, en avgrenset form av `values.write`:
 
 | Tillatelse | Hva den lar en person styre |
 |---|---|
@@ -72,36 +80,38 @@ En kid har `light`, `fan` og `switch`; en guest har `light`. Et kall mot en lås
 
 ### Kall som personen som snakket
 
-Stemmeassistenten hører en person og handler for vedkommende. Den logger inn som en tjenestekonto. Tillatelseslisten er nøyaktig `users.actas`. Den sender personens kontonavn med hvert kall:
+Stemmeassistenten hører en person og handler for dem. Den logger inn som en tjenestekonto der tillatelseslisten er nøyaktig `users.actas`. Den sender kontonavnet til personen ved hvert kall:
 
 ```
 Authorization: Bearer <the assistant's token>
 X-HotLoop-Act-As: ben
 ```
 
-Kallet er da Bens. Hans tillatelser avgjør det. Navnet hans er aktøren i skriverevisjonen og loggboken. Skrivingens kilde er `voice`. Tjenestekontoens eget navn er bare døren og blir logget. Ingenting ved kontoen utvider det Ben får lov til.
+Kallet er da Bens. Tillatelsene hans avgjør. Navnet hans er aktøren i skriverevisjonen og loggboken, og kilden til skrivingen er `voice`. Tjenestekontoens eget navn er bare døren og logges. Ingenting ved kontoen utvider hva Ben kan gjøre.
 
-`users.actas` er aldri en del av en rolle, og et jokertegn rommer det ikke. En admin-økt kan ikke gjøres om til noen andre med en header. Enhver annen konto som sender `X-HotLoop-Act-As`, avvises med `403`. Det samme gjelder et navn som ikke er en aktiv konto. Et kall gjøres aldri i det stille som feil person. Gi assistentens konto ingen andre tillatelser.
+`users.actas` er aldri en del av en rolle, og et jokertegn holder den ikke. Så en admin-sesjon kan ikke gjøres om til noen andre med en header. Enhver annen konto som sender `X-HotLoop-Act-As`, avvises med `403`. Det samme gjelder et navn som ikke er en aktiv konto. Et kall gjøres aldri i stillhet som feil person. Gi assistentens konto ingen annen tillatelse.
 
-## Sikkerhetsnivåer
+## Velg et sikkerhetsnivå
 
-En rolle sier hva en person kan gjøre i HotLoop. Et **sikkerhetsnivå** sier hvilke skrivinger til utstyr en person kan gjøre, slik som i Ignition. Nivåer navngis med en sti, `Authenticated/Roles/Maintenance`, og en person har en liste av dem ved siden av rollen: i **Innstillinger, Brukere** (Rediger, Sikkerhetsnivåer), eller `securityLevels` på `POST /api/users` og `PUT /api/users/{username}`. En `PUT` som utelater feltet, beholder nivåene personen har; en tom liste tar dem bort.
+En rolle sier hva en person kan gjøre i HotLoop. Et **sikkerhetsnivå** sier hvilke utstyrsskrivinger en person kan gjøre, slik Ignition gjør det. Et nivå navngis med en sti, `Authenticated/Roles/Maintenance`, og en person har en liste av dem ved siden av rollen. Sett dem i **Innstillinger, Brukere** (Rediger, Sikkerhetsnivåer), eller med `securityLevels` på `POST /api/users` og `PUT /api/users/{username}`. En `PUT` som utelater feltet, beholder nivåene personen har; en tom liste tar dem bort.
 
-En tag kan kreve nivåer (`writeLevels` på taggen). Serveren avviser en skriving til den, uansett hvilken skjerm, klient eller token som gjør den, når personen ikke har noen av dem: `403`, med hvilke nivåer som trengs. Et nivå man har, oppfyller et påkrevd når det er det nivået eller ligger under det på stien, så en som har `Authenticated/Roles/Engineer` oppfyller en sjekk på `Authenticated/Roles`. En konto med tillatelsen `*` (administratorrollen) oppfyller alle nivåer, så ingen administrator mister noe. En vedlikeholdstekniker får akkurat vedlikeholdsskrivingene.
+En tag kan kreve nivåer (`writeLevels` på taggen). Serveren avviser en skriving til den når personen ikke har noen av dem, uansett hvilket skjermbilde, hvilken klient eller hvilket token som gjorde den. Svaret er `403`, og det sier hvilke nivåer som trengs. Et nivå personen har, oppfyller et påkrevd nivå når det er det nivået eller ligger under det på stien. Så en som har `Authenticated/Roles/Engineer`, oppfyller en sjekk på `Authenticated/Roles`. En konto med tillatelsen `*` (admin-rollen) oppfyller hvert nivå, så ingen admin mister noe. En vedlikeholdstekniker får akkurat vedlikeholdsskrivingene.
 
-En tag som lagres uten `writeLevels`, beholder de den har; en tom liste fjerner dem. Perspective-importen setter dem fra vaktene de gamle skjermene hadde ([Perspective import](/nb/iot/perspective-import/#sikkerhetsnivåer)). Nivåene står i påloggingssvaret og i `GET /api/auth/session`, så en skjerm kan vise eller skjule en kontroll; det er serveren som avviser.
+En tag som lagres uten `writeLevels`, beholder de den har; en tom liste fjerner dem. Perspective-importen setter dem fra vaktene de gamle skjermbildene hadde ([Perspective-import](/nb/iot/perspective-import/#sikkerhetsnivåer)). Nivåene står i innloggingssvaret og i `GET /api/auth/session`, så et skjermbilde kan vise eller skjule en kontroll. Det er serveren som avviser.
 
 ## Kioskpaneler: PIN eller adgangskort, og utlogging ved inaktivitet
 
-På din egen datamaskin er du allerede pålogget: du skrev passordet ditt én gang, og en skriving går rett gjennom Safe writes og logger deg, som den alltid har gjort. Ingenting av det er endret. Et panel på veggen er ingens datamaskin. Hvis det er pålogget som `panel-3`, sier revisjonssporet «panel-3 åpnet ventilen», og det er ikke et revisjonsspor. Så et panel logger inn en person med en PIN eller et adgangskort, hver skriving er den personens, og panelet logger dem ut når ingen rører det.
+Et felles panel bør aldri skrive som seg selv. På din egen maskin skrev du passordet ditt én gang. En skriving går rett gjennom Safe writes og logger deg, slik den alltid har gjort. Et panel på veggen er ingens maskin. Innlogget som `panel-3` får revisjonssporet til å si "panel-3 åpnet ventilen", som ikke sier deg noe. Derfor logger et panel inn en person med en PIN eller et adgangskort. Hver skriving er den personens, og panelet logger dem ut når ingen rører det.
 
 ### Hva operatøren ser
 
-Et panel er en fysisk skjerm: HotLoop åpnet på `/?screen=<name>` (se [HotLoop Glass](/nb/iot/dashboards/#roller-og-skjermer)). Når ingen er innlogget, viser det ett felt, «PIN eller adgangskort», og ingenting fra anlegget. Skriv PIN-koden og trykk Enter, eller skann adgangskortet. Panelet åpner Glass-skjermbildet sitt, med hvem som er innlogget og en **Logg ut**-knapp i hjørnet, fordi toppfeltet som vanligvis ville vist det, ikke finnes på et panel. Et trykk på en skriveknapp ber om bekreftelse og begrunnelse som ellers, og skrivingen registreres på den personen.
+Et panel er en fysisk skjerm: HotLoop åpnet på `/?screen=<name>` (se [HotLoop Glass](/nb/iot/dashboards/#roller-og-skjermer)). Uten noen innlogget viser det ett felt, "PIN eller adgangskort", og ingenting av fabrikken. Skriv PIN-en og trykk Enter, eller skann kortet. Panelet åpner da Glass-skjermbildet sitt med hvem som er innlogget og en **Logg ut**-knapp i hjørnet. En skriveknapp ber om bekreftelse og årsak som ellers. Skrivingen registreres på den personen.
 
-Etter inaktivitetsgrensen, uten at noen rører skjermen, logger panelet personen ut og går tilbake til PIN-feltet. Serveren håndhever det i tillegg til siden: en kioskøkt som har vært inaktiv så lenge slettes, og en skriving som sendes etterpå med cookien blir avvist med `401`, så å lukke siden, eller en side som har hengt seg, lar ingen stå innlogget. Hvis panelet må brukes med passord, er «Bruk passord» under feltet den vanlige innloggingen, med de vanlige 12 timene og uten inaktivitetsgrense, fordi den er en persons egen innlogging.
+Et panel har ikke tastatur til PIN-en, fordi nettleseren (Firefox i kioskmodus på Linux) ikke tegner noe. Derfor viser innloggingen en **PIN-blokk** nederst på skjermen så snart panelet ber om det. Blokken viser PIN-en som prikker og beholder hvert siffer. En PIN som begynner med null, er ikke den samme PIN-en uten den. Enter-tasten logger inn. En kortleser som skriver, skriver fortsatt inn i feltet. En kortverdi som ikke er sifre, har en **abc**-tast som gjør blokken om til et tastatur. En feil PIN tømmer feltet og setter blokken tilbake. Blokken kan slås av for et panel med `keys=off` i adressen; se [Skjermtastatur](/nb/iot/dashboards/#roller-og-skjermer).
 
-Det som teller som å røre: et trykk, et klikk, et tastetrykk eller en skriving. Det som ikke teller: at Glass-skjermbildet oppdaterer tallene sine, eller livestrømmen, som fortsetter uansett om noen er der.
+Etter inaktivitetsgrensen logger panelet personen ut og går tilbake til PIN-feltet. Serveren håndhever grensen like mye som siden. Den sletter en kiosksesjon som har stått så lenge. En skriving som sendes med informasjonskapselen etterpå, avvises med `401`, så en lukket eller hengt side aldri lar noen stå innlogget. For å bruke panelet med et passord i stedet, bruk "Use a password" under feltet. Det er den vanlige innloggingen, med de vanlige 12 timene og uten inaktivitetsgrense, fordi det er noens egen innlogging.
+
+Å røre betyr et trykk, et klikk, et tastetrykk eller en skriving. At Glass-skjermbildet oppdaterer tallene sine og at livefeeden går, teller ikke, for de kjører med eller uten at noen er der.
 
 ### Oppsett
 
@@ -115,27 +125,27 @@ curl -X PUT -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json
 curl -X DELETE -H "Authorization: Bearer $TOKEN" https://gateway/api/users/olga/pin
 ```
 
-- **En PIN er en legitimasjon.** Den lagres som en bcrypt-hash med samme kostnad som et passord, aldri i klartekst, aldri i systemloggen og aldri i et svar. Brukerlisten sier bare `hasPin`. En sikkerhetskopi inneholder hashene akkurat som de for passord ([Sikkerhetskopier og gjenoppretting](/nb/iot/backup/)).
-- **Et adgangskort er en verdi som en tastaturleser skriver.** Det finnes ingen maskinvaredriver. En leser som oppfører seg som et tastatur skriver kortets nummer i panelets ene felt og trykker Enter, som er innsendingen av skjemaet. Så et adgangskort er en kode som en PIN: det leseren skriver, 6 til 72 tegn uten mellomrom, satt på kontoen på samme sted.
-- **Én kode, én konto.** Panelet finner personen ut fra koden alene, siden en kortleser ikke skriver brukernavn, så å sette en kode som en annen konto har, blir avvist.
-- **Koden sjekkes mot hver konto som har en,** med den samme bcrypt som et passord koster, fordi en saltet hash ikke kan slås opp etter verdi. Det tar like lang tid som det er kontoer med koder, et par sekunder i verste fall med titalls, og det tar like lang tid enten koden er riktig eller feil.
-- **En kode logger inn med kontoens rolle.** Gi den til noen hvis rolle er den de skal ha ved et panel. En kioskøkt har kontoens egne tillatelser og ingenting snevrere, og en viewers kode logger inn en viewer, hvis skrivinger porten avviser som alltid.
-- **Å deaktivere en konto** avslutter paneløktene dens sammen med resten, og koden til en deaktivert konto logger ikke inn. **Å ta bort koden** logger kontoen ut av panelene og lar passordet og øktene på dens egen datamaskin være i fred.
+- **En PIN er en legitimasjon.** Den lagres som en bcrypt-hash med samme kostnad som et passord. Den vises aldri i klartekst, i systemloggen eller i et svar. Brukerlisten sier bare `hasPin`. En sikkerhetskopi holder hashene på samme måte som passordene ([Sikkerhetskopier og gjenoppretting](/nb/iot/backup/)).
+- **Et adgangskort er en verdi en tastaturemulerende leser skriver.** Det finnes ingen maskinvaredriver. En leser som fungerer som et tastatur, skriver nummeret på kortet inn i panelets ene felt og trykker Enter. Så et kort er en kode som en PIN. Det er det leseren skriver, 6 til 72 tegn uten mellomrom, satt på kontoen.
+- **Én kode, én konto.** Panelet finner personen ut fra koden alene, fordi en kortleser ikke skriver noe brukernavn. Så å sette en kode en annen konto har, avvises.
+- Koden sjekkes mot hver konto som har en, med samme bcrypt som et passord koster. En saltet hash kan ikke slås opp på verdi. Det tar et par sekunder i verste fall med titalls kontoer med kode. Det tar like lang tid enten koden er riktig eller feil.
+- **En kode logger inn med rollen til kontoen.** Gi den til noen der rollen er det de skal ha på et panel. En kiosksesjon har kontoens egne tillatelser og ingenting smalere. Koden til en viewer logger inn en viewer, der gaten avviser skrivingene som alltid.
+- **Å deaktivere en konto** avslutter panelsesjonene den har sammen med resten, og koden til en deaktivert konto logger ikke inn. Å ta bort koden logger kontoen ut av panelene. Passordet og sesjonen på kontoens egen maskin blir.
 
 ### Tiden før utlogging ved inaktivitet
 
-Femten minutter som standard. Det er lenge nok til å gjennomføre et skifte av jobb ved panelet med en skriveplate i hånden, eller til å gå bort til ventilen og se den bevege seg, og kort nok til at et panel som er igjen etter en jobb ikke fortsatt er noens navn når neste person kommer. Det er min vurdering, ikke et tall koden eller en standard fastsetter. Endre den i **Innstillinger, Anlegg, Kioskutlogging ved inaktivitet (sekunder)**, fra 10 sekunder til 12 timer, uten ny utrulling, eller sett en standard med `HOTLOOP_AUTH_KIOSK_IDLE` (en varighet, `15m`). Det som er satt i Innstillinger går foran variabelen. Økten slutter også ved `HOTLOOP_AUTH_SESSION_TTL`, som enhver økt.
+Femten minutter som standard. Det er lenge nok til å gjennomføre et skifte av jobb med en skriveplate i hånden, eller til å gå bort til ventilen og se den bevege seg. Det er kort nok til at et panel som er igjen etter en jobb, ikke fortsatt er noens navn når neste person kommer. Det er min vurdering, ikke et tall koden eller en standard setter. Endre det under **Innstillinger, Anlegg, Kioskutlogging ved inaktivitet (sekunder)**, fra 10 sekunder til 12 timer, uten ny utrulling. Eller sett en standard med `HOTLOOP_AUTH_KIOSK_IDLE` (en varighet, `15m`). Det som er satt i innstillingene, går foran variabelen. Sesjonen avsluttes også fortsatt ved `HOTLOOP_AUTH_SESSION_TTL`, som enhver sesjon.
 
 ### Låsing etter feil passord og PIN
 
-Et feil passord eller en feil PIN telles mot **kontoen** det ble prøvd på. Ti feil på rad låser den kontoen i fem minutter, og ingen andres. Et riktig passord eller en riktig PIN før den tiende starter tellingen på nytt, og en utløpt lås gir ti nye forsøk. En låst konto avviser en innlogging uansett hva som skrives, riktig eller feil, med en `429` som sier hvor lenge man må vente. En lås stopper nye innlogginger og ingenting annet: en økt kontoen allerede har fortsetter, med forespørslene og livestrømmen sin, så ti feil gjetninger fra noen andre kan ikke slokke en operatørs skjerm på linjen. Den gjelder både passordinnlogging og PIN-innlogging, og hver lås står i systemloggen (kategori `auth`).
+Et feil passord eller en feil PIN telles mot den **kontoen** det ble prøvd på. Ti feil på rad låser den kontoen i fem minutter, og ingen andres. Et riktig passord eller en riktig PIN før den tiende starter tellingen på nytt. En lås som har gått ut, gir ti nye. En låst konto avviser enhver innlogging, uansett hva som skrives, med en `429` som sier hvor lenge man må vente. En lås stopper nye innlogginger og ingenting annet. En sesjon kontoen allerede har, fortsetter, med forespørsler og livefeed. Så ti feil gjetninger fra en annen kan ikke slukke skjermen til en operatør på linja. Låsen gjelder passord- og PIN-innlogging likt. Hver lås står i systemloggen (kategori `auth`).
 
-- **Hvor tallene kommer fra.** NIST SP 800-63B sier at en verifikator begrenser antall påfølgende mislykkede forsøk på én enkelt konto: revisjon 3, avsnitt 5.2.2, og revisjon 4, avsnitt 3.2.2, setter begge maksimum til 100 og sier at en operatør kan sette det lavere. Revisjon 4 tillater også å la den som prøver vente etter feil. Dette er den ventingen, ikke en permanent deaktivering. Ti er en tiendedel av NISTs tak, og mer enn noen skriver feil ved et uhell. Fem minutter er lenge nok til at ti forsøk per fem minutter holder millionen muligheter for en PIN på seks tegn utenfor rekkevidde (omtrent 350 dager for å prøve alle), og kort nok til at en operatør som tastet feil passord er tilbake etter en kaffe. Seks tegn som minimum for en PIN er revisjon 3s gulv i avsnitt 5.1.1.2 for en tildelt hemmelighet, som en PIN en admin deler ut er. Ti og fem er mitt valg innenfor NISTs grense, ikke NISTs tall.
+- **Hvor tallene kommer fra.** NIST SP 800-63B sier at en verifikator begrenser antall mislykkede forsøk på rad på én konto. Revisjon 3, avsnitt 5.2.2, og revisjon 4, avsnitt 3.2.2, setter begge høyst 100. Begge sier at en operatør kan sette det lavere, og revisjon 4 tillater også å la den som logger inn vente etter feil. Dette er den ventingen, ikke en permanent deaktivering. Ti er en tiendedel av taket til NIST, og mer enn noen skriver feil ved et uhell. Ved ti gjetninger per fem minutter tar de en million mulighetene til en sekssifret PIN omtrent 350 dager å prøve. Det er også kort nok til at en operatør som slo feil på passordet, er tilbake etter en kaffe. Seks tegn som minimum for en PIN er gulvet i revisjon 3, avsnitt 5.1.1.2, for en tildelt hemmelighet. En admin som deler ut en PIN, tildeler en. Ti og fem er mitt valg innenfor grensen til NIST, ikke tall fra NIST.
 - **Begge er innstillinger.** **Innstillinger, Anlegg**: «Lås en konto etter så mange feil passord eller PIN» (standard 10, fra 1 til 100, og 0 slår det av) og «Hvor lenge en låst konto forblir låst» (standard 5 minutter, fra 10 sekunder til ett døgn). Variablene er `HOTLOOP_AUTH_LOCKOUT_ATTEMPTS` og `HOTLOOP_AUTH_LOCKOUT_DURATION` (en varighet, `5m`). Innstillingen går foran variabelen.
 - **En admin kan låse opp en konto.** **Innstillinger, Brukere** viser en låst konto som `locked` med en **Lås opp**-knapp, eller `DELETE /api/users/{username}/lockout`. Tellingen starter fra null.
-- **Aldri panelet.** En feil kode skrevet på et panel telles aldri mot panelet, så én persons feil stopper ikke den neste.
-- **En kode alene kan ikke telles, så panelet bremses i stedet.** En kortleser skriver bare kortet, og en PIN skrevet alene passer til ingen konto når den er feil, så det finnes ingen konto å telle den mot. Å telle den mot panelet ville stengt neste arbeider ute for den forriges feil, og panelet låses aldri. I stedet får hver påfølgende feil dette panelet til å vente et halvt sekund lenger før neste kontrolleres: 0,5 sekunder etter den første feilen, 1 etter den andre, og så videre opp til taket, 3 sekunder som standard. En riktig starter på nytt. Så neste arbeider kommer inn etter høyst taket, og den som gjetter holdes til ett forsøk per tak per panel: en million sekssifrede PIN-koder ville tatt over en måned. Forsøk som sendes samtidig står i kø, og hvert venter på sin tur. En PIN skrevet med brukernavnet bremses ikke; den tilhører kontoen og låser den som et feil passord. Lengste ventetid er **Innstillinger, Anlegg, Lengste ventetid for et panel etter feil PIN (sekunder)**, 0 til 30, med `HOTLOOP_AUTH_PANEL_DELAY_CAP` som standard (en varighet, `3s`) og 0 for å slå det av. Tre sekunder er en pause en arbeider som tastet feil tåler, og tregt nok til å merkes for noen som prøver hver kode. Steget på et halvt sekund er fast.
-- **Hvilket panel som er hvilket.** Klientadressen: første hopp i `X-Forwarded-For` når en proxy har satt en, ellers tilkoblingens egen, som også er det øktlisten registrerer. Noe bedre er ikke kjent før innlogging: det finnes ingen økt ennå, og en cookie utdelt av serveren er en klienten kan kaste for å starte ventingen på nytt. Så bak en proxy som setter `X-Forwarded-For` venter hvert panel for seg. Bak en som ikke gjør det, deler alle panelene proxyens adresse og bremser hverandre, med høyst taket. Og en klient som når porten direkte kan sende sin egen `X-Forwarded-For` og unngå ventingen. Derfor er dette en bremsing og låsen på kontoen kontrollen: for gjetting som betyr noe, bruk formen med brukernavn, eller lange tilfeldige kortverdier.
+- **Aldri panelet.** En feil kode skrevet på et panel telles aldri mot panelet, så én persons feil stopper aldri den neste.
+- **En kode alene kan ikke telles, så panelet bremses i stedet.** En kortleser skriver bare kortet, og en feil PIN skrevet alene passer til ingen konto, så det finnes ingen konto å telle den mot. Å telle den mot panelet ville låst neste arbeider ute for feilene til den forrige, og derfor blir panelet aldri låst. I stedet lar hver påfølgende feil kode panelet vente et halvt sekund lenger før den neste sjekkes: Ventetiden er 0,5 sekunder etter første bom og 1 etter den andre, opp til taket på 3 sekunder som standard. En riktig starter den på nytt. Så neste arbeider kommer inn etter høyst taket. Den som gjetter, får ett forsøk per tak per panel, så en million sekssifrede PIN-er ville tatt over en måned. Forsøk som sendes samtidig, står i kø og venter hver på sin tur. En PIN skrevet med brukernavn bremses ikke. Den er kontoens, og den låser kontoen som et feil passord. Sett lengste ventetid under **Innstillinger, Anlegg, Lengste ventetid for et panel etter feil PIN (sekunder)**, 0 til 30. `HOTLOOP_AUTH_PANEL_DELAY_CAP` setter standarden (en varighet, `3s`), og 0 slår det av. Tre sekunder er en pause en arbeider som slo feil, tåler. Det er tregt nok til å bety noe for noen som prøver hver kode. Steget på et halvt sekund er fast.
+- **Hvilket panel som er hvilket.** Det er klientadressen: første hopp i `X-Forwarded-For` når en proxy har satt en, ellers tilkoblingens egen. Sesjonslisten registrerer den samme adressen. Noe bedre er ikke kjent før innlogging. Det finnes ingen sesjon ennå, og en klient kan kaste en informasjonskapsel for å starte ventetiden på nytt. Så bak en proxy som setter `X-Forwarded-For` venter hvert panel for seg. Bak en som ikke gjør det, deler alle paneler adressen til proxyen og bremser hverandre, med høyst taket. Og en klient som kan nå porten direkte, kan sende sin egen `X-Forwarded-For` og unngå ventetiden. Derfor er dette en bremsing, og låsen på kontoen er kontrollen. Der gjetting betyr noe, bruk formen med brukernavn, eller lange tilfeldige kortverdier.
 - **Det sier at kontoen finnes.** `429` gjelder en konto som finnes, så den forteller den som prøver navn hvilke som finnes. Det er det en lås er.
 
 ### Hva panelet gjør
@@ -145,11 +155,11 @@ Et feil passord eller en feil PIN telles mot **kontoen** det ble prøvd på. Ti 
 - **Et panel som er logget inn med passord** (slik et panel måtte kjøres før) fungerer som før og skriver fortsatt som den kontoen. For et delt panel gir du personene ved det PIN-koder og ingen fast operatørinnlogging.
 - **En leser som oppfører seg som et tastatur er adgangskortleseren.** Tillatelsene er den innloggede personens egne.
 
-## Administrere brukere
+## Administrer brukere fra brukerskjermen
 
-Bare admin. I grensesnittet er det **Innstillinger, Brukere**: hver konto med rolle, om den er på, og når den sist logget inn, med Legg til en bruker, Rediger (rolle, og å slå den av), Nytt passord og Slett. Ingenting tegnes for noen uten `users.manage`, eller når autentisering er av. En konto hvis tillatelser ble listet én og én vises som `custom` med hvor mange, og Rediger beholder listen med mindre du velger en rolle, som erstatter den. De samme tingene via REST-API-et:
+Bare admin. I grensesnittet er det **Innstillinger, Brukere**. Den lister hver konto med rollen, om den er på og når den sist logget inn. Den tilbyr Legg til en bruker, Rediger (rolle, og å slå den av), Nytt passord og Slett. Ingenting tegnes for noen uten `users.manage`, eller når autentisering er av. En konto der tillatelsene ble listet én og én, vises som `custom` med antallet. Rediger beholder listen med mindre du velger en rolle, som erstatter den. De samme tingene over REST-API-et:
 
-Et passord er 8 til 72 byte: 72 er bcrypts egen grense, og et lengre avvises med det oppgitt. Det fungerer likt over OPC UA (se [OPC UA-server](/nb/edge/opc-ua-server/#hvem-som-kan-logge-inn)); i tidligere versjoner kunne et passord over 64 byte logge inn her og ikke der.
+Et passord er 8 til 72 byte: 72 er bcrypts egen grense, og et lengre avvises med det sagt. Det virker likt over OPC UA (se [OPC UA-server](/nb/edge/opc-ua-server/#hvem-som-kan-logge-inn)). I tidligere utgivelser kunne et passord over 64 byte logge inn her og ikke der.
 
 ```sh
 # List
@@ -174,7 +184,7 @@ curl -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/jso
 To avvisninger er verdt å kjenne til før de overrasker noen:
 
 - **Du kan ikke slette din egen konto mens du er innlogget med den.** Bytt til en annen admin-konto først.
-- **Du kan ikke deaktivere eller slette den siste aktive admin-kontoen.** Gjør en annen konto til admin, eller la én være i fred, før du fjerner den første. Uten denne sjekken er én enkelt feil i en skriptet brukersynkronisering en utestengelse uten noen admin-økt igjen å rette det fra.
+- **Du kan ikke deaktivere eller slette den siste aktive admin-kontoen.** Gjør en annen konto til admin, eller la en være, før du fjerner den første. Uten denne sjekken låser én feil i et skript for brukersynkronisering alle ute, uten en admin-sesjon igjen til å angre.
 
 Enhver innlogget bruker kan endre sitt eget passord uten noen av begrensningene:
 
@@ -188,7 +198,7 @@ En passordendring tilbakekaller hver økt den kontoen har, også den som sendte 
 
 ## Enhetslegitimasjon er skrivebeskyttet
 
-Lagt til i 4.15.1. Før det returnerte `GET /api/devices` og `GET /api/devices/{id}` en enhets `config` og `address` nøyaktig slik de var lagret, så enhver innlogget bruker, viewere inkludert, kunne lese MQTT-brokerens passord, HTTP- og MTConnect-legitimasjonen og alt annet som var lagret i en enhet. 4.15.0 skjulte bare OPC UA-passordet. Fra 4.15.1 kan en enhets legitimasjon ikke leses tilbake via API-et av noen rolle, **admin inkludert**. For å endre en sender du en ny verdi.
+Lagt til i 4.15.1. Før det returnerte `GET /api/devices` og `GET /api/devices/{id}` `config` og `address` til en enhet nøyaktig slik de var lagret, så enhver innlogget bruker, viewer inkludert, kunne lese MQTT-megler-passordet, HTTP- og MTConnect-legitimasjonen og alt annet som var lagret i en enhet. 4.15.0 skjulte bare OPC UA-passordet. Fra 4.15.1 kan legitimasjonen til en enhet ikke leses tilbake gjennom API-et av noen rolle, **admin inkludert**. For å endre en sender du en ny verdi.
 
 ### Hva som regnes som legitimasjon
 
@@ -202,9 +212,9 @@ Lagt til i 4.15.1. Før det returnerte `GET /api/devices` og `GET /api/devices/{
 
 En sti til en nøkkelfil (`keyFile`) er ikke nøkkelmateriale og vises. Det er heller ikke et flagg som `allowInsecureCredentials`.
 
-Listene ovenfor kontrolleres i koden. En test leser hver drivers alternativstruktur og feiler når et alternativ verken står på listen over legitimasjon eller på listen over alternativer som er kjent for ikke å være det (`plainConfigKeys`), når et kart med frie oppføringer eller et fritekstfelt ikke står på legitimasjonslisten, og når en av listene nevner noe ingen driver leser. Så et nytt alternativ kan ikke slippes uten at noen bestemmer hvilket det er.
+Listene over sjekkes i koden. En test leser options-strukturen til hver driver. Den feiler når et alternativ står verken på listen over legitimasjon eller på listen over alternativer som er kjent for ikke å være det (`plainConfigKeys`). Den feiler også når et kart med frie oppføringer eller et fritekstfelt ikke står på legitimasjonslisten, og når en av listene nevner noe ingen driver leser. Så et nytt alternativ kan ikke utgis før noen har avgjort hva det er.
 
-Som et sikkerhetsnett under listene skjules enhver nøkkel på enhver dybde i en enhets konfigurasjon ut fra navnet, i alle protokoller, når den inneholder `password`, `passwd`, `passphrase`, `pwd`, `secret`, `token`, `apikey`, `authorization`, `credential`, `private`, `bearer`, `cookie`, `basicauth`, `signature`, `jwt`, `oauth`, `sessionid` eller `connectionstring`, eller ender på `key`, eller har som helt ord ett av `pass`, `pw`, `pwd`, `passwd`, `auth`, `cred`, `creds`, `sig`, `signature`, `sas`, `jwt`, `otp`, `pin` eller `psk`. Ord deles ved skilletegn og ved overganger fra liten til stor bokstav, så `db_pass`, `smtp_pw`, `apiAuth` og `sasToken` teller, og `bypass`, `compass`, `passive`, `authority` og `pinned` gjør det ikke. Store og små bokstaver og skilletegn ignoreres, og det samme gjelder skrivemåter som `encoding/json` fortsatt ville lest som samme nøkkel (en lang s for s, Kelvin-tegnet for k). Regelen for korte ord er grov: en nøkkel ingen har gjennomgått, som `authMode`, er skjult til den legges til i `plainConfigKeys`.
+Som et sikkerhetsnett under listene skjules enhver nøkkel på enhver dybde i konfigurasjonen til en enhet med navn, i alle protokoller. En nøkkel skjules når den inneholder `password`, `passwd`, `passphrase`, `pwd`, `secret`, `token`, `apikey`, `authorization`, `credential`, `private`, `bearer`, `cookie`, `basicauth`, `signature`, `jwt`, `oauth`, `sessionid` eller `connectionstring`, eller slutter på `key`, eller har som et helt ord ett av `pass`, `pw`, `pwd`, `passwd`, `auth`, `cred`, `creds`, `sig`, `signature`, `sas`, `jwt`, `otp`, `pin` eller `psk`. Ord deles ved tegnsetting og ved overganger fra liten til stor bokstav, så `db_pass`, `smtp_pw`, `apiAuth` og `sasToken` teller og `bypass`, `compass`, `passive`, `authority` og `pinned` gjør det ikke. Store og små bokstaver og tegnsetting ignoreres, og det samme gjelder stavemåter `encoding/json` fortsatt ville lest som samme nøkkel (en lang s for s, Kelvin-tegnet for k). Regelen for korte ord er grov: En nøkkel ingen har gjennomgått, som `authMode`, skjules til den legges til i `plainConfigKeys`.
 
 En verdi som skjules ut fra navnet, og alt under en slik nøkkel, erstattes uansett type (et tall skjules like godt som en streng), unntatt en boolsk verdi, som ikke kan være legitimasjon. En streng som bærer legitimasjon i teksten sin skjules helt uansett hvor den står: en kommandolinje med `--password hunter2`, et `password=...`-par eller en tilkoblingsstreng, `Authorization: Bearer ...`. En enhet uten satt legitimasjon viser ingen, så «ikke noe passord» og «et passord jeg ikke kan se» kan skilles. En konfigurasjon som ikke kan leses som JSON vises som `{}` i stedet for som den er.
 
@@ -232,26 +242,26 @@ Enhetsredigereren i nettgrensesnittet viser en enhets konfigurasjon slik API-et 
 
 ### Å flytte en enhet tar ikke hemmelighetene med
 
-Beholdt legitimasjon sendes til det enheten peker på. Hvis den ble beholdt når en enhet ble flyttet, kunne alle som får lagre en enhet lese en lagret legitimasjon ved å peke den mot en lytter de selv har og la gatewayen legge den frem. Så når en lagring endrer vert eller port i adressen, eller i `writeUrl`, og ville beholdt en lagret legitimasjon (ved plassholder eller ved utelatelse), avvises den med en 400 som nevner legitimasjonen. Skriv den inn på nytt, eller send en tom streng for å slette den. Å endre stien, skjemaet eller noe annet ved enheten regnes ikke som flytting, og en enhet uten lagret legitimasjon kan flyttes fritt.
+Lagret legitimasjon sendes til det enheten peker på. Hvis den ble beholdt da en enhet ble flyttet, kunne alle som har lov til å lagre en enhet, lese en lagret legitimasjon ved å peke den mot en egen lytter og la gatewayen legge den fram. Så når en lagring endrer verten eller porten i adressen, eller i `writeUrl`, og ville beholdt en lagret legitimasjon (med plassholder eller ved å utelate den), avvises den med en 400 som nevner legitimasjonen. Skriv dem inn på nytt, eller send en tom streng for å fjerne dem. Å endre stien, skjemaet eller noe annet ved enheten regnes ikke som en flytting, og en enhet uten lagret legitimasjon kan flyttes fritt.
 
 ### Hvor en legitimasjon ikke dukker opp
 
-For en enhet av hver protokoll, med en legitimasjon på hvert mulige sted, leter testene etter den i: hvert enhetsendepunkt (svar på liste, hent, opprett og oppdater) for en viewer, en operator og en admin; hvert annet lesende endepunkt; `/api/diagnostics` og `/api/status`; `/api/sites` og de utgående MCP-serverne den lister; livehendelsesstrømmen; systemloggen og skriverevisjonen; feilsvar; hvert MCP-verktøy og hver MCP-ressurs; og prosessloggen på feilsøkingsnivå, fra kjøretiden og fra driverne. En drivers feiltekst og kjøretidens hendelser og logger renses for en enhets legitimasjon, etter verdi og etter form, fordi en feil kan gjenta en adresse eller en servers svar. En legitimasjon på ett eller to tegn erstattes bare der den står som et eget ord, siden å erstatte den overalt ville ødelagt meldingen.
+For en enhet av hver protokoll, med en legitimasjon på hvert sted den kan ligge, søker testene etter den på disse stedene: hvert enhetsendepunkt (svar fra liste, henting, opprettelse og oppdatering) for en viewer, en operatør og en admin; hvert annet lese-endepunkt; `/api/diagnostics` og `/api/status`; `/api/sites` og de utgående MCP-serverne den lister; den levende hendelsesstrømmen; systemloggen og skriverevisjonen; feilsvar; hvert MCP-verktøy og hver MCP-ressurs; og prosessloggen på debug-nivå, fra kjøretiden og fra driverne. Feiltekst fra en driver og hendelsene og loggene til kjøretiden renses for legitimasjonen til en enhet, etter verdi og etter form, fordi en feil kan gjenta en adresse eller svaret fra en server. En legitimasjon på ett eller to tegn erstattes bare der den står som et eget ord, siden å erstatte den overalt ville ødelagt meldingen.
 
 ### Hvor legitimasjon fortsatt ligger i klartekst
 
 Skrivebeskyttet gjelder API-et. Gatewayen trenger de ekte verdiene for å koble til, og disse stedene holder dem slik de er lagret:
 
 - **Databasen.** Enhetslegitimasjon ligger i kolonnene `config` og `address`. Med `HOTLOOP_SECRET_KEY_FILE` satt krypteres de nøkkelbaserte i `config` (hvert `password`, topptekstverdier) med en nøkkel som holdes utenfor databasen, og det samme gjelder en adresse eller et alternativ med legitimasjon skrevet inn i teksten (`mqtt://user:pass@host`, `?token=`), forseglet i sin helhet. Se [Sikkerhetskopier og gjenoppretting](/nb/iot/backup/#enhetslegitimasjon-og-den-hemmelige-nøkkelen).
-- **Sikkerhetskopier.** `devices.copy` i en sikkerhetskopi inneholder dem, kryptert eller ikke akkurat som databasen. Se [Sikkerhetskopier og gjenoppretting](/nb/iot/backup/#beskytt-sikkerhetskopifilene).
-- **Enhetsfiler for Relay.** Relayet leser en JSON-fil som bærer legitimasjonen til enhetene sine. Se [Relay-referanse](/nb/relay/reference/#legitimasjon-i-enhetsfilen-4150).
+- **Sikkerhetskopier.** `devices.copy` i en sikkerhetskopi holder dem, kryptert eller ikke akkurat som databasen (se [Sikkerhetskopier og gjenoppretting](/nb/iot/backup/#beskytt-sikkerhetskopifilene)).
+- **Relay-enhetsfiler.** Relayen leser en JSON-fil som bærer legitimasjonen til enhetene sine, beskrevet i [Relay-referansen](/nb/relay/reference/#legitimasjon-i-enhetsfilen-4150).
 - **Konfigurasjonspush til flåten.** En enhetsfil som pushes til et relay publiseres på et MQTT-topic, retained, som den er. Se [Flåteadministrasjon](/nb/gateway/fleet/).
 
 Beskytt databasen, sikkerhetskopivolumet, relayets enhetsfil og brokeren deretter. At API-et sladdes endrer ingen av dem.
 
 ### Hvis upålitelige brukere kunne nå API-et
 
-Før 4.15.1 kunne enhver innlogget bruker lese lagret enhetslegitimasjon via API-et. En operatør hvis gateway var tilgjengelig for brukere som ikke skulle hatt tilgang (en viewer-konto gitt til en entreprenør, for eksempel) bør rotere legitimasjonen til enhetene den holder: MQTT-brokeren, HTTP- og MTConnect-endepunktene og OPC UA-kontoene. Det har ikke vært noen offentlig versjon siden 4.3.1, så eksponeringen er begrenset til installasjoner av upubliserte bygg.
+Før 4.15.1 kunne enhver innlogget bruker lese lagret enhetslegitimasjon gjennom API-et. En operatør der gatewayen kunne nås av brukere som ikke skulle hatt den (en viewer-konto gitt til en entreprenør, for eksempel), bør rotere legitimasjonen til enhetene den holder: MQTT-megleren, HTTP- og MTConnect-endepunktene og OPC UA-kontoene. Det har ikke vært noen offentlig utgivelse siden 4.3.1, så eksponeringen er begrenset til installasjoner av uutgitte bygg.
 
 ## Hva revisjonssporet registrerer
 
@@ -261,13 +271,13 @@ Hver skriving gikk allerede gjennom `write_audit` med en kolonne `actor`, se Saf
 > write_tag tag=press-01/Zone1_Temp value=99 reason="testing"
 ```
 
-registrerer `j.smith`, brukernavnet på økten som gjorde kallet, ikke det `X-Forwarded-User` tilfeldigvis sa. Innlogginger, kioskinnlogginger, utlogginger, passordendringer og hver brukeradministrasjonshandling, også å sette eller fjerne en PIN (aldri selve PIN-en), logges i systemloggen (`GET /api/events`, kategori `auth`) av samme grunn som skriverevisjonen finnes: en endring om seks måneder skal kunne forklares, ikke bare sees.
+Det som registreres, er `j.smith`, brukernavnet på sesjonen som gjorde kallet, ikke det `X-Forwarded-User` tilfeldigvis sa. Systemloggen (`GET /api/events`, kategori `auth`) registrerer innlogginger, kioskinnlogginger, utlogginger, passordendringer og hver brukeradministrasjonshandling, også å sette eller fjerne en PIN (aldri selve PIN-en). Den finnes av samme grunn som skriverevisjonen: En endring om seks måneder bør kunne forklares, ikke bare sees.
 
 ## Kjøre uten innlogging
 
 Sett `HOTLOOP_AUTH_INSECURE=true` (eller chartets `auth.insecure: true`) for å kjøre nøyaktig som hver versjon før 4.4.0: ingen økt kreves, aktøren som registreres for en skriving kommer fra `X-EmberNET-User` eller lignende proxy-topptekster, og faller tilbake til `"operator"` hvis ingen er satt.
 
-Dette er et reelt og forsvarlig valg for en installasjon der EmberNET-dashbordets egen NetworkPolicy er den faktiske perimeteren og ingenting annet kan nå poden. Det er ikke lenger standard fordi det er lett å tro at den betingelsen stemmer og vanskelig å bekrefte innenfra selve poden: hele poenget med 4.4.0 er at en feil i en NetworkPolicy, eller en installasjon som viser seg ikke å være bak dashbordet likevel, ikke også skal bety at `actor(r)` returnerer noe en angriper har valgt.
+Dette er et ekte, forsvarlig valg for en installasjon der NetworkPolicy til EmberNET-dashbordet er det faktiske perimeteret og ingenting annet kan nå poden. Det er ikke lenger standarden. Den betingelsen er lett å tro og vanskelig å verifisere innenfra selve poden. Hele poenget med 4.4.0 er at en feil i en NetworkPolicy, eller en installasjon som viser seg ikke å ligge bak dashbordet likevel, aldri betyr at `actor(r)` returnerer noe en angriper valgte.
 
 `config.Validate` nekter å starte når autentisering verken er slått på eller bekreftet på denne måten, nettopp for at «ingen autentisering» alltid skal være en beslutning noen har tatt skrevet ned i installasjonens egen konfigurasjon, og ikke en standard ingen valgte.
 

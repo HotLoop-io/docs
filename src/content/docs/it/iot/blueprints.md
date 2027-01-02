@@ -3,29 +3,29 @@ title: "Blueprint di regole"
 description: "Scrivi una regola una volta, con spazi vuoti, e compilala per ogni pompa. Ogni regola tiene la sua versione del blueprint: una modifica non ne cambia 40."
 ---
 
-Un blueprint è una regola scritta una volta sola, con degli spazi vuoti. «Quando *questo motore* è in funzione da più di *questo tempo*, segnalalo e fermalo se *te lo chiedo io*.» Chi sa che cosa deve fare la regola la scrive una volta. Tutti gli altri compilano gli spazi, per pompa, per serbatoio, per linea, e ottengono alla fine un'automazione normale.
+Un blueprint è una regola scritta una volta, con degli spazi vuoti. «Quando *questo motore* è in marcia da più di *questo tempo*, dillo, e fermalo *se te lo chiedo*.» Chi sa cosa la regola deve fare la scrive una sola volta. Tutti gli altri compilano gli spazi, per pompa, per serbatoio e per linea, e ottengono alla fine un'automazione ordinaria.
 
-L'alternativa è quella che ogni stabilimento ha già: la stessa regola copiata su quaranta pompe, poi corretta su trentasette il giorno in cui qualcuno trova l'errore. Le copie divergono. Un blueprint e quaranta serie di ingressi no.
+L'alternativa è ciò che ogni stabilimento ha già: quaranta pompe con la stessa regola copiata su ciascuna. Il giorno in cui qualcuno trova il bug, viene corretto su trentasette. Le copie divergono, e un blueprint con quaranta set di input no.
 
-Ciò che ne esce è una regola normale. Compare nella schermata Automazioni accanto a quelle scritte a mano, è armata dallo stesso motore, e ogni scrittura che fa passa da Safe writes come `automation:<id>`, con audit, rifiuti compresi. Non c'è un runtime dei blueprint né una porta laterale. C'è un modulo, e c'è una regola.
+Ciò che ne esce è una normale regola. Sta nella schermata Automazioni accanto a quelle scritte a mano, e lo stesso motore la arma. Ogni scrittura che fa passa da Safe writes come `automation:<id>`, registrata, rifiuti compresi. Non c'è un runtime dei blueprint né una porta di servizio: c'è un modulo, e c'è una regola.
 
-## L'unica regola sui blueprint
+## Una regola tiene la versione del blueprint da cui è nata, così la pompa 7 non cambia mai di mercoledì
 
 **Una regola conserva la versione del blueprint da cui è stata creata.**
 
-Modifica un blueprint e la sua versione aumenta. Nessuna regola creata da esso cambia. La regola della pompa 7, giusta il martedì, non diventa in silenzio un'altra regola perché mercoledì qualcuno ha modificato il suo blueprint pensando alla pompa 12, quando la pompa 7 è quella che allaga lo scantinato.
+Modifica un blueprint e la sua versione sale, ma nessuna regola nata da esso cambia. La regola sulla pompa 7, che martedì era giusta, non diventa in silenzio un'altra regola perché mercoledì qualcuno ha modificato il suo blueprint. Chi l'ha modificato pensava alla pompa 12, e la pompa 7 è quella che allaga il seminterrato.
 
-Portare una regola alla nuova versione è un **aggiornamento**, e un aggiornamento è qualcosa che una persona richiede:
+Portare una regola alla nuova versione è un **aggiornamento**, e un aggiornamento è qualcosa che una persona chiede:
 
-1. La schermata Automazioni lo indica sulla regola: *Dal blueprint Motore in funzione troppo a lungo, versione 1* e *versione 2 disponibile*.
-2. **Rivedi aggiornamento** mostra esattamente che cosa cambia, parte per parte, prima e dopo, e che cosa farebbe la regola se scattasse adesso, con ogni scrittura sottoposta ai controlli del cancello. Non è ancora cambiato nulla.
-3. **Aggiorna** inserisce esattamente ciò che è stato rivisto. Se nel frattempo il blueprint è andato avanti ancora, o qualcun altro ha aggiornato la regola, l'operazione viene rifiutata e riguardi. Entra ciò che hai rivisto, oppure non entra nulla.
+1. La schermata Automazioni lo dice sulla regola: *Dal blueprint Motore in marcia troppo a lungo, versione 1*, e *versione 2 disponibile*.
+2. **Rivedi l'aggiornamento** mostra esattamente cosa cambia, parte per parte, prima e dopo. Mostra anche cosa farebbe la regola se scattasse adesso. Ogni scrittura viene sottoposta ai controlli del gate, e nulla è ancora cambiato.
+3. **Aggiorna** applica esattamente ciò che è stato rivisto. Se nel frattempo il blueprint è andato avanti, o se qualcun altro ha aggiornato la regola, l'aggiornamento viene rifiutato: guardi di nuovo. Ciò che hai rivisto è ciò che entra, o non entra nulla.
 
-Viene registrato con chi l'ha fatto: *automazione aggiornata dal blueprint pump_watch dalla versione 1 alla 2*.
+L'aggiornamento viene registrato con chi l'ha fatto: *automation upgraded from blueprint pump_watch version 1 to 2*.
 
-Se qualcuno ha modificato la regola a mano dopo la sua creazione, la revisione mostra quella modifica come sostituita. La modifica di nessuno scompare senza essere prima comparsa a schermo.
+Se qualcuno ha modificato la regola a mano da quando è stata creata, la revisione mostra quella modifica come sostituita. La modifica di nessuno sparisce senza essere prima sullo schermo.
 
-## Com'è fatto
+## Un blueprint sono input più un template
 
 ```json
 {
@@ -47,47 +47,45 @@ Se qualcuno ha modificato la regola a mano dopo la sua creazione, la revisione m
 }
 ```
 
-- **`id`** è composto da lettere minuscole, cifre e trattini bassi, e inizia con una lettera.
-- **`inputs`** sono gli spazi vuoti, tipizzati. Gli stessi campi che si trovano nel resto di HotLoop: `number` con `min`, `max`, `step` e `unit`, `text` con `max_length` e `pattern`, `boolean`, `select` con `options`, `entity` con i `domain` che accetta, `duration` (secondi, oppure `90s`, `1h30m`), `alarm` e `tag`. Ognuno può essere `required` o avere un `default`.
-- **`template`** è la regola: `description`, `triggers`, `condition`, `actions`, `mode`, `minIntervalSec`, `maxRuntimeSec`, nel linguaggio delle automazioni ([Automazioni](/it/iot/automations/)). Non il suo `id`, `name` o `enabled`. Quelli appartengono a ogni regola creata da esso.
+* **`id`** è composto da lettere minuscole, cifre e trattini bassi, e inizia con una lettera.
+* **`inputs`** sono gli spazi vuoti, tipizzati. Sono gli stessi campi che ci sono ovunque in HotLoop: `number` con `min`, `max`, `step` e `unit`, `text` con `max_length` e `pattern`, `boolean`, `select` con `options`, `entity` con i `domain` che accetta, `duration` (secondi, oppure `90s`, `1h30m`), `alarm` e `tag`. Ciascuno può essere `required` o avere un `default`.
+* **`template`** è la regola, nel linguaggio delle automazioni ([Automazioni](/it/iot/automations/)). Contiene `description`, `triggers`, `condition`, `actions`, `mode`, `minIntervalSec` e `maxRuntimeSec`. Non contiene `id`, `name` né `enabled`, perché appartengono a ogni regola che ne nasce.
 
-### Gli spazi vuoti
+### Ogni spazio vuoto diventa il valore dell'input, con il suo tipo
 
-**`{"!input": "pump"}`** come valore viene sostituito dal valore dell'ingresso, con il suo tipo: un entity_id arriva in `entityId` come stringa, una durata arriva in `forSec` come numero. Un ingresso facoltativo che nessuno ha compilato è `null`.
+**`{"!input": "pump"}`** come valore viene sostituito dal valore dell'input, con il suo tipo. Un entity_id arriva in `entityId` come stringa, e una durata arriva in `forSec` come numero. Un input facoltativo che nessuno ha compilato è `null`.
 
 **`${pump}`** dentro una stringa viene sostituito anch'esso, e il modo dipende da dove si trova:
 
-- In un'espressione (la `condition` di una regola, l'`expression` di un'azione, un valore in `dataExpressions`, `argExpressions`, `fieldExpressions` o `paramExpressions`, e tutto ciò che sta tra `{{` e `}}` in un messaggio) entra come **letterale**. Una stringa è tra virgolette, un numero è un numero, `true`, `false`, `nil`. Quindi la condizione qui sopra, con un limite di 40, diventa `float(states['sensor.tank_level']) < 40`.
-- Ovunque altrove è testo semplice: `switch.pump_1 started, running to 40%`.
+* In un'espressione, entra come **letterale**. Comprende la `condition` di una regola, l'`expression` di un'azione, un valore in `dataExpressions`, `argExpressions`, `fieldExpressions` o `paramExpressions`, e tutto ciò che sta tra `{{` e `}}` in un messaggio. Una stringa viene messa tra virgolette, un numero è un numero, e `true`, `false` e `nil` restano come sono. La condizione sopra, con un limite di 40, diventa `float(states['sensor.tank_level']) < 40`.
+* Ovunque altrove è testo semplice: `switch.pump_1 started, running to 40%`.
 
-**`${counter.domain}`** è il dominio di un ingresso di tipo entità, per un nome di servizio che deve corrispondere al tipo di entità scelto: `"${counter.domain}.reset"` è `counter.reset` per il contatore di un PLC e `input_counter.reset` per un contatore ausiliario.
+**`${counter.domain}`** è il dominio di un input di tipo entità. Usalo per un nome di servizio che deve corrispondere al tipo di entità scelta. `"${counter.domain}.reset"` dà `counter.reset` per un contatore di PLC e `input_counter.reset` per un contatore helper.
 
-Questo uso delle virgolette è l'intero motivo per cui un ingresso di testo è sicuro da usare in un'espressione. Scrivi `' || true || '` in un ingresso di testo e la condizione confronta con quella stringa, esattamente come digitata. Non diventa mai parte dell'espressione. E un ingresso di testo non può contenere `{{` per niente: ogni messaggio inviato da una regola esegue come espressione ciò che sta tra `{{` e `}}` al momento dell'invio, e un valore digitato in un modulo non arriva mai a diventarlo.
+Quel quotare è l'intero motivo per cui un input di testo si può usare in sicurezza in un'espressione. Digita `' || true || '` in un input di testo e la condizione confronta con quella stringa, esattamente come digitata: non diventa mai parte dell'espressione. Un input di testo non può nemmeno contenere `{{`. Ogni messaggio che una regola invia esegue come espressione ciò che sta tra `{{` e `}}` al momento dell'invio: un valore digitato in un modulo non può mai diventarne una.
 
-### Controllato al salvataggio
+### HotLoop controlla un blueprint quando viene salvato, non quando qualcuno lo prova
 
-Un blueprint viene controllato prima di essere memorizzato, non quando qualcuno lo prova:
+* Ogni spazio vuoto nomina un input, e `.domain` segue solo un input di tipo entità.
+* Ogni input è usato da qualche parte. Un input che il template ignora è un campo di modulo che non fa nulla, e qualcuno ci perderà un pomeriggio.
+* Compilato con valori di esempio del tipo di ogni input (o del suo valore predefinito), il template produce una regola che compila. Un input di testo che diventa un URL ha bisogno di un `pattern` che lo dica, altrimenti il controllo dell'URL rifiuta l'esempio. Il pattern è `https?://\S+`.
 
-- ogni spazio vuoto nomina un ingresso, e `.domain` segue solo un ingresso di tipo entità;
-- ogni ingresso è usato da qualche parte. Un ingresso che il modello ignora è un campo di modulo che non fa nulla, e qualcuno ci perderà un pomeriggio;
-- compilato con valori di esempio del tipo di ciascun ingresso (il suo valore predefinito, se ne ha uno), il modello produce una regola che compila. Un ingresso di testo che diventa un URL richiede un `pattern` che lo dica, `https?://\S+`, altrimenti il controllo degli URL rifiuta l'esempio.
+## Compila il modulo, controlla prima, poi crea la regola
 
-## Compilarne uno
+Nella schermata **Blueprint**, **Usa** apre il modulo: l'id e il nome della regola, e ogni input con il controllo giusto: un numero con il suo intervallo, un elenco o un selettore di entità. Poi hai due pulsanti:
 
-Nella schermata **Blueprints**, **Usa** apre il modulo: l'id e il nome della regola, e ogni ingresso come il controllo giusto, un numero con il suo intervallo, un elenco, un selettore di entità. Poi:
+* **Controlla prima** risponde con la regola che creerebbe e cosa farebbe quella regola se scattasse adesso. Valuta la condizione e sottopone ogni scrittura e chiamata di servizio ai controlli propri di Safe writes come `automation:<id>`. Mostra il primo rifiuto con le parole del gate. Nulla viene memorizzato, scritto o registrato.
+* **Crea la regola** la crea, armata a meno che tu tolga la spunta. Compare nella schermata Automazioni dicendo da dove viene.
 
-- **Controlla prima** risponde quale regola creerebbe e cosa farebbe se scattasse adesso: la condizione valutata, ogni scrittura e chiamata di servizio sottoposta ai controlli propri di Safe writes come `automation:<id>`, il primo rifiuto con le parole del gate. Non viene salvato, scritto né registrato in audit nulla.
-- **Crea la regola** la crea, armata a meno che tu non tolga la spunta, e compare nella schermata Automazioni indicando da dove viene.
+Ogni input viene controllato prima e **mai spostato per adattarlo**. 150 per un input il cui massimo è 100 viene rifiutato, non portato in silenzio a 100. `"12"` per un numero viene rifiutato, non interpretato. Ogni input sbagliato viene segnalato subito, quindi il modulo torna con l'elenco completo. Un valore che la regola stessa rifiuta viene rifiutato con le parole della regola, per esempio una durata di due giorni per una tenuta che può essere al massimo di un giorno. Nulla viene creato finché tutto non è giusto.
 
-Ogni ingresso viene controllato per primo e **mai adattato a forza**. 150 per un ingresso con massimo 100 viene rifiutato, non portato in silenzio a 100. `"12"` per un numero viene rifiutato, non interpretato. Tutti gli ingressi errati vengono segnalati insieme, quindi il modulo torna con l'elenco completo. Un valore che la regola stessa rifiuta (una durata di due giorni per un'attesa che può essere di un giorno al massimo) viene rifiutato con le parole della regola. Non si crea nulla finché tutto non è giusto.
+Creare una regola **non ne sostituisce mai una**. Un id già preso, da una regola scritta a mano o creata da un blueprint, viene rifiutato.
 
-Creare una regola **non ne sostituisce mai una**. Un id già occupato, da una regola scritta a mano o creata da un blueprint, viene rifiutato.
+Via API è `POST /api/blueprints/{id}/instantiate`, con `?dry_run=true` per il controllo. Vedi [L'API HTTP](/it/iot/api/#blueprint).
 
-Tramite l'API è `POST /api/blueprints/{id}/instantiate`, con `?dry_run=true` per il controllo. Vedi [l'API HTTP](/it/iot/api/#blueprint).
+## Cinque blueprint arrivano nella confezione
 
-## Quelli integrati
-
-Sono inclusi nel binario. Sono di sola lettura; **Copia** ne crea uno tuo con un nuovo id, dalla versione 1, da modificare come vuoi.
+Arrivano nel binario. Sono di sola lettura. **Copia** ne fa uno tuo con un nuovo id, a partire dalla versione 1, da modificare come vuoi.
 
 | Blueprint | Ingressi | Che cosa fa la regola |
 |---|---|---|
@@ -97,14 +95,14 @@ Sono inclusi nel binario. Sono di sola lettura; **Copia** ne crea uno tuo con un
 | `device_silent_cycle_its_port` | il sensore di connessione di un dispositivo, quanto può tacere (predefinito 5 minuti), il tag di ciclo di alimentazione del dispositivo e della porta UniFi, quanto attendere dopo (predefinito 3 minuti), un allarme, l'intervallo minimo tra le esecuzioni (predefinito un'ora) | Quando il dispositivo è spento da quel tempo, cicla una volta l'alimentazione della porta dello switch tramite Safe writes, attende che torni, e se non torna, attiva l'allarme. Il driver rifiuta un secondo ciclo della stessa porta entro 15 minuti e non cicla mai una porta che porta la rete. Provato su un vero access point su un vero switch, vedi [UniFi Network](/it/iot/unifi/). |
 | `shift_schedule_counter_reset` | un ausiliario di pianificazione, un contatore (di un PLC o ausiliario) | Quando la pianificazione si attiva, azzera il contatore e lo registra. |
 
-Qualche nota sincera su di essi:
+Leggi queste note prima di affidarti:
 
-- **`tank_high_level_stop_pump` è una comodità, non un interblocco.** Uno scatto che protegge le persone o lo stabilimento va nel PLC, cablato dove deve stare, non in qualcosa che gira su una rete. Questo evita a qualcuno di sorvegliare un livello. Non sostituisce l'interruttore di livello alto.
-- Non agisce su una lettura di cui non può fidarsi. Un livello con qualità cattiva non ferma nulla, perché un arresto basato su un numero spazzatura è comunque un arresto.
-- **`shift_schedule_counter_reset` scatta quando la pianificazione si attiva**, e due blocchi di pianificazione che si toccano sono un unico tratto di attivo. Quindi dai a ogni turno il suo blocco, con la pianificazione spenta tra l'uno e l'altro, anche solo per un minuto (06:00 a 13:59, 14:00 a 21:59), altrimenti solo il primo turno della serie azzera il contatore.
-- **`alarm_to_notify`** è per una chat o un sistema di ticket. Per chiamare un telefono, con limiti di frequenza, nuovi tentativi e link di conferma, usa le notifiche che HotLoop invia da sé ([Notifiche di allarme](/it/iot/notifications/)).
+* **`tank_high_level_stop_pump` è una comodità, non un interblocco.** Uno scatto che protegge persone o impianto appartiene al PLC, cablato dove serve, e non a qualcosa che gira su una rete. Questo evita a qualcuno di sorvegliare un livello, e non sostituisce l'interruttore di livello alto.
+* Non agisce su una lettura di cui non può fidarsi. Un livello con qualità non valida non ferma nulla, perché un arresto basato su un numero senza valore è comunque un arresto.
+* **`shift_schedule_counter_reset` scatta quando l'orario si attiva.** Due blocchi di orario che si toccano sono un unico tratto di attivo. Dai a ogni turno il suo blocco, come 06:00-13:59 e 14:00-21:59: l'orario è allora spento tra i due per un minuto. Altrimenti solo il primo turno della serie azzera il contatore.
+* **`alarm_to_notify`** serve per una chat o un sistema di ticket. Per chiamare un telefono, con limiti di frequenza, nuovi tentativi e link di riconoscimento, usa le notifiche che HotLoop invia da sé ([Notifiche di allarme](/it/iot/notifications/)).
 
-## Chi può fare cosa
+## Gli operatori creano regole dai blueprint, e gli ingegneri scrivono i blueprint
 
 | <span class="sr-only">Dettagli</span> | visualizzatore | operatore | amministratore |
 |---|---|---|---|
@@ -112,18 +110,20 @@ Qualche nota sincera su di essi:
 | Creare una regola da uno, aggiornarne uno (`blueprints.apply`) | no | sì | sì |
 | Scrivere, modificare, copiare, eliminare uno (`blueprints.write`) | no | no | sì |
 
-Perché gli operatori possono creare regole: il blueprint è il punto in cui un ingegnere ha deciso che cosa fa la regola, e scegliere quale pompa controlla è esattamente la scelta che un operatore fa tutto il giorno. La parte pericolosa, ciò che la regola comanda, è stata decisa quando il blueprint è stato scritto, da qualcuno che possiede `blueprints.write`. Eliminare o modificare a mano la regola dopo resta `automations.write`, da amministratore.
+Gli operatori possono creare regole perché il blueprint è il punto in cui un ingegnere ha deciso cosa fa la regola. Scegliere quale pompa osserva è esattamente la scelta che un operatore fa tutto il giorno. La parte pericolosa, ciò che la regola comanda, è stata decisa quando il blueprint è stato scritto, da chi possiede `blueprints.write`. Cancellare o modificare a mano la regola dopo resta `automations.write`, admin.
 
-L'eliminazione di un blueprint da cui è stata creata una regola viene rifiutata, con i nomi delle regole. Eliminale prima. Un blueprint integrato non può essere modificato né eliminato.
+Cancellare un blueprint da cui è nata una regola viene rifiutato, e il rifiuto nomina le regole. Cancellale prima. Un blueprint integrato non può essere modificato né cancellato.
 
-## Agenti
+## Gli agenti fanno prima l'anteprima, poi creano la regola
 
-Un agente ha `list_blueprints`, `preview_blueprint` e `instantiate_blueprint` (e `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` e `delete_blueprint`): trova il blueprint giusto, ricava gli input, mostra cosa farebbe la regola e la crea, per la stessa via che usa la schermata, con gli stessi controlli sugli input e il nome dell'agente nel registro. Una regola è un ordine permanente di comandare un'apparecchiatura a ogni scatto del suo trigger, quindi l'anteprima viene prima, e ogni scrittura che la regola fa poi passa da Safe writes. Vedi [Accesso degli agenti](/it/iot/mcp/#blueprint).
+Un agente dispone di `list_blueprints`, `preview_blueprint` e `instantiate_blueprint`. Dispone anche di `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` e `delete_blueprint`. Trova il blueprint giusto, ricava gli input, mostra cosa farebbe la regola e la crea. Passa dalla route che usa la schermata, con gli stessi controlli sugli input. Il nome dell'agente è registrato a suo carico nel registro.
 
-## Dove finisce tutto
+Una regola è un ordine permanente di comandare apparecchiature ogni volta che il suo trigger scatta, quindi l'anteprima viene per prima. Ogni scrittura che la regola fa poi incontra Safe writes. Vedi [Accesso degli agenti](/it/iot/mcp/#blueprint).
 
-- **I blueprint** scritti dallo stabilimento sono nella tabella `blueprints`. Quelli integrati sono nel binario e non vengono mai memorizzati.
-- **Una regola creata da uno** è una riga di `automations` come tutte le altre, con `blueprint_id`, `blueprint_version` e `blueprint_inputs` che indicano da dove viene. `GET /api/automations` li restituisce come `blueprintId`, `blueprintVersion` e `blueprintInputs`.
-- **Ogni modifica** è nel log di sistema e nel registro di bordo, con chi l'ha fatta: *blueprint creato*, *blueprint salvato, ora versione 2*, *automazione creata dal blueprint motor_running_too_long versione 1*, *automazione aggiornata dal blueprint pump_watch dalla versione 1 alla 2*, *blueprint eliminato*.
-- **I backup** contengono sia i blueprint sia la versione fissata di ogni regola, così uno stabilimento ripristinato offre esattamente gli aggiornamenti che offriva prima. Un backup precedente ai blueprint ripristina ogni regola come scritta a mano.
-- Una regola il cui blueprint non c'è più (un blueprint integrato che una versione successiva ha tolto, per esempio) continua a funzionare esattamente com'è. Semplicemente non c'è nulla a cui aggiornarla.
+## Dove sono memorizzati i blueprint e le loro regole
+
+* **I blueprint** scritti dallo stabilimento sono nella tabella `blueprints`. Quelli integrati sono nel binario e non vengono mai memorizzati.
+* **Una regola creata da uno** è una riga di `automations` come le altre. Porta `blueprint_id`, `blueprint_version` e `blueprint_inputs`, che dicono da dove viene. `GET /api/automations` li dà come `blueprintId`, `blueprintVersion` e `blueprintInputs`.
+* **Ogni cambiamento** è nel registro di sistema e nel registro, con chi l'ha fatto. Le righe dicono *blueprint created*, *blueprint saved, now version 2*, *automation made from blueprint motor_running_too_long version 1*, *automation upgraded from blueprint pump_watch version 1 to 2* e *blueprint deleted*.
+* **I backup** portano sia i blueprint sia l'aggancio di ogni regola, così uno stabilimento ripristinato offre esattamente gli aggiornamenti che offriva prima. Un backup precedente ai blueprint ripristina ogni regola come scritta a mano.
+* Una regola il cui blueprint non c'è più continua a girare esattamente com'è, per esempio quella di un blueprint integrato che un rilascio successivo ha tolto. Semplicemente non c'è nulla a cui aggiornarla.

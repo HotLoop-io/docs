@@ -3,6 +3,10 @@ title: "Các bước AI"
 description: "Hỏi một mô hình bạn tự chạy hoặc có khóa, hoặc để tác tử dùng các quy trình khác của bạn làm công cụ, không gửi gì ra nơi thông tin xác thực không nêu."
 ---
 
+:::note[Sắp có gì nữa]
+Một phần của trang này mới hơn HotLoop Cascade 1.9.7, nên [ghi chú phát hành](/vi/releases/) cho biết bản cài của bạn có gì.
+:::
+
 Hai bước hỏi một mô hình ngôn ngữ. **AI: ask a model** (`ai.chat`) nhận một câu trả lời, còn **AI: run an agent** (`ai.agent`) làm việc hướng tới một mục tiêu. Công cụ của tác tử là các quy trình khác của bạn và công cụ của các máy chủ MCP bên ngoài.
 
 Mô hình là của bạn. Thông tin xác thực loại **AI model** cho biết nó chạy ở đâu và dùng mô hình nào. Không thứ gì trong Cascade gửi prompt đi nơi khác. Không có dịch vụ lưu trữ, không có tài khoản với chúng tôi và không có gì để bật. Bạn chạy một mô hình trên máy bạn sở hữu, hoặc dùng dịch vụ lưu trữ bằng khóa của chính bạn. Mỗi lệnh gọi đi qua chính sách egress như mọi lệnh gọi đi ra khác. Mô hình trên mạng nhà máy của bạn được cho phép, theo tên máy chủ hoặc CIDR, trong `HOTLOOP_CASCADE_EGRESS_ALLOW`.
@@ -252,7 +256,7 @@ Lưu bộ dữ liệu bằng `PUT /api/v1/workflows/{workflow}/eval-dataset` (`s
 
 ### Chạy nó
 
-**Evals: test a workflow** (`eval.run`) chạy một quy trình khác của dự án, mỗi ca một lần. Quy trình đó bắt đầu bằng **When another workflow runs this one**. Các ca chạy như quy trình con, `parallel` ca một lúc (mặc định 4, tối đa 32). Chúng chờ trong cơ sở dữ liệu như công cụ của tác tử. Nên một bài đánh giá dài không giữ worker và một lần khởi động lại không mất gì. Nó nhận một mục. Câu trả lời của nó mang điểm của lần chạy, `score`, `passed`, `failed` và `pass`, cùng các kiểm tra của từng ca. `pass` nghĩa là điểm đạt `minScore` (mặc định 0,8). `failBelow` dừng bước khi điểm còn thiếu. Bước lấy bộ dữ liệu riêng của quy trình, hoặc `cases` riêng của nó.
+**Evals: test a workflow** (`eval.run`) chạy một workflow khác của dự án, một lần cho mỗi trường hợp. Workflow đó bắt đầu bằng **When another workflow runs this one**. Các trường hợp chạy dưới dạng sub-workflow, `parallel` cái một lúc (mặc định 4, tối đa 32). Chúng chờ trong cơ sở dữ liệu như công cụ của một agent. Vì vậy một lần đánh giá dài không giữ worker nào, và khởi động lại không mất gì. Nó nhận một mục, và câu trả lời của nó mang `score`, `passed`, `failed` và `pass` của lần chạy, cùng các kiểm tra của từng trường hợp. `pass` nghĩa là điểm đạt `minScore` (mặc định 0,8). `failBelow` dừng bước khi điểm thiếu. Bước này nhận dataset riêng của workflow, hoặc `cases` của riêng nó.
 
 Kiểm tra `judge` cần một thông tin xác thực mô hình AI trong ô **judge** của bước. Các lệnh gọi của nó được đo và tính ngân sách như mọi lệnh gọi mô hình khác.
 

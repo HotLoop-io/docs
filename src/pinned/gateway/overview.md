@@ -1,7 +1,7 @@
 ---
 reviewed: hotloop=4.34.9
 title: "PLC Gateway, PLC Historian and MQTT Historian"
-description: "Keep every reading with a PLC historian and MQTT historian in one box, plus ISA-18.2 alarm management and a PLC gateway with twenty native drivers."
+description: "Keep every reading with a PLC historian and MQTT historian in one box, plus ISA-18.2 alarm management and a PLC gateway with twenty-one native drivers."
 sidebar:
   label: "Overview"
 ---
@@ -33,7 +33,7 @@ These pages hold in {{hotloop}} and in every release back to 4.16.0:
 - [Install](/gateway/install/) covers Helm from the published chart or Podman Quadlet on a box. It also covers the key to back up and the few values to set before a real plant sees it.
 - [Upgrading](/gateway/upgrading/) is the procedure that keeps your data from 4.17.0, 4.16.0 or 4.3.1. It lists every API change a script will trip over.
 - [The write gate](/gateway/write-gate/) lists every check between a request and a machine, in the order the code runs them, and what each refusal answers.
-- [Native drivers](/iot/protocols/) lists all twenty, and the eight more protocols that come in through gateway mode.
+- [Native drivers](/iot/protocols/) lists all twenty-one, and the eight more protocols that come in through gateway mode.
 - [Automations](/iot/automations/) covers triggers, conditions and actions. It also says why a rule is compiled when you save it and not when it fires at 3 AM.
 - [Agent access](/iot/mcp/) is the Gateway as an MCP server and client, and how one Gateway reads every site.
 

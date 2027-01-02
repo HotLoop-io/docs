@@ -3,6 +3,10 @@ title: "KI-Schritte"
 description: "Fragen Sie ein eigenes Modell oder eines mit Ihrem Schlüssel, oder lassen Sie einen Agenten Ihre Workflows nutzen, ohne Daten an ungenannte Orte zu senden."
 ---
 
+:::note[Enthält auch, was noch kommt]
+Ein Teil dieser Seite ist neuer als HotLoop Cascade 1.9.7, die [Versionshinweise](/de/releases/) sagen daher, was Ihre Installation enthält.
+:::
+
 Zwei Schritte fragen ein Sprachmodell. **AI: ask a model** (`ai.chat`) erhält eine Antwort, während **AI: run an agent** (`ai.agent`) auf ein Ziel hinarbeitet. Die Werkzeuge eines Agenten sind Ihre anderen Workflows und die Werkzeuge externer MCP-Server.
 
 Das Modell gehört Ihnen. Zugangsdaten vom Typ **AI model** sagen, wo es läuft und welches genutzt wird. Nichts in Cascade schickt einen Prompt woandershin. Es gibt keinen gehosteten Dienst, kein Konto bei uns und nichts einzuschalten. Sie betreiben ein Modell auf einem eigenen Rechner oder nutzen einen gehosteten Dienst mit Ihrem eigenen Schlüssel. Jeder Aufruf geht durch die Egress-Richtlinie wie jeder andere ausgehende Aufruf. Ein Modell in Ihrem Werksnetz wird per Hostname oder CIDR in `HOTLOOP_CASCADE_EGRESS_ALLOW` erlaubt.
@@ -252,7 +256,7 @@ Speichern Sie einen Datensatz mit `PUT /api/v1/workflows/{workflow}/eval-dataset
 
 ### Führen Sie ihn aus
 
-**Evals: test a workflow** (`eval.run`) führt einen anderen Workflow des Projekts aus, einmal pro Fall. Dieser Workflow beginnt mit **When another workflow runs this one**. Die Fälle laufen als Sub-Workflows, `parallel` gleichzeitig (Standard 4, bis zu 32). Sie warten in der Datenbank wie die Werkzeuge eines Agenten. So hält eine lange Evaluierung keinen Worker, und ein Neustart verliert nichts. Er nimmt ein Element. Seine Antwort trägt die Bewertung des Laufs, `score`, `passed`, `failed` und `pass`, plus die Prüfungen jedes Falls. `pass` heißt, die Bewertung hat `minScore` erreicht (Standard 0,8). `failBelow` stoppt den Schritt, wenn die Bewertung zu niedrig ist. Der Schritt nimmt den eigenen Datensatz des Workflows oder eigene `cases`.
+**Evals: test a workflow** (`eval.run`) führt einen anderen Workflow des Projekts aus, einmal pro Fall. Dieser Workflow beginnt mit **When another workflow runs this one**. Die Fälle laufen als Sub-Workflows, `parallel` gleichzeitig (Standard 4, bis zu 32). Sie warten in der Datenbank wie die Werkzeuge eines Agenten. So hält eine lange Evaluierung keinen Worker, und ein Neustart verliert nichts. Sie nimmt ein Element, und ihre Antwort trägt `score`, `passed`, `failed` und `pass` des Laufs, plus die Prüfungen jedes Falls. `pass` heißt, die Bewertung hat `minScore` erreicht (Standard 0,8). `failBelow` stoppt den Schritt, wenn die Bewertung zu niedrig ist. Der Schritt nimmt den eigenen Datensatz des Workflows oder eigene `cases`.
 
 Eine `judge`-Prüfung braucht Zugangsdaten für ein KI-Modell im **judge**-Slot des Schritts. Ihre Aufrufe werden wie jeder andere Modellaufruf gemessen und budgetiert.
 

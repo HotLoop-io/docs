@@ -7,7 +7,7 @@ sidebar:
 
 장비에서 OPC UA 서버가 돌고 있고, 나머지 플랜트는 그 값을 MQTT로 받고 싶어 합니다. HotLoop이 서버를 구독해 모든 값을 Sparkplug B로 다시 게시하고, 그 값을 OPC UA로 되돌려 제공합니다.
 
-네이티브 드라이버 스무 개가 OPC UA, Modbus, Sparkplug B를 하나의 네임스페이스로 모으고, 그 네임스페이스는 여러분의 것입니다. 무료이며 라이선스 키도 필요 없습니다. 내 OPC UA 서버에서 [무료 데모 설정하기](https://hotloop.io/free-demo/).
+21개의 네이티브 드라이버가 OPC UA, Modbus, Sparkplug B를 사용자의 것인 하나의 네임스페이스에 모아 줍니다. 무료이며 라이선스 키가 없습니다. 사용 중인 OPC UA 서버에서 [무료 데모 설정하기](https://hotloop.io/free-demo/).
 
 ## OPC UA PubSub도 플랜트의 나머지와 같은 스트림에 담으세요
 

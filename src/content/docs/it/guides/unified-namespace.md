@@ -13,7 +13,7 @@ Un namespace unificato è un unico posto, di solito un broker MQTT, dove ogni ma
 | Hub | [Il broker integrato](/it/iot/broker/), o il tuo | Trasporta il namespace. |
 | Host primario | [Gateway](/it/gateway/overview/) | Tiene traccia di nascite e morti, conserva lo storico, genera allarmi e scrive le letture nel tuo database. |
 
-## Software per namespace unificato, alimentato da 20 driver nativi
+## Software per il namespace unificato, alimentato da 21 driver nativi
 
 Smetti di lasciare i dati in flussi separati: HotLoop li scrive in un unico namespace che è tuo. [Configura una demo gratuita](https://hotloop.io/free-demo/).
 

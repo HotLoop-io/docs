@@ -3,15 +3,19 @@ title: "Truy cập cho tác tử"
 description: "Cho phép một tác tử đọc toàn bộ nhà máy và chỉ chạm vào những gì bạn đã kích hoạt, qua cổng ghi, với lý do nêu rõ được ghi lại bên cạnh mỗi lần ghi."
 ---
 
-Gateway nói MCP theo cả hai chiều: tác tử có thể đọc và điều khiển nhà máy, và một quy tắc tự động hóa có thể gọi một công cụ ở nơi khác.
+:::note[Bao gồm cả phần sắp ra mắt]
+Một phần của trang này mới hơn HotLoop core 4.33.1, nên [ghi chú phát hành](/vi/releases/) cho biết bản cài của bạn có gì.
+:::
 
-Quy tắc thiết kế là **một tác tử là một bên gọi như mọi bên gọi khác**. Các công cụ đọc qua cùng bộ nhớ đệm mà giao diện đọc và ghi qua cùng cổng mà giao diện ghi. Không có đường đặc quyền, không có lối vòng, không có chính sách riêng. Một lần ghi mà người vận hành sẽ bị từ chối thì bị từ chối; một lần ghi thành công rơi vào cùng bảng kiểm toán với `mcp:` đứng trước tác nhân.
+Tác nhân của bạn có thể đọc và điều khiển nhà máy qua một cánh cửa duy nhất có kiểm toán. Gateway nói MCP theo cả hai chiều, nên một tác nhân gọi HotLoop và một quy tắc tự động hóa gọi một công cụ ở nơi khác.
+
+Quy tắc thiết kế là **tác nhân là một bên gọi như mọi bên gọi khác**. Các công cụ đọc qua cùng bộ nhớ đệm mà giao diện đọc và ghi qua cùng cổng mà giao diện ghi. Không có đường đặc quyền, không có đường vòng và không có chính sách riêng. Tác nhân bị từ chối mọi lần ghi mà người vận hành cũng bị từ chối, và một lần ghi thành công nằm trong cùng bảng kiểm toán với `mcp:` đứng trước tên tác nhân.
 
 ## Cung cấp
 
 ### Qua HTTP
 
-Bật theo mặc định tại `/mcp` trên cổng của ứng dụng, được bảo vệ bằng bearer token mà chart tạo ra trong Secret của release.
+Mặc định nó bật tại `/mcp` trên cổng của ứng dụng. Một token bearer bảo vệ nó, và chart tạo token đó trong Secret của bản phát hành.
 
 ```bash
 kubectl -n hotloop get secret <release> \
@@ -26,7 +30,7 @@ http://<release>.<namespace>.svc.cluster.local:8080/mcp
 
 Việc kiểm tra token nằm trước bộ xử lý, nên một bên gọi chưa xác thực thậm chí không thể liệt kê những gì tồn tại. Để trống `mcp.token` thì chart tạo một cái, nên bản triển khai mặc định không phải là bản mở một cách vô tình. Hãy kết hợp nó với NetworkPolicy; token là tuyến phòng thủ thứ hai, không phải duy nhất.
 
-Điểm cuối không bao giờ mở. Chạy tệp nhị phân không có `HOTLOOP_MCP_TOKEN` (một unit Quadlet, một `hotloop` trần) và nó tạo một token ở lần khởi động đầu tiên rồi giữ trong cơ sở dữ liệu của nó, nên cùng token đó quay lại sau khi khởi động lại, trên mọi bản sao và sau khi khôi phục. `hotloop mcp-token` in nó ra (nhật ký nói rằng nó đã tạo một cái, và không bao giờ nói đó là gì). Đặt `HOTLOOP_MCP_TOKEN` để chọn token của riêng bạn; khi đặt `HOTLOOP_MCP_OIDC_*`, điểm cuối nhận đăng nhập và không giữ token riêng. Một máy khách trước đây kết nối với tệp nhị phân trần mà không có gì giờ nhận `401` cho đến khi nó gửi `Authorization: Bearer <that token>`.
+Endpoint không bao giờ mở. Chạy tệp nhị phân mà không có `HOTLOOP_MCP_TOKEN` (một unit Quadlet, một lệnh `hotloop` trần) thì nó tạo một token ở lần khởi động đầu. Nó giữ token trong cơ sở dữ liệu của mình, nên cùng token đó quay lại sau khi khởi động lại, trên mọi bản sao và sau khi khôi phục. `hotloop mcp-token` in nó ra (nhật ký chỉ nói đã tạo một token, không bao giờ nói nó là gì). Đặt `HOTLOOP_MCP_TOKEN` để tự chọn; khi đặt `HOTLOOP_MCP_OIDC_*`, endpoint nhận đăng nhập và không giữ token riêng. Một máy khách từng kết nối vào tệp nhị phân trần mà không cần gì giờ nhận `401` cho đến khi nó gửi `Authorization: Bearer <that token>`.
 
 ### Với đăng nhập Vord hoặc khẳng định từ hub
 
@@ -40,7 +44,7 @@ Token tĩnh cho biết máy khách nào đã gọi; nó không thể cho biết 
 | `HOTLOOP_MCP_OIDC_REQUIRED_ROLE` | `mcp.oidc.requiredRole` | một vai trò realm mà bên gọi phải có |
 | `HOTLOOP_MCP_OIDC_WRITE_ROLE` | `mcp.oidc.writeRole` | giới hạn việc ghi theo từng bên gọi, xem bên dưới |
 
-Token truy cập của Vord được kiểm tra với JWKS của bên phát hành (tìm qua tài liệu khám phá của nó, lưu đệm mười phút, tải lại khi gặp `kid` lạ): chỉ RS256 hoặc ES256, `iss` bằng bên phát hành, `aud` chứa audience, `exp` và `nbf` với độ lệch 30 s, và một claim `email` (hoặc `preferred_username`). Theo mặc định Vord chỉ đặt `account` vào `aud`; hãy cấp cho client scope một audience mapper cho audience bạn đặt.
+Access token của Vord được kiểm tra với JWKS của issuer, tìm qua tài liệu khám phá của nó, lưu đệm mười phút và tải lại khi gặp `kid` lạ. Chỉ RS256 hoặc ES256 được qua. Token cần `iss` bằng issuer, `aud` chứa audience, `exp` và `nbf` với độ lệch 30 s, và một claim `email` (hoặc `preferred_username`). Vord theo mặc định chỉ đặt `account` vào `aud`. Hãy cho client scope một audience mapper cho audience bạn đặt.
 
 Khẳng định từ hub là `typ` `fb-assert+jwt`, EdDSA, `iss` `fireball-hub`, `aud` là audience đã cấu hình (module Hub gửi `hotloop`), chưa hết hạn, được ký bằng một khóa trong JWKS của Hub. Không có bộ nhớ đệm chống phát lại `jti`: một lần gọi công cụ là nhiều yêu cầu HTTP (initialize, rồi lần gọi) mang cùng một khẳng định, tồn tại 60 s. Khi Hub nói lần gọi hành động thay cho người khác (`acting_as`), tác nhân hiển thị là `mcp:<email> for <acting_as email>`.
 
@@ -105,7 +109,7 @@ Tổng cộng một trăm tám mươi bảy tool: hai mươi bảy tool đọc n
 
 Thực thể là thứ mà mọi người gọi một vật trong nhà máy, `sensor.zone_1_temperature` hay `switch.conveyor_run`, bao bọc một hoặc nhiều tag. Xem [Thực thể](/vi/iot/entities/). Với tác tử, chúng thường là tay nắm tốt hơn: cái tên có nghĩa, và thực thể biết có thể làm gì với nó.
 
-`list_entities` lọc theo `domain`, theo `equipment` (một nút của cây thiết bị theo id, tên hoặc đường dẫn các tên như `Plant A/Packing`, khớp mọi thứ ở nút đó hoặc bên dưới, vị trí riêng của thực thể thắng vị trí của thiết bị nó), theo `label` (label_id hoặc tên; thực thể khớp nếu nó mang nhãn hoặc thiết bị của nó mang) và theo `query`, một chuỗi con của entity_id hoặc tên. Mỗi kết quả mang trạng thái và chất lượng hiện tại cùng các dịch vụ nó nhận, dưới dạng `domain.service`. Thực thể không có dịch vụ là chỉ đọc. Các dịch vụ đến từ lớp thực thể, nên một miền có thêm dịch vụ ở đó sẽ xuất hiện ở đây mà không cần thay đổi.
+`list_entities` lọc theo `domain`, theo `equipment`, theo `label` và theo `query`, một chuỗi con của entity_id hoặc tên. `equipment` là một nút của cây thiết bị theo id, tên hoặc đường dẫn tên như `Plant A/Packing`. Nó khớp mọi thứ tại hoặc dưới nút đó, và vị trí riêng của thực thể thắng vị trí của thiết bị. `label` là label_id hoặc tên, và thực thể khớp nếu nó mang nhãn hoặc thiết bị của nó mang nhãn. Mỗi kết quả mang trạng thái và chất lượng hiện tại và các service nó nhận, dưới dạng `domain.service`. Thực thể không có service là chỉ đọc. Các service đến từ tầng thực thể, nên domain có thêm service ở đó sẽ hiện ở đây mà không cần đổi gì.
 
 `get_states` nhận `entity_ids` và trả lời cho từng cái bằng trạng thái, chất lượng, thuộc tính và `last_changed`. Nó giữ cùng một ranh giới như `read_tag`: một trạng thái `unknown` hoặc `unavailable` được trả lời bằng ghi chú rằng nó không phải một giá trị, một thực thể bị vô hiệu hóa nói rằng nó bị vô hiệu hóa thay vì thiếu, và chất lượng xấu được nêu rõ.
 
@@ -123,15 +127,15 @@ Nó đi qua `entity.Services`, cùng bộ chạy mà `POST /api/services/...` d�
 
 `find_network_client` trả lời câu hỏi đầu tiên về một PLC đã im lặng: là PLC, hay cổng switch của nó? Đưa cho nó `deviceId` và nó đi theo liên kết đã xác nhận của thiết bị đó tới máy khách UniFi của nó; đưa cho nó `query` (một MAC, một IP hoặc một phần tên) và nó tìm trong mọi bảng điều khiển mà HotLoop đọc. Nó đọc lần đọc cuối của trình điều khiển UniFi, không bao giờ đọc bảng điều khiển, nên một tác tử hỏi trong vòng lặp không tốn gì của bảng điều khiển. Điều đó cũng có nghĩa là một trình hỗ trợ `--mcp-stdio` trả lời rằng không có bảng điều khiển nào được đọc trong tiến trình của nó: nó không bao giờ đăng nhập vào cái nào, vì Gateway bên cạnh đã giữ phiên. Hãy hỏi điểm cuối của Gateway. Xem [UniFi Network](/vi/iot/unifi/).
 
-`get_network_topology` là bản đồ: mỗi switch, điểm truy cập và gateway nằm dưới cái mà nó cắm vào, với cổng ở cả hai đầu, liên kết, có bao nhiêu máy khách trên nó và các thiết bị HotLoop được liên kết với một máy khách bên dưới. Phần cuối cùng đó là bán kính ảnh hưởng: nó nêu tên các PLC mất mạng nếu switch đó sập. Một switch mà bảng điều khiển liệt kê là không cắm vào đâu thì nói như vậy và không bị treo vào gateway. `get_network_events` là các sự kiện mới nhất của bảng điều khiển, mới nhất trước, với câu riêng của nó, cờ cảnh báo ở chỗ bảng điều khiển gọi là tiêu cực, và websocket sự kiện có đang sống không. Cả hai nhận `deviceId` của bảng điều khiển, có thể bỏ qua khi HotLoop chỉ đọc một cái, và cả hai đọc lần đọc cuối của trình điều khiển như `find_network_client`, nên không tốn gì của bảng điều khiển và nói điều tương tự trong trình hỗ trợ `--mcp-stdio`: không có bảng điều khiển nào được đọc trong tiến trình đó. Các sự kiện cũ hơn nằm trong `get_logbook`, được xếp dưới switch hoặc điểm truy cập mà chúng liên quan.
+`get_network_topology` là bản đồ: mỗi switch, access point và gateway nằm dưới cái mà nó cắm vào, với cổng ở cả hai đầu, liên kết, số client trên đó, và các thiết bị HotLoop được liên kết với client bên dưới. Phần cuối đó là bán kính thiệt hại, vì nó nêu tên các PLC mất mạng nếu switch đó hỏng. Switch mà bảng điều khiển liệt kê là không cắm vào đâu thì nói vậy và không bị treo vào gateway. `get_network_events` là các sự kiện mới nhất của bảng điều khiển, mới nhất trước, kèm câu riêng của nó, cờ cảnh báo khi bảng điều khiển coi là tiêu cực, và websocket sự kiện có đang hoạt động không. Cả hai nhận `deviceId` của bảng điều khiển, có thể bỏ trống khi HotLoop chỉ đọc một cái. Cả hai đọc lần đọc gần nhất của trình điều khiển như `find_network_client`, nên không tốn gì của bảng điều khiển. Trong trình hỗ trợ `--mcp-stdio` chúng nói cùng một điều: không có bảng điều khiển nào được đọc trong tiến trình đó. Sự kiện cũ hơn nằm trong `get_logbook`, được ghi dưới switch hoặc access point mà chúng nói tới.
 
 ### Sổ nhật ký
 
-`get_logbook` là dòng thời gian mà `GET /api/logbook` cung cấp (xem [Logbook](/vi/iot/logbook/)): thay đổi trạng thái, lệnh ghi, chuyển trạng thái cảnh báo, lần chạy tự động hóa và thay đổi cấu hình, mới nhất trước. Nó thu hẹp theo `entity`, theo `equipment` (id, tên hoặc đường dẫn, và mọi thứ bên dưới; một tên khớp với hai node là lỗi liệt kê cả hai), theo `actor` (một phần của nó: `mcp:` tìm mọi thứ mà bất kỳ agent nào đã làm), theo `kinds`, và theo `minutes` lùi lại (mặc định một ngày). Một trang còn tiếp phía sau sẽ kết thúc bằng cách nói cần truyền gì làm `before` cho trang kế. Với câu hỏi "điều gì đã xảy ra trước khi chuyện này hỏng" thì nó tốt hơn `recent_events`: các thay đổi trạng thái của chính thiết bị nằm trong đó, và các dòng của Safe writes không xuất hiện hai lần.
+`get_logbook` là dòng thời gian mà `GET /api/logbook` phục vụ (xem [Logbook](/vi/iot/logbook/)): thay đổi trạng thái, lệnh ghi, chuyển trạng thái báo động, lần chạy tự động hóa và thay đổi cấu hình, mới nhất trước. Nó thu hẹp theo `entity`, theo `equipment`, theo `actor`, theo `kinds`, và theo `minutes` lùi lại (mặc định một ngày). `equipment` là một id, tên hoặc đường dẫn, và mọi thứ bên dưới, và tên khớp hai nút là một lỗi liệt kê cả hai. `actor` là một phần của tên, nên `mcp:` tìm mọi thứ mà bất kỳ agent nào đã làm. Trang còn tiếp phía sau kết thúc bằng việc nói cần truyền gì làm `before` cho trang kế. Với "chuyện gì xảy ra trước khi có lỗi" nó là `recent_events` tốt hơn: các thay đổi trạng thái của chính thiết bị nằm trong đó, và các dòng của Safe writes không xuất hiện hai lần.
 
 ### Script
 
-Script là một chuỗi các bước có tên mà ai đó đã viết một lần, chu trình CIP hay xả đường ống, để tác tử chạy quy trình riêng của nhà máy thay vì bịa ra một cái. Xem [Script](/vi/iot/scripts/). `list_scripts` cho biết mỗi cái nhận gì. `run_script` nhận `scriptId`, `fields`, một `reason` **bắt buộc**, và hai công tắc:
+Script là một chuỗi bước có tên mà ai đó đã viết một lần, như chu trình CIP hay xả đường ống. Khi đó tác nhân chạy quy trình của chính nhà máy thay vì tự nghĩ ra một quy trình (xem [Scripts](/vi/iot/scripts/)). `list_scripts` cho biết mỗi script nhận gì. `run_script` nhận `scriptId`, `fields`, một `reason` **bắt buộc** và hai công tắc:
 
 - `dryRun: true` đi qua script đối chiếu với nhà máy như hiện có và nói, từng bước, điều gì sẽ được ghi và điều đầu tiên cổng sẽ từ chối, bằng lời của cổng. Không có gì được ghi hay kiểm toán. Hãy hỏi điều này trước.
 - `wait: true` trả lời khi lần chạy đã kết thúc, với kết quả và dấu vết của nó. Không có nó, câu trả lời là id lần chạy, và `list_scripts` hoặc `get_logbook` với `kinds: ["script"]` cho biết nó kết thúc ra sao.
@@ -152,7 +156,7 @@ Blueprint là một quy tắc viết một lần với các chỗ trống có ki
 
 ## Thay đổi cấu hình
 
-Mọi thứ một agent đọc được thì nó cũng thay đổi được. Các tool ở trên đọc nhà máy có các tool đối ứng thay đổi nó, bảy mươi cái, và không cái nào là một bản triển khai thứ hai: mỗi cái là một route của REST API, và lệnh gọi được chạy qua chính handler của route đó. Việc kiểm tra hợp lệ, kiểm tra quyền, nạp lại runtime và dòng kiểm toán là của route, với agent là tác nhân (`mcp:<client>`, hoặc `mcp:<email>` với đăng nhập Vord), nên một thiết bị không có driver, một quy tắc không biên dịch được, một đầu vào blueprint ngoài phạm vi hay một tag mà thiết bị được phát hiện chưa được chấp nhận đều bị từ chối bằng đúng lời mà màn hình hiển thị, và không có gì bị thay đổi.
+Mọi thứ agent đọc được, nó đổi được. Các công cụ ở trên đọc nhà máy đều có công cụ đối ứng để đổi nó, bảy mươi cái. Không cái nào là bản triển khai thứ hai. Mỗi cái là một route của REST API, và một lệnh gọi chạy qua handler riêng của route đó. Việc kiểm tra hợp lệ, kiểm tra quyền, nạp lại runtime và dòng kiểm toán là của route, với agent là người thực hiện (`mcp:<client>`, hoặc `mcp:<email>` với đăng nhập Vord). Thiết bị không có trình điều khiển bị từ chối bằng lời mà màn hình hiện. Quy tắc không biên dịch được, đầu vào blueprint ngoài khoảng và tag mà thiết bị được phát hiện chưa được chấp nhận cũng vậy. Không gì bị đổi.
 
 Mỗi cái nhận các giá trị đường dẫn của route theo tên (`id`, `device`, `name`...), `body`, cùng JSON mà API nhận ([HTTP API](/vi/iot/api/) có mọi body), và một `reason` **bắt buộc**. Lý do được ghi thành một dòng `config` trong nhật ký hệ thống bên cạnh dòng của chính route, gắn với đối tượng bị thay đổi.
 
@@ -297,7 +301,7 @@ Các công cụ cũng tồn tại trong `--mcp-stdio`: tiến trình dựng cùn
 | `screen_import` | `POST /api/dashboards/import` | `dashboards.write` |
 | `perspective_import` | `POST /api/dashboards/import/perspective` | `dashboards.write` |
 
-`import_codesys_alarms` nhận tệp mà Export Alarms của CODESYS IDE đã ghi, dưới dạng `contentBase64` (các byte đúng như trên đĩa, mà IDE ghi bằng UTF-16) hoặc `content` (văn bản, nếu bạn có dưới dạng văn bản), với `deviceId` mà các báo động thuộc về và, nếu bạn muốn, `application` và `defaultPriority`. Để nguyên thì nó chỉ xem trước: nói báo động nào sẽ được đưa sang và cái nào không, không lưu gì và không cần lý do. Với `apply` true nó lưu chúng thành định nghĩa báo động, và khi đó nó cần lý do và công tắc ghi MCP như mọi công cụ thay đổi cấu hình.
+`import_codesys_alarms` nhận tệp mà Export Alarms của CODESYS IDE đã ghi, dưới dạng `contentBase64` hoặc `content`, với `deviceId` mà các báo động thuộc về và, nếu bạn muốn, `application` và `defaultPriority`. `contentBase64` là các byte như trên đĩa, mà IDE ghi dưới dạng UTF-16. `content` là văn bản, nếu bạn có dưới dạng văn bản. Để nguyên thì nó chỉ xem trước: nó nói báo động nào sẽ chuyển sang và cái nào không, không lưu gì, và không cần lý do. Với `apply` là true nó lưu chúng thành định nghĩa báo động, và khi đó nó cần lý do và công tắc ghi MCP như mọi công cụ đổi cấu hình.
 
 `screen_export` trả lời một màn hình Glass dưới dạng tệp màn hình HotLoop ([Tệp màn hình](/vi/iot/screen-file/)), và `screen_import` nhận một tệp, trên bản cài đặt này hoặc bản khác. Nó hỏi trước: `dryRun` là true trừ khi bạn nói false, và chạy thử không lưu gì và trả lời bằng báo cáo với mọi vấn đề được liệt kê và các tham chiếu cho `remap`. Một lần nhập thật cần `dryRun` false, một lý do và công tắc ghi MCP, và một id đã tồn tại bị từ chối trừ khi `replace` là true. Màn hình là dữ liệu của khách hàng, nên tệp là cách nó di chuyển giữa các bản cài đặt, không bao giờ là mã.
 
@@ -305,7 +309,7 @@ Các công cụ cũng tồn tại trong `--mcp-stdio`: tiến trình dựng cùn
 
 ### Đọc và chạy thử
 
-Một tác tử có thể thay đổi một màn hình Glass, một broker hay một nút của cây thiết bị phải có thể đọc trước những gì đang có, nên mỗi đối tượng mà một công cụ ở trên thay đổi đều có một lần đọc ở đây, và các lần chạy thử của trình soạn thảo cũng là công cụ. Mỗi cái là một route chạy qua bộ xử lý riêng của nó với quyền đọc mà route đó yêu cầu. Một lần đọc trả lời không cần lý do và không cần công tắc ghi, và một bên gọi mà vai trò ghi loại trừ vẫn có thể thực hiện chúng, vì chúng mang quyền đọc và không gì hơn. Ba lần chạy thử (`validate_automation`, `validate_script` và `browse_device`) không thay đổi gì; hai cái kiểm tra một thân yêu cầu mang quyền ghi mà route của chúng yêu cầu, nên chúng nằm sau vai trò ghi.
+Tác nhân có thể thay đổi một màn hình Glass, một broker hoặc một nút trong cây thiết bị thì phải đọc trước những gì đang có. Vì vậy mỗi đối tượng mà một công cụ ở trên thay đổi đều có một lệnh đọc ở đây, và các lần chạy thử của trình soạn thảo cũng là công cụ. Mỗi cái là một route chạy qua handler riêng của nó với quyền đọc mà route đó yêu cầu. Lệnh đọc trả lời mà không cần lý do và không cần công tắc ghi, và bên gọi bị vai trò ghi loại ra vẫn gọi được, vì chúng chỉ mang quyền đọc chứ không hơn. Ba lần chạy thử (`validate_automation`, `validate_script` và `browse_device`) không thay đổi gì; hai cái kiểm tra một phần thân mang quyền ghi mà route của chúng yêu cầu, nên vẫn nằm sau vai trò ghi.
 
 | Công cụ | Route | Quyền |
 |---|---|---|
@@ -464,7 +468,7 @@ MCP đọc và ghi: nó ra lệnh cho thiết bị và thay đổi cấu hình (
 
 Một **lý do là bắt buộc** và được ghi bên cạnh lần ghi. Một dòng kiểm toán mà sáu tháng sau không ai diễn giải được thì hầu như không hơn gì không có.
 
-`call_service` nhận đúng ba điều đó, vì nó chẳng là gì ngoài các lần ghi qua cùng cổng, rồi thêm các kiểm tra riêng của thực thể bên trên (bước và phạm vi hẹp hơn của một số, mẫu của một văn bản, thực thể không bị vô hiệu hóa). Một lời từ chối ở bất kỳ đâu trong số đó được kiểm toán đối với thực thể cũng như tag: nguồn `mcp`, máy khách theo tên, entity_id, dịch vụ và id cuộc gọi, cùng dòng mà một `write_tag` bị từ chối để lại cộng thêm thực thể. Một lần gọi không có lý do bị từ chối trước khi có gì được thử, như `write_tag`.
+`call_service` nhận đúng ba điều đó, vì nó chẳng là gì ngoài các lệnh ghi qua cùng cổng, rồi đến kiểm tra riêng của thực thể bên trên (bước và khoảng hẹp hơn của số, pattern của văn bản, thực thể không bị vô hiệu hóa). Từ chối ở bất kỳ kiểm tra nào được kiểm toán với thực thể cũng như tag. Hàng có nguồn `mcp`, client theo tên, entity_id, service và call id. Đó là cùng hàng mà `write_tag` bị từ chối để lại, cộng thêm thực thể. Lệnh gọi không có lý do bị từ chối trước khi thử bất cứ gì, như `write_tag`.
 
 `trigger_automation` được chặn giống hệt, vì các hành động của một quy tắc có thể ra lệnh cho thiết bị; nếu không nó sẽ là cách đi vòng các kiểm tra mà `write_tag` gặp.
 
@@ -511,7 +515,7 @@ Màn hình Địa điểm sau đó gọi `get_plant_status` trên từng cái so
 
 Hai hành vi là có chủ ý và đáng tin cậy:
 
-- Một địa điểm không trả lời được hiển thị là **không thể tiếp cận, kèm lý do**, và bị để ngoài phần tổng hợp. Đếm một nhà máy bạn không thể tiếp cận là không có báo động là điều tệ nhất mà một màn hình như thế này có thể làm.
+- Một địa điểm không trả lời được hiển thị là **không truy cập được, kèm lý do**, và bị loại khỏi phần tổng hợp. Đếm một nhà máy không liên lạc được là không có báo động là lỗi tệ nhất mà một màn hình như vậy có thể mắc phải.
 - Các con số mà một địa điểm báo cáo lần cuối không bao giờ được hiển thị. Chúng trông như hiện tại và không phải vậy.
 
 Mỗi địa điểm có thời hạn ngắn riêng, nên một nhà máy trên liên kết chết không thể giữ chân những nhà máy đang hoạt động.

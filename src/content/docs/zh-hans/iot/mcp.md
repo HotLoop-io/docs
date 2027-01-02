@@ -3,15 +3,19 @@ title: "智能体访问"
 description: "让代理读取整个工厂，只触碰你已启用的内容，经由写入关口，并在每次写入旁记录所述原因。"
 ---
 
-网关双向使用 MCP：代理可以读取并驱动工厂，自动化规则也可以调用别处的工具。
+:::note[也涵盖即将到来的内容]
+本页有一部分比 HotLoop core 4.33.1 更新，所以您安装的版本里有什么，请看[发布说明](/zh-hans/releases/)。
+:::
 
-设计规则是：**代理和其他任何调用方一样，只是一个调用方**。工具通过界面读取所用的同一份缓存来读，通过界面写入所用的同一个关口来写。没有特权路径，没有绕过，也没有单独的策略。操作员会被拒绝的写入会被拒绝；成功的写入会落入同一张审计表，操作者前面带 `mcp:`。
+您的代理可以通过一扇有审计的门读取并操控工厂。Gateway 双向使用 MCP，所以代理可以调用 HotLoop，自动化规则也可以调用别处的工具。
+
+设计原则是**代理与其他调用方没有区别**。这些工具通过界面读取的同一份缓存读取，通过界面写入的同一道关口写入。没有特权通道，没有绕行，也没有单独的策略。操作员会被拒绝的写入，代理同样会被拒绝；写入成功后，会进入同一张审计表，操作者前面带有 `mcp:`。
 
 ## 提供方式
 
 ### 通过 HTTP
 
-默认在应用端口的 `/mcp` 上启用，由图表在发布的 Secret 中生成的 Bearer 令牌保护。
+它默认在应用端口的 `/mcp` 上开启。用 bearer 令牌保护，chart 会把这个令牌生成到发布版本的 Secret 里。
 
 ```bash
 kubectl -n hotloop get secret <release> \
@@ -26,7 +30,7 @@ http://<release>.<namespace>.svc.cluster.local:8080/mcp
 
 令牌检查位于处理程序之前，所以未认证的调用方甚至无法枚举有什么。把 `mcp.token` 留空，图表会生成一个，所以默认部署不会无意中成为开放的那一个。请与 NetworkPolicy 配合使用；令牌是第二道防线，不是唯一一道。
 
-端点从不开放。不设置 `HOTLOOP_MCP_TOKEN` 运行二进制文件（Quadlet 单元、裸 `hotloop`），它会在首次启动时生成一个令牌并保存在自己的数据库中，所以重启后、在每个副本上、恢复之后都会回到同一个。`hotloop mcp-token` 会打印它（日志只说它生成了一个，绝不说它是什么）。设置 `HOTLOOP_MCP_TOKEN` 可以自己选择；设置了 `HOTLOOP_MCP_OIDC_*` 后，端点接受登录，自己不保存令牌。以前什么都不带就连接裸二进制文件的客户端，现在会得到 `401`，直到它发送 `Authorization: Bearer <that token>`。
+端点从不敞开。不带 `HOTLOOP_MCP_TOKEN` 运行二进制文件（Quadlet 单元，或者直接运行 `hotloop`），它会在首次启动时生成一个令牌。令牌保存在它自己的数据库里，所以重启后、在每个副本上、以及恢复之后，得到的都是同一个。`hotloop mcp-token` 会把它打印出来（日志只说生成了一个，从不写出它是什么）。设置 `HOTLOOP_MCP_TOKEN` 可以自己指定；设置了 `HOTLOOP_MCP_OIDC_*` 后，端点接受登录，不再保留自己的令牌。以前无需任何凭据就能连上裸二进制文件的客户端，现在会收到 `401`，直到它发送 `Authorization: Bearer <that token>`。
 
 ### 使用 Vord 登录或枢纽断言
 
@@ -40,7 +44,7 @@ http://<release>.<namespace>.svc.cluster.local:8080/mcp
 | `HOTLOOP_MCP_OIDC_REQUIRED_ROLE` | `mcp.oidc.requiredRole` | 调用方必须持有的 realm 角色 |
 | `HOTLOOP_MCP_OIDC_WRITE_ROLE` | `mcp.oidc.writeRole` | 按调用方限制写入，见下文 |
 
-Vord 访问令牌会对照签发方的 JWKS 检查（通过它的发现文档找到，缓存十分钟，遇到未知 `kid` 时重新获取）：只接受 RS256 或 ES256，`iss` 等于签发方，`aud` 包含受众，`exp` 和 `nbf` 允许 30 s 偏差，并带有 `email`（或 `preferred_username`）声明。Vord 默认只把 `account` 放进 `aud`；请为你设置的受众给客户端作用域加一个受众映射器。
+Vord 访问令牌会对照发行方的 JWKS 检查，JWKS 通过发行方的发现文档找到，缓存十分钟，遇到未知的 `kid` 时重新获取。只有 RS256 或 ES256 能通过。令牌需要有等于发行方的 `iss`、包含受众的 `aud`、允许 30 秒偏差的 `exp` 和 `nbf`，以及 `email`（或 `preferred_username`）声明。Vord 默认只把 `account` 放进 `aud`，所以请给客户端范围添加一个受众映射器，对应您设置的受众。
 
 枢纽断言是 `typ` 为 `fb-assert+jwt`，EdDSA，`iss` 为 `fireball-hub`，`aud` 为配置的受众（Hub 模块发送 `hotloop`），未过期，并由 Hub 的 JWKS 中的某个密钥签名。没有 `jti` 重放缓存：一次工具调用是几个携带同一断言的 HTTP 请求（initialize，然后是调用），断言存活 60 s。当 Hub 说这次调用是替别人执行的（`acting_as`）时，操作者显示为 `mcp:<email> for <acting_as email>`。
 
@@ -105,7 +109,7 @@ Vord 访问令牌会对照签发方的 JWKS 检查（通过它的发现文档找
 
 实体是人们对工厂中某样东西的称呼，比如 `sensor.zone_1_temperature` 或 `switch.conveyor_run`，它包着一个或多个变量。见[实体](/zh-hans/iot/entities/)。对代理来说，它们通常是更好的抓手：名字有意义，而且实体知道能对它做什么。
 
-`list_entities` 可按 `domain`、`equipment`（设备树的一个节点，用 id、名称或名称路径如 `Plant A/Packing`，匹配它及其下的一切，实体自己的位置优先于它所属设备的位置）、`label`（label_id 或名称；实体带有该标签或其设备带有该标签时匹配）以及 `query`（entity_id 或名称的子串）过滤。每个结果都带有它的当前状态和质量，以及它接受的服务，形式为 `domain.service`。没有服务的实体是只读的。服务来自实体层，所以某个域在那里新增一个服务，在这里不用改动就会出现。
+`list_entities` 可按 `domain`、`equipment`、`label` 和 `query`（entity_id 或名称的子串）筛选。`equipment` 是设备树的一个节点，可用 id、名称，或形如 `Plant A/Packing` 的名称路径指定。它匹配该节点及其下的一切，实体自己的位置优先于它所属设备的位置。`label` 是 label_id 或名称，实体带有该标签，或它的设备带有该标签，就算匹配。每个结果都带有当前状态和质量，以及它接受的服务，写作 `domain.service`。没有服务的实体是只读的。服务来自实体层，所以某个域在那里新增了服务，这里无需改动就会出现。
 
 `get_states` 接受 `entity_ids`，对每一个回答它的状态、质量、属性和 `last_changed`。它与 `read_tag` 守同一条线：`unknown` 或 `unavailable` 状态会得到一条说明它不是值的注释，被禁用的实体会说它被禁用而不是缺失，不良质量会被明确写出。
 
@@ -123,15 +127,15 @@ Called number.set_value on number.press_01_sp (was 210). Writes: 212.5 to press-
 
 `find_network_client` 回答关于一台沉默的 PLC 的第一个问题：是 PLC 出了问题，还是它的交换机端口？给它 `deviceId`，它会沿着该设备已确认的链路找到它的 UniFi 客户端；给它 `query`（MAC、IP 或名称的一部分），它会搜索 HotLoop 读取的每个控制台。它读取 UniFi 驱动上次的读数，从不读取控制台，所以代理循环询问不会给控制台带来任何开销。这也意味着 `--mcp-stdio` 辅助进程会回答说它的进程里没有读取任何控制台：它从不登录任何一个，因为旁边的 Gateway 已经持有会话。请询问 Gateway 的端点。见 [UniFi Network](/zh-hans/iot/unifi/)。
 
-`get_network_topology` 是地图：每台交换机、接入点和网关都列在它所接入的设备之下，带有两端的端口、链路、其上有多少客户端，以及链接到下面某个客户端的 HotLoop 设备。最后这一部分就是影响范围：它点出那台交换机一旦宕机就会失去网络的 PLC。控制台列为没有接入任何设备的交换机会这样说，并且不会被挂到网关上。`get_network_events` 是控制台的最新事件，最新的在前，带有它自己的一句话、控制台称之为负面时的警告标志，以及事件 websocket 是否在线。两者都接受控制台的 `deviceId`，当 HotLoop 只读取一个时可以省略，两者都像 `find_network_client` 一样读取驱动上次的读数，所以不给控制台带来开销，并且在 `--mcp-stdio` 辅助进程里说同样的话：那个进程里没有读取任何控制台。更早的事件在 `get_logbook` 中，归在它们所涉及的交换机或接入点之下。
+`get_network_topology` 是一张地图：每台交换机、接入点和网关都放在它所接入的设备之下，标出两端的端口、链路、上面有多少客户端，以及链接到其下某个客户端的 HotLoop 设备。最后这一项就是影响范围，因为它点名了那台交换机一旦断开就会失去网络的 PLC。控制台列为没有接入任何设备的交换机，会如实显示，不会挂在网关下面。`get_network_events` 是控制台最新的事件，最新的在前，带有控制台自己的描述、控制台判为负面时的警告标记，以及事件 websocket 是否在线。两者都接收控制台的 `deviceId`，HotLoop 只读一个控制台时可以省略。两者都像 `find_network_client` 一样读取驱动最近一次的读数，所以不给控制台增加任何负担。在 `--mcp-stdio` 辅助进程里，它们说的是同一件事：这个进程里没有读取任何控制台。更早的事件在 `get_logbook` 里，归在它们所涉及的交换机或接入点之下。
 
 ### 日志簿
 
-`get_logbook` 是 `GET /api/logbook` 提供的时间线（见[日志簿](/zh-hans/iot/logbook/)）：状态变化、写入、报警转换、自动化运行和配置更改，最新的在前。它可以按 `entity`、按 `equipment`（id、名称或路径，以及其下的一切；同时匹配两个节点的名称会报错并列出两者）、按 `actor`（可以只写一部分：`mcp:` 能找到任何智能体做过的一切）、按 `kinds`，以及回溯的 `minutes`（默认一天）来缩小范围。后面还有内容的一页，会在末尾说明下一页要把什么作为 `before` 传入。对于“出问题之前发生了什么”，它比 `recent_events` 更好：设备自身的状态变化都在其中，而 Safe writes 的行不会出现两次。
+`get_logbook` 是 `GET /api/logbook` 提供的时间线（见[日志簿](/zh-hans/iot/logbook/)）：状态变化、写入、报警转换、自动化运行和配置变更，最新的在前。它可按 `entity`、`equipment`、`actor`、`kinds` 和向前追溯的 `minutes`（默认一天）缩小范围。`equipment` 是 id、名称或路径，包含它之下的一切，一个名称同时匹配两个节点会报错并列出两者。`actor` 是名称的一部分，所以 `mcp:` 能找到任何代理所做的一切。后面还有内容的页面，会在末尾说明下一页要把什么作为 `before` 传入。要查“出问题之前发生了什么”，它比 `recent_events` 更好：设备自己的状态变化都在里面，Safe writes 的行也不会出现两次。
 
 ### 脚本
 
-脚本是某人一次写好的有名字的步骤序列，比如 CIP 循环或产线吹扫，这样代理运行的是工厂自己的流程，而不是自己编一个。见[脚本](/zh-hans/iot/scripts/)。`list_scripts` 说明每个脚本接受什么。`run_script` 接受 `scriptId`、`fields`、**必填的** `reason`，以及两个开关：
+脚本是有人一次写好的、带名字的一串步骤，比如 CIP 循环或产线吹扫。这样代理执行的是工厂自己的规程，而不是自己编一套（参见[脚本](/zh-hans/iot/scripts/)）。`list_scripts` 会说明每个脚本需要什么。`run_script` 接受 `scriptId`、`fields`、**必填**的 `reason` 和两个开关：
 
 - `dryRun: true` 对照工厂当前的样子走一遍脚本，逐步说明会写入什么，以及关口最先会拒绝的是什么，用的是关口自己的话。不会写入也不会审计任何东西。请先问这个。
 - `wait: true` 在运行结束后回答，带有结果和轨迹。没有它时，答案是运行 id，而 `list_scripts` 或带 `kinds: ["script"]` 的 `get_logbook` 会说明它如何结束。
@@ -152,7 +156,7 @@ Called number.set_value on number.press_01_sp (was 210). Writes: 212.5 to press-
 
 ## 更改配置
 
-智能体能读的一切，它也能更改。上面读取工厂的工具，都有与之对应的更改工具，共七十个，没有一个是第二套实现：每一个都是 REST API 的一条路由，调用经由该路由自己的处理程序运行。校验、权限检查、运行时重新加载和审计行都是该路由的，操作者是智能体（`mcp:<client>`，使用 Vord 登录时为 `mcp:<email>`），所以没有驱动的设备、无法编译的规则、超出范围的蓝图输入，或发现的设备尚未被接受的变量，都会用画面显示的同样措辞被拒绝，并且不会有任何更改。
+代理能读的一切，它都能改。上面读取工厂的那些工具，各有对应的修改工具，共七十个。它们都不是第二套实现。每一个都是 REST API 的一条路由，调用经过这条路由自己的处理程序。校验、权限检查、运行时重新加载和审计行都属于这条路由，操作者是代理（`mcp:<client>`，使用 Vord 登录时是 `mcp:<email>`）。没有驱动的设备，会用界面所显示的同样措辞被拒绝。无法编译的规则、超出范围的蓝图输入，以及所发现的设备尚未被接受的变量，也一样。什么都不会被改动。
 
 每一个按名称接受路由的路径值（`id`、`device`、`name`...）、`body`（API 接受的同样的 JSON，[HTTP API](/zh-hans/iot/api/) 列出了每个 body）以及**必填的** `reason`。原因会作为一行 `config` 记录在系统日志中，紧挨着路由自己的那一行，针对被更改的对象。
 
@@ -297,7 +301,7 @@ save_tag done.
 | `screen_import` | `POST /api/dashboards/import` | `dashboards.write` |
 | `perspective_import` | `POST /api/dashboards/import/perspective` | `dashboards.write` |
 
-`import_codesys_alarms` 接受 CODESYS IDE 的 Export Alarms 写出的文件，形式为 `contentBase64`（磁盘上的原样字节，IDE 以 UTF-16 写出）或 `content`（如果你有文本形式的话），以及这些报警所属的 `deviceId`，如果需要，还有 `application` 和 `defaultPriority`。放着不管时它只做预览：说明哪些报警会被导入、哪些不会，不保存任何东西，也不需要原因。`apply` 为 true 时，它把这些报警保存为报警定义，此时它需要原因和 MCP 写入开关，就像每个更改配置的工具一样。
+`import_codesys_alarms` 接收 CODESYS IDE 的 Export Alarms 写出的文件，以 `contentBase64` 或 `content` 传入，并带上这些报警所属的 `deviceId`，需要时还可带上 `application` 和 `defaultPriority`。`contentBase64` 是磁盘上原样的字节，IDE 以 UTF-16 写出。`content` 是文本，适用于您手上是文本的情况。不做其他设置时它只预览：说明哪些报警会导入、哪些不会，不保存任何东西，也不需要理由。`apply` 为 true 时，它把它们保存为报警定义，这时需要理由和 MCP 写入开关，与其他所有修改配置的工具一样。
 
 `screen_export` 把 Glass 画面作为 HotLoop 画面文件回答（[画面文件](/zh-hans/iot/screen-file/)），`screen_import` 在本次安装或另一次安装上接收一个。它先询问：`dryRun` 为 true，除非你说 false，试运行不保存任何东西，并以列出每个问题的报告和用于 `remap` 的引用来回答。真正的导入需要 `dryRun` 为 false、一个原因和 MCP 写入开关，已存在的 id 会被拒绝，除非 `replace` 为 true。画面是客户的数据，所以文件就是它在各次安装之间迁移的方式，绝不是代码。
 
@@ -305,7 +309,7 @@ save_tag done.
 
 ### 读取与试运行
 
-能够更改 Glass 画面、代理或设备树节点的代理，必须先能读取那里有什么，所以上面某个工具更改的每种对象在这里都有一个读取，编辑器的试运行也是工具。每一个都是一个经过自己处理程序运行的路由，使用该路由所要求的读取权限。读取回答时不需要原因，也不需要写入开关，被写入角色排除在外的调用方仍然可以进行，因为它们只带有读取权限，别无其他。三个试运行（`validate_automation`、`validate_script` 和 `browse_device`）不改变任何东西；检查请求体的那两个带有它们的路由所要求的写入权限，所以仍处于写入角色之后。
+能修改 Glass 画面、代理服务器或设备树节点的代理，必须先读到现有内容。所以上面每个会被工具修改的对象，在这里都有对应的读取工具，编辑器的试运行也是工具。每一个都是一条路由，通过它自己的处理程序运行，使用该路由要求的读取权限。读取无需理由，也无需写入开关，被写入角色排除在外的调用方同样可以使用，因为它们只带读取权限。三个试运行工具（`validate_automation`、`validate_script` 和 `browse_device`）不会改动任何内容；检查请求体的那两个带有各自路由要求的写入权限，所以仍在写入角色之后。
 
 | 工具 | 路由 | 权限 |
 |---|---|---|
@@ -464,7 +468,7 @@ MCP 既读又写：它命令设备，也更改配置（[见上](#更改配置)�
 
 **原因是必填的**，并记录在写入旁边。六个月后没人能解读的审计行，几乎不比没有强。
 
-`call_service` 得到的恰恰是同样三条，因为它不过是经过同一个关口的写入，然后再加上实体自己的检查（数字的步长和更窄的范围、文本的模式、实体未被禁用）。其中任何一处的拒绝，既针对变量也针对实体进行审计：来源 `mcp`，按名称的客户端，entity_id，服务和调用 id，与被拒绝的 `write_tag` 所留下的是同一行，外加该实体。没有原因的调用会在尝试任何事情之前被拒绝，和 `write_tag` 一样。
+`call_service` 得到完全相同的这三项，因为它无非是经过同一道关卡的写入，再加上实体自己的检查（数字的步长和更窄的范围、文本的模式、实体没有被禁用）。任何一项拒绝，都会同时针对实体和变量记入审计。这一行的来源是 `mcp`，并带有客户端名称、entity_id、服务和调用 id。它与被拒绝的 `write_tag` 留下的是同一行，再加上实体。没有理由的调用会在尝试任何操作之前被拒绝，与 `write_tag` 一样。
 
 `trigger_automation` 受到同样的把关，因为规则的动作可以命令设备；否则它就会成为绕过 `write_tag` 所遇检查的一条途径。
 
@@ -511,7 +515,7 @@ HOTLOOP_MCP_SERVER_2_TOKEN=…
 
 有两种行为是有意设计的，值得信赖：
 
-- 不回答的站点显示为**不可达，并附原因**，并被排除在汇总之外。把一个你联系不上的工厂计为零报警，是这样的画面能做的最糟糕的事。
+- 无法应答的站点会显示为**无法访问，并附上原因**，并且不计入汇总。把联系不上的工厂算作零报警，是这类画面可能犯的最严重的错误。
 - 站点上次报告的数字绝不显示。它们看起来是当前的，实际上不是。
 
 每个站点都有自己的短期限，所以链路中断的一个工厂不会拖住正常的那些。

@@ -5,47 +5,34 @@ description: "Export a CODESYS visualization from the IDE. Import it as a HotLoo
 editUrl: false
 ---
 
-Your operators already have a CODESYS screen. Export it from the IDE, import it
-into HotLoop, and it opens as a HotLoop screen on the same PLC's variables. This
-is the way off WebVisu: the PLC keeps running its program, HotLoop reads it
-through the OPC UA connector, and the screen is HotLoop's. HotLoop for CODESYS
-runs the Edge, so this is its import too.
+:::note[Covers what is coming]
+This page also covers a few things that are newer than HotLoop core 4.33.1, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
+:::
 
-## Use it
+Your operators already know their CODESYS screen, so it comes with you. Export it from the IDE and import it into HotLoop. It opens as a HotLoop screen on the same PLC's variables. This is the way off WebVisu. The PLC keeps running its program while HotLoop reads it through the OPC UA connector, and the screen is HotLoop's. HotLoop for CODESYS runs the Edge, so this is its import too.
 
-In the CODESYS IDE, select the visualization in the project tree and use
-**Project, Export** (the CODESYS native export, a `.export` file). Not
-**Export PLCopenXML**: that file has no visualization in it, and HotLoop says so
-if you pick it.
+## Export the screen, import the file, and read what it found before anything saves
 
-On the Glass screen, **Import**, choose the `.export` file, **Read the
-file**. It tells you:
+In the CODESYS IDE, select the visualization in the project tree and use **Project, Export**. That is the CODESYS native export, a `.export` file. Leave **Export PLCopenXML** alone, because that file has no visualization in it. HotLoop says so if you pick it.
+
+On the Glass screen, choose **Import**, pick the `.export` file, and choose **Read the file**. It tells you:
 
 * the visualization it found (a file with several asks you which),
-* every tag the screen reads that this install does not have. The variables
-  arrive as `plc/<GVL>.<variable>`: map the device `plc` to the HotLoop device
-  the PLC is on and every tag moves at once, or map the tags one by one,
-* **worth a look**: every element it could not put on the screen, with the
-  reason, before anything is saved.
+* every tag the screen reads that this install does not have. The variables arrive as `plc/<GVL>.<variable>`, so map the device `plc` to its HotLoop device and every tag moves at once. You can map the tags one by one instead,
+* **worth a look**: every element it did not put on the screen, with the reason, before anything is saved.
 
-Nothing is saved until nothing is in the way. Importing needs
-`dashboards.write`, and a button or a setpoint on a tag that is not marked
-writable is refused here, the same as a build, so the screen never has a control
-the gate would turn down.
+Nothing is saved until nothing is in the way. Importing needs `dashboards.write`. A button or setpoint on a tag that is not writable is refused, as in a build. So the screen never has a control the gate would turn down.
 
-Through the API it is `POST /api/dashboards/import` with `codesys` (the text of
-the file) in place of `file`, and `visualization` to name one of several:
+Through the API it is `POST /api/dashboards/import`. Send `codesys` (the text of the file) in place of `file`, and `visualization` to name one of several:
 
 ```json
 {"codesys": "<ExportFile>...", "visualization": "Overview", "dryRun": true,
  "remap": {"devices": {"plc": "line-3"}}}
 ```
 
-The report has the usual `problems`, `warnings` and `remapped`, and a
-`conversion` with `mapped` (each element and what it became) and `unmapped`
-(each element and why not).
+The report has the usual `problems`, `warnings` and `remapped`. It adds a `conversion` with `mapped` (each element and what it became) and `unmapped` (each element and why not).
 
-## What comes across
+## Every element keeps its place, and most of the toolbox comes across
 
 | CODESYS element | In HotLoop |
 |---|---|
@@ -59,55 +46,41 @@ The report has the usual `problems`, `warnings` and `remapped`, and a
 | An element's **Invisible** variable (`bInvisible`), or its group's | a `show` rule on the symbol: it is drawn only while the variable says the element would be visible (`NOT x` turns it over) |
 | An element's **Toggle color** variable | a `colors` rule on the symbol: while the variable is on it is painted in the tone nearest the element's own alarm color (red is `bad`, yellow and orange `warn`, blue `info`, green `ok`; an element with no alarm color of its own is `bad`, as CODESYS's default alarm frame is red) |
 
-Every element keeps its pixel place: the page is the symbols card, drawn as one
-scaled picture, so the screen holds its shape at any size and on a phone.
+Every element keeps its pixel place. The page is the symbols card, drawn as one scaled picture. So the screen holds its shape at any size and on a phone.
 
-## How the rest comes across
+## Whatever does not come across is listed in the import, one line each
 
-Said in the import, one line each, never dropped quietly:
+Nothing is dropped quietly. The import lists each of these with its reason, so you know exactly what to place by hand:
 
-* **Elements with no HotLoop symbol** (a trace, a table, a slider, an image element, and the rest of the toolbox) are listed with the reason, so you place a HotLoop card for each.
-* **A variable that is an expression** (`Temp * 2`, `a AND b`, an array element): HotLoop shows a tag, so add a tag for the expression and point a readout at it.
-* **An invisible or toggle color variable on a shape drawn into the background picture** (a pipe, a vessel, a frame): the picture is one image, so the shape stays drawn and keeps its color, and the import says so with the variable.
-* **Any other setting driven by a PLC value** (a color variable for the fill, frame or text, a movement, a blink, a text list): the symbol comes across as it was drawn, and the rule is reported when its variable is a plain one.
-* **A bezier curve** is drawn as straight lines between its points, and a rotated element keeps its place and is drawn unrotated.
-* **The page size**, which the export does not hold: the page is as big as the outermost element, plus a margin.
+* **Elements with no HotLoop symbol** are listed with their reason, so you place a HotLoop card for each. That covers a trace, a table, a slider, an image element and the rest of the toolbox.
+* **A variable that is an expression** (`Temp * 2`, `a AND b`, an array element). HotLoop shows a tag, so add a tag for the expression and point a readout at it.
+* **An invisible or toggle color variable on a shape drawn into the background picture** (a pipe, a vessel, a frame). The picture is one image, so the shape stays drawn and keeps its color. The import says so with the variable.
+* **Any other setting driven by a PLC value** is listed. That covers a fill, frame or text color variable, a movement, a blink and a text list. The symbol is drawn as it was, and the rule is reported when its variable is a plain one.
+* **A bezier curve** is drawn as straight lines between its points. A rotated element keeps its place and is drawn unrotated.
+* **The page size**, which the export does not hold. The page is as big as the outermost element, plus a margin.
 * **Text longer than 40 characters** is cut, and dials come across as numbers.
 
-The text styles, fonts and colors of the CODESYS style are HotLoop's: the screen
-follows HotLoop's theme.
+The text styles, fonts and colors of the CODESYS style are HotLoop's: the screen follows HotLoop's theme.
 
-## How it reads the file
+## How it reads the file, so no screen imports as complete when it is not
 
-CODESYS documents that the native export exists and is XML, and does not document
-what is in it. The reader here follows what the IDE itself writes (CODESYS 3.5
-SP22, Visualization 4.10): every element stores its settings as a list of
-numbered members, and the number is the CRC-32 of the member's path in the
-element's description, such as `m_StaticPosition.iX`, which the IDE installs next
-to itself. The IDE's own element trees list every path with its id
-(`ITypeNode.CompletePath` and `CRCIdNumber`); the ids of the invisible variable
-(`m_pStateVariables..State.bInvisible`, 2880254039) and the toggle color variable
-(`m_pColorVariables..ToggleColor`, 1999528970) come from there, and the first is
-the id the CODESYS Refrigerator example stores its group's `NOT Glob_Var.DoorOpen`
-at. The tests hold values read from the IDE's own export. CODESYS's own Refrigerator example (its Live_Visu, exported from the IDE) imports with 23 of its 27 elements placed; the 4 it reports are polygons whose group the door variable hides, which stay in the background picture (said in the import, each with its reason). A setting that
-carries a variable and is not read is reported as above, so a screen is never
-imported as complete when it is not.
+CODESYS documents that the native export exists and is XML. It does not document what is in the file. The reader here follows what the IDE itself writes (CODESYS 3.5 SP22, Visualization 4.10). Every element stores its settings as a list of numbered members. The number is the CRC-32 of the member's path in the element's description, such as `m_StaticPosition.iX`.
 
-## The next step
+The IDE's own element trees list every path with its id (`ITypeNode.CompletePath` and `CRCIdNumber`). The ids of two variables come from there: 2880254039 for the invisible variable (`m_pStateVariables..State.bInvisible`), and 1999528970 for the toggle color variable (`m_pColorVariables..ToggleColor`). The first is the id where the CODESYS Refrigerator example stores its group's `NOT Glob_Var.DoorOpen`.
 
-Open the screen, check the readouts against the plant, and put the setpoint and
-button cards where your operators expect them. A screen you built by hand and a
-screen you imported are the same thing from here: it exports as a
-[screen file](/iot/screen-file/), versions with every save, and goes to another
-install the same way.
+The reader is checked against values read from the IDE's own export. The CODESYS Refrigerator example, its Live_Visu, imports with 23 of 27 elements placed. The 4 it reports are polygons whose group the door variable hides. They stay in the background picture, each said in the import with its reason. A setting that carries a variable and is not read is reported as above, so a screen is never imported as complete when it is not.
 
-## TwinCAT visualizations (.TcVIS)
+## Check the readouts against the plant and put the controls where operators expect them
 
-A TwinCAT `.TcVIS` file is the same visualization in the IDE's object archive XML, with the same element types and the same member ids, so it goes through the same converter. Checked against the real TwinCAT PackML example.
+Open the screen and check the readouts against the plant. Put the setpoint and button cards where your operators expect them. A screen you built by hand and a screen you imported are the same thing from here. It exports as a [screen file](/iot/screen-file/) and versions with every save. It goes to another install the same way.
 
-- Buttons: every plain assignment in a button's input action (`X := 5`, `X := TRUE`, `X := E_PMLCommand.ePMLCommand_Start`) becomes a button card that writes that value to X, and the caption comes over as a label. A configured Toggle input becomes the pair of buttons, on and off. Code that is more than an assignment (a condition, a call, arithmetic) is reported with its text.
-- Enumerations: the OMAC PackML members (`E_PMLCommand`, `E_PMLUnitMode`) are known, with the numbers from Beckhoff's PackML_HMI_Example configuration and the SPT-Libraries `E_PMLUnitMode` declaration. Any other enumeration goes in the import's `enums` (`{"E_Own.eOwn_Go": 7}`). A member with no known number is written by its name and the report says so.
-- Expressions: a lamp's variable and an invisible variable can be a comparison of one tag with a number, TRUE, FALSE or an enumeration member (`=`, `<>`, `<`, `<=`, `>`, `>=`), NOT, AND and OR, with brackets. They become a symbol rule (see DASHBOARDS.md: a lamp's `lit` rule, a symbol's `show` and `colors` rules, which can combine rules with `all` and `any`). A comparison of two tags, arithmetic, and calls cannot be said and are reported with the part that could not.
-- Frames: a frame shows another visualization. Send the other files of the project with the first (`codesysRelated` in the API; in the dialog, pick several files and the first is the screen). The frame's visualization is placed in the frame, with each input it takes bound to the variable the frame was given (V_Module's `HMI` becomes `MAIN.VFFSDemo.Sealer.PackMLBaseModule_HMI`). A frame whose visualization is not among the files is reported with its name.
+## Bring a TwinCAT .TcVIS screen across the same way
 
-The PackML set (V_Main with V_Module and V_MachineModule): 60 elements mapped, none unmapped.
+A TwinCAT `.TcVIS` file is the same visualization in the IDE's object archive XML. It has the same element types and the same member ids, so it goes through the same converter. It is checked against the real TwinCAT PackML example (Beckhoff-USA-Community/PackML_PLC_Example, MIT), with its three screens.
+
+- Buttons: every plain assignment in a button's input action becomes a button card that writes that value to X. Examples are `X := 5`, `X := TRUE` and `X := E_PMLCommand.ePMLCommand_Start`. The caption comes over as a label. A configured Toggle input becomes the pair of buttons, on and off. Code that is more than an assignment (a condition, a call, arithmetic) is reported with its text.
+- Enumerations: the OMAC PackML members (`E_PMLCommand`, `E_PMLUnitMode`) are known. Their numbers come from Beckhoff's PackML_HMI_Example configuration and the SPT-Libraries `E_PMLUnitMode` declaration. Any other enumeration goes in the import's `enums` (`{"E_Own.eOwn_Go": 7}`). A member with no known number is written by its name, and the report says so.
+- Expressions: a lamp's variable and an invisible variable can compare one tag with a number, TRUE, FALSE or an enumeration member. The operators are `=`, `<>`, `<`, `<=`, `>` and `>=`. They can also use NOT, AND and OR, with brackets. They become a symbol rule. See DASHBOARDS.md for a lamp's `lit` rule and a symbol's `show` and `colors` rules, which can combine rules with `all` and `any`. A comparison of two tags, arithmetic, and calls are reported with the part that the rule cannot say.
+- Frames: a frame shows another visualization, so send the project's other files with the first. In the API that is `codesysRelated`, and in the dialog you pick several files and the first is the screen. The frame's visualization is placed in the frame, and each input it takes is bound to the variable the frame was given. So V_Module's `HMI` becomes `MAIN.VFFSDemo.Sealer.PackMLBaseModule_HMI`. A frame whose visualization is not among the files is reported with its name.
+
+The PackML set (V_Main with V_Module and V_MachineModule) maps 60 elements, and none are left unmapped.

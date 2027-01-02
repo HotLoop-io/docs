@@ -5,14 +5,9 @@ description: "Point HotLoop at a device by address, look at the real thing, and 
 editUrl: false
 ---
 
-An integration is how you point HotLoop at a kind of device you know the
-address of, answer a few questions, see what is actually on it, and keep the
-points you want. It makes the device and its tags. Entities follow from the tags
-the way they do for every tag, so the new points are on the entity API, in
-automations and on Glass screens a minute later.
+You know a device's address and want its readings on a Glass screen this afternoon. An integration gets them there. You point HotLoop at the device, answer a few questions and see what is on it. Then you keep the points you want, and the integration makes the device and its tags. Entities follow from the tags the way they do for every tag. The new points are on the entity API, in automations and on Glass screens a minute later.
 
-There are three ways a device gets into HotLoop, and they are meant to sit side
-by side:
+There are three ways a device gets into HotLoop, and they are meant to sit side by side:
 
 | <span class="sr-only">Details</span> | Who starts it | What it needs |
 |---|---|---|
@@ -20,13 +15,9 @@ by side:
 | [Network discovery](/iot/network-discovery/) | The network, by being listened to | Nothing from the device; it tells you what it heard and how HotLoop could talk to it |
 | **Integrations** (this page) | You, with an address | A device that answers its own protocol |
 
-An integration never writes to the device while it sets up, and nothing it makes
-is armed. A point that was found is a point nobody has yet decided may be
-commanded, so every tag a setup creates is read-only until someone arms it, one
-at a time, in the tag editor, the same as a tag from any other source. Once a
-person has armed one, it is written through Safe writes like any tag.
+An integration never writes to the device while it sets up. Nothing it makes is armed. A point that was found is a point nobody has yet decided can be commanded. Every tag a setup creates is therefore read-only until someone arms it. You arm tags one at a time in the tag editor, as for a tag from any other source. Once a person has armed one, it is written through Safe writes like any tag.
 
-## What is here
+## Four integrations ship, each proven against a real server
 
 | Integration | Protocol | Verified against |
 |---|---|---|
@@ -37,173 +28,129 @@ person has armed one, it is written through Safe writes like any tag.
 
 More are added on this framework as they can be proven against a real server.
 
-## Going the other way
+## Send HotLoop's readings out instead of bringing a device in
 
-An integration brings a device in. To send HotLoop's readings and events out to a
-Kafka broker, see [the Kafka API event stream](/iot/historian-targets/#kafka-api-event-stream)
-under historian targets: Apache Kafka and Redpanda, TLS, SASL, client certificates, Kerberos and OAuth, with a schema registry if you run one, readings on one
-topic and the system log on another. To send them as OPC UA PubSub (UADP over UDP),
-or to read a publisher's, see [OPC UA PubSub](/iot/protocols/#opc-ua-pubsub-uadp):
-reading one is a device with the protocol `opcua-pubsub`, with no setup flow, since
-a datagram carries field positions and no names.
+An integration brings a device in. To send HotLoop's readings and events out to a Kafka broker, see [the Kafka API event stream](/iot/historian-targets/#kafka-api-event-stream) under historian targets. It covers Apache Kafka and Redpanda with TLS, SASL, client certificates, Kerberos and OAuth. It adds a schema registry if you run one, with readings on one topic and the system log on another.
+
+To send them as OPC UA PubSub (UADP over UDP), or to read a publisher's, see [OPC UA PubSub](/iot/protocols/#opc-ua-pubsub-uadp). Reading one is a device with the protocol `opcua-pubsub`. It has no setup flow, because a datagram carries field positions and no names.
 
 ## SNMP
 
-For a switch, a UPS, a PDU, a power meter, or anything running an SNMP agent. The
-questions follow the version: v2c asks for a community, v3 asks for a user and
-only the passphrases its security level needs. There is no default community.
+Use it for a switch, a UPS, a PDU, a power meter, or anything running an SNMP agent. The questions follow the version, and there is no default community:
 
-The probe walks the system group, the interface tables, host resources, the
-load table and an SNMP agent's extend outputs, the objects HotLoop can name, and
-shows each with what the agent said it holds right now. It **suggests** the
-ones a person pointing at a new device wants: the device's name, location and
-uptime (shown in seconds, not the agent's hundredths), each interface's
-operational state and error counts, its byte counters (the 64 bit ones where
-the agent has them), the load averages, and any extend rows. It says in its
-notes how many suggested points are counters, because a counter on a chart
-wants a rate.
+* Version 2c asks for a community.
+* Version 3 asks for a user and only the passphrases its security level needs.
 
-Anything else the agent has is still readable: set it up by hand as a tag whose
-address is the OID. See [the SNMP driver](/iot/protocols/#snmp) for what a tag
-becomes, what a missing object does, and why a wrong v2c community looks like a
-dead device.
+The probe walks the system group, the interface tables, host resources, the load table and an SNMP agent's extend outputs. Those are the objects HotLoop can name. The probe shows each with what the agent said it holds right now. It **suggests** the ones a person pointing at a new device wants:
 
-Setting up reads only. A tag you arm is written with an SNMP SET, through Safe
-writes: see [the SNMP driver](/iot/protocols/#snmp).
+* The device's name, location and uptime, shown in seconds and not the agent's hundredths.
+* Each interface's operational state and error counts.
+* Each interface's byte counters, the 64 bit ones where the agent has them.
+* The load averages.
+* Any extend rows.
+
+The probe's notes say how many suggested points are counters, because a counter on a chart wants a rate.
+
+Anything else the agent has is still readable. Set it up by hand as a tag whose address is the OID. [The SNMP driver](/iot/protocols/#snmp) covers what a tag becomes and what a missing object does. It also says why a wrong v2c community looks like a dead device.
+
+Setting up reads only. A tag you arm is written with an SNMP SET, through Safe writes: see [the SNMP driver](/iot/protocols/#snmp).
 
 ## BACnet/IP
 
-For a building automation controller, a meter, a thermostat: anything on the IP
-network that speaks BACnet. The questions are the device's address, the device
-instance if you know it (and then HotLoop refuses a different device answering at
-that address), and which network card to send from if the machine has two.
+Use it for a building automation controller, a meter, a thermostat, or anything on the IP network that speaks BACnet. The questions are:
 
-The probe asks the device who it is, reads its object list, and reads every
-analog, binary and multi-state object it finds (and the integer, large analog,
-accumulator and character string values): name, description, units, present
-value and status flags. It shows each with what it read right now, and suggests
-the first hundred. Units come across as a label and, where they mean one, a
-device class, so a `degrees-celsius` input is a `°C` temperature.
+* The device's address.
+* The device instance, if you know it. HotLoop then refuses a different device answering at that address.
+* Which network card to send from, if the machine has two.
 
-It says in its notes how many objects report a fault (they read bad until the
-device clears it) and how many are out of service (they read uncertain, because
-the value is what was written to them). A multi-state object's description lists
-its states, and its sample shows the state as well as the number.
+The probe asks the device who it is and reads its object list. Then it reads:
 
-Setting up reads only. A tag you arm is written with WriteProperty, through Safe
-writes, at the priority its address names. HotLoop does not reach a device behind
-a BACnet router: see [the BACnet/IP driver](/iot/protocols/#bacnetip) for what is
-and isn't covered.
+* Every analog, binary and multi-state object it finds.
+* The integer, large analog, accumulator and character string values.
+
+For each it reads the name, description, units, present value and status flags. It shows each with what it read right now, and it suggests the first hundred. Units come across as a label and, where they mean one, a device class. A `degrees-celsius` input is therefore a `°C` temperature.
+
+The probe's notes say how many objects report a fault and how many are out of service. An object with a fault reads bad until the device clears it. An object out of service reads uncertain, because its value is what was written to it. A multi-state object's description lists its states, and its sample shows the state as well as the number.
+
+Setting up reads only. A tag you arm is written with WriteProperty, through Safe writes, at the priority its address names. HotLoop does not reach a device behind a BACnet router. See [the BACnet/IP driver](/iot/protocols/#bacnetip) for what is and isn't covered.
 
 ## CODESYS
 
-For a PLC that runs a CODESYS Control runtime. The questions are the OPC UA
-ones (address, security, a user name and password if the PLC's user management
-is on) and, only if you need them, the part of the application to list, the PLC
-and application names, and how many elements of an array to list.
+Use it for a PLC that runs a CODESYS Control runtime. The questions are the OPC UA ones. They are the address, the security, and a user name and password if the PLC's user management is on. Three more are optional:
 
-The probe connects to the runtime's OPC UA server, finds the PLC and its
-application, and lists the variables the application exports (its Symbol
-Configuration) by the names the programmer wrote, with their types and whether
-each can be written. It suggests the application's own variables, not the
-elements of its buffers, and says in its notes how many arrays it listed in
-part. A PLC with nothing exported is told how to export something.
+* The part of the application to list.
+* The PLC and application names.
+* How many elements of an array to list.
 
-A CODESYS device is read once a second, which is how often the driver asks the
-runtime's OPC UA server to look at each variable, so a screen is about a second
-behind the PLC and no more. The runtime's own default is five seconds, which is
-slow for a screen: a pump starts and the page says so five seconds later. Change
-the device's poll interval, or its `samplingIntervalMs`, to ask for more; the
-floor every device is held to and the server's OperationLimits still apply.
+The probe connects to the runtime's OPC UA server and finds the PLC and its application. It lists the variables the application exports (its Symbol Configuration) by the names the programmer wrote. Each comes with its type and whether it can be written. It suggests the application's own variables and not the elements of its buffers. Its notes say how many arrays it listed in part. A PLC with nothing exported is told how to export something.
 
-Set up with `"dashboard": true` in the request and the points you keep also get
-a Glass screen named for the device: a heading, a trend of the numbers that move,
-the device's alarms, and a value card for each point under a heading for its
-variable list. It is a first screen made from the program as it is, and it is
-edited like any Glass screen. Nothing on it commands anything, and every tag is
-still read-only until armed.
+A CODESYS device is read once a second. That is how often the driver asks the runtime's OPC UA server to look at each variable. A screen is therefore about a second behind the PLC and no more. The runtime's own default is five seconds, and that is slow for a screen. A pump starts and the page says so five seconds later. Change the device's poll interval, or its `samplingIntervalMs`, to ask for more. The floor every device is held to and the server's OperationLimits still apply.
 
-A PLC with a restarting runtime or a new program downloaded is picked up again
-by itself: see [the CODESYS driver](/iot/protocols/#codesys).
+Add `"dashboard": true` to the setup request, and the points you keep also get a Glass screen. It is named for the device and has:
 
-## The flow
+* A heading.
+* A trend of the numbers that move.
+* The device's alarms.
+* A value card for each point, under a heading for its variable list. It is a first screen made from the program as it is, and it is edited like any Glass screen. Nothing on it commands anything, and every tag is still read-only until armed.
 
-Three calls, in order, and the first two save nothing.
+A PLC with a restarting runtime or a new program downloaded is picked up again by itself. See [the CODESYS driver](/iot/protocols/#codesys).
 
-1. **Ask.** `GET /api/integrations` lists every integration and its questions.
-   Each question has a kind (`text`, `number`, `bool`, `choice` or `secret`), a
-   default, whether it is required, and, when it only matters after another
-   answer, `showWhen`. A screen is drawn from that and nothing else, which is
-   why a new integration needs no new screen.
-2. **Look.** `POST /api/integrations/{id}/probe` takes the answers, checks
-   them, connects to the real device with the integration's own driver, and
-   reports what it is and what it has: a suggested name, what it says about
-   itself, notes worth reading, and every point it found as a tag-shaped
-   record with a `sample` of what it read, so you can compare it with the
-   number on the machine's own display.
-3. **Keep.** `POST /api/integrations/{id}/setup` takes the same answers and the
-   names of the points to keep (none named keeps the ones marked
-   `suggested`), creates the device and its tags and reloads the runtime. The
-   device is enabled and polling. An integration that can lay out a first
-   Glass screen (CODESYS) does when the request has `"dashboard": true`, and
-   answers with the Glass screen's id.
+## Three calls take you from an address to a device with tags
 
-Setup looks at the device again instead of trusting the probe. A client's idea
-of what it found a minute ago is a claim, and the points are checked against the
-device as it is when the device is made. A name that isn't on it is a `400`, not
-a point skipped, because somebody asked for it by name.
+The first two calls save nothing.
 
-A setup that fails part way (the device saved, the tags didn't) removes the
-device it just made. A device that already exists is refused with a `400`
-rather than overwritten: to add points to a device you have, use its Browse and
-Import.
+1. **Ask.** `GET /api/integrations` lists every integration and its questions. Each question has a kind (`text`, `number`, `bool`, `choice` or `secret`), a default, and whether it is required. When it only matters after another answer, it has `showWhen`. A screen is drawn from that and nothing else, which is why a new integration needs no new screen.
+2. **Look.** `POST /api/integrations/{id}/probe` takes the answers and checks them. It connects to the real device with the integration's own driver and reports what it is and what it has. The report holds a suggested name, what the device says about itself, and notes worth reading. It also holds every point found as a tag-shaped record with a `sample` of what it read. You can compare that with the number on the machine's own display.
+3. **Keep.** `POST /api/integrations/{id}/setup` takes the same answers and the names of the points to keep. None named keeps the ones marked `suggested`. It creates the device and its tags and reloads the runtime, so the device is enabled and polling. An integration that can lay out a first Glass screen (CODESYS) does so when the request has `"dashboard": true`. It then answers with the Glass screen's id.
+
+Setup looks at the device again instead of trusting the probe. A client's idea of what it found a minute ago is a claim. The points are checked against the device as it is when the device is made. A name that isn't on it is a `400`, not a point skipped, because somebody asked for it by name.
+
+A setup that fails part way, with the device saved and the tags not, removes the device it just made. A device that already exists is refused with a `400` and never overwritten. To add points to a device you have, use its Browse and Import.
 
 ## Answers are checked before anything is tried
 
-The framework checks every answer against its question before an integration
-sees it, and reports every problem at once, so a form is fixed once:
+The framework checks every answer against its question before an integration sees it, and it reports every problem at once. A form is fixed once, not once per mistake:
 
-* a required question that is blank is "X is required";
-* a number must be a whole number inside the question's range, a choice must be
-  one of its choices, a bool must be a bool;
-* an answer to a question the integration doesn't ask is refused, not ignored,
-  because a misspelled `pasword` dropped without a word is a device that fails
-  to log in with no hint why;
-* a secret may not be the `[redacted]` placeholder the API shows in place of a
-  stored one. Sending it back would store the placeholder as the password;
-* a question that isn't showing (`showWhen`) is ignored, and isn't required.
+* A required question that is blank is "X is required".
+* A number must be a whole number inside the question's range.
+* A choice must be one of its choices.
+* A bool must be a bool.
+* An answer to a question the integration doesn't ask is refused, not ignored. A misspelled `pasword` dropped without a word is a device that fails to log in with no hint why.
+* A secret cannot be the `[redacted]` placeholder the API shows in place of a stored one. Sending it back would store the placeholder as the password.
+* A question that isn't showing (`showWhen`) is ignored and isn't required.
 
-Credentials are held the way a device's are: sealed at rest when HotLoop has a
-sealing key, and hidden from every API response and every error. A probe never
-saves what it was given.
+Credentials are held the way a device's are. They are sealed at rest when HotLoop has a sealing key, and hidden from every API response and every error. A probe never saves what it was given.
 
-## When the device doesn't answer
+## A device that doesn't answer gets the driver's own message
 
-`502`, with what went wrong: "could not reach the device: ..." when nothing
-connected, "connected, but could not list its points: ..." when it did and
-then didn't answer. That is the device's answer to read, not a fault in
-HotLoop and not a bad request. A closed port, a wrong community or a firewall
-all end up here, and the message is the driver's own.
+The answer is a `502` with what went wrong, and it reads "could not reach the device: ..." when nothing connected, and "connected, but could not list its points: ..." when it did and then didn't answer. That is the device's answer to read, not a fault in HotLoop and not a bad request. A closed port, a wrong community or a firewall all end up here, and the message is the driver's own.
 
-## Where it sits in the product
+## Who can probe and set up
 
-Probe and setup reach across the network from the HotLoop box, so both need
-`devices.write`, the same as saving a device. Listing needs `devices.read`.
-Every product carries them. The routes are in [the HTTP API](/iot/api/#integrations).
+Every product carries two permissions:
 
-## Adding one
+* `devices.write` for probe and setup, which reach across the network from the HotLoop box. Saving a device needs it too.
+* `devices.read` for listing.
 
-* `Info()` says what it is: id, name, the driver's protocol, how to ask for
-  the address, and the questions;
-* `Configure()` turns checked answers into an address and the driver's own
-  configuration block, and refuses what a question can't express;
+The routes are in [the HTTP API](/iot/api/#integrations).
+
+## Add an integration for a protocol you can prove against a real server
+
+An integration is a Go type with three methods and a `Register` call in its `init`:
+
+* `Info()` says what it is: id, name, the driver's protocol, how to ask for the address, and the questions.
+* `Configure()` turns checked answers into an address and the driver's own configuration block. It refuses what a question can't express.
 * `Discover()` reaches the real device and reports what is on it.
 
-The framework refuses, at start, an integration that can't be a catalog
-entry: a duplicate id, a protocol the model doesn't declare, a question with
-no label, a choice with no choices, a default that isn't a valid answer, or a
-`showWhen` that names a question that isn't there. A test also holds every
-integration to a protocol with a driver compiled in.
+At start, the framework refuses an integration that can't be a catalog entry. These are the cases:
 
-Where there is no real server to run, there is no integration, and the
-[roadmap](/roadmap/) says which ones are waiting on hardware.
+* A duplicate id.
+* A protocol the model doesn't declare.
+* A question with no label.
+* A choice with no choices.
+* A default that isn't a valid answer.
+* A `showWhen` that names a question that isn't there.
+
+A test also holds every integration to a protocol with a driver compiled in.
+
+Where there is no real server to run, there is no integration. The [roadmap](/roadmap/) says which ones are waiting on hardware.

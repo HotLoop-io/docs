@@ -75,7 +75,7 @@ sudo systemctl enable --now podman-auto-update.timer
 
 ## 测试过什么
 
-这些单元在 systemd 下以无 root 方式、在 Podman 6.1.3 上真实运行过。本地注册表代替了 ghcr.io，除主机端口外，随附的单元未作任何编辑。独立版和 PostgreSQL 版都做了三项检查。首次启动会等待容器健康。更新到新摘要后恢复健康，数据完好，在 PostgreSQL 版本中数据库容器未受触动。更新到一个启动即退出的镜像时，`podman auto-update` 报告为 `rolled back`，之前的摘要重新健康运行，之前的工作流仍在运行。以 root 安装在 Podman 4.9.3 上时，这些单元的早期版本在 systemd 下启动并重启。4.9 的 Quadlet 不支持 `Notify=healthy`，所以这些单元还带有 `--sdnotify=healthy`。
+这些单元在 systemd 下的 rootless Podman 6.1.3 上真实运行过。一个本地镜像仓库代替了 ghcr.io，提供的单元除主机端口外没有编辑过。独立版和 PostgreSQL 版都做了三项检查。第一次启动等到了容器变为健康。更新到新的摘要后，数据完好地恢复健康，在 PostgreSQL 版本里数据库容器没有被触动。更新到一个启动即退出的镜像时，`podman auto-update` 报告为 `rolled back`，之前的摘要重新健康运行，之前的工作流也仍在运行。作为 Podman 4.9.3 上的 root 安装，较早版本的单元在 systemd 下启动并重启。更新路径没有在那里运行，而且 4.9 的 Quadlet 不识别 `Notify=healthy`，所以这些单元还带有 `--sdnotify=healthy`。
 
 随后两个版本又以 root 安装的方式运行了一遍，这正是这些单元所说的运行方式，在 systemd 下的一次性特权容器里使用 Podman 5.8.7。同一个本地注册表充当 ghcr.io 的镜像，单元未作编辑。独立版：启动等待容器健康，被杀掉的容器恢复健康。更新到良好镜像后在新摘要上健康启动，更新到启动即退出的镜像时报告为 `rolled back`，良好的镜像重新运行。每次之后都运行了一个工作流。PostgreSQL，带服务器和一个额外的 worker：对服务器执行 `systemctl start` 会等到数据库、然后服务器都健康，被杀掉的服务器恢复了。更新到良好镜像后，服务器和 worker 都迁移了，数据库容器未受触动。更新到启动即退出的镜像后报告为 `rolled back`，两者都回到良好镜像，数据库依然未受触动。工作流在之前、之间和之后都运行过。阅读该输出时需要知道的一点是，服务器和 worker 共用一个镜像。当第一个回滚时，另一个转而显示 `true` 并伴随一次重启，最终仍落在良好镜像上。哪一个先回滚，每次运行都不同。
 

@@ -1,34 +1,46 @@
 ---
 title: "Alarmvarsler"
-description: "ntfy, Gotify, Discord, webhooks og e-post. Trykk Kvitter på telefonen, så er alarmen kvittert, signert og kan bare brukes én gang."
+description: "Send alarmer til ntfy, Gotify, Discord, webhooks og e-post, og kvitter for dem fra telefonen med en signert lenke som bare virker én gang."
 ---
 
-Alarmvarsling, siden 4.10.0, varsler en telefon når en alarm utløses klokken 03:00. Når en alarm **utløses**, sender HotLoop et varsel gjennom hver konfigurert og aktivert kanal hvis prioritetsgrense alarmen når. På i Helm-chartet siden 4.23.6 (`HOTLOOP_NOTIFY_ENABLED`), og sender ingenting før en kanal er aktivert med målet sitt: en installasjon uten noen å varsle har ingenting å konfigurere her.
+Ingen ser på en skjerm klokka 03:00, så HotLoop ringer opp personen som kan handle. Når en alarm **utløses**, sender den et varsel gjennom hver aktivert kanal der alarmen når prioritetsgulvet. Alarmoppringing har fulgt med siden 4.10.0 og er på i Helm-chartet siden 4.23.6 (`HOTLOOP_NOTIFY_ENABLED`). Den sender ingenting før du gir en kanal målet sitt. En utrulling uten noen å ringe, har ingenting å konfigurere.
 
-## Hvorfor bare "utløst"
+## Hvorfor bare «raised» ringer en telefon
 
-`alarm.Engine.OnTransition` utløses ved hver ISA-18.2-overgang: utløst, gått til normal, kvittert, utsatt, gjenopptatt. Denne pakken lytter til alle, men handler bare på én. Å varsle ved hver overgang ville fått telefonen til en operatør til å vibrere når han kvitterer sin egen alarm, når den går til normal av seg selv eller når noen utsetter den for et skift, og lært ham å streke bort varsler uten å lese dem, slik en alarm som flakker lærer oss å ignorere alarmer. Utløst er den eneste hendelsen som betyr "noe trenger et menneske som kanskje ikke ser på en skjerm akkurat nå", og det er hele grunnen til at denne pakken finnes.
+Alarmmotoren utløses ved hver ISA-18.2-overgang: raised, cleared, acked, shelved og unshelved. Denne pakken lytter til alle og handler på nøyaktig én. En oppringing ved hver overgang ville fått en operatørs telefon til å surre når de kvitterer sin egen alarm. Den ville surret igjen når alarmen går tilbake og når noen setter den på vent. Det lærer folk å sveipe bort oppringinger uleste, slik en skranglende alarm lærer dem å ignorere alarmer. Raised er den ene hendelsen som trenger et menneske som ikke er ved en skjerm. Så den er den eneste som ringer.
 
-Det eneste andre varselet er en eskalering: Alarmen ble utløst, ingen har kvittert, og policyen sier at neste person skal varsles. Det er den samme alarmen som fortsatt trenger noen, sagt på nytt til en annen, ikke en ny hendelse. Se "Eskalering".
+Den ene andre oppringingen er en eskalering. Ingen kvitterte alarmen, og policyen sier at neste person skal få beskjed, så den samme alarmen når noen andre. Se «Eskalering».
 
-Ett tilfelle ser ut som en gjenopptakelse, men er egentlig en utløsning. Hvis tilstanden oppstår mens en alarm er utsatt, har ingen blitt varslet. Når utsettelsen tar slutt (tiden gikk ut eller den ble gjenopptatt for hånd), registrerer motoren gjenopptakelsen og deretter en utløsning, og utløsningen varsler. En alarm som allerede var i alarm da den ble utsatt og fortsatt er det, kommer tilbake ukvittert, men varsler ikke igjen: Den varslet første gang.
+Ett tilfelle som ligner en unshelve, er egentlig en raise. Hvis tilstanden kommer opp mens en alarm er på vent, har ingen fått beskjed. Når ventingen slutter, ved tidsavbrudd eller for hånd, registrerer motoren unshelve og så en raise. Raisen ringer. En alarm som var i alarm da den ble satt på vent, og fortsatt er, kommer tilbake ukvittert uten en andre oppringing. Den ringte første gang.
 
-## Kanalene
+## Seks kanaler som ringer en telefon uten leverandør-SDK og uten betalt konto
 
-Seks, og det er hele listen (se "Varsler" i [veikartet for HotLoop](/nb/roadmap/) for det vi ikke gjør og hvorfor). Ingen krever noen leverandør-SDK eller betalt konto, i tråd med planen for dette prosjektet: Skyintegrasjoner er valgfrie utgående forbindelser en operatør setter opp, aldri noe denne appen trenger for å kjøre.
+Seks kanaler følger med, og det er hele listen. Se «Notifications» i [HotLoop roadmap](/nb/roadmap/) for hva vi ikke gjør og hvorfor. Ingen trenger leverandør-SDK eller betalt konto. Skyintegrasjoner er valgfrie utgående tilkoblinger en operatør konfigurerer, og appen trenger aldri en for å kjøre.
 
-- **ntfy**: et push-varsel til en telefon, med en **Kvitter**-knapp som kvitterer alarmen rett tilbake i HotLoop. Gratis, og du kan kjøre serveren på anleggsnettverket uten internett i det hele tatt. Se "Sette opp ntfy".
-- **Gotify**: et push-varsel til en telefon. Gratis, selvhostet, fungerer uten internett. Ingen knapper og ingen iPhone-app, så det er en personsøker, ikke toveis. Se "Sette opp Gotify".
-- **Tekstmelding**: en SMS til en telefon, sendt gjennom ditt EmberNET-telefonsystem (Rung). Én kort tekst til hvert nummer du lister opp, med alarmens prioritet, navn, melding og kilde. Ingen knapper, så det er en personsøker. Se «Tekstmeldinger».
-- **Discord-webhook**: en innbygging i en Discord-kanal, farget etter prioritet, med tag, verdi, grense, område og linje. Lim inn en URL, så fungerer det. Kritiske alarmer kan pinge en rolle. Ingen knapper. Se "Discord".
-- **Discord-bot**: den samme meldingen, med knappene **Kvitter** og **Utsett** som virker på alarmen og registrerer hvem som trykket. Trykkene kommer tilbake over en forbindelse HotLoop åpner til Discord, så anlegget trenger ingen offentlig adresse. Se "Discord".
+- **ntfy**: en push til en telefon med en **Acknowledge**-knapp som kvitterer alarmen rett tilbake i HotLoop. Den er gratis, og serveren kan kjøre på anleggsnettverket uten internett i det hele tatt. Se «Sett opp ntfy-pusher med en Acknowledge-knapp».
+- **Gotify**: en gratis, selvdrevet push som virker uten internett. Den har ingen knapper og ingen iPhone-app, så den ringer og tar ikke imot svar. Se «Sett opp Gotify-pusher på et anlegg uten internett».
+- **Tekstmelding**: en SMS gjennom EmberNET-telefonsystemet ditt (Rung). Hvert nummer du lister, får én kort tekst med alarmens prioritet, navn, melding og kilde. Den har ingen knapper, så den bare ringer. Se «Send alarmtekster gjennom telefonsystemet du allerede driver».
+- **Discord-webhook**: en embed i en Discord-kanal, farget etter prioritet, med tag, verdi, grense, område og linje. Lim inn en URL, så virker den, og Critical-alarmer kan pinge en rolle. Den har ingen knapper. Se «Discord ringer en kanal og tar imot Acknowledge- og Shelve-trykk».
+- **Discord-bot**: den samme meldingen med **Acknowledge**- og **Shelve**-knapper som virker på alarmen og registrerer hvem som trykket dem. Trykkene kommer tilbake over en tilkobling HotLoop åpner til Discord, så anlegget trenger ingen offentlig adresse. Se «Discord ringer en kanal og tar imot Acknowledge- og Shelve-trykk».
+- **Webhook**: en POST av HotLoops egen JSON-kropp til en konfigurert URL. Feltene er `alarmId`, `name`, `priority`, `priorityLabel`, `message`, `deviceId`, `tagName`, `raisedAt` og `event`. `event` er `raised`, eller `escalated` for en eskalering. Den virker med alt som tar JSON-en du sender, som ditt eget skript bak en liten HTTP-lytter, Node-RED, eller en «catch any webhook»-trigger i et arbeidsflytverktøy. Pekt mot et ntfy-emne ringer den med den rå JSON-en som tekst, så bruk ntfy-kanalen i stedet. En oppsummering (se «Hastighetsgrenser og oppsummeringer») har `event` `summary` og en `alarms`-liste som navngir hver alarm i den.
 
-- **Webhook**: en POST med HotLoops egen JSON-kropp (`alarmId`, `name`, `priority`, `priorityLabel`, `message`, `deviceId`, `tagName`, `raisedAt`, `event`, som er `raised`, eller `escalated` for en eskalering) til en konfigurert URL. Den fungerer med alt som tar imot den JSON-en du sender: ditt eget skript bak en liten HTTP-lytter, Node-RED eller en "hvilken som helst webhook"-trigger i et arbeidsflytverktøy. (Rettet mot et ntfy-emne varsler den, med rå JSON som tekst; bruk ntfy-kanalen over i stedet.) En oppsummering (se "Hastighetsgrenser og oppsummeringer") har `event` satt til `summary` og en `alarms`-liste som navngir hver alarm i den. Den fungerer ikke med tjenester som vil ha kroppen i sin egen form. Discord svarer 400 fordi det mangler `content` eller `embeds`. Slack, Teams og Google Chat vil ha sitt eget tekstfelt. Pushover vil ha feltene `token`, `user` og `message`, og PagerDutys Events API vil ha en `routing_key`, en `event_action` og en `payload`. Rett webhooken mot en av disse, så mislykkes hvert varsel. Discord har egne kanaler som bygger kroppen Discord venter; bruk dem.
-- **E-post over SMTP**: sendt gjennom det relaiet operatøren allerede har (en e-postserver i bedriften, SMTP-endepunktet til en leverandør av transaksjonsbaserte e-poster, et selvhostet relé). Ingen API-nøkkel, ingen leverandørbibliotek: `net/smtp` og en håndbygd ren tekstmelding. Mange telefoner viser allerede e-post som push-varsel av seg selv, og mange vaktverktøy godtar en e-post-til-SMS-adresse som "kontaktmetode", så denne ene kanalen dekker en betydelig del av "varsle en telefon" uten noen betalt avhengighet.
+Webhooken passer ikke tjenester som vil ha kroppen i sin egen form. Discord svarer 400 fordi det ikke finnes `content` eller `embeds`. Slack, Teams og Google Chat vil ha sitt eget tekstfelt. Pushover vil ha feltene `token`, `user` og `message`, og PagerDuty sitt Events API vil ha en `routing_key`, en `event_action` og en `payload`. For Discord, bruk Discord-kanalene, som bygger kroppen Discord forventer.
+
+- **E-post over SMTP**: sendt gjennom releet du allerede driver, enten en bedriftsmailserver, en leverandørs SMTP-endepunkt eller et selvdrevet rele. Det trenger ingen API-nøkkel og intet leverandørbibliotek, bare en ren tekstmelding HotLoop bygger selv. Mange telefoner viser e-post som en push av seg selv. Mange oppringingsverktøy godtar også en e-post-til-SMS-broadresse som kontaktmetode, så denne ene kanalen dekker det meste av «ring en telefon» uten at noe må kjøpes.
 
 ## Hvor alarmer går: Innstillinger
 
-Hver kanal er på som standard og hviler til den har et sted å sende. En aktivert kanal uten mål hindrer aldri HotLoop i å starte, den venter og sier det. En administrator gir hver sitt mål under Innstillinger, "Hvor alarmer og målinger går": webhook-URL-en, e-postreléet og mottakerne, ntfy-serveren og emnet, Gotify-serveren og tokenet, Discord-webhook-URL-en, tokenet og kanalen til Discord-boten, og brokeren og Sparkplug-gruppen til edge-publisereren. Hver viser hva den gjør (sender, venter på et mål, av) og hva den mangler.
+Hver kanal er på som standard og i hvile til den har et sted å sende. En aktivert kanal uten mål hindrer aldri HotLoop i å starte, så den venter og sier det. En admin gir hver kanal målet sitt under Settings, «Hvor alarmer og målinger går»:
+
+- webhook-URL-en
+- e-postreleet og mottakerne
+- ntfy-serveren og emnet
+- Gotify-serveren og tokenet
+- Discord-webhook-URL-en
+- Discord-botens token og kanal
+- edge-utgiverens megler og Sparkplug-gruppe
+
+Hver kanal viser hva den gjør (sender, venter på et mål, av) og hva den mangler.
 
 - Alarmkanalene gjelder i det øyeblikket innstillingen lagres: dispatcheren bygges om på stedet, det de gamle kanalene holdt tilbake går ut først, og Discord-botens tilkobling lukkes før en ny åpnes. **Send en test** (`POST /api/notify/test`) når da kanalen som nettopp ble lagret.
 - Edge-publisereren eier en køfil og en Sparkplug-node, så målet leses når HotLoop starter. Skjermen sier "Saved, applies when HotLoop restarts".
@@ -37,25 +49,25 @@ Hver kanal er på som standard og hviler til den har et sted å sende. En aktive
 - En bryter per kanal slår den av for godt: av betyr ingen kanal, ingen sending.
 - `GET /api/destinations` og `PUT /api/destinations/{kind}` er rutene; PUT krever `settings.write`. Se [HTTP-API-et](/nb/iot/api/).
 
-## Webhook-URL-en blir aldri skrevet ut
+## Hold webhook-URL-en ute av hver logg
 
-For mange mottakere er URL-en passordet. Discord legger tokenet i stien (`/api/webhooks/{id}/{token}`), ntfy tar det som `?auth=`, Google Chat som `?key=` og `?token=`. Alle som har URL-en kan poste i kanalen din. Derfor, når en sending mislykkes, navngir feilen skjemaet og verten og ingenting annet:
+For mange mottakere er URL-en passordet. Discord legger tokenet i stien (`/api/webhooks/{id}/{token}`), ntfy tar det som `?auth=`, og Google Chat som `?key=` og `?token=`. Alle som har URL-en, kan poste til kanalen din. Så når en sending feiler, navngir feilen skjemaet og verten og ingenting annet:
 
 ```
 webhook request to https://discord.com failed: context deadline exceeded
 webhook https://ntfy.example.com returned 401 Unauthorized
 ```
 
-Det er den samme teksten i loggen, i revisjonshendelsen og i svaret fra `POST /api/notify/test`. Verten er nok til å se hvilken mottaker som feilet; stien og spørringen forlater aldri prosessen. En URL som ikke består valideringen ved oppstart, gjentas heller ikke i den feilen. Trenger du å se URL-en, se på `HOTLOOP_NOTIFY_WEBHOOK_URL` der du satte den.
+Den samme teksten står i loggen, i revisjonshendelsen og i `POST /api/notify/test`-svaret. Verten er nok til å se hvilken mottaker som gikk i stykker, og stien og spørringen forlater aldri prosessen. En URL som feiler valideringen ved oppstart, gjentas heller ikke i den feilen. For å se URL-en, les `HOTLOOP_NOTIFY_WEBHOOK_URL` der du satte den.
 
-## Sette opp ntfy
+## Sett opp ntfy-pusher med en Acknowledge-knapp
 
-[ntfy](https://ntfy.sh) er en publiser/abonner-push-server. HotLoop publiserer hver alarm til et emne; ntfy-appen på telefonen abonnerer på det.
+[ntfy](https://ntfy.sh) er en publiser/abonner-pushserver. HotLoop publiserer hver alarm til et emne, og ntfy-appen på telefonen abonnerer på det.
 
-1. Kjør en server, eller bruk ntfy.sh. På et anleggsnettverk kjører du din egen (`binwiederhier/ntfy`, én container) og låser den ned: Sett `auth-default-access: deny-all`, opprett en bruker for HotLoop som kan skrive til emnet, og én per person som kan lese det. På ntfy.sh, eller en hvilken som helst server alle kan nå, **er emnenavnet passordet**: Alle som gjetter det, leser alarmene dine. Gjør det langt og tilfeldig.
+1. Kjør en server, eller bruk ntfy.sh. På et anleggsnettverk, kjør din egen (`binwiederhier/ntfy`, én container) og lås den ned. Sett `auth-default-access: deny-all`, lag en bruker for HotLoop som kan skrive emnet, og én bruker per person som kan lese det. På ntfy.sh, eller en hvilken som helst server alle kan nå, **er emnenavnet passordet**, fordi alle som gjetter det, leser alarmene dine. Gjør det langt og tilfeldig.
 2. Gi HotLoop et tilgangstoken (`ntfy token add hotloop`) eller et brukernavn og passord for den brukeren.
-3. Sett `HOTLOOP_PUBLIC_URL` til adressen en telefon når HotLoop på, for eksempel `https://hotloop.plant.example`. Uten den kommer varselet likevel frem, men uten Kvitter-knapp og uten trykk for å åpne, fordi telefonen ikke ville hatt noe sted å sende noen av dem.
-4. Konfigurer det og start på nytt:
+3. Sett `HOTLOOP_PUBLIC_URL` til adressen en telefon når HotLoop på, for eksempel `https://hotloop.plant.example`. Uten den kommer varselet likevel frem, men uten Acknowledge-knapp og uten trykk-for-å-åpne, fordi telefonen ikke har noe sted å sende noen av delene.
+4. Konfigurer den og start på nytt:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -66,9 +78,9 @@ HOTLOOP_NOTIFY_NTFY_TOKEN=tk_...
 HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 ```
 
-5. `POST /api/notify/test` sender et testvarsel. Det har ingen Kvitter-knapp, fordi det ikke finnes noen alarm bak det å kvittere.
+5. `POST /api/notify/test` sender et testvarsel. Det har ingen Acknowledge-knapp, fordi ingen alarm ligger bak det å kvittere.
 
-URL-en er bare serveren. Emnet har sin egen innstilling, aldri i URL-en: Slik vet HotLoop hvilken del som er hemmeligheten og holder den utenfor hver feil, loggline og revisjonshendelse.
+URL-en er bare serveren. Emnet går i sin egen innstilling og aldri i URL-en. Det forteller HotLoop hvilken del som er hemmeligheten, så den holdes ute av hver feil, loggline og revisjonshendelse.
 
 Det som kommer frem:
 
@@ -81,17 +93,17 @@ Det som kommer frem:
 | Trykk | Åpner alarmlisten i HotLoop, når `HOTLOOP_PUBLIC_URL` er satt |
 | Knapp | **Kvitter**, når `HOTLOOP_PUBLIC_URL` er satt. Se "Kvitteringslenker" |
 
-### Slik fungerer iPhone-varsler
+### iPhone og ntfy på et anlegg uten internett
 
-Android fungerer helt uten internett: ntfy-appen holder sin egen forbindelse til serveren din og får hver melding umiddelbart over Wi-Fi på anlegget.
+Android virker uten internett i det hele tatt. ntfy-appen holder sin egen tilkobling til serveren din og får hver melding øyeblikkelig over anleggets Wi-Fi.
 
-iPhone gjør ikke det. Apple slipper bare push gjennom sine egne servere (APNs), og bare ntfy.sh kan snakke med APNs. En selvhostet server må konfigureres med `upstream-base-url: https://ntfy.sh`, og da videresender den en henteforespørsel (uten meldingsinnhold, bare "noe kom inn på dette emnet") til ntfy.sh, som vekker telefonen, som deretter henter meldingen fra serveren din. Så på et anlegg uten internett får ikke iPhone umiddelbare varsler fra en selvhostet ntfy. De ser dem når appen åpnes. Hvis folkene dine bruker iPhone og anlegget er avskåret fra internett, er ikke ntfy personsøkeren din; e-post gjennom et relé er det, eller Discord hvis anlegget kan nå det. Gotify har ingen iPhone-app i det hele tatt.
+iPhoner tar ett ekstra steg. Apple slipper bare en push gjennom sine egne servere (APNs), og bare ntfy.sh kan snakke med APNs. Konfigurer en selvdrevet server med `upstream-base-url: https://ntfy.sh`. Den videresender da en pollforespørsel til ntfy.sh uten meldingsinnhold, bare «noe kom på dette emnet». ntfy.sh vekker telefonen. Telefonen henter meldingen fra serveren din. På et anlegg uten internett ser iPhoner selvdrevne ntfy-meldinger når appen åpnes. Har folkene dine iPhoner i et luftgapet anlegg? Ring gjennom e-post over et rele, eller gjennom Discord hvis anlegget kan nå det. Gotify har ingen iPhone-app i det hele tatt.
 
-Kvitter-knappen er en forespørsel fra telefonen til `HOTLOOP_PUBLIC_URL`, så telefonen må kunne nå den adressen: på Wi-Fi på anlegget, eller gjennom det VPN-et du bruker. Den fungerer likt på begge plattformer.
+Acknowledge-knappen er en forespørsel fra telefonen til `HOTLOOP_PUBLIC_URL`. Telefonen trenger en rute til den adressen, på anleggets Wi-Fi eller gjennom VPN-en din. Det virker likt på begge plattformer.
 
-## Sette opp Gotify
+## Sett opp Gotify-pusher på et anlegg uten internett
 
-[Gotify](https://gotify.net) er en liten selvhostet push-server med en Android-app. Ingen internett nødvendig, ingen konto noe sted.
+[Gotify](https://gotify.net) er en liten selvdrevet pushserver med en Android-app. Den trenger ikke internett og ingen konto noe sted.
 
 1. Kjør `gotify/server` og logg inn i nettgrensesnittet.
 2. Under **Apps**, opprett et program som heter HotLoop. Kopier tokenet.
@@ -105,27 +117,27 @@ HOTLOOP_NOTIFY_GOTIFY_TOKEN=A...
 HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 ```
 
-Tokenet går i `X-Gotify-Key`-headeren, aldri som `?token=` i URL-en, der det ville havnet i tilgangsloggen til hver proxy.
+Tokenet går i `X-Gotify-Key`-headeren. Det går aldri i URL-en som `?token=`, der det ville havnet i hver proxys tilgangslogg.
 
-Prioritetene tilsvarer det Android-appen gjør med dem: Kritisk 10 og Høy 8 er høy viktighet (lyd og et varsel som dukker opp), Middels 5 er et vanlig varsel med lyd, Lav 2 er stille. Meldingen er Markdown (alarmens navn i fet, detaljene som liste, alarmens egen tekst escapet slik at et navn med en stjerne leses som det navnet), og et trykk åpner alarmlisten i HotLoop når `HOTLOOP_PUBLIC_URL` er satt.
+Prioriteter kobles til det Android-appen gjør med dem. Critical 10 og High 8 er høy viktighet, med lyd og en varselboble. Medium 5 er et vanlig varsel med lyd, og Low 2 er stille. Meldingen er Markdown, med alarmens navn i fet skrift og detaljene som en liste. Alarmens egen tekst escapes, så et navn med en stjerne i leses som det navnet. Å trykke på det åpner HotLoops alarmliste når `HOTLOOP_PUBLIC_URL` er satt.
 
-**Ingen kvittering.** Gotify-varsler har ingen handlingsknapper, så det er ingen måte å legge en Kvitter-knapp på et, og vi later ikke som med en lenke som kvitterer på en vanlig GET: Lenkeforhåndsvisere og sikkerhetsskannere åpner lenker av seg selv, og en alarm må aldri kvitteres av en robot. Kvitter i HotLoop. **Ingen iPhone-app** heller.
+**Kvitter i HotLoop.** Gotify-varsler har ingen handlingsknapper, og vi later ikke som med en lenke som kvitterer på en vanlig GET. Lenkeforhåndsvisere og sikkerhetsskannere åpner lenker av seg selv. En robot må aldri kvittere en alarm. Gotify har også **ingen iPhone-app**.
 
-## Tekstmeldinger
+## Send alarmtekster gjennom telefonsystemet du allerede driver
 
-HotLoop sender en tekst gjennom telefonsystemet du allerede kjører, Rung, og snakker aldri selv med en operatør. Under **Innstillinger > Hvor alarmer og avlesninger går**, åpne **Tekstmelding** og skriv inn tre ting:
+HotLoop sender en tekst gjennom Rung, telefonsystemet du allerede driver, og snakker aldri selv med en operatør. Under **Settings > Where alarms and readings go**, åpne **Text message** og skriv inn tre ting:
 
-- **Endepunkt for telefonsystemet**: tekstendepunktet til din Rung. En installasjon uten identiteten starter og kjører som alltid, uten tunnel og uten tekster.
-- **Token**: tokenet Rung utstedte for denne utplasseringen. Det er en hemmelighet og vises aldri igjen.
-- **Telefonnumre**: kommaseparert, USA eller Canada, skrevet på hvilken som helst måte (`216-555-0100`, `+1 216 555 0100`).
+- **Phone system endpoint**: Rungs tekstendepunkt. På EmberNET har en pod ingen DNS for Flux-navn, så HotLoop kjører EmberNETs Flux-tunnel ved siden av appen (chartets Flux-sidecar, på som standard, startet når Store har laget utgivelsens Flux-identitet). En installasjon uten identiteten starter og kjører som alltid, uten tunnel og uten tekster.
+- **Token**: tokenet Rung lagde for denne utrullingen. Det er en hemmelighet og vises aldri igjen.
+- **Phone numbers**: kommaseparert, USA eller Canada, skrevet på hvilken som helst måte (`216-555-0100`, `+1 216 555 0100`).
 
-Hver alarm på kanalens prioritet eller høyere (Høy som standard) blir én tekst til hvert nummer, for eksempel `Critical: Battery voltage very low, Battery at 41.20 V, below 42 V (shunt/battery_voltage)`. En tekst kuttes ved 450 tegn. En oppsummering nevner de tre første alarmene og teller resten. Et nummer Rung avviser, holder ikke tilbake de andre, og feilen sier hvor mange som mislyktes, aldri hvilket nummer. Chartet tar de samme innstillingene under `notify.sms` (`url`, `token` eller `existingSecret`, `to`, `minPriority`), og miljøet som `HOTLOOP_NOTIFY_SMS_URL`, `_TOKEN`, `_TO`, `_MIN_PRIORITY` og `_ENABLED`.
+Hver alarm på eller over kanalens prioritet (High som standard) blir én tekst til hvert nummer. Et eksempel er `Critical: Battery voltage very low, Battery at 41.20 V, below 42 V (shunt/battery_voltage)`. En tekst kuttes ved 450 tegn, og en oppsummering navngir de tre første alarmene og teller resten. Et nummer Rung avviser, holder ikke tilbake de andre. Feilen sier hvor mange som feilet og aldri hvilket nummer. Chartet tar de samme innstillingene under `notify.sms` (`url`, `token` eller `existingSecret`, `to`, `minPriority`). Miljøet tar dem som `HOTLOOP_NOTIFY_SMS_URL`, `_TOKEN`, `_TO`, `_MIN_PRIORITY` og `_ENABLED`.
 
-## Discord
+## Discord ringer en kanal og tar imot Acknowledge- og Shelve-trykk
 
-To veier inn. Webhooken er en personsøker: lim inn en URL, få alarmer i en kanal. Boten er toveis: de samme meldingene med knappene **Kvitter** og **Utsett**, og revisjonssporet sier hvilken person som trykket. Begge trenger at anlegget når Discord over internett (utgående HTTPS til `discord.com`, og for boten en WebSocket til `*.discord.gg`). Ingen av dem trenger at Discord når anlegget.
+Discord kommer på to måter. Webhooken er en pager, så du limer inn en URL og alarmer lander i en kanal. Boten er en toveis som sender de samme meldingene pluss **Acknowledge**- og **Shelve**-knapper, og revisjonssporet sier hvilken person som trykket dem. Begge trenger at anlegget når Discord over internett. Det betyr utgående HTTPS til `discord.com` og, for boten, en WebSocket til `*.discord.gg`. Ingen av dem trenger at Discord når anlegget.
 
-### Det som kommer frem
+### Hva som kommer i Discord-kanalen
 
 | <span class="sr-only">Detaljer</span> | <span class="sr-only">Detaljer</span> |
 |---|---|
@@ -137,21 +149,21 @@ To veier inn. Webhooken er en personsøker: lim inn en URL, få alarmer i en kan
 | Bunntekst | `HotLoop | <HOTLOOP_PLANT_NAME>`, slik at en server med flere anlegg kan skille dem (bare `HotLoop` når anleggsnavnet ikke er satt) |
 | Knapper (bare bot) | Kvitter, Utsett 1 t, Åpne i HotLoop |
 
-En flom blir en oppsummering, som på alle andre kanaler: De fem første går ut, så én melding som lister resten, med så mange navn som får plass og et tall for de andre, slik at tallet aldri kuttes.
+En flom blir en oppsummering, som på hver annen kanal. De første fem går ut. Én melding lister så resten, med et antall for de andre så antallet aldri kuttes.
 
-Discord avviser en melding som er for lang (2000 tegn tekst, 256 tittel, 4096 beskrivelse, 25 felt, 6000 til sammen), og en avvist melding er et varsel som ikke gikk ut. Derfor kutter HotLoop til den passer, ved en tegngrense, med `...` der det ble kuttet.
+Discord avviser en melding som er for lang: 2000 tegn tekst, 256 tittel, 4096 beskrivelse, 25 felt og 6000 til sammen. En avvist melding er en oppringing som aldri gikk ut. Så HotLoop kutter til den passer ved en tegngrense og markerer kuttet med `...`.
 
 ### Ingen blir pinget ved en feil
 
-Hver melding går ut med `allowed_mentions: {"parse": []}`. Uten den pinger Discord alt teksten nevner, så en alarm som noen kalte "@everyone tank overflow" ville vekket hele serveren. Med den pinger ingenting i teksten noen. Det eneste unntaket er rollen du konfigurerer for Kritisk (`..._CRITICAL_ROLE`), som er navngitt eksplisitt som den eneste tillatte omtalen, og bare på en kritisk alarm eller en oppsummering med en kritisk alarm i. Et testvarsel pinger aldri. Alarmens egen tekst escapes også som Markdown, så et navn med `*` leses som det navnet, og en `<@&role>` i et navn vises, ikke brukes.
+Hver melding går ut med `allowed_mentions: {"parse": []}`. Uten den pinger Discord det teksten nevner, så en alarm noen kalte «@everyone tank overflow» ville vekket hele serveren. Med den pinger ingenting i teksten noen. Det ene unntaket er rollen du konfigurerer for Critical (`..._CRITICAL_ROLE`). Den er den eneste tillatte omtalen, og bare på en Critical-alarm eller en oppsummering som har en. Et testvarsel pinger aldri. Alarmens egen tekst er også Markdown-escapet. Et navn med `*` i leses som det navnet, og en `<@&role>` i et navn vises og brukes aldri.
 
-For at pinget skal virke, må rollen kunne nevnes: Slå på **Tillat alle å nevne denne rollen** i rolleinnstillingene på serveren, eller gi boten tillatelsen **Nevn @everyone, @here og alle roller**.
+For at pingen skal virke, må rollen kunne nevnes. I serverens rolleinnstillinger, slå på **Allow anyone to @mention this role**. Eller gi boten tillatelsen **Mention @everyone, @here, and All Roles**.
 
 ### Discords hastighetsgrenser og utestengelser
 
-Discord svarer "for fort" med en 429 og sier hvor lenge du skal vente, i kroppen (`retry_after`, på millisekundet) og i `X-RateLimit-Reset-After`. Så lenge venter HotLoop før nytt forsøk, innenfor de vanlige tre forsøkene og 30 sekundene (se "Nye forsøk"). Når Discord sier at budsjettet er brukt opp før det avviser (`X-RateLimit-Remaining: 0`), venter neste sending på tilbakestillingen i stedet for å trekke en 429.
+Discord svarer «too fast» med en 429 og sier hvor lenge det skal ventes. Det gir tiden i kroppen (`retry_after`, til millisekundet) og i `X-RateLimit-Reset-After`. HotLoop venter så lenge før nytt forsøk, innenfor de vanlige tre forsøkene og 30 sekundene (se «Nye forsøk»). Når Discord sier at budsjettet er brukt før det avviser (`X-RateLimit-Remaining: 0`), venter neste sending på tilbakestillingen og trekker aldri en 429.
 
-Discord utestenger adressen til alt som samler 10 000 avviste forespørsler (401, 403, 429) på ti minutter, og utestengelsen tar med seg alle Discord-integrasjoner på den adressen. Derfor, når Discord svarer **401, 403 eller 404** (en feil eller slettet webhook, et dårlig bot-token, en kanal boten ikke ser), **slår HotLoop av den kanalen** etter den ene forespørselen. Den logger det én gang, hver alarm etter det avvises uten forespørsel (og revideres som ikke sendt, så "ble noen varslet" fortsatt har et svar), og det vises i `GET /api/diagnostics` under `notify.channels`, med årsaken og når:
+Discord utestenger adressen til alt som samler 10,000 avviste forespørsler (401, 403, 429) på ti minutter. Utestengelsen tar hver Discord-integrasjon på den adressen med seg. Så når Discord svarer **401, 403 eller 404**, **slår HotLoop den kanalen av** etter den ene forespørselen. Disse svarene betyr en feil eller slettet webhook, et dårlig bot-token eller en kanal boten ikke ser. HotLoop logger det én gang. Hver alarm etter det avvises uten en forespørsel og revideres som ikke sendt. Så «ble noen varslet» har fortsatt et svar. Kanalen vises i `GET /api/diagnostics` under `notify.channels`, med årsaken og tidspunktet:
 
 ```json
 {"channel": "discord-webhook", "broken": true,
@@ -159,13 +171,13 @@ Discord utestenger adressen til alt som samler 10 000 avviste forespørsler (401
  "since": "2026-09-27T03:00:01Z"}
 ```
 
-Rett innstillingen og start HotLoop på nytt. En 500 eller ingen svar i det hele tatt slår ingenting av; de prøves på nytt som på alle andre kanaler.
+Rett innstillingen og start HotLoop på nytt. En 500 eller ikke noe svar i det hele tatt slår ingenting av, og HotLoop prøver de på nytt som for hver annen kanal.
 
-### Sette opp webhooken
+### Sett opp Discord-webhooken
 
-1. Åpne kanalens innstillinger i Discord (tannhjulet), **Integrasjoner**, **Webhooker**, **Ny webhook**. Gi den navnet HotLoop. **Kopier webhook-URL**.
-2. Valgfritt: en rolle som pinges på Kritisk. Slå på **Utviklermodus** (Brukerinnstillinger, Avansert), høyreklikk deretter på rollen i Serverinnstillinger, Roller, og **Kopier rolle-ID**. Det er et tall, ikke et navn.
-3. Konfigurer det og start på nytt:
+1. Åpne kanalens innstillinger i Discord (tannhjulet), så **Integrations**, **Webhooks**, **New Webhook**. Gi den navnet HotLoop og velg **Copy Webhook URL**.
+2. Valgfritt: velg en rolle som skal pinges ved Critical. Slå på **Developer Mode** (User Settings, Advanced), høyreklikk så rollen i Server Settings, Roles, og velg **Copy Role ID**. Det er et tall, ikke et navn.
+3. Konfigurer den og start på nytt:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -177,24 +189,24 @@ HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 
 4. `POST /api/notify/test` sender en testmelding.
 
-**Hele URL-en er passordet.** Alle som har den kan poste i kanalen din som webhooken. HotLoop skriver den aldri ut: ikke i loggen, ikke i en feil, ikke i en revisjonshendelse, ikke i et API-svar, og en URL som ikke består valideringen ved oppstart, gjentas heller ikke i den feilen. I Helm-chartet går den i en Secret. Hvis den lekker, slett webhooken i Discord og lag en ny.
+**Hele URL-en er passordet.** Alle som har den, kan poste til kanalen din som webhooken. HotLoop skriver den aldri ut, så den holdes ute av loggen, hver feil, hver revisjonshendelse og hvert API-svar. En URL som feiler valideringen ved oppstart, gjentas heller ikke i den feilen. I Helm-chartet går den i en Secret. Hvis den lekker, slett webhooken i Discord og lag en ny.
 
-En webhook kan ikke bære en knapp som gjør noe, så det finnes ingen Kvitter her. Tittelen lenker til alarmlisten i HotLoop. For knapper, bruk boten.
+En webhook kan ikke bære en knapp som gjør noe, så den har ingen Acknowledge. Tittelen lenker til alarmlisten i HotLoop. For knapper, bruk boten.
 
-### Sette opp boten
+### Sett opp Discord-boten for Acknowledge- og Shelve-knapper
 
-1. Gå til [Discords utviklerportal](https://discord.com/developers/applications), **New Application**, kall den HotLoop. **Application ID** på siden General Information er det invitasjonslenken trenger.
-2. Fanen **Bot**: **Reset Token** og kopier det. Discord viser det bare én gang. Det er `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN`. På samme side slår du av **Public Bot**, så ingen andre enn du kan legge den til på en server, og lar alle tre **Privileged Gateway Intents** stå av. HotLoop ber Discord om ingen hendelser i det hele tatt (intents 0); knappetrykk kommer uansett.
-3. Inviter den til serveren din med det minste den trenger, View Channels, Send Messages og Embed Links (tillatelser `19456`), og ingen annen scope enn `bot`:
+1. Gå til [Discords utviklerportal](https://discord.com/developers/applications), velg **New Application** og kall den HotLoop. **Application ID** på General Information-siden er det invitasjonslenken trenger.
+2. På **Bot**-fanen, velg **Reset Token** og kopier det, fordi Discord viser det én gang. Det er `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN`. På samme side slår du **Public Bot** av, så bare du kan legge den til på en server, og lar alle tre **Privileged Gateway Intents** stå av. HotLoop ber Discord om ingen hendelser i det hele tatt (intents 0), og knappetrykk kommer uansett.
+3. Inviter den til serveren din med det minste den trenger: View Channels, Send Messages og Embed Links (tillatelser `19456`), og ingen annen scope enn `bot`:
 
 ```
 https://discord.com/oauth2/authorize?client_id=<APPLICATION ID>&scope=bot&permissions=19456
 ```
 
-   Legg til **Mention @everyone, @here, and All Roles** (`permissions=150528`) bare hvis Kritisk-rollen ikke kan nevnes og du helst ikke vil gjøre den det. Å redigere sin egen melding etter et trykk krever ingen tillatelse; det går gjennom selve trykket.
-4. Kanalen: Med Utviklermodus på, høyreklikk på den, **Kopier kanal-ID**. Hvis kanalen er privat, legg til rollen til boten.
-5. Rollene som kan trykke på knappene. Lag en rolle (si "Alarm ack"), gi den til de som kan kvittere fra Discord, og kopier id-en. Utsett tar en alarm av listen i én time, så den har en egen innstilling; den kan være den samme rollen eller en snevrere.
-6. Konfigurer det og start på nytt:
+   Legg til **Mention @everyone, @here, and All Roles** (`permissions=150528`) når Critical-rollen ikke kan nevnes og du heller vil la det være slik. Å redigere sin egen melding etter et trykk trenger ingen tillatelse, fordi det går gjennom selve trykket.
+4. Kopier kanal-id-en. Med Developer Mode på, høyreklikk kanalen og velg **Copy Channel ID**. Hvis kanalen er privat, legg botens rolle til i den.
+5. Navngi rollene som kan trykke knappene. Lag en rolle, si «Alarm ack», gi den til folkene som kan kvittere fra Discord, og kopier id-en. Å sette på vent tar en alarm av listen i en time, så den har sin egen innstilling. Den kan være samme rolle eller en snevrere.
+6. Konfigurer den og start på nytt:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -207,50 +219,50 @@ HOTLOOP_NOTIFY_DISCORD_BOT_CRITICAL_ROLE=323456789012345678
 HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 ```
 
-7. Loggen sier `connected to the Discord Gateway; Discord buttons work`, og `GET /api/diagnostics` viser `"gateway": {"connected": true}` under `discord`-kanalen. `POST /api/notify/test` poster en testmelding (uten knapper, det finnes ingen alarm bak den).
+7. Loggen sier `connected to the Discord Gateway; Discord buttons work`, og `GET /api/diagnostics` viser `"gateway": {"connected": true}` under `discord`-kanalen. `POST /api/notify/test` poster en testmelding uten knapper, fordi ingen alarm ligger bak den.
 
-**Før du setter rollene, kan ingen trykke på noe.** Med `HOTLOOP_NOTIFY_DISCORD_BOT_ACK_ROLES` eller `_SHELVE_ROLES` tomme, avvises hvert trykk på den knappen, personen som trykker får vite hvilken innstilling som er tom, og HotLoop sier det ved oppstart:
+**Før du setter rollene, kan ingen trykke på noe.** Med `HOTLOOP_NOTIFY_DISCORD_BOT_ACK_ROLES` eller `_SHELVE_ROLES` tom, avvises hvert trykk på den knappen. Personen som trykker, får vite hvilken innstilling som er tom, og HotLoop sier det ved oppstart:
 
 ```
 WARN NOBODY can acknowledge alarms from Discord, because HOTLOOP_NOTIFY_DISCORD_BOT_ACK_ROLES is empty...
 ```
 
-En knapp som hvem som helst på serveren kan trykke på, er ikke en standard å levere: Servere samler folk.
+En knapp alle på serveren kan trykke, er ingen standard å levere, fordi servere samler folk.
 
-**Hvem som trykket.** En kvittering fra Discord registreres under `discord:<username>#<user id>` (id-en, fordi et Discord-brukernavn kan endres og id-en ikke), med notatet "acknowledged from Discord by alice (1010...)". For å registrere den under HotLoop-brukeren i stedet, tilordne dem: `HOTLOOP_NOTIFY_DISCORD_BOT_USERS=101010101010101010=alice,202020202020202020=bob`. Tilordningen navngir bare aktøren. Den sjekker ikke HotLoop-brukerens tillatelser: Discord-rollen avgjør hvem som kan trykke.
+**Hvem som trykket.** En kvittering fra Discord registreres under `discord:<username>#<user id>`, med notatet «acknowledged from Discord by alice (1010...)». Den bruker id-en fordi et Discord-brukernavn kan endres og id-en ikke kan det. For å registrere den under HotLoop-brukeren i stedet, koble dem: `HOTLOOP_NOTIFY_DISCORD_BOT_USERS=101010101010101010=alice,202020202020202020=bob`. Koblingen navngir bare aktøren. Den sjekker ikke HotLoop-brukerens tillatelser, fordi Discord-rollen avgjør hvem som kan trykke.
 
-**Utsett** utsetter i `HOTLOOP_NOTIFY_DISCORD_BOT_SHELVE`, en time som standard, høyst 24 timer som enhver utsettelse. Det er en fast tid, ikke en meny: Klokken 03:00 slår én knapp som gjør én kjent ting en nedtrekksliste. Den avviser en alarm som er tilbake til normal (å utsette den ville skjult det som utløser den neste gang) og en som allerede er utsatt.
+**Shelve** setter på vent i `HOTLOOP_NOTIFY_DISCORD_BOT_SHELVE`, én time som standard og høyst 24 timer, som enhver shelve. Det er en fast tid og ikke en meny. Klokka 03:00 slår én knapp som gjør én kjent ting, en nedtrekksmeny. Den avviser en alarm som er tilbake til normal, siden å sette den på vent ville skjult neste utløsning. Den avviser også en som allerede er satt på vent.
 
-Etter et trykk sier meldingen hvem som gjorde hva og når, og begge knappene blir grå, så neste person som ser i kanalen ser at det er håndtert. Et avvist trykk besvares bare overfor personen som trykket, med årsaken, og registreres i systemloggen.
+Etter et trykk sier meldingen hvem som gjorde hva og når, og begge knappene blir grå. Den neste som åpner kanalen, ser at det er tatt hånd om. Et avvist trykk besvares bare til personen som trykket, med begrunnelsen. HotLoop registrerer det også i systemloggen.
 
-### Hvordan et trykk godkjennes
+### Hvordan et knappetrykk autoriseres
 
-Samme maskineri som ntfys Kvitter-lenke (se "Kvitteringslenker"), pluss Discords eget ord om hvem som trykket:
+Et trykk bruker samme maskineri som ntfys Acknowledge-lenke (se «Kvitteringslenker»), pluss Discords eget ord om hvem som trykket:
 
-- **Knappen er signert.** Hver knapp bærer et token signert med den samme hemmeligheten som kvitteringslenkene, for den handlingen (kvittere eller utsette, signert inn, så den ene ikke kan spilles av på nytt som den andre), på den alarmen, utløst i det øyeblikket. Discord tillater en knapp 100 tegn data og en alarm-id kan være 64, så dette er en kompakt form av samme påstand: 8 byte utløsningstid, 4 utløpstid og en 96-bits HMAC. Å forfalske ett betyr å gjette 96 bit, ett Discord-trykk per gjetning, fra innsiden av serveren og med riktig rolle.
-- **Personen har en rolle du har navngitt.** Discord forteller boten rollene til den som trykker sammen med trykket, over botens egen autentiserte forbindelse. Alle som kan dele ut roller på serveren din kan dele ut denne, så behandle de rollene som tillatelsen de er.
-- **Forekomsten er fortsatt gjeldende.** Motoren sjekker, under sin egen lås, at alarmens nåværende utløsning er den på knappen. Gårsdagens melding kan ikke kvittere dagens utløsning.
-- **Én gang.** Den første handlingen på en forekomst fra et hvilket som helst varsel (ntfy eller Discord) registreres, og hver senere avvises. To som trykker samtidig: Én vinner, den andre får beskjed.
-- **Utløper.** Etter `HOTLOOP_NOTIFY_ACK_TTL` (12 timer) slutter knappene å virke; handle i HotLoop i stedet.
+- **Knappen er signert.** Hver knapp bærer et token signert med samme hemmelighet som kvitteringslenkene, for den handlingen, på den alarmen, utløst i det øyeblikket. Handlingen (acknowledge eller shelve) er signert inn, så én kan ikke spilles av på nytt som den andre. Discord tillater en knapp 100 tegn data og en alarm-id kan være 64, så dette er en kompakt form av samme påstand: 8 byte utløsningstid, 4 av utløp og en 96-bit HMAC. Å forfalske en betyr å gjette 96 bit, ett Discord-trykk per gjetning, fra innsiden av serveren med riktig rolle.
+- **Personen har en rolle du navnga.** Discord forteller boten trykkerens roller med trykket, over botens egen autentiserte tilkobling. Alle som kan dele ut roller på serveren din, kan dele ut denne, så behandle de rollene som tillatelsen de er.
+- **Forekomsten er fortsatt gjeldende.** Motoren sjekker, under sin egen lås, at alarmens gjeldende utløsning er den på knappen, så gårsdagens melding ikke kan kvittere dagens utløsning.
+- **Én gang.** Den første handlingen på en forekomst fra et hvilket som helst varsel, ntfy eller Discord, registreres og hver senere avvises. Når to trykker samtidig, vinner én og den andre får beskjed.
+- **Utløpende.** Etter `HOTLOOP_NOTIFY_ACK_TTL` (12 timer) slutter knappene å virke, så du handler i HotLoop i stedet.
 
-Bot-tokenet er en legitimasjon for hele boten. Det logges aldri, står aldri i en feil, aldri i et API-svar; i Helm-chartet går det i en Secret. Det samme gjelder interaksjonstokenet til hvert trykk, som Discord gir boten i femten minutter til å svare. Hvis bot-tokenet lekker, tilbakestill det i utviklerportalen.
+Bot-tokenet er en legitimasjon for hele boten. HotLoop logger det aldri og legger det aldri i en feil eller et API-svar. I Helm-chartet går det i en Secret. Det samme gjelder hvert trykks eget interaksjonstoken, som Discord gir boten i femten minutter til å svare. Hvis bot-tokenet lekker, tilbakestill det i utviklerportalen.
 
-### Gateway-forbindelsen
+### Discord Gateway-tilkoblingen som bærer trykkene
 
-Trykkene kommer over Discord Gateway, en WebSocket HotLoop åpner til Discord og holder åpen. Klienten er HotLoops egen, på [gorilla/websocket](https://github.com/gorilla/websocket) (v1.5.3, festet; den lå allerede i avhengighetsgrafen til denne modulen, den er liten og den mest brukte WebSocket-biblioteket i Go). Vi tok ikke et Discord-bibliotek som discordgo: Det er en hel Discord-SDK (REST, tale, en tilstandsbuffer) for den ene hendelsen vi trenger, og dette prosjektet bærer ikke leverandør-SDK-er. Klienten:
+Trykk kommer over Discord Gateway, en WebSocket HotLoop åpner til Discord og holder åpen. Klienten er HotLoops egen, på [gorilla/websocket](https://github.com/gorilla/websocket) (v1.5.3, festet). Den var allerede i denne modulens avhengighetsgraf, og den er liten og det mest brukte WebSocket-biblioteket i Go. Vi hoppet over et Discord-bibliotek som discordgo, fordi en hel Discord-SDK er langt mer enn den ene hendelsen vi trenger. Dette prosjektet bærer ingen leverandør-SDK-er. Klienten gjør dette:
 
-- identifiserer seg med intents 0, så Discord sender den ingenting annet enn trykk;
-- sender heartbeat med det intervallet Discord oppgir, svarer umiddelbart på en heartbeat-forespørsel og behandler en heartbeat som ikke bekreftes som en død forbindelse;
-- gjenopptar økten etter et brudd, en Reconnect (op 7) eller en gjenopptakbar Invalid Session (op 9), så et trykk gjort mens den koblet til på nytt spilles av, ikke går tapt; en økt som ikke kan gjenopptas venter ett til fem sekunder og starter en ny;
-- identifiserer seg høyst én gang hvert femte sekund, og ikke i det hele tatt når Discord sier at dagens øktstarter er brukt opp, før de nullstilles;
-- kobler til på nytt med en ventetid som dobles fra ett sekund til ett minutt;
-- stopper for godt på et avvist token eller avviste intents, slår av kanalen og viser det i `/api/diagnostics`, i stedet for å koble til på nytt i det uendelige.
+- Den identifiserer seg med intents 0, så Discord sender den ingenting annet enn trykk.
+- Den sender heartbeat med intervallet Discord oppgir og svarer på en heartbeat-forespørsel med en gang. En heartbeat som ikke bekreftes, regnes som en død tilkobling.
+- Den gjenopptar økten etter et brudd, en Reconnect (op 7) eller en gjenopptakbar Invalid Session (op 9). Et trykk gjort mens den koblet til på nytt, spilles av igjen og går aldri tapt. En økt som ikke kan gjenopptas, venter ett til fem sekunder og starter en ny.
+- Den identifiserer seg høyst én gang hvert femte sekund. Når Discord sier at dagens øktstarter er brukt opp, venter den på tilbakestillingen.
+- Den kobler til på nytt med en backoff som dobles fra ett sekund til ett minutt.
+- Den stopper for godt på et avvist token eller avviste intents, slår kanalen av og viser det i `/api/diagnostics`. Den kobler aldri til på nytt for alltid.
 
-Discord gir boten tre sekunder til å svare på et trykk, så det første HotLoop gjør er å svare "mottatt" (en utsatt oppdatering), og så gjøre jobben. Det svaret er også det som hindrer to HotLoop-replikaer i å handle på ett trykk: Begge mottar det, Discord tar det første svaret og avviser det andre, og replikaen som ble avvist stopper. Kjørt som MCP-hjelper (`--mcp-stdio`) åpner HotLoop ingen Gateway-forbindelse i det hele tatt; den ekte håndterer trykkene.
+Discord gir boten tre sekunder til å svare på et trykk. HotLoop svarer først «got it» (en utsatt oppdatering) og gjør så jobben. Det svaret hindrer også to HotLoop-replikaer i å handle begge på ett trykk. Begge mottar det, Discord tar det første svaret og avviser det andre, og den avviste replikaen stopper. Kjørt som en MCP-hjelper (`--mcp-stdio`) åpner HotLoop ingen Gateway-tilkobling i det hele tatt, og den ekte håndterer trykkene.
 
-## Hastighetsgrenser og oppsummeringer
+## Hastighetsgrenser og oppsummeringer hindrer en flom i å begrave den ene alarmen som betyr noe
 
-Et spenningsfall eller en PLS-omstart utløser førti alarmer på et sekund. Én sending per alarm får IP-en til en Discord-webhook utestengt, utløser ntfys grense per IP og begraver den ene alarmen som betyr noe under trettini som ikke gjør det, på telefonen som får dem. Derfor har hver kanal et budsjett, en token-bøtte: en salve som kan gå ut på én gang, så én til for hver påfylling.
+Et strømbrudd eller en PLS-omstart utløser førti alarmer på ett sekund. Én sending per alarm får et Discord-webhooks IP utestengt og utløser ntfys grense per IP. Det begraver også den ene alarmen som betyr noe, under niogtredve som ikke gjør det. Så hver kanal har et budsjett, en token bucket. En byge går ut på en gang, så én til ved hver påfylling.
 
 | Kanal | Standard salve | Deretter én hvert |
 |---|---|---|
@@ -264,7 +276,7 @@ Et spenningsfall eller en PLS-omstart utløser førti alarmer på et sekund. Én
 
 Endre dem per kanal med `HOTLOOP_NOTIFY_<CHANNEL>_BURST` og `HOTLOOP_NOTIFY_<CHANNEL>_REFILL` (`WEBHOOK`, `SMTP`, `NTFY`, `GOTIFY`, `DISCORD_WEBHOOK`, `DISCORD_BOT`).
 
-Det budsjettet tillater, går ut av seg selv, med en gang. Det det ikke tillater, holdes tilbake, og når neste sending er forfalt, går alt som er holdt tilbake ut som **én** oppsummering:
+Det budsjettet tillater, går ut av seg selv, rett bort. HotLoop holder resten, og når neste sending er på tur, går alt som er holdt, ut som **én** oppsummering:
 
 ```
 7 more alarms raised in the last 12 s:
@@ -273,30 +285,30 @@ Det budsjettet tillater, går ut av seg selv, med en gang. Det det ikke tillater
 ...
 ```
 
-Ingen alarm går tapt: Oppsummeringen navngir hver eneste, opptil 25, og teller resten ("...and 13 more"). Den er like alvorlig som den verste alarmen i den, og revisjonshendelsen lister hver alarm-id den sto for. Den har ingen Kvitter-knapp, fordi det ikke finnes én enkelt alarm den kan kvittere. Hvis bare én alarm ble holdt tilbake, går den ut som seg selv, knapp og alt. Når alarmer først holdes tilbake, blir nye med i gruppen selv om budsjettet er tilbake, så en oppsummering aldri kommer etter en alarm som ble utløst senere enn alt i den. Ved nedstenging går alt som fortsatt holdes tilbake ut med en gang, over budsjett: Valget da er mellom én sending for mye og alarmer ingen noen gang får vite om.
+Ingen alarm droppes. Oppsummeringen navngir hver, opptil 25, og teller resten («...and 13 more»). Den er like alvorlig som den verste alarmen i den. Revisjonshendelsen for den lister hver alarm-id den sto for. Den har ingen Acknowledge-knapp, fordi ingen enkeltalarm finnes for den å kvittere. Hvis bare én alarm ble holdt, går den ut som seg selv, knapp og alt. Når alarmer først holdes, slutter nye seg til batchen selv når budsjettet er tilbake. En oppsummering kommer aldri etter en alarm utløst senere enn alt i den. Ved nedstengning går det som fortsatt holdes, ut på en gang, over budsjett. Én sending for mye slår alarmer ingen hører om.
 
-Budsjettet er per kanal, så en flom som får SMTP-relaiet til å køe, holder ikke igjen ntfy, og hver kanals grense gjelder fortsatt: En Lav-alarm ender aldri i oppsummeringen til en kanal satt til Høy og over.
+Budsjettet er per kanal, så en flom som har SMTP-releet i kø, holder ikke opp ntfy. Hver kanals gulv gjelder fortsatt. En Low-alarm havner aldri i oppsummeringen til en kanal satt til High og over.
 
-## Nye forsøk
+## Nye forsøk avsluttes innen 30 sekunder og rapporterer feilen
 
-En sending som får en 429, en 5xx eller ingen svar i det hele tatt (avvist, tilbakestilt, tidsavbrudd) prøves på nytt, opptil tre forsøk til sammen, alle innen 30 sekunder etter det første. Når mottakeren sier hvor lenge man skal vente (`Retry-After`, i sekunder eller som dato), venter vi så lenge; ellers ett sekund, så to. En mottaker som ber om lenger enn de 30 sekundene som er igjen, ventes det ikke på: Feilen rapporteres nå, med den beskjeden. Etter 30 sekunder er det bedre å rapportere et varsel som ikke gikk ut som mislykket, i loggen og revisjonssporet, enn å prøve det stille på nytt i minutter mens alarmen bare står der.
+En sending som får en 429, en 5xx eller ikke noe svar i det hele tatt (avvist, nullstilt, tidsavbrudd), prøves på nytt. Den får opptil tre forsøk, alle innen 30 sekunder fra det første. Mottakeren kan si hvor lenge det skal ventes (`Retry-After`, i sekunder eller som en dato). HotLoop venter nøyaktig så lenge. Ellers venter den ett sekund, så to. HotLoop venter ikke på en mottaker som ber om lengre enn de 30 sekundene som er igjen. Den rapporterer feilen med en gang og sier hvorfor. Etter 30 sekunder rapporteres en oppringing som ikke har gått ut, som feilet i loggen og revisjonssporet. Det slår å prøve stille i minutter mens alarmen bare står der.
 
-Alle andre 4xx (et feil token, et emne brukeren ikke kan skrive til, en misdannet forespørsel) prøves aldri på nytt. Det blir det samme svaret hver gang til noen retter opp konfigurasjonen, og Discord utestenger en IP som fortsetter å sende forespørsler det allerede har avvist.
+Enhver annen 4xx (et feil token, et emne brukeren ikke kan skrive, en misformet forespørsel) prøves aldri på nytt. Den gir samme svar hver gang til noen retter konfigurasjonen. Discord utestenger også en IP som fortsetter å sende forespørsler den allerede har avvist.
 
-`POST /api/notify/test` gjør nøyaktig ett forsøk per kanal. En test spør hva kanalen gjør akkurat nå, og et nytt forsøk ville fått en ustabil mottaker til å se frisk ut.
+`POST /api/notify/test` gjør nøyaktig ett forsøk per kanal. En test spør hva kanalen gjør akkurat nå, og et nytt forsøk ville fått en ustø mottaker til å se fin ut.
 
 ## Kvitteringslenker
 
-Kvitter-knappen på et ntfy-varsel er en forespørsel til `POST /api/notify/ack/{token}` på `HOTLOOP_PUBLIC_URL`. Personen som trykker på den klokken 03:00 er ikke logget inn noe sted, så **tokenet er hele autorisasjonen**. Det fungerer bare hvis tokenet er umulig å forfalske, snevert, engangs og kortvarig, og hver av disse håndheves:
+Acknowledge-knappen på et ntfy-varsel er en forespørsel til `POST /api/notify/ack/{token}` på `HOTLOOP_PUBLIC_URL`. Personen som trykker klokka 03:00, er ikke innlogget noe sted, så **tokenet er hele autorisasjonen**. Det virker fordi tokenet er uforfalskelig, snevert, engangs og kortlevd, og HotLoop håndhever hver av de:
 
-- **Umulig å forfalske.** Tokenet er en påstand (hvilken alarm, når den ble utløst, hvilken kanal, når lenken utløper) pluss en HMAC-SHA256 av den med en serverhemmelighet. Endre én byte, eller signer med en annen nøkkel, og den avvises. Hemmeligheten er `HOTLOOP_NOTIFY_ACK_SECRET` hvis du setter den (minst 32 tegn; `openssl rand -hex 32`). Hvis ikke, genererer HotLoop 32 tilfeldige byte første gang den trenger dem og lagrer dem i databasen sin (tabellen `settings`, nøkkel `notify.ackSecret`), så lenkene fortsetter å virke etter en omstart og alle replikaer er enige. Den vises aldri på innstillingsskjermen eller i noe API-svar. Den ligger i databasesikkerhetskopier, som alt annet i databasen; hvis det er et problem for deg, sett variabelen fra en Kubernetes-Secret (`notify.ackSecret.existingSecret` i chartet), så berører den aldri databasen. Å endre hemmeligheten gjør alle allerede sendte lenker ugyldige, som også er måten å trekke dem alle tilbake på én gang.
-- **Snever.** Påstanden navngir én alarm **og øyeblikket den ble utløst**. En knapp fra gårsdagens utløsning av samme alarm kan ikke kvittere dagens, som ingen har sett ennå: Motoren sjekker, under samme lås som kvitteringen, at alarmens nåværende utløsning er den i påstanden (`alarm.Engine.AckOccurrence`). Lenken kan kvittere og ingenting annet. Den kan ikke utsette, nullstille, skrive en tag eller lese noe, så det verste en lekket lenke kan gjøre er nøyaktig det et trykk på knappen ville gjort.
-- **Engangs.** Den første bruken av en lenke for en forekomst registreres i databasen (`notify_ack_links`), og hver senere bruk avvises, selv når alarmen må kvitteres igjen uten ny utløsning (utsatt mens den fortsatt var i alarm og gjenopptatt, kommer den tilbake ukvittert). Alarmens egen tilstand er ikke nok til dette; registreringen er det.
-- **Kortvarig.** Den utløper, som standard 12 timer etter at den ble sendt (`HOTLOOP_NOTIFY_ACK_TTL`, høyst 168 t). Lenge nok til "jeg ser på det når jeg kommer inn", kort nok til at et skjermbilde av et varsel ikke er en varig legitimasjon.
+- **Uforfalskelig.** Tokenet er en påstand (hvilken alarm, når den ble utløst, hvilken kanal, når lenken utløper) pluss en HMAC-SHA256 av den med en serverhemmelighet. Endre én byte, eller signer med en hvilken som helst annen nøkkel, så avvises den. Hemmeligheten er `HOTLOOP_NOTIFY_ACK_SECRET` hvis du setter den (minst 32 tegn; `openssl rand -hex 32`). Ellers genererer HotLoop 32 tilfeldige byte første gang den trenger dem og beholder dem i databasen sin (`settings`-tabellen, nøkkelen `notify.ackSecret`). Lenker fortsetter å virke gjennom en omstart, og hver replika er enig. Den vises aldri på innstillingsskjermen eller i noe API-svar. Den er i databasesikkerhetskopier, som alt annet i databasen. For å holde den utenfor databasen, sett variabelen fra en Kubernetes Secret (`notify.ackSecret.existingSecret` i chartet). Å endre hemmeligheten ugyldiggjør hver lenke som allerede er sendt, som også er måten du tilbakekaller dem alle på en gang.
+- **Snever.** Påstanden navngir én alarm **og øyeblikket den ble utløst**. En knapp fra gårsdagens utløsning av samme alarm kan ikke kvittere dagens, som ingen har sett ennå. Motoren sjekker, under samme lås som kvitteringen, at alarmens gjeldende utløsning er den i påstanden (`alarm.Engine.AckOccurrence`). Lenken kan kvittere og ingenting annet. Den kan ikke sette på vent, nullstille, skrive en tag eller lese noe, så en lekket lenke kan gjøre nøyaktig det å trykke på knappen ville gjort.
+- **Engangs.** Den første bruken av en lenke for en forekomst registreres i databasen (`notify_ack_links`), og hver senere bruk avvises. Det gjelder selv når alarmen må kvitteres igjen uten en ny utløsning. Det skjer når en alarm settes på vent mens den fortsatt er i alarm, så tas av vent, og kommer tilbake ukvittert. Alarmens egen tilstand er ikke nok for dette, så registeret avgjør.
+- **Kortlevd.** Den utløper 12 timer etter at den sendes som standard (`HOTLOOP_NOTIFY_ACK_TTL`, høyst 168h). Det er lenge nok for «jeg ser på det når jeg kommer inn» og kort nok til at et skjermbilde ikke er noen stående legitimasjon.
 
-Et vellykket trykk er en vanlig ISA-18.2-kvittering gjennom alarmmotoren, revidert nøyaktig som en fra alarmskjermen: en alarmhendelse og en systemloggoppføring med aktøren `notify:ntfy` og notatet "acknowledged from the ntfy notification". ntfys HTTP-handlinger sier ikke hvilken telefon som trykket på knappen, så det er ikke noe personnavn å legge til. Når flere deler et emne, sier revisjonssporet at telefonen gjorde det, ikke hvem. Discord-boten kjenner brukeren og setter det inn (se "Discord").
+Et vellykket trykk er en vanlig ISA-18.2-kvittering gjennom alarmmotoren. Den revideres nøyaktig som en fra alarmskjermen, med en alarmhendelse og en systemloggføring. Aktøren er `notify:ntfy` og notatet lyder «acknowledged from the ntfy notification». ntfy sier ikke hvilken telefon som trykket knappen. Når flere deler et emne, navngir revisjonssporet telefonen og ikke personen. Discord-boten kjenner brukeren og registrerer personen (se «Discord ringer en kanal og tar imot Acknowledge- og Shelve-trykk»).
 
-Hvert avslag besvares med hva som gikk galt og registreres i systemloggen under `notify:<channel>` (eller `notify:ack-link` for et token som er for ødelagt til å si hvilken kanal som sendte det), fordi en knapp som stille ikke gjør noe, ikke kan skilles fra en ingen trykket på:
+Hver avvisning besvares med hva som gikk galt. Den registreres også i systemloggen under `notify:<channel>`, eller `notify:ack-link` for et token for ødelagt til å si hvilken kanal som sendte det. En knapp som stille ikke gjorde noe, ser lik ut som en ingen trykket, så hver avvisning sier hvorfor:
 
 | Svar | Hvorfor |
 |---|---|
@@ -305,15 +317,15 @@ Hvert avslag besvares med hva som gikk galt og registreres i systemloggen under 
 | 409 | Allerede brukt, eller alarmen ble utløst på nytt siden, eller det er ingenting igjen å kvittere |
 | 404 | Alarmen finnes ikke lenger, eller kvitteringslenker er av |
 
-Selve tokenet logges aldri, settes aldri i en revisjonshendelse og returneres aldri av noe API: Så lenge det er gyldig er det en legitimasjon. Det står i ntfy-meldingen, nødvendigvis, så alle som kan lese ntfy-emnet ditt kan trykke på knappen. Lås ned emnet.
+Tokenet er en legitimasjon så lenge det er gyldig. HotLoop logger det aldri, legger det aldri i en revisjonshendelse og returnerer det aldri fra noe API. Det ligger nødvendigvis i ntfy-meldingen, så alle som kan lese ntfy-emnet ditt, kan trykke på knappen. Lås ned emnet.
 
-Endepunktet svarer med `Access-Control-Allow-Origin: *` så knappen også virker fra ntfy-nettappen, som trykker på den fra sin egen opprinnelse. Det gir ingenting bort: Ingenting på denne ruten leser en informasjonskapsel eller en økt.
+Endepunktet svarer med `Access-Control-Allow-Origin: *`. Det får knappen til å virke fra ntfy-nettappen også, som trykker den fra sin egen opprinnelse. Det gir ingenting bort, fordi ingenting på denne ruten leser en cookie eller en økt.
 
 ## Eskalering
 
-Ingen kvitterte alarmen på N minutter, så neste person får den. Det første varselet går ut nøyaktig som det alltid har gjort, til hver kanal der alarmen når grensen. Eskalering er det som skjer etter det, hvis alarmen fortsatt står der ukvittert. Et varsel som gikk til en telefon ingen holdt i hånden er feilen dette finnes for: Klokken 03:00 sover vaktpersonen, og alarmen skal ikke vente på dem.
+Når ingen kvitterer alarmen på N minutter, får neste person den. Den første oppringingen går ut nøyaktig som den alltid har gjort, til hver kanal der alarmen når gulvet. Eskalering er det som skjer etter det, mens alarmen fortsatt står ukvittert. En oppringing som gikk til en telefon ingen holdt, er feilen dette finnes for. Klokka 03:00 sover den som har vakt, og alarmen venter ikke på dem.
 
-Du setter den opp under **Innstillinger, Alarmeskalering**, eller over API-et (`GET` og `PUT /api/notify/escalation`). Den er bare for administratorer, fordi den inneholder folks ntfy-emner og avgjør hvem som vekkes. I motsetning til kanalene, som leses fra miljøet når HotLoop starter, er policyen data du redigerer, og den trer i kraft når du lagrer. Kanalene den kan bruke er de anlegget allerede har konfigurert. Ingenting nytt legges til i listen på fire, pluss webhook og e-post.
+Du setter det opp i **Settings, Alarm escalation**, eller over API-et (`GET` og `PUT /api/notify/escalation`). Det er bare for admin, fordi det holder folks ntfy-emner og avgjør hvem som blir vekket. HotLoop leser kanalene fra miljøet når den starter. Policyen er data du redigerer, og den trer i kraft når du lagrer. Den bruker kanalene utrullingen allerede har konfigurert, som er de fire pushkanalene pluss webhooken og e-posten.
 
 ### Policyen
 
@@ -325,13 +337,13 @@ Du setter den opp under **Innstillinger, Alarmeskalering**, eller over API-et (`
 | `steps` | Opptil 10. Hvert har `afterMinutes` (1 til 1440) og hvem som skal varsles: `contacts` etter navn, `channels` etter navn, eller begge |
 | `repeatEveryMinutes`, `repeatTimes` | Etter siste trinn, send det igjen så ofte, så mange ganger til (høyst 20). Begge null for ingen gjentakelse |
 
-En **person** får et eget varsel. Deres `ntfyTopic` er et emne på ntfy-serveren denne HotLoop allerede publiserer til, med samme innlogging, så telefonen deres abonnerer på et emne som bare er deres. Deres `emails` går gjennom SMTP-relaiet HotLoop allerede har. En person med et emne trenger ntfy konfigurert, og en med en adresse trenger e-post konfigurert, og policyen avvises med den beskjeden hvis de ikke er det. På en server alle kan nå er et emne et passord: Gjør det langt og tilfeldig. API-et viser emner til administratorer og ingen andre, og de står aldri i loggboken, systemloggen eller en feil.
+En **person** får et eget varsel. Deres `ntfyTopic` er et emne på ntfy-serveren dette HotLoop allerede publiserer til, med samme innlogging. Telefonen deres abonnerer på et emne som bare er deres. Deres `emails` går gjennom SMTP-releet HotLoop allerede har. En person med et emne trenger at ntfy er konfigurert, og en med en adresse trenger at e-post er konfigurert. HotLoop avviser policyen og sier det når en av dem mangler. På en server alle kan nå, er et emne et passord, så gjør det langt og tilfeldig. API-et viser emner for admins og ingen andre. De vises aldri i loggboken, systemloggen eller en feil.
 
-En **kanal** i et trinn er en av anleggets egne (`ntfy`, `gotify`, `smtp`, `webhook`, `discord-webhook`, `discord`) og når den som er på den: den delte Discord-kanalen, en Gotify-app et mannskap deler, en webhook inn i noe som varsler. Policyen avvises hvis et trinn navngir en denne HotLoop ikke har konfigurert, og svaret lister de den har.
+En **kanal** i et steg er en av utrullingens egne (`ntfy`, `gotify`, `smtp`, `webhook`, `discord-webhook`, `discord`). Den når den som er på den. Eksempler er den delte Discord-kanalen, en Gotify-app et mannskap deler, eller en webhook inn i noe som ringer. HotLoop avviser policyen når et steg navngir en kanal den ikke har konfigurert. Svaret lister de den har.
 
-### Når ting går ut
+### Når hvert eskaleringssteg går ut
 
-Et trinn forfaller `afterMinutes` etter det forrige, og det første trinnet `afterMinutes` etter at alarmen ble utløst. Det er en sum fra utløsningen, ikke fra da forrige sending var ferdig, så et tregt relé eller en omstart strekker ikke tidsplanen du skrev. Med trinn på 5 og 10 og en gjentakelse på 15 minutter, to ganger:
+Et steg forfaller `afterMinutes` etter det før det. Det første steget forfaller `afterMinutes` etter at alarmen ble utløst. Det er en sum fra utløsningen og ikke fra da den siste sendingen ble ferdig. Et tregt rele eller en omstart strekker aldri tidsplanen du skrev. Med steg på 5 og 10 og en gjentakelse på 15 minutter, to ganger:
 
 ```
  0 min  alarm raised: the first page, as always
@@ -341,18 +353,18 @@ Et trinn forfaller `afterMinutes` etter det forrige, og det første trinnet `aft
 45 min  step 2 again (repeat 2), and that is the last
 ```
 
-### Hva som stopper den
+### Hva som stopper en eskalering
 
-Kjeden gjelder én forekomst av én alarm, og den stopper, med en rad som sier hvorfor, når noe av dette skjer:
+Kjeden dekker én forekomst av én alarm. Den stopper, med en rad som sier hvorfor, når noe av dette skjer:
 
-- **Noen kvitterer den.** Fra hvor som helst: alarmskjermen, Kvitter-knappen i ntfy eller Discord, API-et, en automatisering. Alle ender i alarmmotoren, og før hvert trinn går ut spør eskalatoren motoren om denne forekomsten fortsatt er ukvittert. En krok som kommer sent kan ikke få den til å varsle for en alarm noen allerede har svart på.
-- **Den går til normal.** Alarmen står fortsatt på alarmlisten og trenger noen som kvitterer, men ingen vekkes for noe som ordnet seg selv. Endre grensen eller trinnene hvis du vil ha et annet.
-- **Den utsettes.**
-- **Den utløses igjen.** Det er en ny forekomst med sin egen kjede, regnet fra sin egen utløsning. Gårsdagens kjede varsler aldri for dagens alarm.
+- **Noen kvitterer den.** Fra hvor som helst: alarmskjermen, Acknowledge-knappen på ntfy eller Discord, API-et eller en automatisering. De ender alle i alarmmotoren, og før hvert steg går ut, spør eskalatoren motoren om denne forekomsten fortsatt er ukvittert. En hook som kommer sent, kan ikke ringe en alarm noen allerede har besvart.
+- **Den går tilbake til normal.** Alarmen blir stående på alarmlisten til noen kvitterer den, og ingen vekkes for noe som rettet seg selv. Det valget tok vi, og du endrer gulvet eller stegene for et annet.
+- **Den settes på vent.**
+- **Den utløses igjen.** Det er en ny forekomst med sin egen kjede, talt fra sin egen utløsning, så gårsdagens kjede aldri ringer for dagens alarm.
 
-En alarm noen svarer på før trinn 1 forfaller, etterlater ingen spor i eskaleringssporet i det hele tatt, som er systemet som virker.
+En alarm noen besvarer før steg 1 forfaller, etterlater ingen spor i eskaleringssporet. Det betyr at systemet virker.
 
-### Det som kommer frem
+### Hvordan en eskalering ser ut på telefonen
 
 En eskalering er alarmens eget varsel med tittelen endret og en linje lagt til:
 
@@ -361,66 +373,66 @@ NOT ACKNOWLEDGED 15 min: Boiler Trip
 Nobody has acknowledged this alarm in 15 minutes (step 2 of 4). boiler/Pressure hi 90 (now 95)
 ```
 
-Den beholder alarmens prioritet, så en Kritisk er fortsatt maks prioritet på Android. Den bærer den samme signerte Kvitter-knappen som det første varselet i ntfy og Discord (se "Kvitteringslenker"), så personen den vekker kan kvittere der de ble varslet. Gotify og e-post har ingen knapp. En webhook får HotLoops vanlige JSON med `event` satt til `escalated`.
+Den beholder alarmens prioritet, så en Critical er fortsatt maks prioritet på Android. På ntfy og Discord bærer den den samme signerte Acknowledge-knappen som den første oppringingen (se «Kvitteringslenker»). Personen den vekker, kvitterer derfra de fikk beskjed. Gotify og e-post har ingen knapp. En webhook får HotLoops vanlige JSON med `event` satt til `escalated`.
 
-En delt kanal får sin takt som alle andre (se "Hastighetsgrenser og oppsummeringer"), så et spenningsfall som lar førti alarmer stå ukvittert eskalerer som én oppsummering, "40 alarms nobody has acknowledged", ikke førti varsler og en utestengelse. En persons eget varsel er en sending for seg.
+En delt kanal tempos som enhver annen (se «Hastighetsgrenser og oppsummeringer»). Et strømfall som etterlater førti alarmer ukvittert, eskalerer som én oppsummering, «40 alarms nobody has acknowledged». Det blir aldri førti oppringinger og en utestengelse. En persons eget varsel er en egen sending.
 
-### Revisjonssporet
+### Revisjonssporet for hver eskalering
 
-Hver eskalering er en rad i alarmens eget spor, som er det [loggboken](/nb/iot/logbook/) leser, så den dukker opp der uten ekstra oppsett, ført under alarmen med aktøren `escalation`:
+Hver eskalering er en rad i alarmens eget spor, som er det [loggboken](/nb/iot/logbook/) leser. Den dukker opp der uten ekstra oppsett, ført under alarmen med aktøren `escalation`:
 
 ```
 alarm Boiler Trip escalated: boiler/Pressure hi 90 (now 95) (note: step 1 of 2: nobody acknowledged it in 5 min; notified Ana (email), Ana (ntfy))
 alarm Boiler Trip escalation-ended: boiler/Pressure hi 90 (now 95) (note: escalation stopped after 1 sent: acknowledged by notify:ntfy)
 ```
 
-`GET /api/alarms/events` og loggbokens `alarm`-art bærer de samme radene som typene `escalated` og `escalation-ended`. Et trinn som ikke nådde noen, sier det med store bokstaver (`NOBODY WAS REACHED`) med hver feil etter, og kjeden går videre til neste trinn uansett: Ett dødt relé skal ikke stoppe varselet som går ut en annen vei. Lagring av policyen står i systemloggen uten emnene.
+`GET /api/alarms/events` og loggbokens `alarm`-type bærer de samme radene som typene `escalated` og `escalation-ended`. Et steg som ikke nådde noen, sier det med store bokstaver (`NOBODY WAS REACHED`) med hver feil etter det. Kjeden fortsetter til neste steg likevel. Ett dødt rele stopper aldri oppringingen som går ut en annen vei. Å lagre policyen står i systemloggen uten emnene.
 
-### Omstarter, og hvor den kjører
+### Eskalering overlever en omstart
 
-Kjedene lever i minnet, så en omstart klokken 03:00 midt i en kan ikke få lov til å miste den. Når HotLoop starter, ser den på hver alarm som fortsatt er ukvittert, leser hvor mange trinn revisjonsradene sier gikk ut for den forekomsten, og fortsetter derfra: Den sender ikke trinn 1 igjen og hopper ikke over trinn 2. Et trinn som forfalt mens HotLoop var nede, går ut i løpet av de første sekundene etter at den er tilbake. Et trinn som var underveis da prosessen ble drept, kan gå ut to ganger, som er riktig vei å ta feil for en alarm.
+Kjedene lever i minnet, og en omstart klokka 03:00 midt i en må ikke miste den. Når HotLoop starter, ser den på hver alarm som fortsatt er ukvittert. Den leser hvor mange steg revisjonsradene sier gikk ut for den forekomsten. Den fortsetter derfra, så den aldri sender steg 1 igjen og aldri hopper over steg 2. Et steg som forfalt mens HotLoop var nede, går ut i løpet av de første sekundene etter at den er tilbake. Et steg under arbeid da prosessen ble drept, kan gå ut to ganger. Det er riktig vei å ta feil for en alarm.
 
 En lagret policy gjelder alarmer utløst etter at du lagrer den. En omstart plukker opp hver alarm som fortsatt er ukvittert, uansett når den ble utløst.
 
-Gatewayen kjører den. En `--mcp-stdio`-hjelper gjør det ikke, så én alarm eskaleres aldri av to prosesser.
+Gateway kjører eskalering. En `--mcp-stdio`-hjelper gjør det ikke, så to prosesser eskalerer aldri én alarm.
 
-## TLS på SMTP-kanalen
+## E-post over SMTP oppgraderer til TLS av seg selv
 
-Kanalen oppgraderer til TLS via STARTTLS automatisk så snart relaiet annonserer utvidelsen, uansett innstillingene under. Dette er ikke valgfri oppførsel du må slå på: Gos egen `net/smtp.PlainAuth` nekter å sende brukernavn og passord over en forbindelse som ikke allerede er TLS (eller til en server som bokstavelig talt heter `localhost`), og i praksis alle ekte leverandører som krever autentisering, Gmail, SendGrid, Mailgun, en nettleverandørs relé, krever STARTTLS på port 587 eller implisitt TLS på 465 (se under) for å komme dit. Et relé uten konfigurert autentisering, nåbart på et isolert nettverk, tilbyr kanskje ikke STARTTLS i det hele tatt, og denne kanalen krever det ikke i det tilfellet.
+Kanalen oppgraderer til TLS gjennom STARTTLS automatisk når releet annonserer utvidelsen, uansett hva innstillingene nedenfor sier. Gos eget e-postbibliotek nekter å sende brukernavn og passord over en tilkobling som ikke allerede er TLS. Det nekter også en server som bokstavelig heter `localhost`. I praksis hver ekte leverandør som krever autentisering, krever STARTTLS på port 587 eller implisitt TLS på 465 (se nedenfor). Det omfatter Gmail, SendGrid, Mailgun og en nettleverandørs rele. Et rele uten autentisering på et isolert nettverk kan hoppe over STARTTLS, og denne kanalen krever det ikke der.
 
-`HOTLOOP_NOTIFY_SMTP_TLS` slår ikke oppgraderingen på, den gjør *fraværet* av den til en hard feil: Hvis den er satt og relaiet ikke annonserer STARTTLS, nekter `Send` før den i det hele tatt prøver `AUTH`, i stedet for stille å autentisere i klartekst mot et relé som bare tilfeldigvis kan nås som `localhost`. `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` hopper over sertifikatkontrollen ved oppgraderingen, den samme nødutgangen `HOTLOOP_EDGE_PUBLISH_TLS_SKIP_VERIFY` og `HOTLOOP_FLEET_TLS_SKIP_VERIFY` allerede gir for sine egne MQTT-forbindelser, for et relé som presenterer et selvsignert sertifikat.
+`HOTLOOP_NOTIFY_SMTP_TLS` slår ikke oppgraderingen på. Den gjør *fraværet* av oppgraderingen til en hard feil. Med den satt og ingen STARTTLS annonsert, avviser `Send` før den forsøker `AUTH`. HotLoop autentiserer aldri i klartekst mot et rele som tilfeldigvis svarer som `localhost`. `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` hopper over sertifikatverifisering på oppgraderingen, for et rele med et selvsignert sertifikat. `HOTLOOP_EDGE_PUBLISH_TLS_SKIP_VERIFY` og `HOTLOOP_FLEET_TLS_SKIP_VERIFY` gjør det samme for sine egne MQTT-tilkoblinger.
 
 ### Implisitt TLS, port 465
 
-Et relé på port 465 forventer at hele forbindelsen er TLS fra første byte (RFC 8314), ikke en klarteksthilsen og en oppgradering. HotLoop gjorde tidligere bare oppgraderingen, så på 465 var det første den sa klartekst til et relé som ventet på et TLS-håndtrykk, og sendingen døde. Nå er **port 465 implisitt TLS** og alle andre porter STARTTLS som før, uten noen innstilling å røre:
+Et rele på port 465 forventer TLS fra første byte (RFC 8314), uten klartekstinnledning og uten oppgradering. HotLoop pleide å gjøre bare oppgraderingen. På 465 snakket den klartekst til et rele som ventet på et TLS-håndtrykk, og sendingen døde. Nå er **port 465 implisitt TLS** og hver annen port er STARTTLS som før, uten noen innstilling å røre:
 
 ```
 HOTLOOP_NOTIFY_SMTP_PORT=465
 ```
 
-Hvis et relé gjør implisitt TLS på en egen port, eller snakker STARTTLS på 465, sier `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS` hvilket, `true` eller `false`, og går foran porten. I Helm-chartet setter du den under `extraEnv`. Alt annet er likt på begge: Brukernavn og passord går over den krypterte forbindelsen, `HOTLOOP_NOTIFY_SMTP_TLS` er oppfylt av den (det er ingenting å kreve), og `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` hopper over sertifikatkontrollen i dens håndtrykk. Reléets sertifikat kontrolleres med mindre du slår det av. Planlagte rapporter bruker de samme relé-innstillingene og dermed den samme regelen.
+Et rele som gjør implisitt TLS på en egen port, eller snakker STARTTLS på 465, tar `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS`. Sett `true` eller `false` der, så vinner den over porten. I Helm-chartet setter du den under `extraEnv`. Alt annet er det samme på begge. Brukernavnet og passordet går over den krypterte tilkoblingen. `HOTLOOP_NOTIFY_SMTP_TLS` er oppfylt av den, så det er ingenting å kreve. `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` hopper over sertifikatsjekken på håndtrykket, og releets sertifikat sjekkes med mindre du slår det av. Planlagte rapporter bruker de samme releinnstillingene og den samme regelen.
 
-Hvis håndtrykket mislykkes, sier feilen det og navngir `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS=false`, som er det et relé som starter i klartekst trenger.
+Hvis håndtrykket feiler, sier feilen det og navngir `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS=false`. Et rele som starter i klartekst, trenger den innstillingen.
 
-Bevist mot et ekte SMTP-serverbibliotek med en ren TLS-lytter, og mot Mailpit kjørt med `--smtp-require-tls`, den festede laboratorieversjonen v1.31.2. Ikke verifisert mot 465-endepunktet til en kommersiell leverandør.
+Bevist mot et ekte SMTP-serverbibliotek med en TLS-only-lytter. Også bevist mot Mailpit kjørt med `--smtp-require-tls`, den festede labversjonen v1.31.2. Ikke verifisert mot en kommersiell leverandørs 465-endepunkt.
 
-## Én SMTP-vei, delt med planlagte rapporter
+## Alarm-e-post og planlagte rapporter deler én SMTP-kodesti
 
-Siden 4.14.0 sender alarmkanalen gjennom `notify.SendMessage`, en generell funksjon som sender én melding, med valgfrie vedlegg, til en liste med mottakere. Planlagte rapporter (se [Planlagte rapporter](/nb/gateway/reports/)) sender CSV- og HTML-filene sine gjennom den samme funksjonen og de samme relé-innstillingene (`HOTLOOP_NOTIFY_SMTP_HOST`, `_PORT`, `_USERNAME`, `_PASSWORD`, `_FROM`, `_TLS`, `_TLS_SKIP_VERIFY`), så det er ett sted som ringer opp, oppgraderer med STARTTLS, autentiserer og avgjør hva en header kan inneholde. Bare reléet deles: `HOTLOOP_NOTIFY_ENABLED`, `HOTLOOP_NOTIFY_SMTP_ENABLED` og `HOTLOOP_NOTIFY_SMTP_TO` gjelder alarmer, og et relé konfigurert for rapporter slår ikke på alarmkanalen.
+Siden 4.14.0 sender alarmkanalen gjennom én delt e-postfunksjon. Den sender én melding, med valgfrie vedlegg, til en liste av mottakere. Planlagte rapporter (se [Scheduled reports](/nb/gateway/reports/)) sender CSV- og HTML-filene sine gjennom samme funksjon. De bruker de samme releinnstillingene (`HOTLOOP_NOTIFY_SMTP_HOST`, `_PORT`, `_USERNAME`, `_PASSWORD`, `_FROM`, `_TLS`, `_TLS_SKIP_VERIFY`). Ett sted kobler til, oppgraderer med STARTTLS, autentiserer og avgjør hva en header kan inneholde. Bare releet er delt. `HOTLOOP_NOTIFY_ENABLED`, `HOTLOOP_NOTIFY_SMTP_ENABLED` og `HOTLOOP_NOTIFY_SMTP_TO` handler om alarmer, og et rele konfigurert for rapporter slår ikke alarmkanalen på.
 
-To oppførsler i alarm-e-posten er endret, begge i retning av sikkerhet. Avsenderen og hver mottaker valideres nå som vanlige adresser før noe ringes opp, der en misdannet tidligere feilet ved reléet. Og et emne med ikke-ASCII-tegn sendes som et RFC 2047-kodet ord i stedet for rå UTF-8. Et alarmnavn som inneholder et kontrolltegn flates ut til mellomrom i stedet for å bli avvist, fordi et varsel må gå ut uansett hva en alarm heter.
+To oppførsler i alarm-e-posten endret seg, begge i retning av sikkerhet. HotLoop validerer avsenderen og hver mottaker som vanlige adresser før den kobler til noe. En misformet pleide å feile ved releet. Et emne med ikke-ASCII-tegn sendes som et RFC 2047-kodet ord og ikke lenger som rå UTF-8. Et alarmnavn med et kontrolltegn flates ut til mellomrom og avvises aldri. En oppringing må gå ut uansett hva en alarm heter.
 
-## Prioritetsgrenser
+## Prioritetsgulv lar hver kanal følge et ulikt sett alarmer
 
-Hver kanal har sin egen `MinPriority`, den minst alvorlige alarmprioriteten den fortsatt utløses for. `model.AlarmPriority` går fra 1 (Kritisk, mest alvorlig) til 4 (Lav), så "Høy og over" er `MinPriority = 2`: En alarm når en kanals grense når dens eget prioritetstall er mindre enn eller lik grensen. En webhook konfigurert bare for Kritisk og et SMTP-relé konfigurert for Middels og over kan se på den samme alarmmotoren og utløses på helt ulike sett med alarmer; ingenting krever at de er enige.
+Hver kanal har sin egen `MinPriority`. Det er den minst alvorlige prioriteten kanalen fortsatt utløses for. Alarmprioritet går fra 1 (Critical, mest alvorlig) til 4 (Low), så «High og over» er `MinPriority = 2`. En alarm når en kanals gulv når dens eget prioritetsnummer er mindre enn eller lik gulvet. En webhook satt til bare Critical og et SMTP-rele satt til Medium og over følger den samme alarmmotoren. De utløses for ulike sett alarmer, og ingenting får dem til å være enige.
 
-## Hva det ikke er
+## Hva alarmoppringing overlater til deg
 
-**Kanaler lagret i Innstillinger gjelder med en gang.** En administrator som lagrer et mål under Innstillinger, bygger alarmkanalene på nytt på stedet, så neste alarm bruker det nye målet uten omstart. `HOTLOOP_NOTIFY_*` sår disse kanalene ved oppstart, og det som er lagret i Innstillinger vinner. Å endre en miljøvariabel krever fortsatt en omstart. Å slå på varsler etter en start med `HOTLOOP_NOTIFY_ENABLED` usann krever også en omstart, fordi dispatchereren bare bygges når varsler var på ved start. Edge-publiseringens mål gjelder ved omstart, fordi det eier en køfil og en Sparkplug-node. Eskaleringspolicyen er data du redigerer, og den trer i kraft når du lagrer (se "Eskalering").
+**Kanaler lagret i Settings gjelder med en gang.** En admin som lagrer et mål under Settings, bygger alarmkanalene om på stedet. Neste alarm bruker det nye målet uten omstart. `HOTLOOP_NOTIFY_*` sår de kanalene ved oppstart, og det som er lagret i Settings, vinner. Å endre en miljøvariabel trenger fortsatt en omstart. Å slå varsler på etter en oppstart med `HOTLOOP_NOTIFY_ENABLED` false trenger også en omstart. HotLoop bygger dispatcheren bare når varsler var på ved oppstart. Edge-utgiverens mål gjelder ved omstart, fordi den eier en køfil og en Sparkplug-node. Eskaleringspolicyen er data du redigerer, og den trer i kraft når du lagrer (se «Eskalering»).
 
-**Ikke en egen tabell.** Hvert varselforsøk, vellykket eller ikke, skrives gjennom `runtime.Manager.Event`, den samme generiske revisjonshendelsesmekanismen hver alarm- og flåtehandling allerede logger gjennom. Det var ikke behov for å finne på en egen `notifications`-tabell for en funksjon av denne størrelsen; systemloggen svarer allerede på "ble et varsel sendt, og virket det".
+**Ingen egen tabell.** HotLoop skriver hvert varselforsøk, vellykket eller ikke, som en revisjonshendelse. Det er den samme mekanismen hver alarm og flåtehandling allerede logger gjennom. En funksjon av denne størrelsen trenger ingen dedikert `notifications`-tabell. Systemloggen svarer allerede på «ble et varsel sendt, og virket det».
 
-**Ikke en varig kø.** Nye forsøk er begrenset (tre forsøk, 30 sekunder, se "Nye forsøk"), og tilbakeholdte alarmer lever i minnet til oppsummeringen deres går ut. Et varsel som fortsatt mislykkes logges og revideres, og utsenderen går videre. En alarm som forblir utløst fordi ingen kvitterte den, er fortsatt synlig på alarmskjermen og i `alarm_events` uansett om et varsel noen gang kom frem: Varselet er en bekvemmelighet oppå alarmsystemet, ikke en erstatning for det.
+**Ingen varig kø.** Nye forsøk er begrenset (tre forsøk, 30 sekunder, se «Nye forsøk») og holdte alarmer lever i minnet til oppsummeringen deres går ut. En oppringing som fortsatt feiler, logges og revideres, og dispatcheren går videre. En alarm ingen kvitterte, forblir synlig på alarmskjermen og i alarmhendelseshistorikken, enten en oppringing noen gang kom frem eller ikke. Varselet er en bekvemmelighet oppå alarmsystemet og aldri en erstatning for det.
 
 ## Konfigurasjon
 
@@ -436,7 +448,7 @@ Hver kanal har sin egen `MinPriority`, den minst alvorlige alarmprioriteten den 
 | `HOTLOOP_NOTIFY_SMTP_USERNAME` / `_PASSWORD` | n/a | Valgfritt. Utelat begge for et anonymt relé |
 | `HOTLOOP_NOTIFY_SMTP_FROM` | n/a | Påkrevd når SMTP-kanalen er aktivert |
 | `HOTLOOP_NOTIFY_SMTP_TO` | n/a | Påkrevd når SMTP-kanalen er aktivert. Adresser adskilt med komma |
-| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | Krev at reléet tilbyr STARTTLS; se "TLS på SMTP-kanalen" over, STARTTLS brukes automatisk når det tilbys, uansett denne innstillingen |
+| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | Krev at reléet tilbyr STARTTLS; se "E-post over SMTP oppgraderer til TLS av seg selv" over, STARTTLS brukes automatisk når det tilbys, uansett denne innstillingen |
 | `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` | `false` | Hopp over sertifikatkontrollen ved STARTTLS-oppgraderingen, eller i håndtrykket for implisitt TLS. Valg per anlegg; sett aldri denne som standard |
 | `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS` | `true` på port 465, ellers `false` | TLS fra første byte i stedet for STARTTLS; se "Implisitt TLS, port 465". Sett den for å overstyre porten |
 | `HOTLOOP_NOTIFY_SMTP_MIN_PRIORITY` | `high` | De samme verdiene som for webhooken |
@@ -475,7 +487,7 @@ Hver kanal har sin egen `MinPriority`, den minst alvorlige alarmprioriteten den 
 | `HOTLOOP_NOTIFY_ACK_SECRET` | generert | Signerer kvitteringslenker. Minst 32 tegn. Ikke satt: generert én gang og lagret i databasen |
 | `HOTLOOP_NOTIFY_ACK_TTL` | `12h` | Hvor lenge en kvitteringslenke virker. Høyst `168h` |
 
-I Helm-chartet ligger de under `notify.ntfy`, `notify.gotify`, `notify.discordWebhook`, `notify.discordBot`, `notify.ackSecret`, `notify.ackTtl` og `publicUrl` på toppnivå. Tokens, passord og Discord-webhook-URL-en går i en Secret chartet styrer, eller oppgi din egen med `existingSecret`.
+I Helm-chartet ligger disse under `notify.ntfy`, `notify.gotify`, `notify.discordWebhook`, `notify.discordBot`, `notify.ackSecret`, `notify.ackTtl` og `publicUrl` på toppnivå. Tokens, passord og Discord-webhook-URL-en går i en Secret chartet styrer, eller du navngir din egen med `existingSecret`.
 
 ## API
 
@@ -487,11 +499,11 @@ I Helm-chartet ligger de under `notify.ntfy`, `notify.gotify`, `notify.discordWe
 | `PUT /api/notify/escalation` | `notify.escalation` | Erstatter hele policyen. Avvises med årsaken hvis et trinn ikke navngir noen eller en kanal som ikke er konfigurert |
 | `GET /api/diagnostics` | `status.read` | Under `notify.channels`, hver kanals stilling: om Discord har avvist den (og hvorfor, og siden når), og Discord-botens Gateway-forbindelse |
 
-`notify.escalation` er bare for administratorer på samme måte. Å lese policyen krever den også, fordi den inneholder folks ntfy-emner.
+`notify.escalation` er bare for admin på samme måte, og å lese policyen trenger den også, fordi policyen holder folks ntfy-emner.
 
-`notify.test` er bare for administratorer, gitt av jokertegnet administratorrollen allerede har og bevisst ikke lagt til i operatørrollens tillatelsesliste: Å sende en ekte ekstern melding og bruke opp den kvoten en varselleverandør eller et SMTP-relé tillater, er nærmere `fleet.restart` og `fleet.config` (også bare for administratorer, også "gjør noe mot omverdenen akkurat nå") enn en lesing, den samme innsnevringen denne appen allerede bruker på de to.
+`notify.test` er bare for admin. Jokertegnet admin-rollen allerede bærer, gir den, og den mangler med vilje i operatørrollens tillatelsesliste. Å sende en ekte ekstern melding bruker den kvoten en oppringingsleverandør eller et SMTP-rele tillater. Det setter den nærmere `fleet.restart` og `fleet.config` enn en lesing. De to er også bare for admin, og begge gjør noe med omverdenen akkurat nå.
 
-Svaret rapporterer hver kanals eget utfall i stedet for én enkelt suksess eller feil for forespørselen:
+Svaret rapporterer hver kanals eget utfall og ikke ett bestått eller feilet for forespørselen:
 
 ```json
 {

@@ -1,23 +1,27 @@
 ---
 title: "PLC 게이트웨이용 네이티브 드라이버"
-description: "네이티브 드라이버 스무 개를 갖춘 PLC 게이트웨이: OPC UA, Modbus TCP, MQTT Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP."
+description: "21개의 네이티브 드라이버를 갖춘 PLC 게이트웨이. OPC UA, Modbus TCP, MQTT Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP 지원."
 ---
 
-이 문서는 게이트웨이가 정확히 어떤 프로토콜을 사용하는지, 각 드라이버를 어디까지 검증했는지, 그 밖의 프로토콜은 어떻게 해야 하는지를 설명합니다. 가장 먼저 읽을 문서이며, 다른 내용과 다를 때 이 문서를 기준으로 삼으십시오.
+:::note[곧 나올 내용도 다룹니다]
+이 페이지의 일부는 HotLoop core 4.33.1보다 새로운 내용이므로, 지금 설치하신 버전에 무엇이 들어 있는지는 [릴리스 노트](/ko/releases/)에서 확인하십시오.
+:::
 
-네이티브 프로토콜 목록은 바이너리에 컴파일된 드라이버에서 만들어집니다. `/api/protocols`, 프로토콜 화면, MCP `describe_protocol` 도구가 모두 같은 레지스트리를 읽으므로, 카탈로그에는 바이너리에 없는 프로토콜이 나오지 않습니다.
+이미 운영 중인 장비를 연결하고, 시작하기 전에 게이트웨이가 정확히 무엇을 지원하는지, 드라이버마다 어디까지 검증되었는지 알아 두십시오. 이 페이지는 그 밖의 모든 경우에 무엇을 해야 하는지도 알려 줍니다. 먼저 읽으시고, 다른 내용이 이것과 어긋나면 이 페이지를 따르십시오.
+
+기본 프로토콜 목록은 바이너리에 컴파일된 드라이버에서 나옵니다. `/api/protocols`, 프로토콜 화면, MCP `describe_protocol` 도구는 모두 같은 레지스트리를 읽으므로, 카탈로그가 바이너리에 없는 프로토콜을 내세우는 일은 없습니다.
 
 ## 현장을 위한 EtherNet/IP 게이트웨이 소프트웨어
 
-EtherNet/IP 태그를 Modbus, OPC UA, MQTT와 같은 네임스페이스로 가져오세요. [HotLoop을 무료로 써 보세요](/ko/iot/install/).
+EtherNet/IP 태그를 Modbus, OPC UA, MQTT와 같은 네임스페이스로 가져오십시오. [무료 데모 설정하기](https://hotloop.io/free-demo/).
 
 ## HotLoop은 Modbus 이상을 다루는 PLC 게이트웨이인가요?
 
-네. HotLoop은 OPC UA, Modbus TCP와 RTU, MQTT와 Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP, SNMP를 포함해 네이티브 드라이버 스무 개를 제공합니다. 각 드라이버는 무엇으로 테스트했는지 밝힙니다. PLC 게이트웨이로서는 Modbus TCP 게이트웨이, OPC UA 게이트웨이, MQTT Sparkplug B 게이트웨이, Siemens S7 게이트웨이를 하나의 프로그램에 담고 있습니다.
+예. HotLoop은 21개의 네이티브 드라이버를 갖추고 있습니다. OPC UA, Modbus TCP와 RTU, MQTT와 Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP, SNMP 등이 포함됩니다. 각 드라이버에는 무엇에 대해 테스트했는지가 적혀 있습니다. PLC 게이트웨이로서는 Modbus TCP 게이트웨이, OPC UA 게이트웨이, MQTT Sparkplug B 게이트웨이, Siemens S7 게이트웨이가 하나의 프로그램에 들어 있습니다.
 
 ## 네이티브 드라이버
 
-HotLoop은 스무 가지 프로토콜을 네이티브로 사용하며, 모두 하나의 바이너리에 컴파일되어 있습니다. OPC UA, Modbus TCP/RTU, MQTT와 Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP와 REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, IEC 61850, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, Box health, 그리고 텍스트와 시리얼 프로토콜(정의가 설명하는 모든 프로토콜에 대한 드라이버 하나, [시리얼 및 텍스트 프로토콜 장치](/ko/iot/serial-protocols/) 참고)입니다. 설치할 플러그인도, 구입할 드라이버 팩도 없습니다. 프로토콜 여덟 가지(PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen, FANUC FOCAS)는 [게이트웨이 모드](#그-밖의-모든-것-게이트웨이-모드)로 들어옵니다.
+HotLoop은 21개의 프로토콜을 네이티브로 말하며, 모두 하나의 바이너리에 컴파일되어 있습니다. OPC UA, Modbus TCP/RTU, EtherNet/IP, S7comm, MTConnect, BACnet/IP, IEC 61850입니다. MQTT와 Sparkplug B, OPC UA PubSub, HTTP와 REST, SNMP도 있습니다. UniFi Network, UniFi Protect, UniFi Access, Shelly, Firmata, ONVIF, Bambu Lab도 갖추고 있습니다. CODESYS, Box health, 텍스트와 시리얼 프로토콜도 마찬가지입니다. 하나의 드라이버가 정의로 기술된 모든 프로토콜을 다룹니다([시리얼 및 텍스트 프로토콜 장치](/ko/iot/serial-protocols/) 참조). 플러그인을 설치하거나 드라이버 팩을 살 필요가 없습니다. 여덟 개의 프로토콜(PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen, FANUC FOCAS)은 [게이트웨이 모드](#그-밖의-모든-것-게이트웨이-모드)로 들어옵니다.
 
 ## 각 드라이버를 무엇에 대해 실행했는가
 
@@ -31,11 +35,11 @@ HotLoop은 스무 가지 프로토콜을 네이티브로 사용하며, 모두 �
 
 장치가 여러 방식을 제공한다면 이 프로토콜을 우선 사용하십시오. 탐색(browse)이 되고, 보안이 제대로 갖춰져 있으며, 구독을 지원합니다.
 
-드라이버는 폴링하지 않고 **구독합니다**. 서버는 값이 바뀔 때 자신이 감당할 수 있는 속도로 값을 보냅니다. 클라이언트가 변화가 있는지도 모르는 채 매 스캔마다 같은 질문을 반복하는 방식이 아닙니다. 서버가 구독을 거부하면 드라이버는 장치를 실패 처리하지 않고 묶음 읽기로 전환합니다.
+드라이버는 **폴링하지 않고 구독합니다**. 서버가 값이 바뀔 때, 감당할 수 있는 속도로 값을 보냅니다. 클라이언트가 스캔마다 같은 질문을 하면서 무언가 움직였는지 모르는 일이 더는 없습니다. 서버가 구독을 거부하면 드라이버는 장치를 실패 처리하지 않고 일괄 읽기로 전환합니다.
 
-구독이 아무것도 전달하지 않을 때도 읽기로 전환합니다. 서버는 첫 번째 publish에서 모든 노드의 현재 값을 보내고, 이후에는 값이 바뀔 때까지 다시 보내지 않습니다. 따라서 첫 publish를 놓치면 세션이 유지되는 동안 설정값이 계속 bad로 읽힙니다. 게시 간격의 열 배(최소 5초)가 지나도록 구독에서 값이 오지 않으면 드라이버는 경고를 기록하고, 구독을 삭제한 뒤, 장치가 다시 연결될 때까지 매 폴링마다 태그를 읽습니다. 이 드라이버가 기반으로 하는 OPC UA 클라이언트 라이브러리는 부하가 큰 호스트에서 publish 루프가 멈춘 채 시작되어 publish 요청을 한 번도 보내지 않을 수 있으며, 이 기능은 그런 경우를 위한 것입니다.
+구독이 아무것도 전달하지 않을 때도 전환합니다. 서버는 첫 게시에서 모든 노드의 현재 값을 보내고, 값이 바뀌기 전에는 다시 보내지 않습니다. 그래서 첫 게시가 유실되면 세션이 이어지는 동안 설정값이 나쁜 값으로 읽힙니다. 게시 간격 열 번(최소 5초) 동안 구독에서 값이 오지 않으면 드라이버는 경고를 기록하고 구독을 삭제합니다. 그런 다음 장치가 다시 연결될 때까지 폴링마다 태그를 읽습니다. 이 드라이버가 기반으로 하는 OPC UA 클라이언트 라이브러리는 부하가 큰 호스트에서 게시 루프를 멈춘 채 시작하여 게시 요청을 한 번도 보내지 않을 수 있습니다. 이 기능은 바로 그 경우를 위한 것입니다.
 
-값이 도착한 뒤에 구독이 멈추는 경우에도 읽기로 전환합니다. 라이브러리는 keep-alive를 내부에서만 처리하므로, publish 루프가 멈춘 상태는 공장에서 아무것도 바뀌지 않는 상태와 똑같아 보입니다. 구독이 게시 간격의 열 배(최소 30초) 동안 조용하면, 드라이버는 모든 노드를 한 번 읽어 구독이 마지막으로 전달한 값과 비교합니다. 값이나 품질이 다른 노드가 하나라도 있으면 서버가 보냈어야 할 것을 쥐고 있다는 뜻이므로, 드라이버는 경고를 기록하고 구독을 삭제한 뒤 장치가 다시 연결될 때까지 매 폴링마다 읽습니다. 모두 일치하면 그대로 계속하고, 같은 시간이 지나면 다시 확인합니다. 정상적으로 조용한 구독의 비용은 30초마다 묶음 읽기 한 번입니다.
+값이 도착한 뒤 구독이 멈추는 경우에도 전환합니다. 라이브러리는 keep-alive를 자기만 처리하므로, 멈춘 게시 루프는 아무것도 바뀌지 않는 공장과 똑같이 보입니다. 구독이 게시 간격 열 번(최소 30초) 동안 조용하면 드라이버는 모든 노드를 한 번 읽고 구독이 마지막으로 전달한 값과 비교합니다. 값이나 품질이 다른 노드가 있으면, 서버가 보냈어야 할 것을 붙들고 있는 것입니다. 그러면 드라이버는 경고를 기록하고 구독을 삭제한 뒤 장치가 다시 연결될 때까지 폴링마다 읽습니다. 모두 일치하면 그대로 이어 가고, 같은 침묵 뒤에 다시 확인합니다. 정상이고 조용한 구독의 비용은 30초마다 일괄 읽기 한 번입니다.
 
 **노드는 네임스페이스 URI로 지정하십시오.** 보이는 것보다 훨씬 중요합니다.
 
@@ -50,13 +54,13 @@ ns=3;s=Zone1_Temperature                            works until it doesn't
 
 **Discover tags는 서버가 알려 주는 노드의 타입으로 각 태그를 선언합니다.** Boolean은 `bool`, 정수 타입은 폭을 유지하며(`int16`, `uint16`, `int32`, `uint32`, `int64`, `uint64`. SByte와 Byte는 한 단계 큰 크기), Float와 Double은 `float`, String, DateTime, LocalizedText 등 드라이버가 텍스트로 읽는 타입은 `string`입니다. 서버가 알려 주지 않는 타입이나 더 알맞은 이름이 없는 타입(열거형, 구조체)은 `float`로 남습니다. 아래 Ignition 작업 이전에는 발견된 모든 태그가 `float`였습니다. 드라이버는 String 노드의 텍스트를 읽기는 했지만 태그는 float라고 했고, 게이트웨이 자체 OPC UA 서버는 태그를 선언된 타입으로 게시하므로 그 서버의 클라이언트는 `Bad_TypeMismatch`를 받았습니다. Ignition에서 Emberburn의 `System_Status`가 바로 그렇게 보였습니다. 수정 전에 가져온 태그는 타입이 그대로이므로, 텍스트 태그는 직접 `string`으로 바꾸십시오.
 
-설정: 보안, ID, 인증서 옵션은 [OPC UA: 보안과 자격 증명](#opc-ua-보안과-자격-증명)에 설명되어 있습니다. 나머지는 `subscribe`, `publishIntervalMs`, `samplingIntervalMs`, `queueSize`, `sessionTimeoutMs`, `browseMaxNodes`, `browseRoot`, `browseServerNodes`입니다. 드라이버가 모르는 옵션 이름은 조용히 무시되지 않고, 아는 옵션을 나열한 오류가 됩니다. `securityMode`를 잘못 쓰면 보안 없이 연결되어 정상 장치와 똑같아 보일 수 있기 때문입니다.
+구성: 보안, 신원, 인증서 옵션은 [OPC UA: 보안과 자격 증명](#opc-ua-보안과-자격-증명)에 설명되어 있습니다. 나머지는 `subscribe`, `publishIntervalMs`, `samplingIntervalMs`, `queueSize`, `sessionTimeoutMs`, `browseMaxNodes`, `browseRoot`, `browseServerNodes`입니다. 드라이버가 모르는 옵션 이름은 오류이며, 아는 옵션을 나열해 줍니다. 조용히 무시되는 설정이 되는 일은 절대 없습니다. `securityMode`의 오타가 있으면 보안 없이 연결되고 정상 동작하는 장치와 똑같이 보일 것이기 때문입니다.
 
 **Discover tags는 서버 자체의 `Server` 객체를 제외합니다**(`i=2253`: 상태, 기능, 진단, 네임스페이스 배열, 구성). 모든 OPC UA 서버에 있으며, 공장 자체의 변수 사이에 수백 개가 섞일 수 있습니다. 장치에서 `browseServerNodes`를 `true`로 설정하면 다시 포함되고, `browseRoot`를 `i=2253`으로 설정하면 그 안을 볼 수 있습니다. 거기서 시작한 탐색은 끝까지 따라갑니다.
 
 ### OPC UA: 보안과 자격 증명
 
-4.15.0 이전의 드라이버는 익명의 비보안 연결만 만들 수 있었고, 사양을 따르는 서버에는 연결하지도 못했습니다. 서버가 제공하는 ID 토큰 정책을 묻지 않고 빈 토큰 정책 ID를 보냈기 때문이며, 규격을 지키는 서버는 이를 거부합니다. HotLoop 자체의 OPC UA 서버도 마찬가지였습니다. 지금 드라이버는 서버의 엔드포인트를 찾아 장치에 맞는 것을 고르고, 그 엔드포인트가 나열한 정책 ID를 그대로 보냅니다.
+4.15.0까지 드라이버는 익명의 비보안 연결만 만들었고, 사양을 따르는 서버에는 실패했습니다. 서버에 어떤 신원 토큰 정책을 제공하는지 한 번도 묻지 않았으므로 빈 토큰 정책 id를 보냈고, 규격을 따르는 서버는 이를 거부합니다. HotLoop 자체의 OPC UA 서버도 여기에 포함되었습니다. 이제 드라이버는 서버의 엔드포인트를 찾아 장치에 맞는 것을 고르고, 그 엔드포인트가 나열한 정책 id를 그대로 보냅니다.
 
 #### 장치 옵션
 
@@ -76,7 +80,7 @@ ns=3;s=Zone1_Temperature                            works until it doesn't
 
 #### 드라이버가 엔드포인트를 고르는 방법
 
-드라이버는 비보안 채널에서 서버의 엔드포인트를 묻습니다. 사양은 서버가 탐색을 위해 이를 허용하도록 요구하며, 엔드포인트 목록은 원래 공개 정보이므로 비밀이 오가지 않습니다. 그중 보안 모드와 정책이 장치와 맞는 엔드포인트를 남기고, 그 가운데 장치의 ID에 맞는 토큰 정책(익명, 또는 `username`을 설정한 경우 사용자 이름)을 고릅니다. 이후 보내는 ID 토큰에는 그 엔드포인트가 나열한 정책 ID가 들어가며, 빈 ID는 절대 보내지 않습니다.
+드라이버는 비보안 채널로 서버의 엔드포인트를 묻습니다. 사양은 서버가 디스커버리를 위해 이를 허용하도록 요구하며, 엔드포인트 목록은 설계상 공개이므로 비밀이 전혀 담기지 않습니다. 보안 모드와 정책이 장치와 맞는 엔드포인트를 남기고, 그중에서 장치의 신원(익명, 또는 `username`이 설정되면 사용자 이름)에 맞는 토큰 정책을 고릅니다. 그다음 보내는 신원 토큰에는 그 엔드포인트가 나열한 정책 id가 담기며, 빈 것을 보내는 일은 없습니다.
 
 - **`Basic128Rsa15`와 `Basic256`은 절대 선택하지 않습니다.** 둘 다 OPC Foundation에서 더 이상 권장하지 않습니다. 서버가 순위를 매기는 방식대로 둘 중 하나가 목록에서 가장 높은 보안 수준을 가진 경우에도, 서버가 제공하는 것이 그것뿐인 경우에도 마찬가지이며, 후자에서는 그 사실을 알리는 오류와 함께 연결이 실패합니다. 장치를 이 정책을 쓰도록 설정할 수 없고, 비밀번호를 이 정책으로 암호화하게 되는 토큰 정책도 거부됩니다. HotLoop 자체 서버는 최신 정책과 함께 이 두 가지도 제공하며 끌 수 없으므로, 실제 서버를 상대로 이를 검증하고, 드라이버가 보내는 내용에 두 정책의 URI가 나타나지 않는지 테스트로 확인합니다.
 - **장치가 정책을 지정하지 않으면 `Basic256Sha256`, 그다음 `Aes128_Sha256_RsaOaep`, 그다음 `Aes256_Sha256_RsaPss` 순으로 선호합니다.** 서버가 매긴 보안 수준과는 무관합니다. 순서는 강도가 아니라 얼마나 널리 동작하는지로 정했습니다. 일부 서버는 `Aes256_Sha256_RsaPss`로 채널을 열지 못하고 이유도 알리지 않은 채 연결을 닫으므로, 장치가 이름을 지정할 때만 사용합니다.
@@ -354,7 +358,7 @@ coil:5                      a single coil
 
 **주소 지정**은 가공하지 않은 0 기반입니다. 도면이 40001 방식의 전통적인 번호를 쓴다면 `oneBased: true`로 설정하고 도면의 번호를 그대로 쓰세요. `holding:40021`과 `holding:400021`은 둘 다 레지스터 20이고, `input:30002`는 입력 레지스터 1이며, 그냥 `holding:21`도 레지스터 20입니다. 하나 차이로 틀리는 것은 Modbus에서 가장 오래된 버그입니다.
 
-읽기는 블록으로 병합됩니다. 인접하거나 가까운 레지스터는 요청 하나가 됩니다. `maxGap`은 왕복을 한 번 더 하지 않기 위해 사용하지 않는 레지스터를 몇 개까지 같이 읽을지(기본값 8)를 제어하고, `maxBlock`은 요청 하나의 상한입니다(기본값 120, 프로토콜 상한 125).
+읽기는 블록으로 병합됩니다. 인접하거나 거의 인접한 레지스터가 하나의 요청이 됩니다. `maxGap`은 두 번째 왕복을 피하려고 사용하지 않는 레지스터를 몇 개까지 더 읽을지 정하고(기본값 8), `maxBlock`은 요청 하나의 상한입니다(기본값 120, 프로토콜 상한 125). `maxBitBlock`은 코일과 디스크리트 입력에 대해 같은 역할을 합니다(기본값은 `maxBlock`과 같고, 프로토콜 상한은 2000). 한 장비의 포트 하나가 같은 서브넷을 재사용하는 여러 VLAN을 실어 나를 때는 `networkInterface`가 장치의 소켓을 `enp2s0.14` 같은 그중 하나에 묶으므로, 모든 요청이 지정하신 VLAN으로 나갑니다.
 
 홀딩 레지스터의 비트 하나를 쓰는 것은 읽기-수정-쓰기입니다. Modbus에는 그 위치에 원자적 비트 설정이 없기 때문입니다. 나머지 열다섯 비트는 보존됩니다.
 
@@ -437,6 +441,7 @@ q:2:byte          output byte QB2
 power.kw                      nested fields
 readings[0].value             array indexing
 zones[name=Zone1].temp        select an array element by a field value
+result[metric.container=web].value[1]   select by a field inside the element (a Prometheus query answer)
 $.data.temperature            a leading $. is accepted
 ```
 
@@ -453,6 +458,36 @@ HotLoop이 실행되는 장비를 읽기 전용 장치로 제공합니다. `cpu_
 변전소 IED를 TCP 102의 MMS로 읽습니다. 프로토콜 `iec61850`과 IED의 주소로 장치를 추가하세요(포트 기본값은 102). 태그의 주소는 데이터 속성의 객체 참조에 기능 제약을 대괄호로 붙인 것입니다. `IED1PROT/MMXU1.TotW.mag.f[MX]`는 논리 장치 `IED1PROT`, 논리 노드 `MMXU1`, 데이터 객체 `TotW`, 속성 `mag.f`, 제약 `MX`입니다. IED가 나열하는 MMS 형식(`IED1PROT/MMXU1$MX$TotW$mag$f`)도 동작합니다. 탐색은 제어(`CO`)와 설정(`SP`)을 뺀, 모든 논리 장치의 모든 변수를 태그가 쓸 수 있는 주소로 나열합니다.
 
 float은 그 값 그대로, 정수나 bool은 숫자로, 차단기 위치 같은 더블 포인트는 두 비트가 만드는 숫자로(`01` 꺼짐은 1, `10` 켜짐은 2이며 비트는 텍스트에 표시) 읽고, 타임스탬프는 시간이 텍스트에 담긴 초로 읽습니다. IED가 거부한 변수는 IED가 밝힌 이유와 함께 불량 품질로 읽히고, 같은 요청의 다른 변수는 정상으로 유지됩니다. 쓰기는 거부됩니다. Operate 제어 서비스는 이 드라이버에 포함되지 않습니다.
+
+### Bambu Lab 프린터
+
+HotLoop은 Bambu Lab X1, P1, A1, H2와 프린터 자체의 로컬 MQTT로 통신합니다. 클라우드도, 우리 쪽 브로커도 사이에 끼지 않습니다. 프로토콜 `bambu`, 프린터의 주소, `{"serial":"<serial number>","accessCode":"<LAN access code from the printer's screen>"}`로 장치를 추가합니다.
+
+드라이버는 포트 8883에 `bblp`로 연결합니다. 시리얼을 서버 이름으로 하여 프린터의 인증서를 Bambu의 CA에 대해 확인합니다. 전체 상태를 한 번 요청하고 모든 보고를 합친 사본을 유지합니다. 그래서 P1의 부분 보고와 X1의 전체 보고가 똑같이 읽힙니다.
+
+태그는 저절로 추가됩니다.
+
+- State: 0은 유휴, 1은 준비 중 또는 인쇄 중, 2는 일시 정지, 3은 실패, 4는 완료입니다. 프린터 자체의 말이 옆에 붙습니다.
+- Tool0Temp와 Tool0Target, BedTemp와 BedTarget, ChamberTemp.
+- Progress, Layer, LayerTotal, PrintTimeLeft(분), File, SpeedLevel.
+- 팬 세 개, WifiSignal, ErrorCode, HmsList, AmsActiveTray.
+- DeveloperMode: 프린터 자체의 `fun` 필드에서.
+- Notice: 프린터의 HMS 메시지를 쉬운 말로.
+- Job: 작업의 이름 또는 "No job".
+- Filament는 AMS 슬롯 안에 무엇이 있는지 "PLA, red"나 "Empty"처럼 말로 알려 줍니다. 프린터가 보고하는 슬롯마다 하나씩 있습니다.
+- 모든 슬롯의 Type, Color, Remain, 그리고 모든 AMS 유닛의 습도와 온도.
+
+상태 이름은 EmberNET 대시보드의 프린터 수집기와 일치하므로 Glass 카드 하나가 둘 다에 맞습니다.
+
+Bambu의 인증 안내에 따르면 상태 푸시에는 인증이 필요 없습니다. 인쇄 시작, 움직임, 온도, 팬, AMS 설정에는 인증이 필요합니다. 예외는 Developer Mode를 켠 LAN Only 모드의 프린터입니다. 제어 태그는 다음과 같습니다.
+
+- JobControl: 일시 정지, 재개, 정지.
+- NozzleSet: 0에서 300.
+- BedSet: 0에서 120.
+- SpeedSet: 1에서 4.
+- LightSet: 챔버 조명.
+
+사람이 활성화하기 전에는 읽기 전용입니다. 다른 태그처럼 쓰기 게이트를 거치고, 각각 프린터의 답을 기다립니다. 온도의 G-code는 확인된 숫자로 만들어지며, 어떤 태그도 사람이 주는 G-code를 받지 않습니다. 프린터가 연결되면 드라이버는 전체 상태를 요청하는 하나의 요청(`pushall`)을 보냅니다. Bambu의 명령 검증이 필요한 것은 아무것도 보내지 않습니다. Developer Mode가 꺼진 프린터는 그런 명령에 화면의 HMS 0500-0500-0001-0007로 답합니다. 그 메시지가 목록에 있으면 Notice가 쉬운 말로 그렇게 알립니다. LAN Only와 Developer Mode를 켜라고 알립니다. Developer Mode가 이미 켜져 있으면 메시지를 지우도록 프린터를 재시작하라고 알립니다. 인쇄 시작(FTPS 업로드와 `project_file`)은 다음 단계이며 이 드라이버에는 아직 없습니다.
 
 ### Shelly
 
@@ -482,7 +517,7 @@ ONVIF Core, Media, Media2, PTZ, Event 사양(onvif.org/specs)으로 구축했습
 
 ### UniFi Protect
 
-Protect NVR의 카메라, 센서, 조명, 사이렌을 콘솔의 Integrations 페이지에서 받은 API 키로 Protect Integration API를 통해 다룹니다(키는 `{"apiKey":"..."}`에 넣고 콘솔 비밀번호처럼 봉인되며, 인증서는 UniFi Network처럼 `certFingerprint`로 고정합니다). 프로토콜 `unifi-protect`와 콘솔 주소로 장치를 추가합니다. 태그는 스스로 추가되며 무장하기 전까지 읽기 전용입니다. `cam.<id>.online`, `.motion`, 카메라가 지원하는 종류에 따른 `.smart_person`, `.smart_vehicle`, `.smart_package`, `.smart_licensePlate`, `.smart_face`, `.smart_animal`, 그리고 `sen.<id>.online`, `.open`, `.motion`, `.leak`, `.tamper`, `.temp_c`, `.humidity_pct`, `.light_lux`, `light.<id>.online`, `.on`, `.motion`, `siren.<id>.online`입니다. 카메라의 움직임과 스마트 감지는 REST 레코드에 없으므로 콘솔의 이벤트 웹소켓에서 오며, 웹소켓이 끊겨 있는 동안에는 "움직임 없음"이 아니라 불량으로 읽힙니다. 모든 이벤트는 장치 아래 로그북에 있습니다. 사이렌의 `.play`는 쓰기용으로 무장되어 있고(`true`는 울림, `false`는 중지), `alarm.<trigger>.fire`도 마찬가지입니다. 이것은 사람이 Protect에서 만든 트리거 id에 대한 알람 관리자의 웹훅을 보내므로, 이를 쓰는 HotLoop 알람이 카메라를 녹화하게 합니다. 카메라의 스냅샷은 `GET /api/unifi-protect/<device>/cameras/<camera>/snapshot`이며, 요청할 때 가져오는 JPEG입니다. Protect 7.4.102에 대한 Ubiquiti의 OpenAPI 문서로 구축했으며 아직 콘솔을 상대로 실행하지는 않았습니다. [UniFi Network](/ko/iot/unifi/#unifi-protect)를 참조하십시오.
+Protect NVR의 카메라, 센서, 조명, 사이렌을 Protect Integration API로 다룹니다. 콘솔의 Integrations 페이지에서 받은 API 키를 사용하며(키는 `{"apiKey":"..."}`에 넣고 콘솔 비밀번호처럼 봉인되며, 인증서는 UniFi Network와 마찬가지로 `certFingerprint`로 고정됩니다), 프로토콜 `unifi-protect`와 콘솔 주소로 장치를 추가합니다. 태그는 스스로 추가되며 활성화하기 전에는 읽기 전용입니다. 카메라에는 `cam.<id>.online`, `.motion`, 그리고 카메라가 지원하는 종류에 따라 `.smart_person`, `.smart_vehicle`, `.smart_package`, `.smart_licensePlate`, `.smart_face`, `.smart_animal`이 있고, 센서에는 `sen.<id>.online`, `.open`, `.motion`, `.leak`, `.tamper`, `.temp_c`, `.humidity_pct`, `.light_lux`가, 조명에는 `light.<id>.online`, `.on`, `.motion`이, 사이렌에는 `siren.<id>.online`이 있습니다. REST 레코드에는 없으므로 카메라의 모션과 스마트 감지는 콘솔의 이벤트 웹소켓에서 오며, 연결이 끊긴 동안에는 "모션 없음"이 아니라 불량으로 읽힙니다. 모든 이벤트는 장치 아래 로그북에 남습니다. 사이렌의 `.play`는 쓰기가 활성화되어 있으며(`true`는 재생, `false`는 정지), `alarm.<trigger>.fire`도 마찬가지입니다. 이것은 Protect에서 만든 트리거 id에 대한 알람 관리자의 웹훅을 보내므로, 이것을 쓰는 HotLoop 알람은 카메라가 녹화하게 만듭니다. 카메라의 스냅샷은 `GET /api/unifi-protect/<device>/cameras/<camera>/snapshot`이며, 요청할 때 가져오는 JPEG입니다. 카메라의 태그(`cam.<id>.motion` 등)에서 발생한 알람은 그 카메라의 현재 스냅샷을 JPEG로 첨부해 이메일로 나가며, 2초 안에 응답하지 않는 카메라는 스냅샷 없이 이메일이 나갑니다. 테스트용 대역의 목록과 드라이버의 호출은 테스트를 통해 Protect 7.4.119의 Ubiquiti OpenAPI 문서에 맞춰져 있으며, 드라이버는 처음 7.4.102에 맞춰 작성되었고 두 버전의 경로는 같습니다. 콘솔에 대한 실행은 아직 하지 않았습니다. [UniFi Network](/ko/iot/unifi/#unifi-protect)를 참조하십시오.
 
 ### UniFi Access
 
@@ -618,7 +653,7 @@ multi-state-value:2           present value of a multi-state value
 
 1. **Devices → Add device.** 프로토콜을 고르고 주소를 입력합니다.
 2. 프로토콜이 지원하는 경우 **Discover tags**를 사용합니다. OPC UA, EtherNet/IP, MTConnect, MQTT(Sparkplug birth 이후), HTTP, SNMP, BACnet/IP, CODESYS가 해당합니다. Modbus와 S7comm은 자신의 포인트를 열거할 수 없으므로, 장치 문서를 보고 직접 선언하십시오.
-3. 가져온 태그는 **읽기 전용**으로 만들어집니다. 장치가 우연히 노출한 포인트가 누군가 명령해도 된다고 결정한 포인트는 아닙니다. 태그를 하나씩 의도적으로 쓰기 가능으로 표시하십시오.
+3. 가져온 태그는 **읽기 전용**으로 만들어집니다. 장치가 우연히 노출하는 지점이 명령해도 된다고 누군가 결정한 지점은 아닙니다. 태그를 쓰기 가능으로 표시하는 일은 신중하게 하나씩 하세요.
 4. 원시 카운트에는 `scale`과 `offset`을 설정합니다. `engineering = raw × scale + offset`. 채널이 끊어지거나 범위를 벗어났을 때 계측기가 코드를 보낸다면, 숫자로 읽히지 않고 bad로 읽히도록 [데이터 없음 값](#데이터-없음-값)에 나열하십시오.
 5. 노이즈가 있는 모든 것에 `deadband`를 설정합니다. 문제가 되지 않을 만큼 작은 변화에 대한 히스토리안 쓰기를 막아 줍니다. 설정하지 않으면 마지막 비트가 흔들리는 12비트 센서가 스캔마다 영원히 행을 하나씩 씁니다.
 

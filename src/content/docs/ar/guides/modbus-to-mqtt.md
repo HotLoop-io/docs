@@ -31,7 +31,7 @@ sidebar:
 
 ## بوابة PLC للمصنع كله
 
-Modbus هو حصان العمل لبيانات المصانع منذ 1979. HotLoop بوابة PLC بعشرين برنامج تشغيل أصليًا. يقرأ الجهاز نفسه OPC UA وEtherNet/IP وS7comm وMTConnect وغيرها إلى جانب Modbus. وقد جرى التحقق من برنامج تشغيل Modbus مقابل خوادم Modbus حقيقية عبر TCP على جهاز فعلي، واختُبر في 2026-11-17. ويذكر كل برنامج تشغيل ما اختُبر معه. أضف السجل التاريخي والإنذارات في HotLoop Gateway فتغطي أداة واحدة الموقع كله.
+Modbus هو حصان العمل منذ 1979 لبيانات المصنع. وHotLoop بوابة PLC بواحد وعشرين برنامج تشغيل أصليًا. ويقرأ الصندوق نفسه OPC UA وEtherNet/IP وS7comm وMTConnect وغيرها بجانب Modbus. وجرى التحقق من برنامج تشغيل Modbus مقابل خوادم Modbus حقيقية عبر TCP على bare metal، واختُبر في 2026-11-17. ويسرد كل برنامج تشغيل ما اختُبر عليه. أضف السجل والإنذارات في HotLoop Gateway فتغطي أداة واحدة الموقع.
 
 [تعرّف على HotLoop Gateway.](https://hotloop.io/gateway/)
 
@@ -112,4 +112,4 @@ coil:5                      a single coil
 
 ### هل HotLoop بوابة PLC لأكثر من Modbus؟
 
-نعم. يأتي HotLoop بعشرين برنامج تشغيل أصليًا، منها OPC UA وModbus TCP وRTU وMQTT وSparkplug B وEtherNet/IP وS7comm وMTConnect وBACnet/IP وSNMP. ويذكر كل برنامج تشغيل ما اختُبر معه.
+نعم. يأتي HotLoop بواحد وعشرين برنامج تشغيل أصليًا. ومنها OPC UA وModbus TCP وRTU وMQTT وSparkplug B وEtherNet/IP وS7comm وMTConnect وBACnet/IP وSNMP. ويسرد كل برنامج تشغيل ما اختُبر عليه.

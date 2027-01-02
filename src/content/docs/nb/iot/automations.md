@@ -1,17 +1,21 @@
 ---
-title: "Automatiseringer"
-description: "Regler med ti typer utløsere, vilkår og sekvenser, kompilert ved lagring, og hver skriving går gjennom skriveporten."
+title: "Automasjoner: ti utløsertyper"
+description: "Skriv regler med ti utløsertyper, betingelser og sekvenser, kompilert når du lagrer, der hver skriving går gjennom skriveporten."
+sidebar:
+  label: "Automasjoner"
 ---
 
-En regel er tre ting: noe skjer, et vilkår holder, handlinger kjører.
+:::note[Dekker også det som kommer]
+Noe av denne siden er nyere enn HotLoop core 4.33.1, så [utgivelsesnotatene](/nb/releases/) sier hva installasjonen din inneholder.
+:::
 
-Regler kan styre utstyr, så to egenskaper er ikke til forhandling.
+En regel kjører logikken i fabrikken din på samme måte hver gang: Noe skjer, en betingelse holder, og handlinger kjører. Regler kan styre utstyr, så to egenskaper er ikke til forhandling.
 
-**Vilkår kompileres når regelen lagres, ikke når den utløses.** En syntaksfeil ser forfatteren mens han fortsatt ser på editoren, i stedet for en regel som i stillhet aldri kjører, eller verre, en som feiler klokken 3 om natten midt i en sekvens som allerede er halvveis utført. Editoren validerer mens du skriver; en regel som ikke kompilerer, avvises ved lagring.
+**Betingelser kompileres når en regel lagres, ikke når den utløses.** Forfatteren ser en syntaksfeil mens han fortsatt ser på editoren. Ingen regel kjører i stillhet aldri, og ingen kaster en feil klokka tre om natten midt i en sekvens som allerede er halvveis utført. Editoren validerer mens du skriver, og en regel som ikke kompilerer, avvises ved lagring.
 
-**Vilkår evalueres i en sandkasse.** [expr-lang](https://expr-lang.org) har ingen I/O, kommer ikke til filsystemet eller nettverket, typesjekker ved kompilering og er garantert å avslutte. Den siste egenskapen betyr mest: Et vilkår evalueres på veien som fører til en skriving, og et uttrykksspråk som kan gå i løkke for alltid er ett som kan låse motoren som holder skrivelåsen.
+**Betingelser evalueres i en sandkasse.** [expr-lang](https://expr-lang.org) har ingen I/O og kan ikke nå filsystemet eller nettverket, og den typesjekker ved kompilering. Den er garantert å avslutte, noe som betyr mest her. En betingelse evalueres på veien som fører til en skriving, og et uttrykksspråk som kan løkke for alltid, kunne låst motoren som holder skrivelåsen.
 
-## Utløsere
+## Ti utløsertyper starter en regel
 
 Det holder at én utløser slår til for at regelen kjører.
 
@@ -31,9 +35,9 @@ Det holder at én utløser slår til for at regelen kjører.
 
 ### Terskler utløses ved krysset
 
-`threshold` utløses når en verdi *krysser* grensen, ikke mens den ligger over. Å utløse på "verdien er over 200" betyr at regelen utløses på hver skanning verdien holder seg høy, noe som for en regel som styrer noe er en kommandostorm.
+`threshold` utløses når en verdi *krysser* grensen, ikke mens den ligger over. Å utløse på "verdien er over 200" ville bety at regelen utløses ved hver skanning verdien holder seg høy. For en regel som styrer noe, er det en kommandostorm.
 
-`hysteresis` hindrer at en verdi som svever på grensen slår regelen på igjen ved hver vingling: Når den først er over, må verdien falle under `threshold - hysteresis` før utløseren kan slå til igjen.
+`hysteresis` hindrer at en verdi som svever rundt grensen, armeres på nytt ved hver vingling. Når verdien først er over, må den falle under `threshold - hysteresis` før utløseren kan utløses igjen.
 
 ```json
 {
@@ -43,11 +47,11 @@ Det holder at én utløser slår til for at regelen kjører.
 }
 ```
 
-`direction` er `rising`, `falling` eller `either`. Den første målingen etter oppstart setter en referanse og utløser ikke, ellers ville hver terskelregel utløst én gang ved oppstart uansett verdi.
+`direction` er `rising`, `falling` eller `either`. Den første lesingen etter oppstart setter et utgangspunkt og utløser ikke. Ellers ville hver terskelregel utløst én gang ved oppstart, uansett verdi.
 
 ### Tilstandsutløsere følger entiteter
 
-`state` utløses når tilstandsstrengen til en entitet endres: `off` til `on`, `212.5` til `213`, `on` til `unavailable`. `from` og `to` snevrer det inn. Utelater du begge, utløses den ved hver endring, også til og fra `unavailable`, som vanligvis er det du vil ha for "si fra til noen" og aldri det du vil ha for "styre noe". Si `to`.
+`state` utløses når tilstandsstrengen til en entitet endrer seg: `off` til `on`, `212.5` til `213`, `on` til `unavailable`. `from` og `to` snevrer det inn. Utelater du begge, utløses den ved hver endring, også til og fra `unavailable`. Det er vanligvis det du vil for "si fra til noen", og aldri det du vil for "styre noe", så oppgi `to`.
 
 ```json
 {
@@ -59,15 +63,15 @@ Det holder at én utløser slår til for at regelen kjører.
 
 Den utløses på tilstanden og ingenting annet. At en attributt endres, eller at kvaliteten blir dårlig mens tilstanden holder sin siste gode verdi, er ikke en tilstandsendring.
 
-Her er nøyaktig når den utløses, fordi en regel som styrer utstyr fortjener å vite det. Utløseren følger entitetsmotorens egen oversikt over hva som endret seg, ikke tag-bussen. Motoren beregner tilstanden til en entitet etter hvert som målinger kommer, og beregner alt på nytt én gang i sekundet som sikkerhetsnett for en bunke den ikke rakk i tide. Hver endring den beregner, rapporterer den én gang, i rekkefølge, og utløseren ser hver eneste. Altså:
+Her står det nøyaktig når den utløses, for en regel som styrer utstyr fortjener å vite det. Utløseren følger entitetsmotorens egen oversikt over hva som endret seg, ikke tag-bussen. Motoren beregner tilstanden til en entitet etter hvert som lesinger kommer inn. Én gang i sekundet beregner den alt på nytt som en reserve for en batch den var for treg til å ta imot. Hver endring den beregner, melder den én gang, i rekkefølge, og utløseren ser hver eneste av dem. Altså:
 
-- **Den utløses én gang per endring.** Omberegningen hvert sekund rapporterer bare det som har flyttet seg siden motoren sist så, så den kan ikke rapportere en endring to ganger, og en omlasting av regler nullstiller ingenting en tilstandsutløser er avhengig av.
+- **Den utløses én gang per endring.** Omberegningen én gang i sekundet melder bare det som har flyttet seg siden motoren sist så etter, så den kan ikke melde en endring to ganger. En omlasting av regler nullstiller ingenting en tilstandsutløser avhenger av.
 - **Den går ikke glipp av en endring motoren så.** En treg buss koster ett sekund i ventetid, ikke endringen.
 - **Den kan ikke se en endring ingen så.** En spole som går av, på, av mellom to avlesninger endret seg aldri så langt anlegget angår. En tilstandsutløser er så god som skanningen bak den og ikke bedre. Trenger du hver flanke av et raskt signal, lås den i PLS-en.
 - **En MQTT-enhet blir ikke skannet.** Det en enhet publiserer leses i det øyeblikket meldingen kommer, ikke ved neste poll. Det gjelder en oppdaget bevegelsessensor, en Sparkplug-node og et topic-tag. En sensor som er på i ett sekund utløser en regel hver gang. To meldinger innenfor gulvet, `HOTLOOP_MIN_POLL_INTERVAL` (100 ms), leses som den nyeste av dem.
 - **Oppstart er en referanse.** Hver entitet som dukker opp når Gateway starter, eller når en aktiveres, er ikke en endring og utløser ikke.
 
-Hvis regler noen gang kommer 10 000 endringer på etterskudd (databasen er for treg til å registrere kjøringene de starter), forkastes de eldste, telles og logges, og `GET /api/diagnostics` viser `stateChangesPending` og `stateChangesDropped` under `automations`.
+Hvis regler faller 10 000 endringer bak fordi databasen er for treg til å registrere kjøringene de starter, droppes de eldste endringene, telles og logges. `GET /api/diagnostics` viser `stateChangesPending` og `stateChangesDropped` under `automations`.
 
 Gi en entitet nytt navn, og hver regel som nevner dens gamle `entity_id` slutter å utløses. Det er prisen for navn som betyr noe; gi nytt navn med omhu, og søk gjennom reglene først.
 
@@ -85,11 +89,11 @@ Gi en entitet nytt navn, og hver regel som nevner dens gamle `entity_id` slutter
 ```
 
 - **Enhver tilstandsendring avbryter den.** Fra på til av og tilbake til på innen de fem minuttene er to endringer: Den første avslutter holdet, den andre starter et nytt fra null. Den legger ikke sammen tid. Et fall til `unavailable` er også en tilstandsendring, så en enhet som blir stille midt i holdet avbryter det.
-- **Bare tilstanden teller.** At et attributt endres, avbryter den ikke. Det gjør heller ikke at kvaliteten blir dårlig mens tilstanden holder. De utløser heller ikke en vanlig tilstandstrigger. En trigger med `attribute`, nedenfor, er den som følger attributter. Skal en holdetid ikke overleve en dårlig lesing, vakt regelens betingelse med `qualities`.
+- **Bare tilstanden teller.** At et attributt endrer seg, avbryter det ikke. Det gjør heller ikke at kvaliteten blir dårlig mens tilstanden holder. De utløser heller ikke en vanlig tilstandsutløser. En utløser med `attribute`, under, er den som følger attributter. Hvis en holding ikke skal overleve en dårlig lesing, vokt betingelsen til regelen med `qualities`.
 - **Den utløses én gang per hold.** Å holde i én time utløser en fem-minutters regel én gang, etter fem minutter, ikke hvert femte minutt.
 - **Hver regel har sin egen tidtaker**, én per utløser. To regler på samme entitet med ulik `forSec` utløses hver til sin tid.
 - **Sporet sier det.** En kjøring et hold utløste, lyder `binary_sensor.press_01_run changed from off to on and held for 300s`, og `fromState`, `toState` og `entity` er de fra endringen som startet holdet.
-- **Et hold overlever ikke en omstart.** Det ligger i minnet og ingenting slår det på igjen: Minuttene en presse hadde holdt før omstarten teller ikke etterpå. Det prosessen ser når den kommer tilbake, er at hver entitet dukker opp (en referanse, ikke en endring), vanligvis som `unknown`, og så enhetens første måling som flytter den til det den leser. Med `"from": "off"` er ikke det en match, så en presse som gikk før omstarten starter ikke noe hold, og regelen utløses neste gang pressen går fra av til på og går i fem minutter. Uten `from` avhenger det av et kappløp du ikke kontrollerer. Lander den første målingen etter at reglene lytter, er det en endring, `unknown` til `on`, og den starter et hold fra null: Regelen utløses fem minutter etter det, og sporet sier `changed from unknown to on`. Svarer enheten raskere enn Gateway kommer opp, er pressen rett og slett `on` fra start, ingenting endret seg, og ingenting utløses før den neste gang gjør det. Si `from` når en omstart ikke skal telle som en start, og ikke skriv en regel som trenger at den gjør det. Å redigere, deaktivere eller slette regelen forkaster også holdene dens; å lagre en annen regel gjør ikke det.
+- **En holding overlever ikke en omstart.** Den ligger i minnet, og ingenting armerer den på nytt, så minuttene en presse hadde holdt før omstarten, teller for ingenting etterpå. Prosessen ser hver entitet dukke opp igjen når den kommer tilbake (et utgangspunkt, ikke en endring), vanligvis som `unknown`. Så flytter den første lesingen fra enheten den til det den leser. Med `"from": "off"` er ikke det en match, så en presse som gikk før omstarten, starter ingen holding, og regelen utløses neste gang pressen går fra off til on og går i fem minutter. Uten `from` avhenger det av et kappløp du ikke kontrollerer. Lander den første lesingen etter at reglene lytter, er det en endring, `unknown` til `on`, og den starter en holding fra null. Regelen utløses fem minutter etter det, og sporet sier `changed from unknown to on`. Svarer enheten raskere enn Gateway kommer opp, er pressen rett og slett `on` fra starten, så ingenting endret seg og ingenting utløses før det neste gang skjer. Oppgi `from` når en omstart ikke skal telle som en start, og skriv ikke en regel som trenger en. Å redigere, avarmere eller slette regelen dropper også holdingene; å lagre en annen regel gjør ikke det.
 - **En entitet som forsvinner midt i holdet** (deaktivert, eller slettet sammen med enheten) utløser det aldri.
 
 `forSec` er høyst ett døgn (86400), og bare en `state`-utløser tar imot den. Den sjekkes ved lagring som alt annet.
@@ -111,7 +115,7 @@ Et attributt entiteten ikke har, leses som `""`. En trigger på et attributt som
 
 ### Solutløsere
 
-Gårdslys, varmekabel, en parkeringsplass, alt som bryr seg om det er mørkt ute. `sun` utløses ved `dawn`, `sunrise`, `noon`, `sunset` eller `dusk` på dette anlegget, flyttet med `offsetSec`: negativ er før, så dette er en halv time før solnedgang.
+Gårdslys, varmekabler, en parkeringsplass, alt som bryr seg om det er mørkt ute: `sun` utløses ved `dawn`, `sunrise`, `noon`, `sunset` eller `dusk` på dette anlegget. `offsetSec` flytter det, og negativt er før, så dette eksempelet ligger en halv time før solnedgang.
 
 ```json
 {"type": "sun", "event": "sunset", "offsetSec": -1800}
@@ -126,7 +130,7 @@ Gårdslys, varmekabel, en parkeringsplass, alt som bryr seg om det er mørkt ute
 
 Sporet sier hva som utløste den og når: `30m before sunset at 2026-10-01T22:38:00Z`, og `trigger` er `sun` i vilkåret.
 
-## Vilkår
+## Betingelser avgjør om en regel går videre
 
 Et uttrykk som returnerer en boolsk verdi. Tomt betyr ubetinget.
 
@@ -171,7 +175,7 @@ attrs['switch.press_01_pump']['armed'] == true
 
 Et vilkår må returnere en boolsk verdi. Et som returnerer et tall eller en streng avvises ved lagring i stedet for å tvinges til en sannhetsverdi ingen mente.
 
-## Handlinger
+## Handlinger sier hva regelen gjør
 
 Handlinger kjører i rekkefølge. Et mislykket steg stopper regelen med mindre det setter `continueOnError`; et steg som skulle stenge en ventil og ikke gjorde det, må ikke følges av steg som forutsetter at ventilen er stengt.
 
@@ -203,7 +207,7 @@ Eller beregnet:
 
 ### call_service
 
-Styrer en entitet via tjenesten dens, slik `POST /api/services/...` og MCP-verktøyet `call_service` gjør. Se [Entiteter](/nb/iot/entities/#tjenester) for hva hvert domene tar imot.
+Styrer en entitet gjennom tjenesten dens, slik `POST /api/services/...` og MCP-verktøyet `call_service` gjør, og [Entiteter](/nb/iot/entities/#hva-hvert-domene-tar) lister hva hvert domene tar.
 
 ```json
 {
@@ -228,9 +232,9 @@ Med data, bokstavelige eller beregnede:
 }
 ```
 
-`service` er `domain.service`, og domenet må være entitetens, så en regel som nevner et tall med en brytertjeneste avvises ved lagring. Det samme gjelder en tjeneste domenet ikke tar imot, og listen over hva hvert domene tar imot kommer fra entitetslaget selv: Når et domene får en tjeneste der, kan regler bruke den uten endring her. `data` er de bokstavelige tjenestedataene; `dataExpressions` evalueres ved kjøring og legges over.
+`service` er `domain.service`, og domenet må være entitetens, så en regel som nevner et tall med tjenesten til en bryter, avvises ved lagring. Det samme gjelder en tjeneste domenet ikke tar. Entitetslaget leverer listen over hva hvert domene tar, så når et domene får en ny tjeneste der, kan regler bruke den uten endring her. `data` er de bokstavelige tjenestedataene, og `dataExpressions` evalueres ved kjøring og flettes over dem.
 
-Det er `write_tag` med et navn på. Kallet blir tag-skrivinger gjennom samme port, revidert som `automation:<rule-id>` med entiteten, tjenesten og kall-id-en på hver rad. Et avslag (skriving av, taggen deaktivert, en verdi utenfor entitetens steg) får steget og kjøringen til å feile, med avslaget i sporet, nøyaktig som et avslått `write_tag`, og hver skriving kallet gjorde eller fikk avslått står i stegets utdata. Et kall rulles aldri tilbake: En sammensatt som fikk gjennom to av tre skrivinger stopper der og sier det.
+Det er `write_tag` med et navn på. Kallet blir til tag-skrivinger gjennom samme gate, revidert som `automation:<rule-id>` med entiteten, tjenesten og call-id-en på hver rad. En avvisning (skriving av, taggen avarmert, en verdi utenfor steget til entiteten) lar trinnet og kjøringen feile, akkurat som et avvist `write_tag`. Avvisningen står i sporet, og hver skriving kallet gjorde eller fikk avvist, står i utdataene til trinnet. Et kall rulles aldri tilbake: En sammensatt som fikk to av tre skrivinger gjennom, stopper der og sier det.
 
 ### condition
 
@@ -368,7 +372,7 @@ Oppskriften gjør det den gjør fra Oppskrifter-skjermen, med denne regelen som 
 }
 ```
 
-## Kjøremoduser
+## Velg hva en regel gjør når den utløses igjen
 
 Hva som skjer når en regel utløses mens en forrige kjøring fortsatt pågår.
 
@@ -400,11 +404,11 @@ En kjøring avbrytes der den er, en wait eller en delay inkludert, og registrere
 
 - **regelen dens deaktiveres eller slettes**: `the rule was disarmed or deleted`. Køkjøringen og `forSec`-holdene dens forkastes også.
 - **regelen dens redigeres**: `the rule was edited`. En kjøring som venter på et vilkår forfatteren nettopp har endret, fortsetter ikke som om ingenting hadde skjedd; den redigerte regelen starter rent. Å lagre en *annen* regel rører ingenting: Kjøringer, hold, køkjøringer, kjøreplassen og intervalltidtakerne til hver uendret regel fortsetter som de var.
-- **prosessen stopper**: `the process is stopping`. Nedstengingen venter ikke ut en wait. Ingenting gjenopptar kjøringen ved neste start; en kjøring prosessen ikke fikk registrert som avbrutt (en krasj, et strømbrudd) markeres som avbrutt ved neste start.
+- **prosessen stopper**: `the process is stopping`. Nedstengingen venter ikke ut en venting. Ingenting gjenopptar kjøringen ved neste start; neste start markerer som avbrutt hver kjøring prosessen ikke rakk å registrere som avbrutt (et krasj, et strømbrudd).
 
 Et steg som ble avbrutt eller gikk tom for budsjett, stopper kjøringen selv med `continueOnError`: Det flagget er for et steg som feilet, ikke for en kjøring noen stoppet. Alt steget hadde gjort, forblir gjort: En skriving som gikk ut før avbruddet angres ikke, og den står i sporet.
 
-## Kjørehistorikk
+## Les hva hver regel gjorde i kjørehistorikken
 
 Hver kjøring registreres med et spor per steg: de **løste** inngangene, utgangene, varighetene og feilene. Ikke malene: Når en regel bommer klokken 3 om natten, er `wrote 212.5 to press-01/Setpoint` det som er verdt å vite, og `wrote {{expression}}` er det ikke.
 
@@ -440,7 +444,7 @@ Start kjølingen når en sone går varm under et skift, høyst én gang hvert ti
 
 Les sikringene i rekkefølge: Den utløses ved krysset og ikke kontinuerlig; hysteresen hindrer at den slås på igjen ved en vingling; vilkåret nekter å handle på en måling det ikke kan stole på og kjører bare under skiftet; og ratebegrensningen gjør at den, selv om alt annet er galt, ikke kan styre anlegget oftere enn hvert tiende minutt.
 
-Samme idé med entiteter: Start avtrekksviften når pressen begynner å gå, men bare hvis ingen har deaktivert viften.
+Samme idé med entiteter: Start avtrekksviften når pressen begynner å gå, men bare når ingen har avarmert viften.
 
 ```json
 {
@@ -499,13 +503,13 @@ Og én som bruker sekvensstegene: Når pressen har gått i ti minutter, åpne kj
 
 Les den ovenfra og ned: Holdet gjør at en presse som faller ut etter to minutter aldri åpner ventilen, og `from` gjør at en omstart av Gateway ikke er en pressestart; det første vilkåret gjør en allerede åpen ventil til en vellykket kjøring som ikke styrer noe; waiten våkner i det øyeblikket ventilentiteten endres; og når den aldri åpner, lar det andre vilkåret kjøringen gå videre til en stop som får den til å feile, med ventilens faktiske tilstand i årsaken og en advarsel i systemloggen. Når ventilen åpner, er det samme vilkåret usant og kjøringen slutter der, vellykket.
 
-## Webhooks
+## Start en regel fra en webhook
 
 En `webhook`-utløser registrerer `POST /api/webhook/<path>`. Innholdet er tilgjengelig som `vars.body`. En sti ingen regel gjør krav på, gir 404 i stedet for å godta i stillhet; en webhook som poster ut i intet ser nøyaktig ut som en som virker.
 
 To regler kan ikke gjøre krav på samme sti; den andre avvises ved innlasting med en loggline som nevner begge.
 
-## Når en regel ikke slår seg på
+## Fiks en regel som ikke lar seg armere
 
 En regel som er aktivert, men ikke kompilerte, vises som **NOT ARMED** på Automatiseringer-skjermen, med en rød prikk og en forklaring, og en feil i systemloggen. Dette er tilstanden det er verdt å være høyest om: Forfatteren tror den kjører.
 

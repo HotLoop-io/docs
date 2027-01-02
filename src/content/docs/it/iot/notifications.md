@@ -1,34 +1,46 @@
 ---
 title: "Notifiche degli allarmi"
-description: "ntfy, Gotify, Discord, webhook ed e-mail. Premi Riconosci sul telefono e l'allarme risulta riconosciuto, firmato e valido una sola volta."
+description: "Invia gli allarmi a ntfy, Gotify, Discord, webhook ed email e riconoscili dal telefono con un link firmato e monouso."
 ---
 
-La chiamata d'allarme, dalla 4.10.0, avvisa un telefono quando un allarme scatta alle 03:00. Quando un allarme **scatta**, HotLoop invia una notifica attraverso ogni canale configurato e abilitato la cui soglia di priorità l'allarme raggiunge. È attivo nel chart Helm dalla 4.23.6 (`HOTLOOP_NOTIFY_ENABLED`) e non invia nulla finché un canale non è abilitato con il suo destinatario: un'installazione senza nessuno da avvisare non ha nulla da configurare qui.
+Nessuno guarda uno schermo alle 03:00, quindi HotLoop chiama la persona che può agire. Quando un allarme viene **attivato**, invia una notifica su ogni canale abilitato la cui soglia di priorità l'allarme raggiunge. La notifica degli allarmi esiste dalla 4.10.0 ed è attiva nel chart Helm dalla 4.23.6 (`HOTLOOP_NOTIFY_ENABLED`). Non parte nulla finché non dai a un canale la sua destinazione. Un'installazione senza nessuno da chiamare non ha nulla da configurare.
 
-## Perché solo "attivato"
+## Perché solo l'« attivazione » chiama un telefono
 
-`alarm.Engine.OnTransition` scatta a ogni transizione ISA-18.2: attivato, rientrato, riconosciuto, sospeso, ripreso. Questo pacchetto le ascolta tutte, ma agisce solo su una. Avvisare a ogni transizione farebbe vibrare il telefono dell'operatore quando riconosce il proprio allarme, quando rientra da solo o quando qualcuno lo sospende per un turno, abituandolo a scartare gli avvisi senza leggerli, come un allarme che oscilla abitua a ignorare gli allarmi. Attivato è l'unico evento che significa "qualcosa richiede una persona che forse non sta guardando uno schermo", ed è l'intera ragione per cui esiste questo pacchetto.
+Il motore degli allarmi scatta a ogni transizione ISA-18.2: attivato, rientrato, riconosciuto, messo in pausa e ripreso. Questo pacchetto le ascolta tutte e agisce su una sola. Una chiamata a ogni transizione farebbe vibrare il telefono di un operatore nel momento in cui riconosce il proprio allarme, poi quando rientra e poi quando qualcuno lo mette in pausa. Così le persone imparano a scartare le chiamate senza leggerle, come un allarme che oscilla le abitua a ignorare gli allarmi. L'attivazione è l'unico evento che richiede una persona lontana da uno schermo, quindi è l'unico che chiama.
 
-L'unico altro avviso è un'escalation: l'allarme è stato attivato, nessuno lo ha riconosciuto e la policy dice di avvisare la persona successiva. È lo stesso allarme che ha ancora bisogno di qualcuno, comunicato di nuovo a un'altra persona, non un evento nuovo. Vedi "Escalation".
+L'altra chiamata è un'escalation. Nessuno ha riconosciuto l'allarme e la policy dice di avvisare la persona successiva, così lo stesso allarme raggiunge qualcun altro. Vedi « Escalation ».
 
-Un caso sembra una ripresa ed è in realtà un'attivazione. Se la condizione si presenta mentre un allarme è sospeso, nessuno è stato avvisato: quando la sospensione termina (per scadenza o per ripresa manuale) il motore registra la ripresa e poi un'attivazione, e l'attivazione avvisa. Un allarme che era già in allarme quando è stato sospeso e lo è ancora torna non riconosciuto ma non avvisa di nuovo: ha già avvisato la prima volta.
+Un caso che sembra una ripresa è in realtà un'attivazione. Se la condizione compare mentre un allarme è in pausa, nessuno è stato avvisato. Quando la pausa finisce, per timeout o a mano, il motore registra la ripresa e poi un'attivazione, e l'attivazione chiama. Un allarme che era attivo quando è stato messo in pausa, e lo è ancora, torna non riconosciuto senza una seconda chiamata. Ha già chiamato la prima volta.
 
-## I canali
+## Sei canali che chiamano un telefono, senza SDK di fornitori e senza account a pagamento
 
-Sono sei, e questa è la lista (vedi "Notifiche" nella [roadmap di HotLoop](/it/roadmap/) per ciò che non facciamo e perché). Nessuno richiede un SDK di un fornitore né un account a pagamento, in linea con il piano di questo progetto: le integrazioni cloud sono connessioni in uscita facoltative che configura l'operatore, mai qualcosa di cui questa applicazione abbia bisogno per funzionare.
+I canali forniti sono sei, e questa è tutta la lista. Vedi « Notifiche » nella [roadmap di HotLoop](/it/roadmap/) per ciò che non facciamo e perché. Nessuno richiede un SDK di fornitore o un account a pagamento. Le integrazioni cloud sono connessioni in uscita facoltative che un operatore configura, e l'applicazione non ne ha mai bisogno per funzionare.
 
-- **ntfy**: una notifica push sul telefono, con un pulsante **Riconosci** che riconosce l'allarme direttamente in HotLoop. Gratuito, e il server può girare sulla rete dell'impianto senza alcun accesso a internet. Vedi "Configurare ntfy".
-- **Gotify**: una notifica push sul telefono. Gratuito, self-hosted, funziona senza internet. Niente pulsanti e nessuna app per iPhone, quindi è un cercapersone, non una comunicazione a due vie. Vedi "Configurare Gotify".
-- **Messaggio di testo**: un SMS a un telefono, inviato tramite il tuo sistema telefonico EmberNET (Rung). Un breve messaggio a ogni numero che elenchi, con la priorità, il nome, il messaggio e l'origine dell'allarme. Nessun pulsante, quindi è un cercapersone. Vedi "Messaggi di testo".
-- **Webhook Discord**: un messaggio incorporato in un canale Discord, colorato per priorità, con tag, valore, limite, area e linea. Incolla un URL e funziona. Gli allarmi critici possono menzionare un ruolo. Niente pulsanti. Vedi "Discord".
-- **Bot Discord**: lo stesso messaggio, con i pulsanti **Riconosci** e **Sospendi** che agiscono sull'allarme e registrano chi li ha premuti. Le pressioni tornano su una connessione che HotLoop apre verso Discord, quindi l'impianto non ha bisogno di un indirizzo pubblico. Vedi "Discord".
+- **ntfy**: una notifica push su un telefono con un pulsante **Riconosci** che riconosce l'allarme direttamente in HotLoop. È gratuito, e il server può girare sulla rete dell'impianto senza alcun internet. Vedi « Configura le notifiche ntfy con un pulsante Riconosci ».
+- **Gotify**: un push gratuito e self-hosted che funziona senza internet. Non ha pulsanti né app per iPhone, quindi chiama e non prende risposta. Vedi « Configura le notifiche Gotify in un impianto senza internet ».
+- **SMS**: un SMS tramite il tuo sistema telefonico EmberNET (Rung). Ogni numero in elenco riceve un breve testo con priorità, nome, messaggio e sorgente dell'allarme. Non ha pulsanti, quindi chiama soltanto. Vedi « Invia SMS di allarme tramite il sistema telefonico che usi già ».
+- **Webhook Discord**: un embed in un canale Discord, colorato per priorità, con tag, valore, limite, area e linea. Incolli un URL e funziona, e gli allarmi Critical possono menzionare un ruolo. Non ha pulsanti. Vedi « Discord chiama un canale e prende le pressioni di Riconosci e Metti in pausa ».
+- **Bot Discord**: lo stesso messaggio con i pulsanti **Riconosci** e **Metti in pausa** che agiscono sull'allarme e registrano chi li ha premuti. Le pressioni tornano su una connessione che HotLoop apre verso Discord, quindi l'impianto non ha bisogno di alcun indirizzo pubblico. Vedi « Discord chiama un canale e prende le pressioni di Riconosci e Metti in pausa ».
+- **Webhook**: un POST del corpo JSON proprio di HotLoop verso un URL configurato. I campi sono `alarmId`, `name`, `priority`, `priorityLabel`, `message`, `deviceId`, `tagName`, `raisedAt` e `event`. Il campo `event` vale `raised`, oppure `escalated` per un'escalation. Funziona con qualunque cosa accetti il JSON che gli mandi, come un tuo script dietro un piccolo listener HTTP, Node-RED o un trigger « qualsiasi webhook » in uno strumento di workflow. Puntato a un topic ntfy chiama con il JSON grezzo come testo, quindi usa invece il canale ntfy. Un riepilogo (vedi « Limiti di frequenza e riepiloghi ») ha `event` impostato a `summary` e un elenco `alarms` che nomina ogni allarme che contiene.
 
-- **Webhook**: un POST del corpo JSON proprio di HotLoop (`alarmId`, `name`, `priority`, `priorityLabel`, `message`, `deviceId`, `tagName`, `raisedAt`, `event`, che vale `raised`, oppure `escalated` per un'escalation) verso un URL configurato. Funziona con qualsiasi cosa accetti il JSON che gli invii: un tuo script dietro un piccolo ascoltatore HTTP, Node-RED o un trigger "qualsiasi webhook" in uno strumento di flussi. (Puntato a un topic ntfy avvisa, con il JSON grezzo come testo; usa invece il canale ntfy qui sopra.) Un riepilogo (vedi "Limiti di frequenza e riepiloghi") ha `event` impostato su `summary` e un elenco `alarms` che nomina ogni allarme incluso. Non funziona con i servizi che vogliono il corpo nella loro forma. Discord risponde 400 perché mancano `content` ed `embeds`. Slack, Teams e Google Chat vogliono un proprio campo di testo. Pushover vuole i campi `token`, `user` e `message`, e l'API Events di PagerDuty vuole un `routing_key`, un `event_action` e un `payload`. Punta il webhook a uno di questi e ogni avviso fallisce. Discord ha canali propri che costruiscono il corpo che Discord si aspetta; usa quelli.
-- **E-mail via SMTP**: inviata tramite il relay che l'operatore ha già (un server di posta aziendale, l'endpoint SMTP di un fornitore di e-mail transazionali, un relay self-hosted). Nessuna chiave API, nessuna libreria di fornitore: `net/smtp` e un messaggio in testo semplice costruito a mano. Molti telefoni mostrano già l'e-mail come notifica push, e molti strumenti di reperibilità accettano un indirizzo ponte da e-mail a SMS come "metodo di contatto", quindi questo solo canale copre una parte consistente di "avvisare un telefono" senza alcuna dipendenza a pagamento.
+Il webhook non si adatta ai servizi che vogliono il corpo nella loro forma. Discord risponde 400 perché mancano `content` ed `embeds`. Slack, Teams e Google Chat vogliono il loro campo di testo. Pushover vuole i campi `token`, `user` e `message`, e l'Events API di PagerDuty vuole un `routing_key`, un `event_action` e un `payload`. Per Discord usa i canali Discord, che costruiscono il corpo che Discord si aspetta.
+
+- **Email via SMTP**: inviata attraverso il relay che già usi, che sia un server di posta aziendale, l'endpoint SMTP di un provider o un relay self-hosted. Non richiede chiave API né libreria di fornitori, solo un messaggio in testo semplice che HotLoop costruisce da sé. Molti telefoni mostrano l'email come push per conto proprio. Molti strumenti di reperibilità accettano anche un indirizzo di gateway email-SMS come contatto, quindi questo solo canale copre la maggior parte del « chiamare un telefono » senza comprare nulla.
 
 ## Dove vanno gli allarmi: Impostazioni
 
-Ogni canale è attivo per impostazione predefinita e inattivo finché non ha dove inviare. Un canale attivo senza destinazione non impedisce mai l'avvio di HotLoop, aspetta e lo dice. Un amministratore dà a ciascuno la sua destinazione in Impostazioni, "Dove vanno gli allarmi e le letture": l'URL del webhook, il relay email e i destinatari, il server e il topic ntfy, il server e il token Gotify, l'URL del webhook Discord, il token e il canale del bot Discord, e il broker e il gruppo Sparkplug del publisher edge. Ognuno mostra cosa sta facendo (invia, aspetta una destinazione, spento) e cosa gli manca.
+Ogni canale è attivo per impostazione predefinita e resta inerte finché non ha un posto dove inviare. Un canale abilitato senza destinazione non impedisce mai l'avvio di HotLoop: aspetta e lo dice. Un admin dà a ogni canale la sua destinazione in Impostazioni, « Dove vanno allarmi e letture »:
+
+- l'URL del webhook
+- il relay email e i destinatari
+- il server e il topic ntfy
+- il server e il token Gotify
+- l'URL del webhook Discord
+- il token e il canale del bot Discord
+- il broker e il gruppo Sparkplug del publisher edge
+
+Ogni canale mostra cosa sta facendo (invio, attesa di una destinazione, disattivato) e cosa gli manca.
 
 - I canali di allarme si applicano nel momento in cui l'impostazione viene salvata: il dispatcher viene ricostruito sul posto, ciò che i vecchi canali trattenevano parte per primo, e la connessione del bot Discord viene chiusa prima che se ne apra una nuova. **Invia un test** (`POST /api/notify/test`) raggiunge poi il canale appena salvato.
 - Il publisher edge possiede un file di coda e un nodo Sparkplug, quindi la sua destinazione viene letta all'avvio di HotLoop. La schermata dice "Saved, applies when HotLoop restarts".
@@ -37,24 +49,24 @@ Ogni canale è attivo per impostazione predefinita e inattivo finché non ha dov
 - Un interruttore per canale lo spegne del tutto: spento significa nessun canale, nessun invio.
 - `GET /api/destinations` e `PUT /api/destinations/{kind}` sono le route; il PUT richiede `settings.write`. Vedi [l'API HTTP](/it/iot/api/).
 
-## L'URL del webhook non viene mai stampato
+## Tieni l'URL del webhook fuori da ogni log
 
-Per molti destinatari l'URL è la password. Discord mette il token nel percorso (`/api/webhooks/{id}/{token}`), ntfy lo accetta come `?auth=`, Google Chat come `?key=` e `?token=`. Chiunque abbia l'URL può pubblicare nel tuo canale. Per questo, quando un invio fallisce, l'errore nomina lo schema e l'host e nient'altro:
+Per molti ricevitori l'URL è la password. Discord mette il token nel percorso (`/api/webhooks/{id}/{token}`), ntfy lo prende come `?auth=`, e Google Chat come `?key=` e `?token=`. Chiunque abbia l'URL può scrivere nel tuo canale. Quando un invio fallisce, quindi, l'errore nomina lo schema e l'host e nient'altro:
 
 ```
 webhook request to https://discord.com failed: context deadline exceeded
 webhook https://ntfy.example.com returned 401 Unauthorized
 ```
 
-È lo stesso testo nel log, nell'evento di audit e nella risposta di `POST /api/notify/test`. L'host basta per capire quale destinatario ha avuto il problema; il percorso e la query non lasciano mai il processo. Neppure un URL che non supera la validazione all'avvio viene ripetuto in quell'errore. Se serve vedere l'URL, guarda `HOTLOOP_NOTIFY_WEBHOOK_URL` dove l'hai impostato.
+Lo stesso testo compare nel log, nell'evento di audit e nella risposta di `POST /api/notify/test`. L'host basta a dire quale ricevitore si è rotto, e percorso e query non lasciano mai il processo. Anche un URL che fallisce la validazione all'avvio non viene ripetuto in quell'errore. Per vedere l'URL, leggi `HOTLOOP_NOTIFY_WEBHOOK_URL` dove l'hai impostato.
 
-## Configurare ntfy
+## Configura le notifiche ntfy con un pulsante Riconosci
 
-[ntfy](https://ntfy.sh) è un server push a pubblicazione e sottoscrizione. HotLoop pubblica ogni allarme su un topic; l'app ntfy sul telefono vi si iscrive.
+[ntfy](https://ntfy.sh) è un server push publish/subscribe. HotLoop pubblica ogni allarme su un topic, e l'app ntfy sul telefono vi si iscrive.
 
-1. Avvia un server, oppure usa ntfy.sh. Su una rete d'impianto, avvia il tuo (`binwiederhier/ntfy`, un container) e blindalo: imposta `auth-default-access: deny-all`, crea per HotLoop un utente che può scrivere sul topic e uno per ogni persona che può leggerlo. Su ntfy.sh, o su qualsiasi server raggiungibile da chiunque, **il nome del topic è la password**: chi lo indovina legge i tuoi allarmi. Fallo lungo e casuale.
+1. Avvia un server, oppure usa ntfy.sh. Su una rete d'impianto, avvia il tuo (`binwiederhier/ntfy`, un solo container) e bloccalo. Imposta `auth-default-access: deny-all`, crea per HotLoop un utente che possa scrivere sul topic, e un utente per persona che possa leggerlo. Su ntfy.sh, o su qualsiasi server raggiungibile da chiunque, **il nome del topic è la password**, perché chiunque lo indovini legge i tuoi allarmi. Fallo lungo e casuale.
 2. Dai a HotLoop un token di accesso (`ntfy token add hotloop`) oppure un nome utente e una password per quell'utente.
-3. Imposta `HOTLOOP_PUBLIC_URL` sull'indirizzo con cui un telefono raggiunge HotLoop, ad esempio `https://hotloop.plant.example`. Senza, la notifica arriva comunque, ma senza il pulsante Riconosci e senza tocco per aprire, perché il telefono non avrebbe dove inviare né l'uno né l'altro.
+3. Imposta `HOTLOOP_PUBLIC_URL` all'indirizzo con cui un telefono raggiunge HotLoop, per esempio `https://hotloop.plant.example`. Senza di esso la notifica arriva comunque, ma senza pulsante Riconosci e senza apertura al tocco, perché il telefono non ha dove inviare né l'uno né l'altro.
 4. Configuralo e riavvia:
 
 ```
@@ -66,9 +78,9 @@ HOTLOOP_NOTIFY_NTFY_TOKEN=tk_...
 HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 ```
 
-5. `POST /api/notify/test` invia una notifica di prova. Non ha il pulsante Riconosci, perché non c'è alcun allarme dietro da riconoscere.
+5. `POST /api/notify/test` invia una notifica di prova. Non ha il pulsante Riconosci, perché dietro non c'è alcun allarme da riconoscere.
 
-L'URL è solo il server. Il topic ha la sua impostazione, mai nell'URL: così HotLoop sa quale parte è il segreto e la tiene fuori da ogni errore, riga di log ed evento di audit.
+L'URL è quello del solo server. Il topic va nella sua impostazione e mai nell'URL. Così HotLoop sa quale parte è il segreto, che resta fuori da ogni errore, riga di log ed evento di audit.
 
 Che cosa arriva:
 
@@ -81,17 +93,17 @@ Che cosa arriva:
 | Tocco | Apre l'elenco allarmi di HotLoop, quando `HOTLOOP_PUBLIC_URL` è impostato |
 | Pulsante | **Riconosci**, quando `HOTLOOP_PUBLIC_URL` è impostato. Vedi "Link di riconoscimento" |
 
-### Come funzionano gli avvisi su iPhone
+### iPhone e ntfy in un impianto senza internet
 
-Android funziona senza internet: l'app ntfy mantiene una propria connessione con il tuo server e riceve ogni messaggio all'istante sul Wi-Fi dell'impianto.
+Android funziona senza alcun internet. L'app ntfy mantiene una propria connessione al tuo server e riceve ogni messaggio all'istante sul Wi-Fi dell'impianto.
 
-Gli iPhone no. Apple lascia passare un push solo attraverso i propri server (APNs), e solo ntfy.sh può parlare con APNs. Un server self-hosted va configurato con `upstream-base-url: https://ntfy.sh`, e a quel punto inoltra a ntfy.sh una richiesta di polling (senza contenuto del messaggio, solo "è arrivato qualcosa su questo topic") che sveglia il telefono, il quale poi scarica il messaggio dal tuo server. Quindi in un impianto senza internet gli iPhone non ricevono notifiche istantanee da un ntfy self-hosted. Le vedono quando aprono l'app. Se le tue persone hanno iPhone e l'impianto è isolato da internet, ntfy non è il tuo cercapersone; lo è l'e-mail tramite un relay, oppure Discord se l'impianto può raggiungerlo. Gotify non ha alcuna app per iPhone.
+Gli iPhone richiedono un passaggio in più. Apple lascia passare un push solo dai propri server (APNs), e solo ntfy.sh sa parlare con APNs. Configura un server self-hosted con `upstream-base-url: https://ntfy.sh`. Esso inoltra a ntfy.sh una richiesta di poll senza contenuto del messaggio, solo « è arrivato qualcosa su questo topic ». ntfy.sh sveglia il telefono. Il telefono preleva il messaggio dal tuo server. In un impianto senza internet, gli iPhone vedono i messaggi ntfy self-hosted quando l'app viene aperta. Le tue persone portano iPhone in un impianto isolato dalla rete? Chiama via email attraverso un relay, oppure tramite Discord se l'impianto lo raggiunge. Gotify non ha alcuna app per iPhone.
 
-Il pulsante Riconosci è una richiesta dal telefono a `HOTLOOP_PUBLIC_URL`, quindi il telefono deve poter raggiungere quell'indirizzo: sul Wi-Fi dell'impianto, o tramite la VPN che usi. Funziona allo stesso modo su entrambe le piattaforme.
+Il pulsante Riconosci è una richiesta dal telefono a `HOTLOOP_PUBLIC_URL`. Il telefono ha bisogno di una strada verso quell'indirizzo, sul Wi-Fi dell'impianto o tramite la tua VPN. Funziona allo stesso modo su entrambe le piattaforme.
 
-## Configurare Gotify
+## Configura le notifiche Gotify in un impianto senza internet
 
-[Gotify](https://gotify.net) è un piccolo server push self-hosted con un'app Android. Non serve internet, non serve alcun account da nessuna parte.
+[Gotify](https://gotify.net) è un piccolo server push self-hosted con un'app Android. Non richiede internet né alcun account da nessuna parte.
 
 1. Avvia `gotify/server` e accedi alla sua interfaccia web.
 2. In **Apps**, crea un'applicazione chiamata HotLoop. Copia il suo token.
@@ -105,27 +117,27 @@ HOTLOOP_NOTIFY_GOTIFY_TOKEN=A...
 HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 ```
 
-Il token va nell'intestazione `X-Gotify-Key`, mai come `?token=` nell'URL, dove finirebbe nel log di accesso di ogni proxy.
+Il token va nell'header `X-Gotify-Key`. Non va mai nell'URL come `?token=`, dove finirebbe nel log di accesso di ogni proxy.
 
-Le priorità corrispondono a ciò che l'app Android ne fa: Critica 10 e Alta 8 sono di importanza alta (suono e finestra a comparsa), Media 5 è una notifica normale con suono, Bassa 2 è silenziosa. Il messaggio è in Markdown (il nome dell'allarme in grassetto, i dettagli come elenco, il testo dell'allarme con i caratteri speciali protetti così che un nome con un asterisco si legga com'è), e toccarlo apre l'elenco allarmi di HotLoop quando `HOTLOOP_PUBLIC_URL` è impostato.
+Le priorità corrispondono a ciò che l'app Android ne fa. Critical 10 e High 8 hanno importanza alta, con suono e finestra di avviso. Medium 5 è una notifica normale con suono, e Low 2 è silenziosa. Il messaggio è in Markdown, con il nome dell'allarme in grassetto e i dettagli in elenco. Il testo dell'allarme è sottoposto a escape, quindi un nome con un asterisco si legge com'è. Toccarlo apre l'elenco allarmi di HotLoop quando `HOTLOOP_PUBLIC_URL` è impostata.
 
-**Nessun riconoscimento.** Le notifiche Gotify non hanno pulsanti di azione, quindi non c'è modo di mettervi un pulsante Riconosci, e non lo simuleremo con un link che riconosce con un semplice GET: le anteprime dei link e gli scanner di sicurezza aprono i link da soli, e un allarme non deve mai essere riconosciuto da un robot. Riconosci in HotLoop. Nemmeno **un'app per iPhone**.
+**Riconosci in HotLoop.** Le notifiche Gotify non hanno pulsanti di azione, e non ne simuliamo uno con un link che riconosce su un semplice GET. Le anteprime dei link e gli scanner di sicurezza aprono i link da soli. Un robot non deve mai riconoscere un allarme. Gotify non ha inoltre **alcuna app per iPhone**.
 
-## Messaggi di testo
+## Invia SMS di allarme tramite il sistema telefonico che usi già
 
-HotLoop invia un messaggio tramite il sistema telefonico che già usi, Rung, e non parla mai da solo con un operatore. In **Impostazioni > Dove vanno gli allarmi e le letture**, apri **Messaggio di testo** e inserisci tre cose:
+HotLoop invia un SMS tramite Rung, il sistema telefonico che usi già, e non parla mai con un operatore da solo. In **Impostazioni > Dove vanno allarmi e letture**, apri **SMS** e inserisci tre cose:
 
-- **Endpoint del sistema telefonico**: l'endpoint dei messaggi di testo del tuo Rung. Un'installazione senza l'identità si avvia e funziona come sempre, senza tunnel e senza messaggi.
-- **Token**: il token che Rung ha generato per questa distribuzione. È un segreto e non viene più mostrato.
-- **Numeri di telefono**: separati da virgole, degli Stati Uniti o del Canada, scritti in qualsiasi modo (`216-555-0100`, `+1 216 555 0100`).
+- **Endpoint del sistema telefonico**: l'endpoint SMS del tuo Rung. Su EmberNET un pod non ha DNS per i nomi Flux, quindi HotLoop avvia il tunnel Flux di EmberNET accanto all'app (il sidecar Flux del chart, attivo per impostazione predefinita, avviato quando lo Store ha creato l'identità Flux della release). Un'installazione senza l'identità parte e gira come sempre, senza tunnel e senza SMS.
+- **Token**: il token che Rung ha emesso per questa installazione. È un segreto e non viene più mostrato.
+- **Numeri di telefono**: separati da virgole, Stati Uniti o Canada, scritti in qualsiasi modo (`216-555-0100`, `+1 216 555 0100`).
 
-Ogni allarme con la priorità del canale o superiore (Alta per impostazione predefinita) diventa un messaggio a ogni numero, per esempio `Critical: Battery voltage very low, Battery at 41.20 V, below 42 V (shunt/battery_voltage)`. Un messaggio viene troncato a 450 caratteri. Un riepilogo nomina i primi tre allarmi e conta gli altri. Un numero che Rung rifiuta non blocca gli altri, e l'errore dice quanti sono falliti, mai quale numero. Il chart accetta le stesse impostazioni in `notify.sms` (`url`, `token` o `existingSecret`, `to`, `minPriority`), e l'ambiente come `HOTLOOP_NOTIFY_SMS_URL`, `_TOKEN`, `_TO`, `_MIN_PRIORITY` e `_ENABLED`.
+Ogni allarme alla priorità del canale o sopra (High per impostazione predefinita) diventa un SMS a ogni numero. Un esempio è `Critical: Battery voltage very low, Battery at 41.20 V, below 42 V (shunt/battery_voltage)`. Un SMS viene tagliato a 450 caratteri, e un riepilogo nomina i primi tre allarmi e conta gli altri. Un numero che Rung rifiuta non blocca gli altri. L'errore dice quanti sono falliti e mai quale numero. Il chart accetta le stesse impostazioni sotto `notify.sms` (`url`, `token` o `existingSecret`, `to`, `minPriority`). L'ambiente le accetta come `HOTLOOP_NOTIFY_SMS_URL`, `_TOKEN`, `_TO`, `_MIN_PRIORITY` e `_ENABLED`.
 
-## Discord
+## Discord chiama un canale e prende le pressioni di Riconosci e Metti in pausa
 
-Due strade. Il webhook è un cercapersone: incolla un URL, ricevi gli allarmi in un canale. Il bot è a due vie: gli stessi messaggi con i pulsanti **Riconosci** e **Sospendi**, e la traccia di audit dice quale persona li ha premuti. Entrambi richiedono che l'impianto raggiunga Discord via internet (HTTPS in uscita verso `discord.com` e, per il bot, un WebSocket verso `*.discord.gg`). Nessuno dei due richiede che Discord raggiunga l'impianto.
+Discord si presenta in due modi. Il webhook è un cercapersone: incolli un URL e gli allarmi arrivano in un canale. Il bot è a doppio senso e invia gli stessi messaggi più i pulsanti **Riconosci** e **Metti in pausa**, e la traccia di controllo dice quale persona li ha premuti. Entrambi richiedono che l'impianto raggiunga Discord via internet, cioè HTTPS in uscita verso `discord.com` e, per il bot, un WebSocket verso `*.discord.gg`. Nessuno dei due richiede che Discord raggiunga l'impianto.
 
-### Che cosa arriva
+### Cosa arriva nel canale Discord
 
 | <span class="sr-only">Dettagli</span> | <span class="sr-only">Dettagli</span> |
 |---|---|
@@ -137,21 +149,21 @@ Due strade. Il webhook è un cercapersone: incolla un URL, ricevi gli allarmi in
 | Piè di pagina | `HotLoop | <HOTLOOP_PLANT_NAME>`, così un server con più impianti può distinguerli (solo `HotLoop` quando il nome dell'impianto non è impostato) |
 | Pulsanti (solo bot) | Riconosci, Sospendi 1 h, Apri in HotLoop |
 
-Un'ondata diventa un riepilogo, come su ogni altro canale: i primi cinque partono, poi un messaggio elenca il resto, con tutti i nomi che entrano e il conteggio degli altri, così il conteggio non viene mai tagliato.
+Un'ondata diventa un riepilogo, come su ogni altro canale. I primi cinque partono. Un messaggio elenca poi il resto, con il conteggio degli altri così il numero non viene mai tagliato.
 
-Discord rifiuta un messaggio troppo lungo (2000 caratteri di testo, 256 di titolo, 4096 di descrizione, 25 campi, 6000 in tutto), e un messaggio rifiutato è un avviso che non è partito. Per questo HotLoop taglia perché ci stia, su un confine di carattere, con `...` dove ha tagliato.
+Discord rifiuta un messaggio troppo lungo: 2000 caratteri di testo, 256 di titolo, 4096 di descrizione, 25 campi e 6000 in tutto. Un messaggio rifiutato è una chiamata mai partita. HotLoop quindi taglia per farlo stare, su un confine di carattere, e segna il taglio con `...`.
 
 ### Nessuno viene menzionato per sbaglio
 
-Ogni messaggio parte con `allowed_mentions: {"parse": []}`. Senza, Discord avvisa chiunque il testo menzioni, quindi un allarme che qualcuno ha chiamato "@everyone tank overflow" sveglierebbe l'intero server. Con, nulla nel testo avvisa nessuno. L'unica eccezione è il ruolo che configuri per Critica (`..._CRITICAL_ROLE`), nominato esplicitamente come unica menzione consentita, e solo su un allarme critico o su un riepilogo che ne contiene uno. Una notifica di prova non menziona mai nessuno. Anche il testo dell'allarme viene protetto come Markdown, quindi un nome con `*` si legge com'è e un `<@&role>` in un nome viene mostrato, non usato.
+Ogni messaggio parte con `allowed_mentions: {"parse": []}`. Senza, Discord avvisa chiunque il testo menzioni, e un allarme che qualcuno avesse chiamato « @everyone tank overflow » sveglierebbe l'intero server. Con, nulla nel testo avvisa nessuno. L'unica eccezione è il ruolo che configuri per Critical (`..._CRITICAL_ROLE`). È l'unica menzione permessa, e solo su un allarme Critical o un riepilogo che ne contiene uno. Una notifica di prova non avvisa mai. Anche il testo dell'allarme è sottoposto a escape Markdown. Un nome con `*` si legge com'è, e un `<@&role>` in un nome viene mostrato e mai usato.
 
-Perché la menzione funzioni il ruolo deve essere menzionabile: nelle impostazioni dei ruoli del server attiva **Consenti a chiunque di menzionare questo ruolo**, oppure dai al bot il permesso **Menziona @everyone, @here e tutti i ruoli**.
+Perché la menzione funzioni, il ruolo deve essere menzionabile. Nelle impostazioni dei ruoli del server, attiva **Allow anyone to @mention this role**. Oppure dai al bot il permesso **Mention @everyone, @here, and All Roles**.
 
 ### Limiti di frequenza e ban di Discord
 
-Discord risponde "troppo veloce" con un 429 e dice quanto aspettare, nel corpo (`retry_after`, al millisecondo) e in `X-RateLimit-Reset-After`. È il tempo che HotLoop attende prima di riprovare, entro i soliti tre tentativi e 30 secondi (vedi "Nuovi tentativi"). Quando Discord avvisa che il budget è esaurito prima di rifiutare (`X-RateLimit-Remaining: 0`), l'invio successivo attende il ripristino invece di provocare un 429.
+Discord risponde « troppo veloce » con un 429 e dice quanto aspettare. Dà il tempo nel corpo (`retry_after`, al millisecondo) e in `X-RateLimit-Reset-After`. HotLoop attende quel tempo prima di riprovare, dentro i soliti tre tentativi e 30 secondi (vedi « Nuovi tentativi »). Quando Discord dice che il budget è esaurito prima di rifiutare (`X-RateLimit-Remaining: 0`), l'invio successivo attende il reset e non attira mai un 429.
 
-Discord banna l'indirizzo di qualunque cosa accumuli 10.000 richieste rifiutate (401, 403, 429) in dieci minuti, e il ban porta con sé ogni integrazione Discord su quell'indirizzo. Quindi, quando Discord risponde **401, 403 o 404** (un webhook sbagliato o cancellato, un token del bot errato, un canale che il bot non vede), HotLoop **disattiva quel canale** dopo quella singola richiesta. Lo registra una volta, ogni allarme successivo viene rifiutato senza richiesta (e viene tracciato nell'audit come non inviato, così "qualcuno è stato avvisato" ha ancora una risposta), e compare in `GET /api/diagnostics` sotto `notify.channels`, con il motivo e da quando:
+Discord banna l'indirizzo di tutto ciò che accumula 10.000 richieste rifiutate (401, 403, 429) in dieci minuti. Il ban si porta via ogni integrazione Discord su quell'indirizzo. Quando Discord risponde **401, 403 o 404**, HotLoop quindi **disattiva quel canale** dopo quella sola richiesta. Quelle risposte significano un webhook sbagliato o cancellato, un token del bot errato o un canale che il bot non vede. HotLoop lo registra una volta. Ogni allarme successivo viene rifiutato senza richiesta e registrato nell'audit come non inviato, così « qualcuno è stato avvisato » ha ancora una risposta. Il canale compare in `GET /api/diagnostics` sotto `notify.channels`, con il motivo e l'ora:
 
 ```json
 {"channel": "discord-webhook", "broken": true,
@@ -159,12 +171,12 @@ Discord banna l'indirizzo di qualunque cosa accumuli 10.000 richieste rifiutate 
  "since": "2026-09-27T03:00:01Z"}
 ```
 
-Correggi l'impostazione e riavvia HotLoop. Un 500 o nessuna risposta non disattiva nulla; vengono ritentati come su ogni altro canale.
+Correggi l'impostazione e riavvia HotLoop. Un 500 o nessuna risposta non disattiva nulla, e HotLoop li ritenta come per ogni altro canale.
 
-### Configurare il webhook
+### Configura il webhook Discord
 
-1. In Discord, apri le impostazioni del canale (l'ingranaggio), **Integrazioni**, **Webhook**, **Nuovo webhook**. Chiamalo HotLoop. **Copia URL webhook**.
-2. Facoltativo: un ruolo da menzionare su Critica. Attiva la **Modalità sviluppatore** (Impostazioni utente, Avanzate), poi fai clic destro sul ruolo in Impostazioni server, Ruoli, e **Copia ID ruolo**. È un numero, non un nome.
+1. In Discord, apri le impostazioni del canale (l'ingranaggio), poi **Integrazioni**, **Webhook**, **Nuovo webhook**. Chiamalo HotLoop e scegli **Copia URL webhook**.
+2. Facoltativo: scegli un ruolo da menzionare su Critical. Attiva la **Modalità sviluppatore** (Impostazioni utente, Avanzate), poi clic destro sul ruolo in Impostazioni server, Ruoli, e scegli **Copia ID ruolo**. È un numero, non un nome.
 3. Configuralo e riavvia:
 
 ```
@@ -177,23 +189,23 @@ HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 
 4. `POST /api/notify/test` invia un messaggio di prova.
 
-**L'intero URL è la password.** Chiunque lo abbia può pubblicare nel tuo canale come il webhook. HotLoop non lo stampa mai: non nel log, non in un errore, non in un evento di audit, non in una risposta API, e neppure un URL che non supera la validazione all'avvio viene ripetuto in quell'errore. Nel chart Helm va in un Secret. Se trapela, elimina il webhook in Discord e creane uno nuovo.
+**L'intero URL è la password.** Chiunque lo possieda può scrivere nel tuo canale come il webhook. HotLoop non lo stampa mai, quindi resta fuori dal log, da ogni errore, da ogni evento di audit e da ogni risposta API. Un URL che fallisce la validazione all'avvio non viene ripetuto nemmeno in quell'errore. Nel chart Helm va in un Secret. Se trapela, elimina il webhook in Discord e creane uno nuovo.
 
-Un webhook non può portare un pulsante che faccia qualcosa, quindi qui non c'è Riconosci. Il titolo rimanda all'elenco allarmi di HotLoop. Per avere i pulsanti, usa il bot.
+Un webhook non può portare un pulsante che faccia qualcosa, quindi non ha Riconosci. Il titolo rimanda all'elenco allarmi in HotLoop. Per i pulsanti usa il bot.
 
-### Configurare il bot
+### Configura il bot Discord per i pulsanti Riconosci e Metti in pausa
 
-1. Vai al [portale sviluppatori di Discord](https://discord.com/developers/applications), **New Application**, chiamala HotLoop. L'**Application ID** nella pagina General Information è ciò che serve al link di invito.
-2. Scheda **Bot**: **Reset Token** e copialo. Discord lo mostra una volta sola. È `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN`. Nella stessa pagina disattiva **Public Bot**, così nessuno tranne te può aggiungerlo a un server, e lascia disattivati tutti e tre i **Privileged Gateway Intents**. HotLoop non chiede a Discord alcun evento (intents 0); le pressioni dei pulsanti arrivano comunque.
-3. Invitalo nel tuo server con il minimo che gli serve, View Channels, Send Messages ed Embed Links (permessi `19456`), e nessun altro scope oltre a `bot`:
+1. Vai al [portale sviluppatori Discord](https://discord.com/developers/applications), scegli **New Application** e chiamala HotLoop. L'**Application ID** nella pagina General Information è ciò che serve al link di invito.
+2. Nella scheda **Bot**, scegli **Reset Token** e copialo, perché Discord lo mostra una volta sola. È `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN`. Sulla stessa pagina disattiva **Public Bot**, così solo tu puoi aggiungerlo a un server, e lascia disattivati tutti e tre i **Privileged Gateway Intents**. HotLoop non chiede a Discord alcun evento (intents 0), e le pressioni dei pulsanti arrivano comunque.
+3. Invitalo nel tuo server con il minimo che gli serve: View Channels, Send Messages ed Embed Links (permessi `19456`), e nessuno scope oltre a `bot`:
 
 ```
 https://discord.com/oauth2/authorize?client_id=<APPLICATION ID>&scope=bot&permissions=19456
 ```
 
-   Aggiungi **Mention @everyone, @here, and All Roles** (`permissions=150528`) solo se il ruolo Critica non è menzionabile e preferisci non renderlo tale. Modificare il proprio messaggio dopo una pressione non richiede alcun permesso; passa dalla pressione stessa.
-4. Il canale: con la Modalità sviluppatore attiva, fai clic destro su di esso, **Copia ID canale**. Se il canale è privato, aggiungi il ruolo del bot.
-5. I ruoli che possono premere i pulsanti. Crea un ruolo (ad esempio "Alarm ack"), assegnalo alle persone che possono riconoscere da Discord e copia il suo id. Sospendere toglie un allarme dall'elenco per un'ora, quindi ha una propria impostazione; può essere lo stesso ruolo o uno più ristretto.
+   Aggiungi **Mention @everyone, @here, and All Roles** (`permissions=150528`) quando il ruolo Critical non è menzionabile e preferisci lasciarlo così. Modificare il proprio messaggio dopo una pressione non richiede alcun permesso, perché passa attraverso la pressione stessa.
+4. Copia l'id del canale. Con la Modalità sviluppatore attiva, clic destro sul canale e scegli **Copy Channel ID**. Se il canale è privato, aggiungi il ruolo del bot.
+5. Nomina i ruoli che possono premere i pulsanti. Crea un ruolo, diciamo « Alarm ack », dallo alle persone che possono riconoscere da Discord e copia il suo id. La messa in pausa toglie un allarme dall'elenco per un'ora, quindi ha una sua impostazione. Può essere lo stesso ruolo o uno più stretto.
 6. Configuralo e riavvia:
 
 ```
@@ -207,50 +219,50 @@ HOTLOOP_NOTIFY_DISCORD_BOT_CRITICAL_ROLE=323456789012345678
 HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 ```
 
-7. Il log dice `connected to the Discord Gateway; Discord buttons work`, e `GET /api/diagnostics` mostra `"gateway": {"connected": true}` sotto il canale `discord`. `POST /api/notify/test` pubblica un messaggio di prova (senza pulsanti, non c'è alcun allarme dietro).
+7. Il log dice `connected to the Discord Gateway; Discord buttons work`, e `GET /api/diagnostics` mostra `"gateway": {"connected": true}` sotto il canale `discord`. `POST /api/notify/test` pubblica un messaggio di prova senza pulsanti, perché dietro non c'è alcun allarme.
 
-**Finché non imposti i ruoli, nessuno può premere nulla.** Con `HOTLOOP_NOTIFY_DISCORD_BOT_ACK_ROLES` o `_SHELVE_ROLES` vuoti, ogni pressione di quel pulsante viene rifiutata, alla persona che preme viene detto quale impostazione è vuota, e HotLoop lo segnala all'avvio:
+**Finché non imposti i ruoli, nessuno può premere nulla.** Con `HOTLOOP_NOTIFY_DISCORD_BOT_ACK_ROLES` o `_SHELVE_ROLES` vuoti, ogni pressione di quel pulsante viene rifiutata. La persona che preme scopre quale impostazione è vuota, e HotLoop lo dice all'avvio:
 
 ```
 WARN NOBODY can acknowledge alarms from Discord, because HOTLOOP_NOTIFY_DISCORD_BOT_ACK_ROLES is empty...
 ```
 
-Un pulsante che chiunque nel server può premere non è un'impostazione predefinita da distribuire: i server accumulano persone.
+Un pulsante che chiunque nel server può premere non è un'impostazione predefinita da fornire, perché i server raccolgono persone.
 
-**Chi ha premuto.** Un riconoscimento da Discord viene registrato come `discord:<username>#<user id>` (l'id, perché un nome utente Discord può cambiare e l'id no), con la nota "acknowledged from Discord by alice (1010...)". Per registrarlo con l'utente HotLoop, associali: `HOTLOOP_NOTIFY_DISCORD_BOT_USERS=101010101010101010=alice,202020202020202020=bob`. L'associazione dà solo il nome dell'autore. Non controlla i permessi dell'utente HotLoop: è il ruolo Discord a decidere chi può premere.
+**Chi ha premuto.** Un riconoscimento da Discord viene registrato sotto `discord:<username>#<user id>`, con la nota « acknowledged from Discord by alice (1010...) ». Usa l'id perché un nome utente Discord può cambiare e l'id no. Per registrarlo invece sotto l'utente HotLoop, associali: `HOTLOOP_NOTIFY_DISCORD_BOT_USERS=101010101010101010=alice,202020202020202020=bob`. L'associazione nomina solo l'attore. Non controlla i permessi dell'utente HotLoop, perché è il ruolo Discord a decidere chi può premere.
 
-**Sospendi** sospende per `HOTLOOP_NOTIFY_DISCORD_BOT_SHELVE`, un'ora per impostazione predefinita, al massimo 24 ore come ogni sospensione. È un tempo fisso, non un menu: alle 03:00 un pulsante che fa una cosa nota vale più di un menu a tendina. Rifiuta un allarme rientrato (sospenderlo nasconderebbe ciò che lo attiverà la volta dopo) e uno già sospeso.
+**Metti in pausa** mette in pausa per `HOTLOOP_NOTIFY_DISCORD_BOT_SHELVE`, un'ora per impostazione predefinita e 24 ore al massimo, come ogni messa in pausa. È un tempo fisso e non un menu. Alle 03:00 un pulsante che fa una cosa nota vale più di un menu a tendina. Rifiuta un allarme tornato alla normalità, perché metterlo in pausa nasconderebbe il prossimo scatto. Rifiuta anche uno già in pausa.
 
-Dopo una pressione, il messaggio dice chi ha fatto cosa e quando, ed entrambi i pulsanti diventano grigi, così la persona che guarda il canale subito dopo vede che è già gestito. Una pressione rifiutata riceve risposta solo dalla persona che l'ha fatta, con il motivo, ed è registrata nel log di sistema.
+Dopo una pressione, il messaggio dice chi ha fatto cosa e quando, ed entrambi i pulsanti diventano grigi. La persona successiva che apre il canale vede che è gestito. Una pressione rifiutata riceve risposta solo dalla persona che ha premuto, con il motivo. HotLoop la registra anche nel registro di sistema.
 
-### Come viene autorizzata una pressione
+### Come viene autorizzata la pressione di un pulsante
 
-Lo stesso meccanismo del link Riconosci di ntfy (vedi "Link di riconoscimento"), più la parola di Discord su chi ha premuto:
+Una pressione usa lo stesso meccanismo del link Riconosci di ntfy (vedi « Link di riconoscimento »), più la parola di Discord su chi ha premuto:
 
-- **Il pulsante è firmato.** Ogni pulsante porta un token firmato con lo stesso segreto dei link di riconoscimento, per quell'azione (riconoscere o sospendere, inclusa nella firma, così una non può essere riusata come l'altra), su quell'allarme, attivato in quel momento. Discord ammette 100 caratteri di dati per pulsante e un id di allarme può averne 64, quindi questa è una forma compatta della stessa asserzione: 8 byte di orario di attivazione, 4 di scadenza e un HMAC a 96 bit. Falsificarne uno significa indovinare 96 bit, una pressione Discord per tentativo, dall'interno del server e con il ruolo giusto.
-- **La persona ha un ruolo che hai indicato.** Discord comunica al bot i ruoli di chi preme insieme alla pressione, sulla connessione autenticata del bot. Chiunque possa assegnare ruoli nel tuo server può assegnare questo, quindi tratta quei ruoli come il permesso che sono.
-- **L'occorrenza è ancora quella corrente.** Il motore verifica, sotto il proprio lock, che l'attivazione corrente dell'allarme sia quella sul pulsante. Il messaggio di ieri non può riconoscere l'intervento di oggi.
-- **Una sola volta.** La prima azione su un'occorrenza da qualunque notifica (ntfy o Discord) viene registrata e tutte le successive vengono rifiutate. Due persone che premono insieme: una vince, all'altra viene detto.
-- **Scadenza.** Dopo `HOTLOOP_NOTIFY_ACK_TTL` (12 ore) i pulsanti smettono di funzionare; agisci in HotLoop.
+- **Il pulsante è firmato.** Ogni pulsante porta un token firmato con lo stesso segreto dei link di riconoscimento, per quell'azione, su quell'allarme, attivato in quel momento. L'azione (riconoscere o mettere in pausa) è firmata dentro, quindi una non può essere riprodotta come l'altra. Discord permette 100 caratteri di dati per pulsante e un id di allarme può arrivare a 64, quindi questa è una forma compatta della stessa dichiarazione: 8 byte di ora di attivazione, 4 di scadenza e un HMAC a 96 bit. Falsificarne uno significa indovinare 96 bit, una pressione Discord per tentativo, da dentro il server con il ruolo giusto.
+- **La persona ha un ruolo che hai nominato.** Discord dice al bot i ruoli di chi preme insieme alla pressione, sulla connessione autenticata del bot. Chi può assegnare ruoli nel tuo server può assegnare questo, quindi trattali come il permesso che sono.
+- **L'occorrenza è ancora attuale.** Il motore verifica, sotto il proprio lock, che l'attivazione corrente dell'allarme sia quella del pulsante, così il messaggio di ieri non può riconoscere lo scatto di oggi.
+- **Una volta.** La prima azione su un'occorrenza da qualsiasi notifica, ntfy o Discord, viene registrata e ogni successiva viene rifiutata. Quando due persone premono insieme, una vince e l'altra viene avvisata.
+- **A scadenza.** Dopo `HOTLOOP_NOTIFY_ACK_TTL` (12 ore) i pulsanti smettono di funzionare, quindi agisci in HotLoop.
 
-Il token del bot è una credenziale per l'intero bot. Non viene mai registrato nel log, mai in un errore, mai in una risposta API; nel chart Helm va in un Secret. Lo stesso vale per il token di interazione di ogni pressione, che Discord dà al bot per quindici minuti per rispondere. Se il token del bot trapela, reimpostalo nel portale sviluppatori.
+Il token del bot è una credenziale per l'intero bot. HotLoop non lo registra mai nel log e non lo mette mai in un errore o in una risposta API. Nel chart Helm va in un Secret. Lo stesso vale per il token di interazione di ogni pressione, che Discord dà al bot per quindici minuti per rispondere. Se il token del bot trapela, reimpostalo nel portale sviluppatori.
 
-### La connessione Gateway
+### La connessione Discord Gateway che porta le pressioni
 
-Le pressioni arrivano dal Gateway di Discord, un WebSocket che HotLoop apre verso Discord e tiene aperto. Il client è quello di HotLoop, su [gorilla/websocket](https://github.com/gorilla/websocket) (v1.5.3, fissata; era già nel grafo delle dipendenze di questo modulo, è piccola ed è la libreria WebSocket più usata in Go). Non abbiamo preso una libreria Discord come discordgo: è un intero SDK Discord (REST, voce, una cache di stato) per l'unico evento che ci serve, e questo progetto non include SDK di fornitori. Il client:
+Le pressioni arrivano dal Discord Gateway, un WebSocket che HotLoop apre verso Discord e tiene aperto. Il client è quello di HotLoop, su [gorilla/websocket](https://github.com/gorilla/websocket) (v1.5.3, fissata). Era già nel grafo delle dipendenze di questo modulo, è piccola ed è la libreria WebSocket più usata in Go. Abbiamo evitato una libreria Discord come discordgo, perché un intero SDK Discord è molto più dell'unico evento che ci serve. Questo progetto non porta SDK di fornitori. Il client fa questo:
 
-- si identifica con intents 0, quindi Discord gli invia solo le pressioni;
-- invia heartbeat all'intervallo indicato da Discord, risponde subito a una richiesta di heartbeat e considera un heartbeat non confermato come una connessione morta;
-- riprende la sessione dopo una caduta, un Reconnect (op 7) o una Invalid Session riprendibile (op 9), così una pressione avvenuta durante la riconnessione viene riprodotta, non persa; una sessione che non può essere ripresa attende da uno a cinque secondi e ne avvia una nuova;
-- si identifica al massimo una volta ogni cinque secondi, e per niente quando Discord dice che gli avvii di sessione del giorno sono esauriti, finché non si azzerano;
-- si riconnette con un'attesa che raddoppia da un secondo a un minuto;
-- si ferma definitivamente davanti a un token rifiutato o a intents rifiutati, disattiva il canale e lo mostra in `/api/diagnostics`, invece di riconnettersi all'infinito.
+- Si identifica con intents 0, quindi Discord non gli manda altro che pressioni.
+- Invia il battito all'intervallo che Discord indica e risponde subito a una richiesta di battito. Un battito non riconosciuto conta come connessione morta.
+- Riprende la sessione dopo una caduta, un Reconnect (op 7) o una Invalid Session riprendibile (op 9). Una pressione fatta durante la riconnessione viene riprodotta e mai persa. Una sessione che non può essere ripresa attende da uno a cinque secondi e ne avvia una nuova.
+- Non si identifica più di una volta ogni cinque secondi. Quando Discord dice che gli avvii di sessione del giorno sono esauriti, attende il reset.
+- Si riconnette con un backoff che raddoppia da un secondo a un minuto.
+- Si ferma definitivamente su un token rifiutato o su intents rifiutati, disattiva il canale e lo mostra in `/api/diagnostics`. Non si riconnette mai all'infinito.
 
-Discord dà al bot tre secondi per rispondere a una pressione, quindi la prima cosa che fa HotLoop è rispondere "ricevuto" (un aggiornamento differito), poi fa il lavoro. Quella risposta è anche ciò che impedisce a due repliche di HotLoop di agire su una stessa pressione: entrambe la ricevono, Discord accetta la prima risposta e rifiuta la seconda, e la replica rifiutata si ferma. Eseguito come helper MCP (`--mcp-stdio`), HotLoop non apre alcuna connessione Gateway; quella vera gestisce le pressioni.
+Discord dà al bot tre secondi per rispondere a una pressione. HotLoop risponde prima « ricevuto » (un aggiornamento differito) e poi fa il lavoro. Quella risposta impedisce anche che due repliche HotLoop agiscano entrambe su una pressione. Entrambe la ricevono, Discord prende la prima risposta e rifiuta la seconda, e la replica rifiutata si ferma. Avviato come helper MCP (`--mcp-stdio`), HotLoop non apre alcuna connessione Gateway, e quella vera gestisce le pressioni.
 
-## Limiti di frequenza e riepiloghi
+## Limiti di frequenza e riepiloghi: un'ondata non seppellisce l'unico allarme che conta
 
-Un calo di tensione o il riavvio di un PLC attiva quaranta allarmi in un secondo. Un invio per allarme fa bannare l'IP di un webhook Discord, supera il limite per IP di ntfy e seppellisce l'allarme che conta sotto trentanove che non contano, sul telefono che li riceve. Per questo ogni canale ha un budget, un secchio di gettoni: una raffica che può partire tutta insieme, poi un invio in più a ogni ricarica.
+Un calo di tensione o il riavvio di un PLC fa scattare quaranta allarmi in un secondo. Un invio per allarme fa bannare l'IP di un webhook Discord e fa scattare il limite per IP di ntfy. Seppellisce anche l'unico allarme che conta sotto trentanove che non contano. Perciò ogni canale ha un budget, un secchio di token. Un'ondata parte subito, poi uno in più a ogni ricarica.
 
 | Canale | Raffica predefinita | Poi uno ogni |
 |---|---|---|
@@ -264,7 +276,7 @@ Un calo di tensione o il riavvio di un PLC attiva quaranta allarmi in un secondo
 
 Cambiali per canale con `HOTLOOP_NOTIFY_<CHANNEL>_BURST` e `HOTLOOP_NOTIFY_<CHANNEL>_REFILL` (`WEBHOOK`, `SMTP`, `NTFY`, `GOTIFY`, `DISCORD_WEBHOOK`, `DISCORD_BOT`).
 
-Ciò che il budget consente parte da solo, subito. Ciò che non consente viene trattenuto, e quando è dovuto il prossimo invio tutto ciò che è trattenuto parte come **un solo** riepilogo:
+Ciò che il budget consente parte da solo, subito. HotLoop trattiene il resto, e quando l'invio successivo è dovuto tutto ciò che è trattenuto parte in **un solo** riepilogo:
 
 ```
 7 more alarms raised in the last 12 s:
@@ -273,30 +285,30 @@ Ciò che il budget consente parte da solo, subito. Ciò che non consente viene t
 ...
 ```
 
-Nessun allarme va perso: il riepilogo li nomina tutti, fino a 25, e conta il resto ("...and 13 more"). È grave quanto l'allarme peggiore che contiene, e l'evento di audit elenca l'id di ogni allarme che ha rappresentato. Non ha il pulsante Riconosci, perché non c'è un singolo allarme che possa riconoscere. Se è stato trattenuto un solo allarme, parte come se stesso, pulsante compreso. Una volta che gli allarmi vengono trattenuti, i nuovi si uniscono al gruppo anche se il budget è tornato, così un riepilogo non arriva mai dopo un allarme attivato più tardi di tutti quelli che contiene. All'arresto, tutto ciò che è ancora trattenuto parte subito, oltre il budget: la scelta, a quel punto, è tra un invio di troppo e allarmi di cui nessuno viene mai informato.
+Nessun allarme viene scartato. Il riepilogo li nomina tutti, fino a 25, e conta il resto (« ...e altri 13 »). È grave quanto il peggiore allarme che contiene. L'evento di audit corrispondente elenca ogni id di allarme che rappresentava. Non ha pulsante Riconosci, perché non esiste un singolo allarme che possa riconoscere. Se è stato trattenuto un solo allarme, parte com'è, pulsante compreso. Una volta che gli allarmi vengono trattenuti, i nuovi si uniscono al lotto anche quando il budget è tornato. Un riepilogo non arriva mai dopo un allarme attivato più tardi di tutto ciò che contiene. Allo spegnimento, ciò che è ancora trattenuto parte subito, oltre il budget. Un invio di troppo vale più di allarmi di cui nessuno sa nulla.
 
-Il budget è per canale, quindi un'ondata che mette in coda il relay SMTP non blocca ntfy, e la soglia di ogni canale continua a valere: un allarme Bassa non finisce mai nel riepilogo di un canale impostato su Alta e superiori.
+Il budget è per canale, quindi un'ondata che mette in coda il relay SMTP non blocca ntfy. La soglia di ogni canale vale ancora. Un allarme Low non finisce mai nel riepilogo di un canale impostato su High e sopra.
 
-## Nuovi tentativi
+## I nuovi tentativi finiscono entro 30 secondi e segnalano il fallimento
 
-Un invio che riceve un 429, un 5xx o nessuna risposta (rifiutato, azzerato, scaduto) viene ritentato, fino a tre tentativi in tutto, tutti entro 30 secondi dal primo. Quando il destinatario dice quanto attendere (`Retry-After`, in secondi o come data), si attende quel tempo; altrimenti un secondo, poi due. Un destinatario che chiede più dei 30 secondi rimasti non viene atteso: il fallimento viene segnalato subito, dicendolo. Dopo 30 secondi è meglio segnalare come fallito un avviso non partito, nel log e nella traccia di audit, che ritentarlo in silenzio per minuti mentre l'allarme resta lì.
+Un invio che riceve un 429, un 5xx o nessuna risposta (rifiutato, azzerato, scaduto) viene ritentato. Ha fino a tre tentativi, tutti entro 30 secondi dal primo. Il ricevitore può dire quanto attendere (`Retry-After`, in secondi o come data). HotLoop attende esattamente quel tempo. Altrimenti attende un secondo, poi due. HotLoop non attende un ricevitore che chiede più dei 30 secondi rimasti. Segnala subito il fallimento e dice perché. Dopo 30 secondi, una chiamata che non è partita viene segnalata come fallita nel log e nella traccia di controllo. È meglio che ritentare in silenzio per minuti mentre l'allarme resta lì.
 
-Qualunque altro 4xx (un token sbagliato, un topic su cui l'utente non può scrivere, una richiesta malformata) non viene mai ritentato. Sarà la stessa risposta ogni volta finché qualcuno non corregge la configurazione, e Discord banna un IP che continua a inviare richieste già rifiutate.
+Ogni altro 4xx (un token sbagliato, un topic su cui l'utente non può scrivere, una richiesta malformata) non viene mai ritentato. Dà la stessa risposta ogni volta finché qualcuno non corregge la configurazione. Discord banna anche un IP che continua a inviare richieste già rifiutate.
 
-`POST /api/notify/test` fa esattamente un tentativo per canale. Una prova chiede che cosa fa il canale adesso, e un nuovo tentativo farebbe sembrare a posto un destinatario instabile.
+`POST /api/notify/test` fa esattamente un tentativo per canale. Un test chiede cosa fa il canale adesso, e un nuovo tentativo farebbe sembrare sano un ricevitore instabile.
 
 ## Link di riconoscimento
 
-Il pulsante Riconosci su una notifica ntfy è una richiesta a `POST /api/notify/ack/{token}` su `HOTLOOP_PUBLIC_URL`. La persona che lo preme alle 03:00 non è autenticata da nessuna parte, quindi **il token è l'intera autorizzazione**. Funziona solo se il token è infalsificabile, ristretto, monouso e di breve durata, e ognuna di queste proprietà viene applicata:
+Il pulsante Riconosci su una notifica ntfy è una richiesta `POST /api/notify/ack/{token}` su `HOTLOOP_PUBLIC_URL`. La persona che lo preme alle 03:00 non è connessa a nulla, quindi **il token è l'intera autorizzazione**. Funziona perché il token è infalsificabile, stretto, monouso e di breve durata, e HotLoop impone ciascuno di questi punti:
 
-- **Infalsificabile.** Il token è un'asserzione (quale allarme, quando è stato attivato, quale canale, quando scade il link) più un HMAC-SHA256 di essa con un segreto del server. Cambia un byte, o firma con un'altra chiave, e viene rifiutato. Il segreto è `HOTLOOP_NOTIFY_ACK_SECRET` se lo imposti (almeno 32 caratteri; `openssl rand -hex 32`). Se non lo imposti, HotLoop genera 32 byte casuali la prima volta che gli servono e li conserva nel proprio database (la tabella `settings`, chiave `notify.ackSecret`), così i link continuano a funzionare dopo un riavvio e tutte le repliche concordano. Non viene mai mostrato nella schermata delle impostazioni né in alcuna risposta API. Si trova nei backup del database, come tutto il resto del database; se per te è un problema, imposta la variabile da un Secret Kubernetes (`notify.ackSecret.existingSecret` nel chart), e non tocca mai il database. Cambiare il segreto invalida tutti i link già inviati, che è anche il modo per revocarli tutti insieme.
-- **Ristretto.** L'asserzione nomina un allarme **e il momento in cui è stato attivato**. Un pulsante dell'intervento di ieri dello stesso allarme non può riconoscere quello di oggi, che nessuno ha ancora visto: il motore verifica, sotto lo stesso lock del riconoscimento, che l'attivazione corrente dell'allarme sia quella dell'asserzione (`alarm.Engine.AckOccurrence`). Il link può riconoscere e nient'altro. Non può sospendere, azzerare, scrivere un tag né leggere nulla, quindi il peggio che un link trapelato possa fare è esattamente ciò che avrebbe fatto la pressione del pulsante.
-- **Monouso.** Il primo uso di un link per un'occorrenza viene registrato nel database (`notify_ack_links`), e ogni uso successivo viene rifiutato, anche quando l'allarme deve essere riconosciuto di nuovo senza una nuova attivazione (sospeso mentre era ancora in allarme e ripreso, torna non riconosciuto). Lo stato dell'allarme da solo non basta per questo; serve la registrazione.
-- **Breve durata.** Scade, per impostazione predefinita 12 ore dopo l'invio (`HOTLOOP_NOTIFY_ACK_TTL`, al massimo 168 h). Abbastanza lungo per "guardo quando arrivo", abbastanza breve perché lo screenshot di una notifica non sia una credenziale permanente.
+- **Infalsificabile.** Il token è una dichiarazione (quale allarme, quando è stato attivato, quale canale, quando scade il link) più un HMAC-SHA256 di essa con un segreto del server. Cambia un byte, o firma con un'altra chiave, e viene rifiutato. Il segreto è `HOTLOOP_NOTIFY_ACK_SECRET` se lo imposti (almeno 32 caratteri; `openssl rand -hex 32`). Altrimenti HotLoop genera 32 byte casuali la prima volta che gli servono e li conserva nel suo database (la tabella `settings`, chiave `notify.ackSecret`). I link continuano a funzionare dopo un riavvio, e tutte le repliche concordano. Non viene mai mostrato nella schermata delle impostazioni né in alcuna risposta API. Sta nei backup del database, come tutto il resto. Per tenerlo fuori dal database, imposta la variabile da un Secret Kubernetes (`notify.ackSecret.existingSecret` nel chart). Cambiare il segreto invalida ogni link già inviato, ed è anche il modo per revocarli tutti in una volta.
+- **Stretto.** La dichiarazione nomina un allarme **e il momento in cui è stato attivato**. Un pulsante dello scatto di ieri dello stesso allarme non può riconoscere quello di oggi, che nessuno ha ancora visto. Il motore verifica, sotto lo stesso lock del riconoscimento, che l'attivazione corrente dell'allarme sia quella della dichiarazione (`alarm.Engine.AckOccurrence`). Il link può riconoscere e nient'altro. Non può mettere in pausa, azzerare, scrivere un tag né leggere nulla, quindi un link trapelato può fare esattamente ciò che avrebbe fatto la pressione del pulsante.
+- **Monouso.** Il primo uso di un link per un'occorrenza viene registrato nel database (`notify_ack_links`), e ogni uso successivo viene rifiutato. Vale anche quando l'allarme deve essere riconosciuto di nuovo senza una nuova attivazione. Succede quando un allarme viene messo in pausa mentre è ancora attivo, poi ripreso, e torna non riconosciuto. Lo stato dell'allarme da solo non basta per questo, quindi decide la registrazione.
+- **Di breve durata.** Scade 12 ore dopo l'invio per impostazione predefinita (`HOTLOOP_NOTIFY_ACK_TTL`, al massimo 168 h). È abbastanza lungo per « guardo quando arrivo » e abbastanza corto perché uno screenshot non sia una credenziale permanente.
 
-Una pressione riuscita è un normale riconoscimento ISA-18.2 attraverso il motore allarmi, tracciato esattamente come uno dalla schermata allarmi: un evento di allarme e una voce del log di sistema con l'attore `notify:ntfy` e la nota "acknowledged from the ntfy notification". Le azioni HTTP di ntfy non dicono quale telefono ha premuto il pulsante, quindi non c'è un nome di persona da aggiungere. Quando più persone condividono un topic, la traccia di audit dice che è stato il telefono, non chi. Il bot Discord conosce l'utente e lo riporta (vedi "Discord").
+Una pressione riuscita è un normale riconoscimento ISA-18.2 attraverso il motore degli allarmi. Viene registrata nell'audit esattamente come uno dalla schermata allarmi, con un evento di allarme e una voce del registro di sistema. L'attore è `notify:ntfy` e la nota dice « acknowledged from the ntfy notification ». ntfy non dice quale telefono ha premuto il pulsante. Quando più persone condividono un topic, la traccia di controllo nomina il telefono e non la persona. Il bot Discord conosce l'utente e registra la persona (vedi « Discord chiama un canale e prende le pressioni di Riconosci e Metti in pausa »).
 
-Ogni rifiuto riceve risposta con ciò che è andato storto ed è registrato nel log di sistema sotto `notify:<channel>` (o `notify:ack-link` per un token troppo rovinato per dire quale canale l'ha inviato), perché un pulsante che non fa nulla in silenzio non si distingue da uno che nessuno ha premuto:
+Ogni rifiuto riceve una risposta che dice cosa è andato storto. Viene anche registrato nel registro di sistema sotto `notify:<channel>`, oppure `notify:ack-link` per un token troppo rovinato per dire quale canale l'abbia inviato. Un pulsante che non fa nulla in silenzio sembra uguale a uno che nessuno ha premuto, quindi ogni rifiuto dice perché:
 
 | Risposta | Perché |
 |---|---|
@@ -305,15 +317,15 @@ Ogni rifiuto riceve risposta con ciò che è andato storto ed è registrato nel 
 | 409 | Già usato, oppure l'allarme è stato attivato di nuovo da allora, oppure non resta nulla da riconoscere |
 | 404 | L'allarme non esiste più, oppure i link di riconoscimento sono disattivati |
 
-Il token non viene mai scritto nel log, mai inserito in un evento di audit e mai restituito da alcuna API: finché è valido è una credenziale. Si trova nel messaggio ntfy, necessariamente, quindi chiunque possa leggere il tuo topic ntfy può premere il pulsante. Blinda il topic.
+Il token è una credenziale finché è valido. HotLoop non lo registra mai nel log, non lo mette mai in un evento di audit e non lo restituisce mai da alcuna API. Sta nel messaggio ntfy, per necessità, quindi chiunque possa leggere il tuo topic ntfy può premere il pulsante. Blocca il topic.
 
-L'endpoint risponde con `Access-Control-Allow-Origin: *` così il pulsante funziona anche dall'app web di ntfy, che lo preme dalla propria origine. Questo non regala nulla: nulla su questa route legge un cookie o una sessione.
+L'endpoint risponde con `Access-Control-Allow-Origin: *`. Così il pulsante funziona anche dall'app web di ntfy, che lo preme dalla propria origine. Non rivela nulla, perché niente su questa route legge un cookie o una sessione.
 
 ## Escalation
 
-Nessuno ha riconosciuto l'allarme in N minuti, quindi la persona successiva lo riceve. Il primo avviso parte esattamente come sempre, a ogni canale la cui soglia è raggiunta dall'allarme. L'escalation è ciò che accade dopo, se l'allarme è ancora lì non riconosciuto. Un avviso arrivato su un telefono che nessuno aveva in mano è il guasto per cui questo esiste: alle 03:00 la persona di reperibilità dorme, e l'allarme non deve aspettarla.
+Quando nessuno riconosce l'allarme entro N minuti, lo riceve la persona successiva. La prima chiamata parte esattamente come sempre, verso ogni canale la cui soglia l'allarme raggiunge. L'escalation è ciò che accade dopo, mentre l'allarme resta lì non riconosciuto. Una chiamata finita su un telefono che nessuno teneva in mano è il fallimento per cui esiste. Alle 03:00 il reperibile dorme, e l'allarme non lo aspetta.
 
-Si configura in **Impostazioni, Escalation degli allarmi**, o tramite API (`GET` e `PUT /api/notify/escalation`). È solo per amministratori, perché contiene i topic ntfy delle persone e decide chi viene svegliato. A differenza dei canali, che vengono letti dall'ambiente all'avvio di HotLoop, la policy è un dato che modifichi e ha effetto quando la salvi. I canali che può usare sono quelli che l'installazione ha già configurato. Non si aggiunge nulla all'elenco di quattro, più il webhook e l'e-mail.
+La imposti in **Impostazioni, Escalation degli allarmi**, o tramite l'API (`GET` e `PUT /api/notify/escalation`). È solo per l'admin, perché contiene i topic ntfy delle persone e decide chi viene svegliato. HotLoop legge i canali dall'ambiente all'avvio. La policy è un dato che modifichi e ha effetto quando la salvi. Usa i canali che l'installazione ha già configurato, cioè i quattro canali push più il webhook e l'email.
 
 ### La policy
 
@@ -325,13 +337,13 @@ Si configura in **Impostazioni, Escalation degli allarmi**, o tramite API (`GET`
 | `steps` | Fino a 10. Ognuno ha `afterMinutes` (da 1 a 1440) e chi avvisare: `contacts` per nome, `channels` per nome, o entrambi |
 | `repeatEveryMinutes`, `repeatTimes` | Dopo l'ultimo passo, reinvia con questa frequenza, altrettante volte in più (al massimo 20). Entrambi a zero per non ripetere |
 
-Una **persona** riceve una notifica tutta sua. Il suo `ntfyTopic` è un topic sul server ntfy su cui questo HotLoop già pubblica, con lo stesso accesso, quindi il suo telefono si iscrive a un topic solo suo. Le sue `emails` passano dal relay SMTP che HotLoop ha già. Una persona con un topic richiede ntfy configurato, e una con un indirizzo richiede l'e-mail configurata, e la policy viene rifiutata dicendolo se non lo sono. Su un server raggiungibile da chiunque, un topic è una password: fallo lungo e casuale. L'API mostra i topic agli amministratori e a nessun altro, e non compaiono mai nel registro, nel log di sistema né in un errore.
+Una **persona** riceve una notifica tutta sua. Il suo `ntfyTopic` è un topic sul server ntfy su cui questo HotLoop pubblica già, con lo stesso login. Il suo telefono si iscrive a un topic che è solo suo. Le sue `emails` passano dal relay SMTP che HotLoop ha già. Una persona con un topic richiede che ntfy sia configurato, e una con un indirizzo richiede che lo sia l'email. HotLoop rifiuta la policy e lo dice quando manca l'uno o l'altro. Su un server raggiungibile da chiunque un topic è una password, quindi fallo lungo e casuale. L'API mostra i topic agli admin e a nessun altro. Non compaiono mai nel registro, nel registro di sistema o in un errore.
 
-Un **canale** in un passo è uno di quelli dell'installazione (`ntfy`, `gotify`, `smtp`, `webhook`, `discord-webhook`, `discord`) e raggiunge chiunque vi sia: il canale Discord condiviso, un'app Gotify condivisa da una squadra, un webhook verso qualcosa che avvisa. La policy viene rifiutata se un passo ne nomina uno che questo HotLoop non ha configurato, e la risposta elenca quelli che ha.
+Un **canale** in un passo è uno di quelli dell'installazione (`ntfy`, `gotify`, `smtp`, `webhook`, `discord-webhook`, `discord`). Raggiunge chiunque vi si trovi. Esempi sono il canale Discord condiviso, un'app Gotify che una squadra condivide, o un webhook verso qualcosa che chiama. HotLoop rifiuta la policy quando un passo nomina un canale che non ha configurato. La risposta elenca quelli che ha.
 
-### Quando partono
+### Quando parte ogni passo di escalation
 
-Un passo è dovuto `afterMinutes` dopo il precedente, e il primo passo `afterMinutes` dopo l'attivazione dell'allarme. È una somma dall'attivazione, non da quando è finito l'ultimo invio, quindi un relay lento o un riavvio non allungano la pianificazione che hai scritto. Con passi di 5 e 10 e una ripetizione di 15 minuti, due volte:
+Un passo è dovuto `afterMinutes` dopo quello precedente. Il primo passo è dovuto `afterMinutes` dopo l'attivazione dell'allarme. È una somma dall'attivazione e non da quando è finito l'ultimo invio. Un relay lento o un riavvio non allunga mai il calendario che hai scritto. Con passi di 5 e 10 e una ripetizione di 15 minuti, due volte:
 
 ```
  0 min  alarm raised: the first page, as always
@@ -341,18 +353,18 @@ Un passo è dovuto `afterMinutes` dopo il precedente, e il primo passo `afterMin
 45 min  step 2 again (repeat 2), and that is the last
 ```
 
-### Che cosa la ferma
+### Cosa ferma un'escalation
 
-La catena vale per un'occorrenza di un allarme, e si ferma, con una riga che dice perché, quando accade una di queste cose:
+La catena copre un'occorrenza di un allarme. Si ferma, con una riga che dice perché, quando accade una di queste cose:
 
-- **Qualcuno lo riconosce.** Da qualunque parte: la schermata allarmi, il pulsante Riconosci su ntfy o Discord, l'API, un'automazione. Tutti finiscono nel motore allarmi, e prima che parta ogni passo l'escalator chiede al motore se questa occorrenza è ancora non riconosciuta. Un hook che arriva in ritardo non può farlo avvisare per un allarme che qualcuno ha già gestito.
-- **Rientra.** L'allarme è ancora nell'elenco e attende un riconoscimento, ma nessuno viene svegliato per qualcosa che si è risolto da solo. Cambia la soglia o i passi se ne vuoi un'altra.
-- **Viene sospeso.**
-- **Scatta di nuovo.** È una nuova occorrenza con la sua catena, contata dalla propria attivazione. La catena di ieri non avvisa mai per l'allarme di oggi.
+- **Qualcuno lo riconosce.** Da qualsiasi parte: la schermata allarmi, il pulsante Riconosci su ntfy o Discord, l'API o un'automazione. Tutto finisce nel motore degli allarmi, e prima di ogni passo l'escalatore chiede al motore se questa occorrenza è ancora non riconosciuta. Un hook che arriva in ritardo non può chiamare per un allarme a cui qualcuno ha già risposto.
+- **Torna alla normalità.** L'allarme resta nell'elenco finché qualcuno non lo riconosce, e nessuno viene svegliato per qualcosa che si è risolto da solo. È una scelta nostra, e per averne un'altra cambi la soglia o i passi.
+- **Viene messo in pausa.**
+- **Scatta di nuovo.** È una nuova occorrenza con la propria catena, contata dalla propria attivazione, quindi la catena di ieri non chiama mai per l'allarme di oggi.
 
-Un allarme che qualcuno gestisce prima che il passo 1 sia dovuto non lascia alcuna traccia nello storico delle escalation, il che significa che il sistema funziona.
+Un allarme a cui qualcuno risponde prima che il passo 1 sia dovuto non lascia traccia nella traccia di escalation. Significa che il sistema funziona.
 
-### Che cosa arriva
+### Come appare un'escalation sul telefono
 
 Un'escalation è la notifica dell'allarme con il titolo cambiato e una riga aggiunta:
 
@@ -361,66 +373,66 @@ NOT ACKNOWLEDGED 15 min: Boiler Trip
 Nobody has acknowledged this alarm in 15 minutes (step 2 of 4). boiler/Pressure hi 90 (now 95)
 ```
 
-Mantiene la priorità dell'allarme, quindi una Critica resta a priorità massima su Android. Porta lo stesso pulsante Riconosci firmato del primo avviso su ntfy e Discord (vedi "Link di riconoscimento"), così la persona che sveglia può riconoscere da dove è stata avvisata. Gotify e l'e-mail non hanno il pulsante. Un webhook riceve il solito JSON di HotLoop con `event` impostato su `escalated`.
+Mantiene la priorità dell'allarme, quindi uno Critical resta a priorità massima su Android. Su ntfy e Discord porta lo stesso pulsante Riconosci firmato della prima chiamata (vedi « Link di riconoscimento »). La persona che sveglia riconosce da dove è stata avvisata. Gotify e l'email non hanno pulsanti. Un webhook riceve il solito JSON di HotLoop con `event` impostato a `escalated`.
 
-Un canale condiviso ha un proprio ritmo come ogni altro (vedi "Limiti di frequenza e riepiloghi"), quindi un calo di tensione che lascia quaranta allarmi non riconosciuti passa in escalation come un solo riepilogo, "40 alarms nobody has acknowledged", non quaranta avvisi e un ban. La notifica personale di una persona è un invio a sé.
+Un canale condiviso ha il suo ritmo come ogni altro (vedi « Limiti di frequenza e riepiloghi »). Un calo di tensione che lascia quaranta allarmi non riconosciuti escala come un solo riepilogo, « 40 allarmi che nessuno ha riconosciuto ». Non diventa mai quaranta chiamate e un ban. La notifica propria di una persona è un invio a sé.
 
-### La traccia di audit
+### La traccia di controllo di ogni escalation
 
-Ogni escalation è una riga nello storico dell'allarme stesso, che è ciò che legge il [registro](/it/iot/logbook/), quindi vi compare senza alcuna configurazione aggiuntiva, archiviata sotto l'allarme con l'attore `escalation`:
+Ogni escalation è una riga nella traccia propria dell'allarme, quella che legge il [registro](/it/iot/logbook/). Vi compare senza alcuna configurazione in più, archiviata sotto l'allarme con l'attore `escalation`:
 
 ```
 alarm Boiler Trip escalated: boiler/Pressure hi 90 (now 95) (note: step 1 of 2: nobody acknowledged it in 5 min; notified Ana (email), Ana (ntfy))
 alarm Boiler Trip escalation-ended: boiler/Pressure hi 90 (now 95) (note: escalation stopped after 1 sent: acknowledged by notify:ntfy)
 ```
 
-`GET /api/alarms/events` e il tipo `alarm` del registro riportano le stesse righe come tipi `escalated` e `escalation-ended`. Un passo che non ha raggiunto nessuno lo dice in maiuscolo (`NOBODY WAS REACHED`) con ogni errore a seguire, e la catena prosegue comunque al passo successivo: un relay guasto non deve fermare l'avviso che parte per un'altra via. Il salvataggio della policy è nel log di sistema senza i topic.
+`GET /api/alarms/events` e il tipo `alarm` del registro portano le stesse righe come tipi `escalated` e `escalation-ended`. Un passo che non ha raggiunto nessuno lo dice in maiuscolo (`NOBODY WAS REACHED`) con ogni fallimento dopo. La catena prosegue comunque al passo successivo. Un solo relay morto non ferma mai la chiamata che parte per un'altra via. Il salvataggio della policy è nel registro di sistema senza i topic.
 
-### Riavvii, e dove gira
+### L'escalation sopravvive a un riavvio
 
-Le catene vivono in memoria, quindi un riavvio alle 03:00 nel mezzo di una non può farla perdere. All'avvio HotLoop guarda ogni allarme ancora non riconosciuto, legge quanti passi le righe di audit dicono essere partiti per quell'occorrenza e riprende da lì: non reinvia il passo 1 e non salta il passo 2. Un passo scaduto mentre HotLoop era spento parte nei primi secondi dopo il ritorno. Un passo in corso quando il processo è stato terminato può partire due volte, che è il verso giusto in cui sbagliare per un allarme.
+Le catene vivono in memoria, e un riavvio alle 03:00 nel mezzo di una non deve perderla. All'avvio HotLoop guarda ogni allarme ancora non riconosciuto. Legge quanti passi le righe di audit dicono partiti per quell'occorrenza. Riprende da lì, quindi non invia mai di nuovo il passo 1 e non salta mai il passo 2. Un passo diventato dovuto mentre HotLoop era spento parte nei primi secondi dopo il ritorno. Un passo in corso quando il processo è stato ucciso può partire due volte. È il verso giusto in cui sbagliare per un allarme.
 
 Una policy salvata si applica agli allarmi attivati dopo il salvataggio. Un riavvio riprende ogni allarme ancora non riconosciuto, a prescindere da quando è stato attivato.
 
-Lo esegue il Gateway. Un helper `--mcp-stdio` no, quindi un allarme non viene mai portato in escalation da due processi.
+Il Gateway esegue l'escalation. Un helper `--mcp-stdio` no, quindi due processi non escalano mai lo stesso allarme.
 
-## TLS sul canale SMTP
+## L'email via SMTP passa al TLS da sola
 
-Il canale passa a TLS tramite STARTTLS automaticamente ogni volta che il relay annuncia l'estensione, a prescindere da qualsiasi impostazione qui sotto. Non è un comportamento facoltativo da attivare: `net/smtp.PlainAuth` di Go rifiuta di trasmettere nome utente e password su una connessione che non sia già TLS (o verso un server che si chiami letteralmente `localhost`), e praticamente ogni fornitore reale che richiede autenticazione, Gmail, SendGrid, Mailgun, il relay di un provider internet, richiede STARTTLS sulla porta 587 o TLS implicito sulla 465 (vedi sotto) per arrivarci. Un relay senza autenticazione configurata, raggiungibile su una rete isolata, può non offrire affatto STARTTLS, e questo canale non lo richiede in quel caso.
+Il canale passa al TLS tramite STARTTLS automaticamente ogni volta che il relay annuncia l'estensione, qualunque cosa dicano le impostazioni qui sotto. La libreria di posta di Go rifiuta di inviare nome utente e password su una connessione che non sia già TLS. Rifiuta anche un server chiamato letteralmente `localhost`. Praticamente ogni vero provider che richiede autenticazione richiede STARTTLS sulla porta 587 o TLS implicito sulla 465 (vedi sotto). Ciò include Gmail, SendGrid, Mailgun e il relay di un ISP. Un relay senza autenticazione su una rete isolata può saltare STARTTLS, e questo canale non lo richiede lì.
 
-`HOTLOOP_NOTIFY_SMTP_TLS` non attiva il passaggio a TLS, trasforma la sua *assenza* in un errore netto: se impostato e il relay non annuncia STARTTLS, `Send` rifiuta prima ancora di tentare `AUTH`, invece di autenticarsi in chiaro verso un relay che per caso è raggiungibile come `localhost`. `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` salta la verifica del certificato nel passaggio, la stessa via di fuga che `HOTLOOP_EDGE_PUBLISH_TLS_SKIP_VERIFY` e `HOTLOOP_FLEET_TLS_SKIP_VERIFY` offrono già per le proprie connessioni MQTT, per un relay che presenta un certificato autofirmato.
+`HOTLOOP_NOTIFY_SMTP_TLS` non attiva il passaggio a TLS. Trasforma l'*assenza* del passaggio in un errore netto. Con esso impostato e senza STARTTLS annunciato, `Send` rifiuta prima di tentare `AUTH`. HotLoop non si autentica mai in chiaro contro un relay che risponde per caso come `localhost`. `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` salta la verifica del certificato nel passaggio, per un relay che presenta un certificato autofirmato. `HOTLOOP_EDGE_PUBLISH_TLS_SKIP_VERIFY` e `HOTLOOP_FLEET_TLS_SKIP_VERIFY` fanno lo stesso per le rispettive connessioni MQTT.
 
 ### TLS implicito, porta 465
 
-Un relay sulla porta 465 si aspetta che l'intera connessione sia TLS dal primo byte (RFC 8314), non un saluto in chiaro e un passaggio. HotLoop faceva solo il passaggio, quindi sulla 465 la prima cosa che diceva era in chiaro a un relay che aspettava un handshake TLS, e l'invio moriva. Ora **la porta 465 è TLS implicito** e ogni altra porta è STARTTLS come prima, senza alcuna impostazione da toccare:
+Un relay sulla porta 465 si aspetta TLS dal primo byte (RFC 8314), senza saluto in chiaro e senza passaggio. HotLoop faceva un tempo solo il passaggio. Sulla 465 parlava in chiaro a un relay che aspettava un handshake TLS, e l'invio moriva. Ora **la porta 465 è TLS implicito** e ogni altra porta è STARTTLS come prima, senza nulla da toccare:
 
 ```
 HOTLOOP_NOTIFY_SMTP_PORT=465
 ```
 
-Se un relay fa TLS implicito su una porta propria, o parla STARTTLS sulla 465, `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS` dice quale, `true` o `false`, e prevale sulla porta. Nel chart Helm impostalo sotto `extraEnv`. Tutto il resto è uguale in entrambi i casi: nome utente e password viaggiano sulla connessione cifrata, `HOTLOOP_NOTIFY_SMTP_TLS` è soddisfatto da essa (non c'è nulla da richiedere) e `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` salta il controllo del certificato nel suo handshake. Il certificato del relay viene controllato a meno che tu non lo disattivi. I report pianificati usano le stesse impostazioni del relay e quindi la stessa regola.
+Un relay che fa TLS implicito su una porta sua, o parla STARTTLS sulla 465, prende `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS`. Imposta `true` o `false` e prevale sulla porta. Nel chart Helm, impostalo sotto `extraEnv`. Tutto il resto è uguale in entrambi i casi. Nome utente e password viaggiano sulla connessione cifrata. `HOTLOOP_NOTIFY_SMTP_TLS` è soddisfatto da essa, quindi non c'è nulla da richiedere. `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` salta il controllo del certificato nel suo handshake, e il certificato del relay viene controllato a meno che tu non lo disattivi. I report pianificati usano le stesse impostazioni del relay e la stessa regola.
 
-Se l'handshake fallisce, l'errore lo dice e nomina `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS=false`, che è ciò che serve a un relay che parte in chiaro.
+Se l'handshake fallisce, l'errore lo dice e nomina `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS=false`. Un relay che parte in chiaro richiede quell'impostazione.
 
-Provato contro una vera libreria di server SMTP con un listener solo TLS, e contro Mailpit eseguito con `--smtp-require-tls`, la versione fissata del laboratorio v1.31.2. Non verificato contro l'endpoint 465 di un fornitore commerciale.
+Provato contro una vera libreria server SMTP con un listener solo TLS. Provato anche contro Mailpit avviato con `--smtp-require-tls`, la versione di laboratorio fissata v1.31.2. Non verificato contro l'endpoint 465 di un provider commerciale.
 
-## Un solo percorso SMTP, condiviso con i report pianificati
+## L'email di allarme e i report pianificati condividono un solo percorso SMTP
 
-Dalla versione 4.14.0 il canale allarmi invia tramite `notify.SendMessage`, una funzione generale che invia un messaggio, con allegati facoltativi, a un elenco di destinatari. I report pianificati (vedi [Report pianificati](/it/gateway/reports/)) inviano i loro file CSV e HTML con la stessa funzione e le stesse impostazioni del relay (`HOTLOOP_NOTIFY_SMTP_HOST`, `_PORT`, `_USERNAME`, `_PASSWORD`, `_FROM`, `_TLS`, `_TLS_SKIP_VERIFY`), quindi c'è un solo punto che si collega, passa a STARTTLS, si autentica e decide che cosa può contenere un'intestazione. Si condivide solo il relay: `HOTLOOP_NOTIFY_ENABLED`, `HOTLOOP_NOTIFY_SMTP_ENABLED` e `HOTLOOP_NOTIFY_SMTP_TO` riguardano gli allarmi, e un relay configurato per i report non attiva il canale allarmi.
+Dalla 4.14.0 il canale di allarme invia attraverso un'unica funzione di posta condivisa. Invia un messaggio, con allegati facoltativi, a un elenco di destinatari. I report pianificati (vedi [Report pianificati](/it/gateway/reports/)) inviano i loro file CSV e HTML attraverso la stessa funzione. Usano le stesse impostazioni del relay (`HOTLOOP_NOTIFY_SMTP_HOST`, `_PORT`, `_USERNAME`, `_PASSWORD`, `_FROM`, `_TLS`, `_TLS_SKIP_VERIFY`). Un solo punto si connette, passa a STARTTLS, si autentica e decide cosa può contenere un header. Si condivide solo il relay. `HOTLOOP_NOTIFY_ENABLED`, `HOTLOOP_NOTIFY_SMTP_ENABLED` e `HOTLOOP_NOTIFY_SMTP_TO` riguardano gli allarmi, e un relay configurato per i report non attiva il canale di allarme.
 
-Due comportamenti dell'e-mail di allarme sono cambiati, entrambi nel senso della sicurezza. Il mittente e ogni destinatario vengono ora validati come indirizzi semplici prima di qualunque connessione, mentre prima uno malformato falliva al relay. E un oggetto con caratteri non ASCII viene inviato come parola codificata RFC 2047 invece che come UTF-8 grezzo. Un nome di allarme che contiene un carattere di controllo viene appiattito in spazi invece di essere rifiutato, perché un avviso deve partire comunque si chiami l'allarme.
+Due comportamenti dell'email di allarme sono cambiati, entrambi verso la sicurezza. HotLoop valida il mittente e ogni destinatario come indirizzi semplici prima di connettersi a qualsiasi cosa. Uno malformato falliva un tempo sul relay. Un oggetto con caratteri non ASCII viene inviato come parola codificata RFC 2047 e non più come UTF-8 grezzo. Un nome di allarme con un carattere di controllo viene appiattito in spazi e mai rifiutato. Una chiamata deve partire comunque si chiami l'allarme.
 
-## Soglie di priorità
+## Le soglie di priorità lasciano ogni canale a sorvegliare un insieme diverso di allarmi
 
-Ogni canale ha il proprio `MinPriority`, la priorità di allarme meno grave per cui scatta ancora. `model.AlarmPriority` va da 1 (Critica, la più grave) a 4 (Bassa), quindi "Alta e superiori" è `MinPriority = 2`: un allarme raggiunge la soglia di un canale quando il suo numero di priorità è minore o uguale alla soglia. Un webhook configurato solo per Critica e un relay SMTP configurato per Media e superiori possono osservare lo stesso motore allarmi e scattare su insiemi di allarmi del tutto diversi; nulla richiede che concordino.
+Ogni canale ha il proprio `MinPriority`. È la priorità meno grave per cui il canale scatta ancora. La priorità degli allarmi va da 1 (Critical, la più grave) a 4 (Low), quindi « High e sopra » è `MinPriority = 2`. Un allarme raggiunge la soglia di un canale quando il suo numero di priorità è minore o uguale alla soglia. Un webhook impostato solo su Critical e un relay SMTP impostato su Medium e sopra sorvegliano lo stesso motore degli allarmi. Scattano su insiemi diversi di allarmi, e nulla li obbliga ad accordarsi.
 
-## Che cosa non è
+## Cosa la chiamata degli allarmi lascia a te
 
-**I canali salvati in Impostazioni si applicano subito.** Un amministratore che salva una destinazione in Impostazioni ricostruisce i canali di allarme sul posto, così l'allarme successivo usa la nuova destinazione senza riavvio. `HOTLOOP_NOTIFY_*` semina quei canali all'avvio, e ciò che è salvato in Impostazioni vince. Cambiare una variabile d'ambiente richiede ancora un riavvio. Accendere le notifiche dopo un avvio con `HOTLOOP_NOTIFY_ENABLED` falso richiede anch'esso un riavvio, perché il dispatcher viene costruito solo se le notifiche erano attive all'avvio. La destinazione del publisher Edge si applica al riavvio, perché possiede un file di coda e un nodo Sparkplug. La policy di escalation è un dato che modifichi, e ha effetto quando la salvi (vedi "Escalation").
+**I canali salvati in Impostazioni si applicano subito.** Un admin che salva una destinazione in Impostazioni ricostruisce i canali di allarme sul posto. L'allarme successivo usa la nuova destinazione senza riavvio. `HOTLOOP_NOTIFY_*` alimenta quei canali all'avvio, e ciò che è salvato in Impostazioni prevale. Cambiare una variabile d'ambiente richiede ancora un riavvio. Anche attivare le notifiche dopo un avvio con `HOTLOOP_NOTIFY_ENABLED` false richiede un riavvio. HotLoop costruisce il dispatcher solo quando le notifiche erano attive all'avvio. La destinazione del publisher edge si applica al riavvio, perché possiede un file di coda e un nodo Sparkplug. La policy di escalation è un dato che modifichi e ha effetto quando la salvi (vedi « Escalation »).
 
-**Non è una tabella a sé.** Ogni tentativo di notifica, riuscito o fallito, viene scritto tramite `runtime.Manager.Event`, lo stesso meccanismo generico di eventi di audit con cui già registrano tutte le azioni su allarmi e flotta. Non serviva inventare una tabella `notifications` dedicata per una funzione di queste dimensioni; il log di sistema risponde già a "è stata inviata una notifica, e ha funzionato".
+**Nessuna tabella propria.** HotLoop scrive ogni tentativo di notifica, riuscito o no, come evento di audit. È lo stesso meccanismo attraverso cui già passano ogni allarme e ogni azione della flotta. Una funzione di queste dimensioni non ha bisogno di una tabella `notifications` dedicata. Il registro di sistema risponde già a « è stata inviata una notifica, e ha funzionato ».
 
-**Non è una coda durevole.** I nuovi tentativi sono limitati (tre tentativi, 30 secondi, vedi "Nuovi tentativi") e gli allarmi trattenuti vivono in memoria finché non parte il loro riepilogo. Un avviso che continua a fallire viene registrato e tracciato e il dispatcher va avanti. Un allarme che resta attivo perché nessuno l'ha riconosciuto resta visibile nella schermata allarmi e in `alarm_events` indipendentemente dal fatto che un avviso sia mai arrivato: la notifica è una comodità sopra il sistema allarmi, non un sostituto.
+**Nessuna coda durevole.** I nuovi tentativi sono limitati (tre tentativi, 30 secondi, vedi « Nuovi tentativi ») e gli allarmi trattenuti vivono in memoria finché non parte il loro riepilogo. Una chiamata che fallisce ancora viene registrata e sottoposta ad audit, e il dispatcher va avanti. Un allarme che nessuno ha riconosciuto resta visibile nella schermata allarmi e nella cronologia degli eventi di allarme, sia che una chiamata sia arrivata o no. La notifica è una comodità sopra il sistema di allarmi e non ne è mai la sostituzione.
 
 ## Configurazione
 
@@ -436,7 +448,7 @@ Ogni canale ha il proprio `MinPriority`, la priorità di allarme meno grave per 
 | `HOTLOOP_NOTIFY_SMTP_USERNAME` / `_PASSWORD` | n/a | Facoltativo. Ometti entrambi per un relay anonimo |
 | `HOTLOOP_NOTIFY_SMTP_FROM` | n/a | Obbligatorio quando il canale SMTP è abilitato |
 | `HOTLOOP_NOTIFY_SMTP_TO` | n/a | Obbligatorio quando il canale SMTP è abilitato. Indirizzi separati da virgole |
-| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | Richiede che il relay offra STARTTLS; vedi "TLS sul canale SMTP" sopra, STARTTLS viene usato automaticamente ogni volta che è offerto, a prescindere da questa impostazione |
+| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | Richiede che il relay offra STARTTLS; vedi "L'email via SMTP passa al TLS da sola" sopra, STARTTLS viene usato automaticamente ogni volta che è offerto, a prescindere da questa impostazione |
 | `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` | `false` | Salta la verifica del certificato nel passaggio a STARTTLS, o nell'handshake del TLS implicito. Scelta per singola installazione; non impostarla mai come predefinita |
 | `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS` | `true` sulla porta 465, altrimenti `false` | TLS dal primo byte invece di STARTTLS; vedi "TLS implicito, porta 465". Impostala per prevalere sulla porta |
 | `HOTLOOP_NOTIFY_SMTP_MIN_PRIORITY` | `high` | Gli stessi valori di quelli del webhook |
@@ -475,7 +487,7 @@ Ogni canale ha il proprio `MinPriority`, la priorità di allarme meno grave per 
 | `HOTLOOP_NOTIFY_ACK_SECRET` | generato | Firma i link di riconoscimento. Almeno 32 caratteri. Se non impostato: generato una volta e conservato nel database |
 | `HOTLOOP_NOTIFY_ACK_TTL` | `12h` | Per quanto tempo funziona un link di riconoscimento. Al massimo `168h` |
 
-Nel chart Helm si trovano sotto `notify.ntfy`, `notify.gotify`, `notify.discordWebhook`, `notify.discordBot`, `notify.ackSecret`, `notify.ackTtl` e il `publicUrl` di primo livello. Token, password e l'URL del webhook Discord vanno in un Secret gestito dal chart, oppure indica il tuo con `existingSecret`.
+Nel chart Helm stanno sotto `notify.ntfy`, `notify.gotify`, `notify.discordWebhook`, `notify.discordBot`, `notify.ackSecret`, `notify.ackTtl` e il `publicUrl` di primo livello. Token, password e URL del webhook Discord vanno in un Secret che il chart gestisce, oppure ne nomini uno tuo con `existingSecret`.
 
 ## API
 
@@ -487,11 +499,11 @@ Nel chart Helm si trovano sotto `notify.ntfy`, `notify.gotify`, `notify.discordW
 | `PUT /api/notify/escalation` | `notify.escalation` | Sostituisce l'intera policy. Rifiutata con il motivo se un passo non nomina nessuno o nomina un canale non configurato |
 | `GET /api/diagnostics` | `status.read` | Sotto `notify.channels`, lo stato di ogni canale: se Discord lo ha rifiutato (e perché, e da quando), e la connessione Gateway del bot Discord |
 
-`notify.escalation` è solo per amministratori allo stesso modo. Anche leggere la policy lo richiede, perché contiene i topic ntfy delle persone.
+`notify.escalation` è solo per l'admin allo stesso modo, e anche leggere la policy lo richiede, perché la policy contiene i topic ntfy delle persone.
 
-`notify.test` è solo per amministratori, concesso dal carattere jolly che il ruolo di amministratore già possiede e deliberatamente non aggiunto all'elenco dei permessi del ruolo operatore: inviare un vero messaggio esterno e consumare la quota che consente un fornitore di avvisi o un relay SMTP è più vicino a `fleet.restart` e `fleet.config` (anch'essi solo per amministratori, anch'essi "fai qualcosa verso l'esterno adesso") che a una lettura, la stessa restrizione che questa applicazione applica già a quei due.
+`notify.test` è solo per l'admin. Il carattere jolly che il ruolo admin già porta lo concede, ed è volutamente assente dall'elenco dei permessi del ruolo operatore. Inviare un vero messaggio esterno consuma la quota che un provider di chiamate o un relay SMTP consente. Questo lo avvicina a `fleet.restart` e `fleet.config` più che a una lettura. Anche quei due sono solo per l'admin, ed entrambi fanno qualcosa al mondo esterno adesso.
 
-La risposta riporta l'esito di ciascun canale invece di un unico successo o fallimento della richiesta:
+La risposta riporta l'esito proprio di ogni canale e non un singolo successo o fallimento della richiesta:
 
 ```json
 {

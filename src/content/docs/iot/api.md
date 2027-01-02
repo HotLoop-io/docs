@@ -5,15 +5,13 @@ description: "Every call HotLoop answers over HTTP, what it needs, what it takes
 editUrl: false
 ---
 
-Every call the Gateway answers over HTTP, what it needs, what it takes and what
-it gives back. The web UI uses nothing else: there is no private API behind the
-screens, so anything the UI can do, a script can do with the same calls and the
-same permissions.
+:::note[Covers what is coming]
+This page is partly newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
+:::
 
-This file is checked against the code. So the list of routes
-and who may call them is not a description of the API as it once was. The
-request and response shapes below were taken from a running Gateway; the tests
-do not check those, so if you change a handler, change its section here too.
+Anything the web UI can do, your script can do with the same calls and the same permissions. This page lists every call the Gateway answers over HTTP, what it needs, what it takes and what it gives back. The web UI uses nothing else, because there is no private API behind the screens.
+
+Every build checks this file against the code. It fails if a route is missing from the [endpoint index](#endpoint-index). It also fails if the index lists a route that does not exist, or if a permission written here is not the one the code checks. The [permissions table](#permissions) gets the same check. So the list of routes and who can call them matches the API as it runs today. The request and response shapes below were taken from a running Gateway, and the checks skip those. So a change to a handler changes its section here too.
 
 Deeper background lives with each feature: [Authentication and users](/iot/authentication/),
 [Entities](/iot/entities/), [Plant tree](/iot/equipment/),
@@ -26,14 +24,11 @@ Deeper background lives with each feature: [Authentication and users](/iot/authe
 ### Where it lives
 
 Everything is on the app's one HTTP port (`HOTLOOP_LISTEN_ADDR`, `:8080` by
-default). Behind a proxy that serves the app under a path, set
-`HOTLOOP_BASE_PATH` and the Gateway strips it, so `/hotloop/api/devices` and
-`/api/devices` are the same call. The paths below are written without it.
+default). Behind a proxy that serves the app under a path, set `HOTLOOP_BASE_PATH` and the Gateway strips it. Then `/hotloop/api/devices` and `/api/devices` are the same call. The paths below are written without it.
 
 ### Logging in: a cookie or a bearer token
 
-Every `/api/` route needs a session, except logging in (with a password, or with
-a PIN or badge at a kiosk panel), inbound webhooks and alarm acknowledge links, each of which carries its own proof in the request.
+Every `/api/` route needs a session, except logging in (with a password, or with a PIN or badge at a kiosk panel), inbound webhooks and alarm acknowledge links. Each of those carries its own proof in the request.
 `POST /api/auth/login` answers with a token and also sets it as the
 `iiot_session` cookie (HttpOnly, SameSite=Lax, Secure when the request came in
 over TLS or with `X-Forwarded-Proto: https`). A browser uses the cookie and
@@ -57,9 +52,7 @@ WWW-Authenticate: Bearer realm="hotloop"
 or `"the session is invalid or has expired"` for a token that was revoked or ran
 out, or `"this account no longer has access"` for an account that was disabled.
 
-With `HOTLOOP_AUTH_INSECURE=true` there is no login at all: nothing is checked,
-every permission below is granted to everyone, and the name recorded against a
-write comes from the proxy's `X-EmberNET-User`, `X-Forwarded-User`,
+With `HOTLOOP_AUTH_INSECURE=true` there is no login at all. Nothing is checked, every permission below is granted to everyone, and the name recorded against a write comes from the proxy's `X-EmberNET-User`, `X-Forwarded-User`,
 `X-Auth-Request-User`, `X-Remote-User` or `X-Forwarded-Email` header, or
 `operator` if none is set. That is only reasonable behind a NetworkPolicy that
 lets nothing but the dashboard proxy reach the pod. See
@@ -109,9 +102,7 @@ Anything the API can't place is a 500, never a 400. A database outage answered
 as 400 tells the operator they typed something wrong, and they go hunting for a
 typo that isn't there.
 
-Two failures do not come from the API and are plain text, not JSON: a path that
-matches no route answers `404 page not found`, and a known path called with the
-wrong method answers `405 method not allowed`.
+Two failures do not come from the API and are plain text, not JSON. A path that matches no route answers `404 page not found`, and a known path called with the wrong method answers `405 method not allowed`.
 
 A refused write is never a 500. A plant screen that shows a policy refusal as a
 server fault teaches operators to ignore errors.
@@ -144,11 +135,7 @@ in the address) is never sent back, to any role, admin included. It shows as
 "config": {"clientId": "docs-api-tankfarm", "password": "[redacted]", "username": "tank"}
 ```
 
-When you save the device, send the placeholder (or leave the key out) to keep
-the stored value, send a new value to replace it, and send `""` or `null` to
-clear it. A new device cannot be saved with the placeholder, and a save that
-moves the device to a different host with a kept credential is refused, so a
-stored password cannot be walked off to a listener of somebody else's. The full
+When you save the device, send the placeholder (or leave the key out) to keep the stored value. Send a new value to replace it, and send `""` or `null` to clear it. A new device cannot be saved with the placeholder. A save that moves the device to a different host with a kept credential is refused, so a stored password cannot be walked off to a listener of somebody else's. The full
 rules are in [Authentication and users](/iot/authentication/#device-credentials-are-write-only). The same goes
 for every other credential the Gateway holds: settings show `set` or
 `not set`, diagnostics scrub credentials out of outbound MCP targets, and nothing in this API
@@ -529,6 +516,8 @@ see [Not in this product](#not-in-this-product).
 | `GET` | `/api/dashboards/{id}/export` | `dashboards.read` | all |
 | `POST` | `/api/dashboards/import` | `dashboards.write` | all |
 | `POST` | `/api/dashboards/import/perspective` | `dashboards.write` | all |
+| `GET` | `/api/screen-templates` | `dashboards.write` | all |
+| `GET` | `/api/screen-templates/{id}` | `dashboards.write` | all |
 | `GET` | `/api/panels` | `dashboards.read` | all |
 | `GET` | `/api/panels/compile` | `dashboards.read` | all |
 | `GET` | `/api/scripts` | `scripts.read` | all |
@@ -844,8 +833,7 @@ not this user's.
 
 ### `DELETE /api/users/{username}/certificates/{thumbprint}`
 
-Forgets a certificate. Attaching it again makes it work again. `404` when it is
-not this user's. Deleting the user deletes its certificates.
+Forgets a certificate, and attaching it again makes it work again. `404` when it is not this user's, and deleting the user deletes its certificates.
 
 ## Status and diagnostics
 
@@ -877,7 +865,7 @@ binary and a Helm install can't) and is left out otherwise.
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.33.1"
+  "version": "4.34.6"
 }
 ```
 
@@ -1077,8 +1065,7 @@ The device, its tags and its labels.
 
 ### `DELETE /api/devices/{id}`
 
-Deletes the device, its tags and their entities. **Its history is kept.**
-`{"deleted":"tank-farm"}`, or `404`.
+Deletes the device, its tags and their entities, and **its history is kept**. `{"deleted":"tank-farm"}`, or `404`.
 
 ### `POST /api/devices/{id}/enabled`
 
@@ -1796,7 +1783,7 @@ its read entity. A setup that fails part way leaves no device behind.
 
 Brokers other than HotLoop's own that discovery listens to: a plant's
 Mosquitto, the broker a Zigbee2MQTT box brought along. See
-[MQTT discovery](/iot/mqtt-discovery/#other-brokers). Their passwords are sealed with the
+[MQTT discovery](/iot/mqtt-discovery/#use-a-broker-other-than-hotloops-own). Their passwords are sealed with the
 device credential key (`HOTLOOP_SECRET_KEY_FILE`) and never answered with;
 `passwordSet` says whether one is stored, and `passwordProblem` why a stored
 one can't be opened. Every change goes on the log and takes effect at once:
@@ -1887,7 +1874,7 @@ created or updated before the answer, so a client can ask for them straight
 away.
 
 A tag on a discovered device nobody has accepted can't be armed: `400`,
-"accept the device first". See [MQTT discovery](/iot/mqtt-discovery/#commands).
+"accept the device first". See [MQTT discovery](/iot/mqtt-discovery/#arm-a-command-point-by-point).
 
 ### `DELETE /api/tags/{device}/{name}`
 
@@ -3340,6 +3327,14 @@ saves nothing: `400`, or `409` when the only trouble is `exists` or
 `assignment`, with the same report. Success is `201`, or `200` when it replaced
 one, with the report and the saved `dashboard`. It is logged as a `config`
 event on subject `dashboard:<id>`.
+
+### `GET /api/screen-templates`
+
+The Glass screens that ship with HotLoop as screen files, by id: an operator screen for a line, a maintenance screen for a machine, and a container usage screen that reads the Prometheus app in the EmberNET App Store. Each entry has `id`, `name`, `description`, `cards`, `tags` (what it reads) and `writes` (how many of those tags a button or setpoint writes to). It needs `dashboards.write`. Nothing is put on the plant: see SCREEN-TEMPLATES.md.
+
+### `GET /api/screen-templates/{id}`
+
+One template as a screen file, an attachment named `<id>.hotloop-screen.json`, ready for [`POST /api/dashboards/import`](#post-apidashboardsimport), which reads what it needs, lets you map each tag to one of yours and saves it through every check a built screen meets. An id that is not a template is a `404`.
 
 ### `POST /api/dashboards/import/perspective`
 

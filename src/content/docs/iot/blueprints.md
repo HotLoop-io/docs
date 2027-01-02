@@ -5,52 +5,29 @@ description: "Write a rule once with blanks and fill it in per pump. Each rule k
 editUrl: false
 ---
 
-A blueprint is a rule written once with blanks in it. "When *this motor* has
-been running longer than *this long*, say so, and stop it if *I ask you to*."
-Somebody who knows what the rule should do writes it one time. Everybody
-else fills in the blanks, per pump, per tank, per line, and gets an ordinary
-automation out the other end.
+A blueprint is a rule written once with blanks in it. "When *this motor* has been running longer than *this long*, say so, and stop it if *I ask you to*." Somebody who knows what the rule should do writes it one time. Everybody else fills in the blanks, per pump, per tank and per line. They get an ordinary automation out the other end.
 
-The alternative is what every plant already has: the same rule copied onto
-forty pumps, then fixed on thirty-seven of them the day somebody finds the
-bug. Copies drift. A blueprint and forty sets of inputs don't.
+The alternative is what every plant already has: forty pumps with the same rule copied onto each. The day somebody finds the bug, it is fixed on thirty-seven of them. Copies drift, and a blueprint with forty sets of inputs doesn't.
 
-What comes out is a normal rule. It sits on the Automations screen next to
-the ones written by hand, it is armed by the same engine, and every write it
-makes goes through Safe writes as `automation:<id>`, audited, refusals
-included. There is no blueprint runtime and no side door. There's a form, and
-there's a rule.
+What comes out is a normal rule. It sits on the Automations screen next to the ones written by hand, and the same engine arms it. Every write it makes goes through Safe writes as `automation:<id>`, audited, refusals included. There is no blueprint runtime and no side door. There is a form, and there is a rule.
 
-## The one rule about blueprints
+## A rule keeps the blueprint version it was made from, so pump 7 never changes on a Wednesday
 
 **A rule keeps the version of the blueprint it was made from.**
 
-Edit a blueprint and its version goes up. Not one rule made from it changes.
-The rule on pump 7 that was right on Tuesday does not quietly become a
-different rule because somebody edited its blueprint on Wednesday, because
-the person who edited it was thinking about pump 12, and pump 7 is the one
-that floods the basement.
+Edit a blueprint and its version goes up, but not one rule made from it changes. The rule on pump 7 that was right on Tuesday does not quietly become a different rule. Somebody edited its blueprint on Wednesday. The person who edited it was thinking about pump 12, and pump 7 is the one that floods the basement.
 
-Moving a rule to the new version is an **upgrade**, and an upgrade is
-something a person asks for:
+Moving a rule to the new version is an **upgrade**, and an upgrade is something a person asks for:
 
-1. The Automations screen says so on the rule: *From blueprint Motor running
-   too long, version 1*, and *version 2 available*.
-2. **Review upgrade** shows exactly what changes, part by part, before and
-   after, and what the rule would do if it fired right now, every write put to
-   the gate's checks. Nothing has changed yet.
-3. **Upgrade** puts in exactly what was reviewed. If the blueprint moved on
-   again, or somebody else upgraded the rule, in between, it is refused and
-   you look again. What you reviewed is what goes in, or nothing does.
+1. The Automations screen says so on the rule: *From blueprint Motor running too long, version 1*, and *version 2 available*.
+2. **Review upgrade** shows exactly what changes, part by part, before and after. It also shows what the rule would do if it fired right now. Every write is put to the gate's checks, and nothing has changed yet.
+3. **Upgrade** puts in exactly what was reviewed. If the blueprint moved on again in between, or somebody else upgraded the rule, the upgrade is refused. You look again. What you reviewed is what goes in, or nothing does.
 
-It is logged with who did it: *automation upgraded from blueprint pump_watch
-version 1 to 2*.
+The upgrade is logged with who did it: *automation upgraded from blueprint pump_watch version 1 to 2*.
 
-If somebody edited the rule by hand since it was made, the review shows that
-edit as being replaced. Nobody's change disappears without being on the
-screen first.
+If somebody edited the rule by hand since it was made, the review shows that edit as being replaced. Nobody's change disappears without being on the screen first.
 
-## What one looks like
+## A blueprint is inputs plus a template
 
 ```json
 {
@@ -72,88 +49,45 @@ screen first.
 }
 ```
 
-- **`id`** is lowercase letters, digits and underscores, starting with a
-  letter.
-- **`inputs`** are the blanks, typed. Same fields as everywhere else in
-  HotLoop: `number` with `min`, `max`, `step` and `unit`, `text` with
-  `max_length` and `pattern`, `boolean`, `select` with `options`, `entity`
-  with the `domain`s it takes, `duration` (seconds, or `90s`, `1h30m`),
-  `alarm` and `tag`. Each can be `required` or have a `default`.
-- **`template`** is the rule: `description`, `triggers`, `condition`,
-  `actions`, `mode`, `minIntervalSec`, `maxRuntimeSec`, in the automation
-  language ([Automations](/iot/automations/)). Not its `id`, `name` or
-  `enabled`. Those belong to each rule made from it.
+* **`id`** is lowercase letters, digits and underscores, starting with a letter.
+* **`inputs`** are the blanks, typed. They are the same fields as everywhere else in HotLoop: `number` with `min`, `max`, `step` and `unit`, `text` with `max_length` and `pattern`, `boolean`, `select` with `options`, `entity` with the `domain`s it takes, `duration` (seconds, or `90s`, `1h30m`), `alarm` and `tag`. Each can be `required` or have a `default`.
+* **`template`** is the rule, in the automation language ([Automations](/iot/automations/)). It holds `description`, `triggers`, `condition`, `actions`, `mode`, `minIntervalSec` and `maxRuntimeSec`. It does not hold `id`, `name` or `enabled`, because those belong to each rule made from it.
 
-### The blanks
+### Each blank becomes the input's value, with its type
 
-**`{"!input": "pump"}`** as a value is replaced by the input's value, with
-its type: an entity_id lands in `entityId` as a string, a duration lands in
-`forSec` as a number. An optional input nobody filled in is `null`.
+**`{"!input": "pump"}`** as a value is replaced by the input's value, with its type. An entity_id lands in `entityId` as a string, and a duration lands in `forSec` as a number. An optional input nobody filled in is `null`.
 
 **`${pump}`** inside a string is replaced too, and how depends on where:
 
-- In an expression (a rule's `condition`, an action's `expression`, a value
-  in `dataExpressions`, `argExpressions`, `fieldExpressions` or
-  `paramExpressions`, and anything
-  between `{{` and `}}` in a message) it goes in as a **literal**. A string
-  is quoted, a number is a number, `true`, `false`, `nil`. So the condition
-  above, with a limit of 40, is `float(states['sensor.tank_level']) < 40`.
-- Anywhere else it is plain text: `switch.pump_1 started, running to 40%`.
+* In an expression it goes in as a **literal**. That covers a rule's `condition`, an action's `expression`, a value in `dataExpressions`, `argExpressions`, `fieldExpressions` or `paramExpressions`, and anything between `{{` and `}}` in a message. A string is quoted, a number is a number, and `true`, `false` and `nil` stay as they are. The condition above, with a limit of 40, is `float(states['sensor.tank_level']) < 40`.
+* Anywhere else it is plain text: `switch.pump_1 started, running to 40%`.
 
-**`${counter.domain}`** is an entity input's domain, for a service name that
-has to match whichever kind of entity got picked: `"${counter.domain}.reset"`
-is `counter.reset` for a PLC's counter and `input_counter.reset` for a
-counter helper.
+**`${counter.domain}`** is an entity input's domain. Use it for a service name that has to match whichever kind of entity got picked. `"${counter.domain}.reset"` is `counter.reset` for a PLC's counter and `input_counter.reset` for a counter helper.
 
-That quoting is the whole reason a text input is safe to use in an
-expression. Type `' || true || '` into a text input and the condition
-compares against that string, exactly as typed. It never becomes part of the
-expression. And a text input can't contain `{{` at all: every
-message a rule sends runs what's between `{{` and `}}` as an expression when
-it's sent, and a value somebody typed into a form never gets to become one.
+That quoting is the whole reason a text input is safe to use in an expression. Type `' || true || '` into a text input and the condition compares against that string, exactly as typed. It never becomes part of the expression. A text input also can't contain `{{` at all. Every message a rule sends runs what's between `{{` and `}}` as an expression when it's sent. A value somebody typed into a form never gets to become one.
 
-### Checked when it is saved
+### HotLoop checks a blueprint when it is saved, not when somebody tries it
 
-A blueprint is checked before it is stored, not when somebody tries it:
+* Every blank names an input, and `.domain` only follows an entity input.
+* Every input is used somewhere. An input the template ignores is a form field that does nothing, and somebody will lose an afternoon to it.
+* Filled in with sample values of each input's type (or its default), the template makes a rule that compiles. A text input that becomes a URL needs a `pattern` saying so, or the URL check refuses the sample. The pattern is `https?://\S+`.
 
-- every blank names an input, and `.domain` only follows an entity input;
-- every input is used somewhere. An input the template ignores is a form
-  field that does nothing, and somebody will lose an afternoon to it;
-- filled in with sample values of each input's type (its default when it has
-  one), the template makes a rule that compiles. A text input that becomes a
-  URL needs a `pattern` saying so, `https?://\S+`, or the URL check refuses the
-  sample.
+## Fill in the form, check first, then make the rule
 
-## Filling one in
+On the **Blueprints** screen, **Use** opens the form: the rule's id and name, and each input as the right control. That is a number with its range, a list, or an entity picker. Then you have two buttons:
 
-On the **Blueprints** screen, **Use** opens the form: the rule's id and name,
-and each input as the right control, a number with its range, a list, an
-entity picker. Then:
+* **Check first** answers the rule it would make and what that rule would do if it fired right now. It evaluates the condition and puts every write and service call to Safe writes' own checks as `automation:<id>`. It shows the first refusal in the gate's words. Nothing is stored, written or audited.
+* **Make the rule** makes it, armed unless you untick that. It shows up on the Automations screen saying where it came from.
 
-- **Check first** answers the rule it would make and what that rule would do
-  if it fired right now: the condition evaluated, every write and service call
-  put to Safe writes' own checks as `automation:<id>`, the first refusal in
-  the gate's words. Nothing is stored, written or audited.
-- **Make the rule** makes it, armed unless you untick that, and it shows up on
-  the Automations screen saying where it came from.
+Every input is checked first and **never moved to fit**. 150 for an input whose maximum is 100 is refused, not quietly made 100. `"12"` for a number is refused, not parsed. Every input that's wrong is reported at once, so the form comes back with the whole list. A value the rule itself refuses is refused in the rule's own words. An example is a duration of two days for a hold that can be one day at most. Nothing is made until all of it is right.
 
-Every input is checked first and **never moved to fit**. 150 for an input
-whose maximum is 100 is refused, not quietly made 100. `"12"` for a number is
-refused, not parsed. Every input that's wrong is reported at once, so the form
-comes back with the whole list. A value the rule itself refuses (a duration of
-two days for a hold that can be one day at most) is refused in the rule's own
-words. Nothing is made until all of it is right.
+Making a rule **never replaces one**. An id that is taken, by a rule written by hand or one made from a blueprint, is refused.
 
-Making a rule **never replaces one**. An id that is taken, by a rule written
-by hand or one made from a blueprint, is refused.
+Over the API it is `POST /api/blueprints/{id}/instantiate`, with `?dry_run=true` for the check. See [the HTTP API](/iot/api/#blueprints).
 
-Over the API it is `POST /api/blueprints/{id}/instantiate`, with
-`?dry_run=true` for the check. See [the HTTP API](/iot/api/#blueprints).
+## Five blueprints ship in the box
 
-## The built-in ones
-
-These ship in the binary. They are read-only; **Copy** makes one of your own
-under a new id, starting at version 1, to change as you like.
+These ship in the binary. They are read-only. **Copy** makes one of your own under a new id, starting at version 1, to change as you like.
 
 | Blueprint | Inputs | What the rule does |
 |---|---|---|
@@ -163,23 +97,14 @@ under a new id, starting at version 1, to change as you like.
 | `device_silent_cycle_its_port` | a device's online sensor, how long it may be silent (default 5 minutes), the UniFi device and port power cycle tag, how long to wait after (default 3 minutes), an alarm, the least gap between runs (default an hour) | When the device has been off that long, cycles its switch port's power once through Safe writes, waits for it to come back, and if it has not, raises the alarm. The driver refuses a second cycle of one port inside 15 minutes and never cycles a port that carries the network. Proven on a real access point on a real switch, see [UniFi Network](/iot/unifi/). |
 | `shift_schedule_counter_reset` | a schedule helper, a counter (PLC or helper) | When the schedule turns on, resets the counter and logs it. |
 
-Some honest notes on them:
+Read these notes before you rely on them:
 
-- **`tank_high_level_stop_pump` is a convenience, not an interlock.** A trip
-  that protects people or the plant belongs in the PLC, hard-wired where it
-  has to be, not in anything that runs on a network. This one saves somebody
-  from watching a level. It does not replace the high-level switch.
-- It won't act on a reading it can't trust. A level with bad quality stops
-  nothing, because a stop based on a garbage number is still a stop.
-- **`shift_schedule_counter_reset` fires when the schedule turns on**, and two
-  schedule blocks that touch are one stretch of on. So give each shift its own
-  block with the schedule off between them, even for a minute (06:00 to 13:59,
-  14:00 to 21:59), or only the first shift of the run resets the counter.
-- **`alarm_to_notify`** is for a chat room or a ticketing system. For paging a
-  phone, with rate limits, retries and acknowledge links, use the
-  notifications HotLoop sends itself ([Alarm notifications](/iot/notifications/)).
+* **`tank_high_level_stop_pump` is a convenience, not an interlock.** A trip that protects people or the plant belongs in the PLC, hard-wired where it has to be. It does not belong in anything that runs on a network. This one saves somebody from watching a level, and it does not replace the high-level switch.
+* It won't act on a reading it can't trust. A level with bad quality stops nothing, because a stop based on a garbage number is still a stop.
+* **`shift_schedule_counter_reset` fires when the schedule turns on.** Two schedule blocks that touch are one stretch of on. Give each shift its own block, such as 06:00 to 13:59 and 14:00 to 21:59. The schedule is then off between them for a minute. Otherwise only the first shift of the run resets the counter.
+* **`alarm_to_notify`** is for a chat room or a ticketing system. For paging a phone, with rate limits, retries and acknowledge links, use the notifications HotLoop sends itself ([Alarm notifications](/iot/notifications/)).
 
-## Who can do what
+## Operators make rules from blueprints, and engineers write the blueprints
 
 | <span class="sr-only">Details</span> | viewer | operator | admin |
 |---|---|---|---|
@@ -187,41 +112,20 @@ Some honest notes on them:
 | Make a rule from one, upgrade one (`blueprints.apply`) | no | yes | yes |
 | Write, edit, copy, delete one (`blueprints.write`) | no | no | yes |
 
-Why operators can make rules: the blueprint is where an engineer decided what
-the rule does, and picking which pump it watches is exactly the call an
-operator makes all day. The dangerous part, what the rule commands, was
-decided when the blueprint was written, by somebody holding
-`blueprints.write`. Deleting or hand-editing the rule afterwards is still
-`automations.write`, admin.
+Operators can make rules because the blueprint is where an engineer decided what the rule does. Picking which pump it watches is exactly the call an operator makes all day. The dangerous part, what the rule commands, was decided when the blueprint was written, by somebody holding `blueprints.write`. Deleting or hand-editing the rule afterwards is still `automations.write`, admin.
 
-Deleting a blueprint that any rule was made from is refused, naming the
-rules. Delete those first. A built-in blueprint can't be edited or deleted.
+Deleting a blueprint that any rule was made from is refused, and the refusal names the rules. Delete those first. A built-in blueprint can't be edited or deleted.
 
-## Agents
+## Agents preview first, then make the rule
 
-An agent gets `list_blueprints`, `preview_blueprint` and `instantiate_blueprint`
-(and `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` and
-`delete_blueprint`): it finds the right blueprint, works out the inputs, shows
-what the rule would do, and makes it, through the route the screen uses, with the
-same input checks and the agent's name against it in the logbook. A rule is a
-standing order to command equipment every time its trigger fires, so the preview
-comes first, and every write the rule goes on to make meets Safe writes.
-See [Agent access](/iot/mcp/#blueprints).
+An agent gets `list_blueprints`, `preview_blueprint` and `instantiate_blueprint`. It also gets `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` and `delete_blueprint`. It finds the right blueprint, works out the inputs, shows what the rule would do, and makes it. It goes through the route the screen uses, with the same input checks. The agent's name is against it in the logbook.
 
-## Where it all goes
+A rule is a standing order to command equipment every time its trigger fires, so the preview comes first. Every write the rule goes on to make meets Safe writes. See [Agent access](/iot/mcp/#blueprints).
 
-- **Blueprints** the plant wrote are in the `blueprints` table. The built-in
-  ones are in the binary and never stored.
-- **A rule made from one** is a row in `automations` like any other, with
-  `blueprint_id`, `blueprint_version` and `blueprint_inputs` saying where it
-  came from. `GET /api/automations` has them as `blueprintId`,
-  `blueprintVersion` and `blueprintInputs`.
-- **Every change** is in the system log and the logbook, with who made it:
-  *blueprint created*, *blueprint saved, now version 2*, *automation made from
-  blueprint motor_running_too_long version 1*, *automation upgraded from
-  blueprint pump_watch version 1 to 2*, *blueprint deleted*.
-- **Backups** carry both the blueprints and every rule's pin, so a restored
-  plant offers exactly the upgrades it offered before. A backup from before
-  blueprints existed restores every rule as written by hand.
-- A rule whose blueprint is gone (a built-in one a later release dropped, say)
-  keeps running exactly as it is. There's just nothing to upgrade it to.
+## Where blueprints and their rules are stored
+
+* **Blueprints** the plant wrote are in the `blueprints` table. The built-in ones are in the binary and never stored.
+* **A rule made from one** is a row in `automations` like any other. It carries `blueprint_id`, `blueprint_version` and `blueprint_inputs`, which say where it came from. `GET /api/automations` has them as `blueprintId`, `blueprintVersion` and `blueprintInputs`.
+* **Every change** is in the system log and the logbook, with who made it. The lines read *blueprint created*, *blueprint saved, now version 2*, *automation made from blueprint motor_running_too_long version 1*, *automation upgraded from blueprint pump_watch version 1 to 2* and *blueprint deleted*.
+* **Backups** carry both the blueprints and every rule's pin, so a restored plant offers exactly the upgrades it offered before. A backup from before blueprints existed restores every rule as written by hand.
+* A rule whose blueprint is gone keeps running exactly as it is. An example is a built-in one a later release dropped. There is just nothing to upgrade it to.

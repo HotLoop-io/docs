@@ -3,9 +3,13 @@ title: "Die HTTP-API"
 description: "Jeder Aufruf, den HotLoop über HTTP beantwortet, was er braucht, was er annimmt und was er zurückgibt. Die Web-Oberfläche nutzt nichts anderes."
 ---
 
-Jeder Aufruf, den das Gateway über HTTP beantwortet, was er braucht, was er annimmt und was er zurückgibt. Die Weboberfläche nutzt nichts anderes: Hinter den Bildschirmen steckt keine private API, also kann ein Skript alles, was die Oberfläche kann, mit denselben Aufrufen und denselben Berechtigungen.
+:::note[Deckt auch ab, was kommt]
+Ein Teil dieser Seite ist neuer als HotLoop core 4.33.1, die [Versionshinweise](/de/releases/) sagen daher, was Ihre Installation enthält.
+:::
 
-Diese Seite wird gegen den Code geprüft. Die Liste der Routen und wer sie aufrufen darf, beschreibt also keine API, wie sie einmal war. Die Formen der Anfragen und Antworten unten stammen von einem laufenden Gateway; die Tests prüfen sie nicht. Wenn Sie einen Handler ändern, ändern Sie deshalb auch seinen Abschnitt hier.
+Alles, was die Web-Oberfläche kann, kann Ihr Skript mit denselben Aufrufen und denselben Berechtigungen. Diese Seite listet jeden Aufruf, den das Gateway über HTTP beantwortet, was er braucht, was er annimmt und was er zurückgibt. Die Web-Oberfläche nutzt nichts anderes, denn hinter den Bildschirmen steckt keine private API.
+
+Jeder Build prüft diese Datei gegen den Code. Er schlägt fehl, wenn eine Route im [Endpunktindex](#endpunkt-index) fehlt. Er schlägt auch fehl, wenn der Index eine Route aufführt, die es nicht gibt, oder wenn eine hier geschriebene Berechtigung nicht die ist, die der Code prüft. Die [Berechtigungstabelle](#berechtigungen) bekommt dieselbe Prüfung. Die Liste der Routen und wer sie aufrufen darf, stimmt also mit der API überein, wie sie heute läuft. Die Formen von Anfrage und Antwort unten stammen von einem laufenden Gateway, und die Prüfungen überspringen sie. Eine Änderung an einem Handler ändert daher auch seinen Abschnitt hier.
 
 Den Hintergrund zu jeder Funktion finden Sie auf ihrer eigenen Seite: [Authentifizierung und Benutzer](/de/iot/authentication/), [Entitäten](/de/iot/entities/), [Anlagenbaum](/de/iot/equipment/), [Automatisierungen](/de/iot/automations/), [Geplante Berichte](/de/gateway/reports/), [Flottenverwaltung](/de/gateway/fleet/), [Alarmbenachrichtigungen](/de/iot/notifications/), [Sicherungen und Wiederherstellung](/de/iot/backup/) und [Agentenzugriff](/de/iot/mcp/). Diese Seite ist die Liste, jene nennen die Gründe.
 
@@ -13,11 +17,11 @@ Den Hintergrund zu jeder Funktion finden Sie auf ihrer eigenen Seite: [Authentif
 
 ### Wo sie liegt
 
-Alles läuft über den einen HTTP-Port der Anwendung (`HOTLOOP_LISTEN_ADDR`, standardmäßig `:8080`). Hinter einem Proxy, der die Anwendung unter einem Pfad ausliefert, setzen Sie `HOTLOOP_BASE_PATH`, und das Gateway entfernt ihn, sodass `/hotloop/api/devices` und `/api/devices` derselbe Aufruf sind. Die Pfade unten sind ohne ihn geschrieben.
+Alles liegt auf dem einen HTTP-Port der App (`HOTLOOP_LISTEN_ADDR`, standardmäßig `:8080`). Hinter einem Proxy, der die App unter einem Pfad ausliefert, setzen Sie `HOTLOOP_BASE_PATH`, und das Gateway entfernt ihn. Dann sind `/hotloop/api/devices` und `/api/devices` derselbe Aufruf. Die Pfade unten sind ohne ihn geschrieben.
 
 ### Anmelden: ein Cookie oder ein Bearer-Token
 
-Jede `/api/`-Route braucht eine Sitzung, außer der Anmeldung (mit Passwort oder mit PIN oder Ausweis an einem Kiosk-Panel), eingehenden Webhooks und Links zum Quittieren von Alarmen, die jeweils ihren eigenen Nachweis in der Anfrage mitbringen. `POST /api/auth/login` antwortet mit einem Token und setzt ihn zugleich als Cookie `iiot_session` (HttpOnly, SameSite=Lax, Secure, wenn die Anfrage über TLS oder mit `X-Forwarded-Proto: https` kam). Ein Browser nutzt das Cookie und sieht den Token nie. Ein Skript sendet stattdessen den Token:
+Jede `/api/`-Route braucht eine Sitzung, außer der Anmeldung (mit Passwort oder mit PIN oder Badge an einem Kiosk-Panel), eingehenden Webhooks und Alarm-Quittierlinks. Jedes davon trägt seinen eigenen Nachweis in der Anfrage. `POST /api/auth/login` antwortet mit einem Token und setzt es auch als Cookie `iiot_session` (HttpOnly, SameSite=Lax, Secure, wenn die Anfrage über TLS oder mit `X-Forwarded-Proto: https` kam). Ein Browser nutzt das Cookie und sieht das Token nie. Ein Skript sendet stattdessen das Token:
 
 ```
 Authorization: Bearer 3f9c...e1
@@ -34,7 +38,7 @@ WWW-Authenticate: Bearer realm="hotloop"
 
 oder `"the session is invalid or has expired"` bei einem widerrufenen oder abgelaufenen Token, oder `"this account no longer has access"` bei einem deaktivierten Konto.
 
-Mit `HOTLOOP_AUTH_INSECURE=true` gibt es gar keine Anmeldung: Nichts wird geprüft, jede Berechtigung unten ist jedem gewährt, und der bei einem Schreibvorgang vermerkte Name stammt aus dem Header `X-EmberNET-User`, `X-Forwarded-User`, `X-Auth-Request-User`, `X-Remote-User` oder `X-Forwarded-Email` des Proxys, oder er lautet `operator`, wenn keiner gesetzt ist. Das ist nur hinter einer NetworkPolicy vertretbar, die nichts außer dem Dashboard-Proxy an den Pod lässt. Siehe [Authentifizierung und Benutzer](/de/iot/authentication/#ohne-anmeldung-betreiben).
+Mit `HOTLOOP_AUTH_INSECURE=true` gibt es gar keine Anmeldung. Nichts wird geprüft, jede Berechtigung unten wird jedem gewährt, und der zu einem Schreibzugriff festgehaltene Name stammt aus dem Header `X-EmberNET-User`, `X-Forwarded-User`, `X-Auth-Request-User`, `X-Remote-User` oder `X-Forwarded-Email` des Proxys oder ist `operator`, wenn keiner gesetzt ist. Das ist nur hinter einer NetworkPolicy vertretbar, die nichts außer dem Dashboard-Proxy an den Pod lässt. Siehe [Authentifizierung und Benutzer](/de/iot/authentication/#ohne-anmeldung-betreiben).
 
 MCP ist getrennt: Es hat einen eigenen Bearer-Token (`HOTLOOP_MCP_TOKEN`) und sieht nie eine Sitzung an. Siehe [MCP](#mcp).
 
@@ -74,7 +78,7 @@ Jeder Fehler, den die API selbst erzeugt, ist ein JSON in einer einzigen Form:
 
 Alles, was die API nicht einordnen kann, ist ein 500, nie ein 400. Ein Datenbankausfall, der als 400 beantwortet wird, sagt dem Bediener, er habe etwas falsch eingegeben, und er sucht einen Tippfehler, den es nicht gibt.
 
-Zwei Fehler kommen nicht von der API und sind Klartext, kein JSON: Ein Pfad, der zu keiner Route passt, antwortet `404 page not found`, und ein bekannter Pfad mit der falschen Methode antwortet `405 method not allowed`.
+Zwei Fehler stammen nicht von der API und sind Klartext, kein JSON. Ein Pfad, der auf keine Route passt, antwortet `404 page not found`, und ein bekannter Pfad, der mit der falschen Methode aufgerufen wird, antwortet `405 method not allowed`.
 
 Ein abgelehnter Schreibvorgang ist nie ein 500. Ein Anlagenbildschirm, der eine Richtlinienablehnung als Serverfehler zeigt, bringt den Bedienern bei, Fehler zu ignorieren.
 
@@ -98,7 +102,7 @@ Ein in einem Gerät gespeicherter Zugang (ein Broker-Passwort, ein HTTP-Header, 
 "config": {"clientId": "docs-api-tankfarm", "password": "[redacted]", "username": "tank"}
 ```
 
-Wenn Sie das Gerät speichern, senden Sie den Platzhalter (oder lassen Sie den Schlüssel weg), um den gespeicherten Wert zu behalten, senden Sie einen neuen Wert, um ihn zu ersetzen, und senden Sie `""` oder `null`, um ihn zu löschen. Ein neues Gerät kann nicht mit dem Platzhalter gespeichert werden, und ein Speichern, das das Gerät mit einem behaltenen Zugang auf einen anderen Host umstellt, wird abgelehnt, damit ein gespeichertes Passwort nicht zu einem fremden Listener getragen werden kann. Die vollständigen Regeln stehen unter [Authentifizierung und Benutzer](/de/iot/authentication/#gerätezugangsdaten-sind-nur-schreibbar). Dasselbe gilt für jeden anderen Zugang, den das Gateway hält: Die Einstellungen zeigen `set` oder `not set`, die Diagnose entfernt Zugangsdaten aus ausgehenden MCP-Zielen, und nichts in dieser API liefert einen Passwort-Hash oder einen Sitzungstoken zurück, außer dem einen, den die Anmeldung Ihnen gibt.
+Wenn Sie das Gerät speichern, senden Sie den Platzhalter (oder lassen Sie den Schlüssel weg), um den gespeicherten Wert zu behalten. Senden Sie einen neuen Wert, um ihn zu ersetzen, und senden Sie `""` oder `null`, um ihn zu löschen. Ein neues Gerät kann nicht mit dem Platzhalter gespeichert werden. Ein Speichern, das das Gerät mit einem behaltenen Zugangsdatum auf einen anderen Host verlegt, wird abgelehnt, damit ein gespeichertes Passwort nicht an den Listener von jemand anderem getragen werden kann. Die vollständigen Regeln stehen unter [Authentifizierung und Benutzer](/de/iot/authentication/#gerätezugangsdaten-sind-nur-schreibbar). Dasselbe gilt für jedes andere Zugangsdatum, das das Gateway hält: Einstellungen zeigen `set` oder `not set`, die Diagnose entfernt Zugangsdaten aus ausgehenden MCP-Zielen, und nichts in dieser API gibt einen Passwort-Hash oder ein Sitzungs-Token zurück außer dem, das die Anmeldung Ihnen gibt.
 
 ### camelCase, außer wo es snake_case ist
 
@@ -427,6 +431,8 @@ Die Spalte Produkt nennt das kleinste HotLoop, das die Route hat: `all` ist IoT,
 | `GET` | `/api/dashboards/{id}/export` | `dashboards.read` | all |
 | `POST` | `/api/dashboards/import` | `dashboards.write` | all |
 | `POST` | `/api/dashboards/import/perspective` | `dashboards.write` | all |
+| `GET` | `/api/screen-templates` | `dashboards.write` | all |
+| `GET` | `/api/screen-templates/{id}` | `dashboards.write` | all |
 | `GET` | `/api/panels` | `dashboards.read` | all |
 | `GET` | `/api/panels/compile` | `dashboards.read` | all |
 | `GET` | `/api/scripts` | `scripts.read` | all |
@@ -665,7 +671,7 @@ Widerruft ein Zertifikat. Es kann sich nicht mehr anmelden, eine damit geöffnet
 
 ### `DELETE /api/users/{username}/certificates/{thumbprint}`
 
-Vergisst ein Zertifikat. Wird es erneut zugeordnet, funktioniert es wieder. `404`, wenn es nicht diesem Benutzer gehört. Das Löschen des Benutzers löscht seine Zertifikate.
+Vergisst ein Zertifikat, und wird es erneut zugeordnet, funktioniert es wieder. `404`, wenn es nicht diesem Benutzer gehört, und das Löschen des Benutzers löscht seine Zertifikate.
 
 ## Status und Diagnose
 
@@ -689,7 +695,7 @@ Die Kopfleiste: Laufzeitzähler, die Alarmübersicht, der Name der Anlage und we
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.33.1"
+  "version": "4.34.6"
 }
 ```
 
@@ -843,7 +849,7 @@ Das Gerät, seine Tags und seine Bezeichnungen.
 
 ### `DELETE /api/devices/{id}`
 
-Löscht das Gerät, seine Tags und deren Entitäten. **Sein Verlauf bleibt erhalten.** `{"deleted":"tank-farm"}`, oder `404`.
+Löscht das Gerät, seine Tags und deren Entitäten, und **sein Verlauf bleibt erhalten**. `{"deleted":"tank-farm"}`, oder `404`.
 
 ### `POST /api/devices/{id}/enabled`
 
@@ -1346,7 +1352,7 @@ Die Punkte werden gegen das Gerät geprüft, wie es jetzt ist, nicht gegen das, 
 
 ## MQTT-Broker
 
-Andere Broker als HotLoops eigener, auf die die Erkennung lauscht: das Mosquitto einer Anlage, der Broker, den eine Zigbee2MQTT-Box mitgebracht hat. Siehe [MQTT-Erkennung](/de/iot/mqtt-discovery/#andere-broker). Ihre Passwörter sind mit dem Gerätezugangsschlüssel (`HOTLOOP_SECRET_KEY_FILE`) versiegelt und werden nie zurückgegeben; `passwordSet` sagt, ob eines gespeichert ist, und `passwordProblem`, warum ein gespeichertes sich nicht öffnen lässt. Jede Änderung kommt ins Protokoll und wirkt sofort: Der Listener und die Geräte dieses Brokers verbinden sich neu.
+Andere Broker als der eigene von HotLoop, auf die die Erkennung lauscht: der Mosquitto eines Werks, der Broker, den eine Zigbee2MQTT-Box mitgebracht hat. Siehe [MQTT-Erkennung](/de/iot/mqtt-discovery/#einen-anderen-broker-als-den-von-hotloop-nutzen). Ihre Passwörter werden mit dem Gerätezugangsschlüssel (`HOTLOOP_SECRET_KEY_FILE`) versiegelt und nie ausgegeben. `passwordSet` sagt, ob eines gespeichert ist, und `passwordProblem`, warum ein gespeichertes nicht geöffnet werden kann. Jede Änderung kommt ins Protokoll und wirkt sofort: Der Listener und die Geräte dieses Brokers verbinden sich neu.
 
 ### `GET /api/mqtt/brokers`
 
@@ -1415,7 +1421,7 @@ Legt den Tag an, wenn `deviceId` und `name` neu sind, und ersetzt ihn sonst.
 
 Antwortet mit dem gespeicherten Tag. Das Speichern eines mit `writable: true` wird als solches protokolliert: Einen Tag scharfzuschalten ist eine Sicherheitsentscheidung und bekommt einen Namen dazu. Die Entitäten des Tags werden vor der Antwort angelegt oder aktualisiert, sodass ein Client sie gleich abfragen kann.
 
-Ein Tag auf einem erkannten Gerät, das niemand übernommen hat, kann nicht scharfgeschaltet werden: `400`, »accept the device first«. Siehe [MQTT-Erkennung](/de/iot/mqtt-discovery/#befehle).
+Ein Tag auf einem entdeckten Gerät, das niemand akzeptiert hat, lässt sich nicht scharf schalten: `400`, „accept the device first“. Siehe [MQTT-Erkennung](/de/iot/mqtt-discovery/#einen-befehl-scharfschalten-punkt-für-punkt).
 
 ### `DELETE /api/tags/{device}/{name}`
 
@@ -2388,6 +2394,14 @@ Die Antwort ist ein Bericht, ob etwas gespeichert wurde oder nicht:
 ```
 
 Jede fehlende Referenz wird aufgelistet, nicht nur die erste. Ein `kind` ist `file` (keine Bildschirmdatei, das falsche Format, eine neuere Formatversion, als dieser Build liest, oder ein Feld, das er nicht kennt), `screen` (die eigenen Regeln der Glass-Bildschirmseite: eine fehlerhafte Karte, eine Rolle, die nicht existiert, zu groß), `tag`, `entity`, `script`, `recipe`, `device`, `equipment`, `writable` (eine Schaltfläche oder ein Sollwert auf einem nicht beschreibbaren Tag), `assignment` (ein Bildschirmname oder eine Startseite einer Rolle, die eine andere Glass-Bildschirmseite hält) oder `exists` (die id ist vergeben). Ein Import mit irgendeinem Problem speichert nichts: `400`, oder `409`, wenn das einzige Problem `exists` oder `assignment` ist, mit demselben Bericht. Erfolg ist `201`, oder `200`, wenn er eines ersetzt hat, mit dem Bericht und dem gespeicherten `dashboard`. Es wird als `config`-Ereignis zum Subjekt `dashboard:<id>` protokolliert.
+
+### `GET /api/screen-templates`
+
+Die Glass-Bildschirme, die mit HotLoop als Bildschirmdateien ausgeliefert werden, nach ID: ein Bediener-Bildschirm für eine Linie, ein Wartungsbildschirm für eine Maschine und ein Bildschirm zur Container-Auslastung, der die Prometheus-App im EmberNET App Store liest. Jeder Eintrag hat `id`, `name`, `description`, `cards`, `tags` (was er liest) und `writes` (auf wie viele dieser Tags eine Schaltfläche oder ein Sollwert schreibt). Er braucht `dashboards.write`. Es wird nichts in die Anlage gebracht: siehe SCREEN-TEMPLATES.md.
+
+### `GET /api/screen-templates/{id}`
+
+Eine Vorlage als Bildschirmdatei, ein Anhang namens `<id>.hotloop-screen.json`, bereit für [`POST /api/dashboards/import`](#post-apidashboardsimport), das liest, was es braucht, Sie jeden Tag einem Ihrer eigenen zuordnen lässt und die Vorlage durch jede Prüfung speichert, die ein gebauter Bildschirm besteht. Eine ID, die keine Vorlage ist, ergibt ein `404`.
 
 ### `POST /api/dashboards/import/perspective`
 

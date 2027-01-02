@@ -3,19 +3,23 @@ title: "Fichiers d'écran"
 description: "Exportez un écran Glass vers un fichier et importez-le ailleurs, avec chaque tag, appareil et script listé et une correspondance pour les noms différents."
 ---
 
-Un écran appartient au client, et il voyage sous forme de fichier. Exportez un écran Glass depuis une installation, importez-le dans une autre, et rien de lui ne vit dans le code de HotLoop : ni la mise en page, ni les noms des tags, ni le texte. Le même fichier fonctionne dans HotLoop IoT, Edge et Gateway, car ils exécutent un seul jeu d'écrans Glass ([HotLoop Glass](/fr/iot/dashboards/)).
+Un écran appartient à un client, et il voyage sous forme de fichier. Exportez un écran Glass d'une installation et importez-le dans une autre. Rien à son sujet ne vit dans le code de HotLoop : ni la mise en page, ni les noms de tags, ni le texte. Le même fichier fonctionne dans HotLoop IoT, Edge et Gateway, parce qu'ils font tourner un seul jeu d'écrans Glass ([HotLoop Glass](/fr/iot/dashboards/)).
 
-Relay n'a ni interface ni écrans. Les écrans Glass de Flow font partie de ses flux, qui ont leur propre Importer et Exporter. Pour HotLoop for CODESYS, les écrans sont ceux d'Edge.
+Le Relay n'a ni interface ni écrans. Les écrans Glass de Flow font partie de ses flux, qui ont leur propre Import et Export. Pour HotLoop for CODESYS, les écrans sont ceux d'Edge.
 
-## L'utiliser
+## Exporter depuis l'écran Glass, importer dans la barre
 
-Sur l'écran Glass, **Exporter** (à côté de Modifier, pour l'écran Glass affiché) enregistre `<id>.hotloop-screen.json`. **Importer** (dans la barre à côté de Nouvel écran Glass) lit un fichier, vous dit ce dont il a besoin et ce qui manque ici, vous laisse associer chaque tag, appareil, entité, script ou recette manquant à un qui existe, vérifie à nouveau et l'enregistre. L'import demande `dashboards.write`, c'est donc l'affaire d'un administrateur. L'export demande `dashboards.read` et l'écran Glass doit en être un qu'on vous propose.
+Sur l'écran Glass, **Exporter** (à côté de Modifier) enregistre `<id>.hotloop-screen.json`. **Importer**, dans la barre à côté de Nouvel écran Glass, lit un fichier. Il vous dit ce dont le fichier a besoin et ce qui manque ici. Vous associez chaque tag, appareil, entité, script ou recette manquant à un qui existe. Il revérifie ensuite et enregistre.
 
-Par l'API, [`GET /api/dashboards/{id}/export`](/fr/iot/api/#get-apidashboardsidexport) et [`POST /api/dashboards/import`](/fr/iot/api/#post-apidashboardsimport), ce que l'écran appelle. Un import n'enregistre jamais ce que la construction du même écran Glass refuserait.
+Importer exige `dashboards.write` : c'est donc le fait d'un admin. Exporter exige `dashboards.read`, et l'écran Glass doit être l'un de ceux qu'on vous propose.
 
-## Le fichier
+Par l'API, utilisez [`GET /api/dashboards/{id}/export`](/fr/iot/api/#get-apidashboardsidexport) et [`POST /api/dashboards/import`](/fr/iot/api/#post-apidashboardsimport). C'est ce qu'appelle l'écran. Un import n'enregistre jamais ce que la construction du même écran Glass refuserait.
 
-JSON en UTF-8, jusqu'à 4 MiB.
+Les écrans livrés avec HotLoop viennent aussi sous forme de fichiers d'écran : voir SCREEN-TEMPLATES.md.
+
+## Le fichier est du JSON simple, jusqu'à 4 MiB, avec tout ce dont l'écran a besoin
+
+Le fichier est du JSON UTF-8, jusqu'à 4 MiB.
 
 ```json
 {
@@ -41,46 +45,58 @@ JSON en UTF-8, jusqu'à 4 MiB.
 }
 ```
 
-**`format` et `formatVersion`.** `format` vaut toujours `hotloop-screen`. `formatVersion` est un nombre entier à partir de 1. Un HotLoop lit sa propre version et les plus anciennes, et refuse une plus récente en disant quelle version est le fichier et laquelle il lit. Un champ ajouté au fichier est une nouvelle version, car un lecteur refuse un champ qu'il ne connaît pas : un champ abandonné sans un mot est pire qu'un refus. Ceci est la version 1.
+**`format` et `formatVersion`.** `format` vaut toujours `hotloop-screen`, et `formatVersion` est un entier à partir de 1. Un HotLoop lit sa propre version et les plus anciennes. Il refuse une version plus récente et dit quelle version est le fichier et laquelle il lit. Un champ ajouté au fichier est une nouvelle version, parce qu'un lecteur refuse un champ qu'il ne connaît pas et qu'un champ abandonné sans un mot est pire qu'un refus. Ceci est la version 1.
 
-**`exported`.** Quel produit et quelle version l'ont écrit, et quand. Pour la personne qui lit le fichier. Rien n'en est décidé : ce sont les types de cartes qui décident si un HotLoop peut afficher l'écran, et un type de carte inconnu est refusé par son nom.
+**`exported`.** Il dit quel produit et quelle version ont écrit le fichier, et quand. Il s'adresse à la personne qui lit le fichier : rien n'en est décidé. Ce sont les types de cartes qui décident si un HotLoop peut afficher l'écran, et un type de carte inconnu est refusé par son nom.
 
-**`screen`.** L'écran Glass tel que l'API des écrans Glass le tient, sans la comptabilité propre à l'installation (`version`, `updatedBy`, `createdAt`, `updatedAt`). `description` est omise quand elle est vide. Les cartes sont dans l'ordre de lecture, chacune avec sa taille (`w` sur 12 colonnes, `h` en lignes) et son `config`, exactement comme [HotLoop Glass](/fr/iot/dashboards/#les-cartes) décrit chaque type. La mise en page est cela : un flux de cartes, jamais des coordonnées en pixels. Une carte symbols place ses symboles au pixel sur sa propre page, dans son config, et ses tuyaux (ce qui relie quel point de connexion de quel symbole, dans quel fluide, et le tag avec lequel il circule) sont dans le config à côté. Un trajet n'est jamais dans le fichier : la page le recalcule partout où l'écran s'ouvre, si bien qu'un P&ID revient dessiné comme il est parti.
+**`screen`.** C'est l'écran Glass tel que le tient l'API des écrans Glass, sans la comptabilité propre à l'installation : `version`, `updatedBy`, `createdAt` et `updatedAt`. `description` est omise quand elle est vide.
 
-**Les ressources sont à l'intérieur.** Un plan sur une carte de plan et l'arrière-plan d'une carte de symboles sont des URL de données PNG en base64 dans le `config` de la carte, donc un seul fichier est l'écran entier, et l'envoyer, c'est aussi envoyer l'image. Les limites sont celles de l'écran Glass : 700 Ko par image et 2 MiB par écran.
+Les cartes sont dans l'ordre de lecture. Chacune a sa taille (`w` sur 12 colonnes, `h` en lignes) et son `config`, exactement comme [HotLoop Glass](/fr/iot/dashboards/#les-cartes) décrit chaque type.
 
-**Liens entre écrans.** Le `screen` d'une carte `machine` et un lien markdown de la forme `[text](screen:dryer-5)` désignent un autre écran Glass par son identifiant. Ils ne sont pas dans `requires` et un import ne les vérifie pas, parce que les écrans d'une usine s'importent dans n'importe quel ordre ; là où l'écran n'existe pas, ou n'est pas proposé à la personne, la tuile et le lien se lisent comme du texte brut. Un fichier d'écran garde les identifiants tels qu'écrits, donc importez les écrans qu'ouvre une tuile avec les mêmes identifiants.
+La mise en page est un flux de cartes, jamais des coordonnées en pixels. Une carte de symboles place ses symboles au pixel sur sa propre page, dans son config. Ses tuyaux s'y trouvent à côté. Un tuyau enregistre ce qui relie quel point de connexion de quel symbole, dans quel milieu, et le tag avec lequel il coule. Un tracé n'est jamais dans le fichier : la page le recalcule là où l'écran s'ouvre, si bien qu'un P&ID revient dessiné comme il est parti.
 
-**`requires`.** Ce dont l'écran a besoin de l'installation où il atterrit, calculé à partir des cartes : chaque tag qu'il lit (avec le type et l'unité qu'il avait là où il a été exporté, et si un bouton ou une consigne y écrit) et les ids d'entités, de scripts, de recettes, d'appareils et d'équipements que les cartes citent. C'est pour les personnes et pour les outils qui veulent regarder avant d'importer. L'import le recalcule à partir des cartes et ne se fie jamais à ce bloc. Quand le type d'un tag dans le fichier diffère de celui du tag où il atterrit, c'est un avertissement.
+**Les ressources sont à l'intérieur.** Un plan d'étage sur une carte de plan et le fond d'une carte de symboles sont des URL de données PNG en base64, dans le `config` de la carte. Un fichier est tout l'écran : l'envoyer, c'est envoyer aussi l'image. Les limites sont celles de l'écran Glass : 700 Ko par image et 2 MiB par écran.
 
-**Le tableau mural n'est pas exporté.** C'est l'ensemble des jauges épinglées d'une installation, pas une mise en page. L'exporter donne un `400`, et un fichier dont le `kind` est `wall` est refusé.
+**Les liens entre écrans.** Le `screen` d'une carte `machine` et un lien markdown de la forme `[text](screen:dryer-5)` nomment un autre écran Glass par id. Ils ne sont pas dans `requires`, et un import ne les vérifie pas. Les écrans d'une usine s'importent dans n'importe quel ordre. Là où l'écran manque ou n'est pas proposé à la personne, la tuile et le lien se lisent comme du texte simple. Un fichier d'écran garde les ids tels qu'écrits : importez les écrans qu'ouvre une tuile avec les mêmes ids.
 
-**Affectations.** `roles`, `homeFor`, `screens` et `position` sont dans le fichier pour qu'un écran revienne comme il est parti. Ils sont aussi la partie la plus liée à une installation : le nom d'un panneau appartient à un seul écran Glass sur une installation, et un rôle a un seul accueil. Un import les applique, et le dit (`assignment`) quand cette installation donne déjà ce nom d'écran ou l'accueil de ce rôle à un autre écran Glass. **Ignorer les affectations** laisse de côté `screens` et `homeFor` et garde `roles`.
+**`requires`.** Il liste ce dont l'écran a besoin sur l'installation où il atterrit, calculé à partir des cartes :
 
-## Importer
+* Chaque tag que l'écran lit. Chacun vient avec le type et l'unité qu'il avait là où il a été exporté. Il dit aussi si un bouton ou une consigne y écrit.
+* Les ids d'entités, de scripts, de recettes, d'appareils et d'équipements que nomment les cartes.
 
-Les vérifications s'exécutent dans cet ordre, et rien n'est enregistré tant qu'elles ne sont pas toutes passées :
+Il est destiné aux personnes et aux outils qui veulent regarder avant d'importer. L'import le recalcule à partir des cartes et ne se fie jamais à ce bloc. Quand le type d'un tag dans le fichier diffère de celui du tag sur lequel il atterrit, c'est un avertissement.
 
-1. **Le fichier.** JSON, le bon `format`, une version que cette build lit, aucun champ qu'elle ne connaît pas, type `cards`.
-2. **Vos modifications.** Un nouvel id ou nom, pas d'affectations, et la **correspondance** : `tags` (clé entière vers clé entière, telle que le fichier nomme le tag ou telle qu'elle se lit une fois l'appareil déplacé), `devices` (id vers id ; déplace aussi la partie appareil de tout tag que la correspondance `tags` ne nomme pas, donc faire passer un écran d'un automate à un autre tient en une entrée), `entities`, `scripts`, `recipes` et `equipment` (les ids sont des nombres qui n'ont de sens que là où ils ont été créés, donc ils sont associés un par un). Le texte de légende d'une tendance suit son tag. Une entrée de correspondance qu'aucune carte n'a utilisée est un avertissement, car une correspondance qui n'a rien fait est la façon dont un écran finit par pointer vers l'ancien.
-3. **Les règles propres à l'écran Glass.** Id, nom, le config de chaque carte, les tailles, la limite d'octets, sous la forme où il est stocké.
-4. **Tout ce que les cartes citent, sans exception.** Chaque tag, entité, script, recette, appareil et id d'équipement manquant est listé, pas seulement le premier, de sorte qu'une passe dit quoi associer. Un bouton ou une consigne sur un tag non inscriptible est `writable`. Une valeur de bouton ou une limite de consigne hors de la plage du tag et un rôle qui n'existe pas sont `screen`.
-5. **L'id et les affectations.** Un id déjà pris est `exists`, sauf si vous avez demandé de le **remplacer**, ce qui enregistre par-dessus cet écran Glass à la version qu'il a maintenant (donc un enregistrement fait pendant que vous regardiez est un `409`, pas un écrasement).
+**Le tableau mural n'est pas exporté.** C'est l'ensemble de jauges épinglées d'une installation, pas une mise en page. L'exporter donne un `400`, et un fichier dont le `kind` est `wall` est refusé.
 
-Un essai à blanc fait tout cela et n'enregistre rien. L'import est journalisé comme un événement `config` sur l'écran Glass : qui, depuis quel produit et quelle version, combien de cartes.
+**Affectations.** `roles`, `homeFor`, `screens` et `position` sont dans le fichier, si bien qu'un écran revient tel qu'il est parti. Ce sont aussi les éléments les plus liés à une installation : le nom d'un panneau appartient à un seul écran Glass d'une installation, et un rôle n'a qu'un accueil. Un import les applique. Il le dit (`assignment`) quand cette installation donne déjà ce nom d'écran ou l'accueil de ce rôle à un autre écran Glass. **Ignorer les affectations** omet `screens` et `homeFor` et garde `roles`.
 
-## Déplacer un écran
+## Un import passe cinq contrôles avant que rien ne soit enregistré
 
-Exportez sur la première installation. Sur la seconde, assurez-vous que les appareils et les tags que l'écran lit existent (ils portent des adresses qui appartiennent à l'usine, donc un fichier d'écran ne les emporte pas). Importez. Si les noms de tags diffèrent, associez-les dans la boîte de dialogue, ou associez l'appareil si seul cela diffère. L'écran s'ouvre sur la seconde installation tel qu'il était sur la première.
+Rien n'est enregistré tant que chaque contrôle n'est pas passé :
 
-## Un projet Perspective
+1. **Le fichier.** C'est du JSON, avec le bon `format` et une version que cette version lit. Il n'a aucun champ que cette version ne connaît pas, et son type est `cards`.
+2. **Vos modifications.** Vous pouvez lui donner un nouvel id ou un nouveau nom, ignorer les affectations et régler la **correspondance**. La correspondance contient `tags` (clé entière vers clé entière, telle que le fichier nomme le tag ou telle qu'il se lit une fois l'appareil déplacé) et `devices` (id vers id, qui déplace aussi la partie appareil de chaque tag que la correspondance `tags` ne nomme pas : passer un écran d'un automate à un autre est donc une seule entrée). Elle contient aussi `entities`, `scripts`, `recipes` et `equipment`, qui associent les ids un par un, parce que les ids sont des nombres qui n'ont de sens que là où ils ont été créés. La légende d'une tendance suit son tag. Une entrée de correspondance qu'aucune carte n'a utilisée est un avertissement, parce qu'une correspondance qui n'a rien fait est la façon dont un écran finit par pointer vers l'ancienne chose.
+3. **Les règles propres de l'écran Glass.** Elles couvrent l'id, le nom, le config de chaque carte, les tailles et la limite en octets. Elles sont vérifiées sous la forme stockée.
+4. **Tout ce que nomment les cartes, sans exception.** Chaque tag, entité, script, recette, appareil et id d'équipement manquant est listé, pas seulement le premier : un seul passage dit quoi associer. Un bouton ou une consigne sur un tag non inscriptible est `writable`. Une valeur de bouton ou une limite de consigne hors de la plage du tag est `screen`. Un rôle qui n'existe pas est aussi `screen`.
+5. **L'id et les affectations.** Un id déjà pris est `exists`, sauf si vous avez demandé de le **remplacer**. Remplacer enregistre par-dessus cet écran Glass à la version qu'il a maintenant : un enregistrement fait pendant que vous regardiez donne donc un `409`, pas un écrasement.
 
-Un projet Ignition Perspective complet arrive sous forme de panneaux, beaucoup d'écrans à la fois, par [son propre import](/fr/iot/perspective-import/) et non par un fichier d'écran. Un panneau s'exporte et s'importe comme fichier d'écran, comme n'importe quelle autre carte.
+Un essai à blanc fait tout cela et n'enregistre rien. L'import est consigné comme un événement `config` sur l'écran Glass. L'événement dit qui a importé, depuis quel produit et quelle version, et combien de cartes.
 
-## Une visualisation CODESYS
+## Passer un écran d'une installation à une autre en quatre étapes
 
-Le même import lit une visualisation CODESYS (l'export natif de l'IDE) et en fait l'écran, en disant ce qu'il a laissé de côté : [Import d'écrans CODESYS](/fr/iot/codesys-screen-import/).
+1. Exportez sur la première installation.
+2. Sur la seconde, assurez-vous que les appareils et les tags que l'écran lit existent. Ils portent des adresses qui appartiennent à l'usine : un fichier d'écran ne les porte donc pas.
+3. Importez. Si les noms de tags diffèrent, associez-les dans la boîte de dialogue, ou associez l'appareil si c'est seulement lui qui diffère.
+4. L'écran s'ouvre sur la seconde installation comme il l'était sur la première.
 
-## Ce qui n'est pas dans la version 1
+## Un projet Perspective arrive sous forme de panneaux
 
-Les appareils et les tags que lit un écran (leurs adresses sont celles de l'usine, pas de l'écran), le tableau mural, plusieurs écrans dans un fichier et une signature sur le fichier. Un fichier est du JSON simple : lisez-le avant d'en importer un qu'on vous a envoyé.
+Un projet Ignition Perspective entier arrive sous forme de panneaux, de nombreux écrans à la fois. Il utilise [son propre import](/fr/iot/perspective-import/) et non un fichier d'écran. Un panneau s'exporte et s'importe comme fichier d'écran, comme n'importe quelle autre carte.
+
+## Une visualisation CODESYS arrive de la même façon
+
+Le même import lit une visualisation CODESYS, l'export natif de l'IDE, et en fait l'écran. Il dit ce qu'il a laissé de côté : [Import d'écrans CODESYS](/fr/iot/codesys-screen-import/).
+
+## La version 1 laisse de côté les appareils, les tags, le tableau mural et les signatures
+
+La version 1 laisse de côté les appareils et les tags qu'un écran lit : leurs adresses sont celles de l'usine et non celles de l'écran. Elle laisse aussi de côté le tableau mural, plusieurs écrans dans un fichier et une signature sur le fichier. Un fichier est du JSON simple : lisez-le avant d'importer un fichier qu'on vous a envoyé.

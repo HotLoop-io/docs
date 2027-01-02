@@ -5,6 +5,10 @@ description: "Ask a model you run or have a key for, or let an agent use your ot
 editUrl: false
 ---
 
+:::note[Covers what is coming]
+This page is partly newer than HotLoop Cascade 1.9.7, so the [release notes](/releases/) say what your install holds.
+:::
+
 Two steps ask a language model. **AI: ask a model** (`ai.chat`) gets one answer, while **AI: run an agent** (`ai.agent`) works toward a goal. An agent's tools are your other workflows and the tools of outside MCP servers.
 
 The model is yours. A credential of type **AI model** says where it runs and which one to use. Nothing in Cascade sends a prompt anywhere else. There is
@@ -375,9 +379,7 @@ nothing to check, is refused with its line number. Up to 1,000 cases.
 
 ### Run it
 
-**Evals: test a workflow** (`eval.run`) runs another workflow of the project, once per case. That workflow starts with **When another workflow runs this one**.
-The cases run as sub-workflows, `parallel` at a time (default 4, up to 32). They wait in the database like an agent's tools. So a long eval holds no worker and a restart loses nothing. It takes one item. Its answer carries the run's `score`, `passed`, `failed` and `pass`, plus every case's checks. `pass` means the score reached `minScore` (default 0.8). `failBelow` stops the step when the score is short. The step takes the
-workflow's own dataset, or `cases` of its own.
+**Evals: test a workflow** (`eval.run`) runs another workflow of the project, once per case. That workflow starts with **When another workflow runs this one**. The cases run as sub-workflows, `parallel` at a time (default 4, up to 32). They wait in the database like an agent's tools. A long eval therefore holds no worker, and a restart loses nothing. It takes one item. Its answer carries the run's `score`, `passed`, `failed` and `pass`, plus every case's checks. `pass` means the score reached `minScore` (default 0.8). `failBelow` stops the step when the score is short. The step takes the workflow's own dataset, or `cases` of its own.
 
 A `judge` check needs an AI model credential in the step's **judge** slot. Its
 calls are metered and budgeted like any other model call.

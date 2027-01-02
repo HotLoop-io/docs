@@ -5,13 +5,9 @@ description: "One ISA-95 tree of enterprise, site, area, line, cell, unit and eq
 editUrl: false
 ---
 
-A plant already has a way of organizing itself, and every SCADA, MES and
-historian it owns uses it: ISA-95. Enterprise, site, area, line, cell, unit,
-equipment. So that is what HotLoop uses, one tree of it, and not a separate
-list for floors, another for areas and a third for devices. See
-[Entities](/iot/entities/) for what hangs off it.
+A plant already organizes itself, and every SCADA, MES and historian it owns uses ISA-95. The levels are enterprise, site, area, line, cell, unit and equipment. HotLoop uses that one tree, and not a separate list for floors, another for areas and a third for devices. See [Entities](/iot/entities/) for what hangs off it.
 
-## Levels
+## Seven levels cover a company down to a motor
 
 | Level | What it usually is |
 |---|---|
@@ -23,99 +19,53 @@ list for floors, another for areas and a third for devices. See
 | `unit` | A production unit: a reactor, a chiller, a furnace |
 | `equipment` | A machine or a part of one: a pump, a skid, a motor |
 
-A child is always a lower level than its parent, so a site never goes under a
-line. It can skip levels: a unit straight under an area is fine, and so is a
-line straight under a site in a plant that has no areas. The one exception is
-`equipment` inside `equipment`, because a skid holds pumps and a pump holds a
-motor, and ISA-95 stops naming levels long before a plant stops nesting
-things. A node can be at the root at any level; most plants start at `site`.
+A child is always a lower level than its parent, so a site never goes under a line. It can skip levels. A unit straight under an area is fine. So is a line straight under a site in a plant that has no areas. The one exception is `equipment` inside `equipment`, because a skid holds pumps and a pump holds a motor. ISA-95 stops naming levels long before a plant stops nesting things. A node can be at the root at any level, and most plants start at `site`.
 
-Two siblings with the same level and name are the same place, so the tree
-refuses the second one.
+Two siblings with the same level and name are the same place, so the tree refuses the second one.
 
-A node can never become its own ancestor: moving a node under itself or
-anything below it is refused. The only way to get a loop is to edit the
-`equipment` table by hand. If somebody does, nothing that walks the tree
-hangs, and changing a node in the loop is refused with a message naming the
-nodes and telling you to set one of their `parent_id`s to NULL.
+A node can never become its own ancestor, so moving a node under itself or anything below it is refused. The only way to get a loop is to edit the `equipment` table by hand. If somebody does, nothing that walks the tree hangs. Changing a node in the loop is refused. The message names the nodes and tells you to set one of their `parent_id`s to NULL.
 
-## Site, area, and line text still work
+## Site, area, and line text still works, and stays in step with the tree
 
-Every device has had free-text `site`, `area` and `line` fields since before
-the tree existed. They are not going anywhere. The 4.15 device editor writes
-them, `list_devices` and `describe_device` read them, and so does every agent
-and script somebody wrote against those. So the text and the tree are kept in
-step, in both directions, in the same transaction as the change:
+Every device has had free-text `site`, `area` and `line` fields since before the tree existed. They are not going anywhere. The 4.15 device editor writes them. `list_devices` and `describe_device` read them, and so does every agent and script somebody wrote against those. So HotLoop keeps the text and the tree in step, in both directions, in the same transaction as the change.
 
-**Saving a device with text and no `equipmentId`** finds the site, area and
-line the text names, or creates them, each under the one before it, and puts
-the device on the deepest one. Two devices with the same text land on the
-same node; nothing is ever duplicated. The text you sent is the text that is
-stored, exactly: a client that knows nothing about the tree gets back what it
-always got, plus an `equipmentId` it can ignore.
+**Saving a device with text and no `equipmentId`** finds the site, area and line the text names, or creates them. Each goes under the one before it, and the device lands on the deepest one. Two devices with the same text land on the same node, and nothing is ever duplicated. The text you sent is the text that is stored, exactly. A client that knows nothing about the tree gets back what it always got, plus an `equipmentId` it can ignore.
 
-**Saving a device with an `equipmentId` that moves it** takes the text from the
-node's path, whatever text came with it. Put a device on a cell under
-`Plant A / Packing / Line 2` and its text becomes `Plant A`, `Packing`,
-`Line 2`.
+**Saving a device with an `equipmentId` that moves it** takes the text from the node's path. Whatever text came with it is replaced. Put a device on a cell under `Plant A / Packing / Line 2`. Its text becomes `Plant A`, `Packing` and `Line 2`.
 
 Two details make that safe for clients that do not know about the tree:
 
-- Text that still says what the device's current node says keeps the device
-  where it is. The text only has three columns, so a device on a cell or a
-  machine below its line can only say the line. Saving it with that same text
-  does not knock it up to the line.
-- A client that reads a device and sends the whole thing back, `equipmentId`
-  and all, with the text edited, gets the text edit. The `equipmentId` it
-  echoed is the one the device already had, so it is not a move, and the text
-  decides.
+* Text that still says what the device's current node says keeps the device where it is. The text has only three columns. A device on a cell or a machine below its line can therefore only say the line. Saving it with that same text does not knock it up to the line.
+* A client can read a device and send the whole thing back, `equipmentId` and all, with the text edited. It gets the text edit. The `equipmentId` it echoed is the one the device already had, so it is not a move. The text decides.
 
-A site is found wherever it is, not just at the root, so putting `Plant A`
-under an enterprise does not make the next device that says `Plant A` create a
-second one.
+A site is found wherever it is, not just at the root. Putting `Plant A` under an enterprise does not make the next device that says `Plant A` create a second one.
 
-**Renaming or moving a node** rewrites the text of every device at or below it,
-in the same transaction. If any of that fails, none of it happened: a tree
-that says one thing and device text that says another is exactly what keeping
-both was meant to prevent. The answer and the system log list every device
-whose text changed.
+**Renaming or moving a node** rewrites the text of every device at or below it, in the same transaction. If any of that fails, none of it happened. Keeping both in step was meant to prevent a tree that says one thing and device text that says another. The answer and the system log list every device whose text changed.
 
-### The upgrade
+### The upgrade builds the tree from the text you already have
 
-Migration `0006_hierarchy.sql` builds the tree from the text every existing
-device already carries: one site per distinct site name, one area per
-distinct area name under its site, one line per distinct line under its area,
-and each device on the deepest node its text names. A device with an area and
-no site gets a root area; one with a line and no area gets a line straight
-under its site. Text that is only spaces names nothing. The text is used
-exactly as stored, spaces and case included, because the tree's names are
-what the text gets rewritten from later, and trimming during the upgrade would
-be a silent rename of every device that had a stray space. No device's text
-changes in the upgrade.
+The upgrade builds the tree from the text every existing device already carries:
 
-The Go side places a device by the same rules, and a test holds the two
-together: every device the upgrade placed, saved again untouched, stays where
-it is and grows the tree by nothing.
+* One site per distinct site name.
+* One area per distinct area name under its site.
+* One line per distinct line under its area.
+* Each device on the deepest node its text names.
 
-## Deleting a node
+A device with an area and no site gets a root area. A device with a line and no area gets a line straight under its site. Text that is only spaces names nothing.
 
-**A node with anything under it is refused**: child nodes, or devices placed
-on it. Move them first. The refusal names what is in the way.
+The upgrade uses the text exactly as stored, spaces and case included. The tree's names are what the text gets rewritten from later. Trimming during the upgrade would silently rename every device that had a stray space. No device's text changes in the upgrade. Every device the upgrade placed, saved again untouched, stays where it is and grows the tree by nothing.
 
-The alternative was re-parenting the children onto the deleted node's parent.
-That moves every device below it and rewrites their text, under a node nobody
-touched, and can put a line straight under a site with no area in between,
-which is a tree nobody drew. Unplacing the devices instead would leave their
-text naming a place that no longer exists, and the next save of any of them
-would quietly create the node again. Both are surprises. A refusal that says
-what to move is not.
+## A node with anything under it cannot be deleted
 
-Entities placed on a deleted node lose the placement and go back to following
-their device.
+**A node with anything under it is refused**, whether that is child nodes or devices placed on it. Move them first. The refusal names what is in the way.
 
-## Entities on the tree
+The alternative was re-parenting the children onto the deleted node's parent. That moves every device below it and rewrites their text, under a node nobody touched. It can also put a line straight under a site with no area in between, and nobody drew that tree. Unplacing the devices instead would leave their text naming a place that no longer exists. The next save of any of them would quietly create the node again. Both are surprises, and a refusal that says what to move is not.
 
-Every entity response now carries three more fields:
+Entities placed on a deleted node lose the placement and go back to following their device.
+
+## Entities sit on the tree too, so a tag can live in the furnace while its PLC lives in Utilities
+
+Every entity response carries three more fields:
 
 | Field | What |
 |---|---|
@@ -123,40 +73,27 @@ Every entity response now carries three more fields:
 | `area_id` | The nearest `area` at or above the entity's own node, or its device's node when it has none. Anything grouping by area reads this field. Null when there is no area above it |
 | `labels` | The entity's label_ids |
 
-An entity's own place wins over its device's. That matters for a device that
-is a whole PLC: its temperature tag belongs in the furnace, its chiller tag in
-Utilities. Place an entity with `PUT /api/entities/{entity_id}`:
+An entity's own place wins over its device's. That matters for a device that is a whole PLC. Its temperature tag belongs in the furnace, and its chiller tag belongs in Utilities. Place an entity with `PUT /api/entities/{entity_id}`:
 
 ```json
 { "equipment_id": 42, "labels": ["critical"] }
 ```
 
-`"equipment_id": null` goes back to following the device. `labels` replaces the
-whole set. Both need `entities.write`, like every other registry field.
+`"equipment_id": null` goes back to following the device, and `labels` replaces the whole set. Both need `entities.write`, like every other registry field.
 
-## Labels
+## Labels tag devices and entities with names your team already uses
 
-A label is a tag in the everyday sense: `critical`, `line 1 utilities`,
-`calibrate quarterly`. Devices and entities carry any number of them.
+A label is a tag in the everyday sense, such as `critical`, `line 1 utilities` or `calibrate quarterly`. Devices and entities carry any number of them.
 
-A label has a `label_id` and a `name`. The `label_id` is made from the name the
-first time (lowercase letters, digits and underscores, `_2`, `_3` on a
-collision) and never changes, because it is what automations and screens
-refer to. The name can change whenever you like. You can also choose the
-`label_id` yourself when you create one.
+A label has a `label_id` and a `name`. HotLoop makes the `label_id` from the name the first time, with lowercase letters, digits and underscores. A collision gets `_2`, then `_3`. It never changes, because automations and screens refer to it. The name can change whenever you like. You can also choose the `label_id` yourself when you create one.
 
 Deleting a label takes it off everything carrying it.
 
-Device labels are set with `PUT /api/devices/{id}/labels`, not through
-`POST /api/devices`. Every client that saves a device today sends the whole
-device without labels, and would wipe them on every save.
+Device labels are set with `PUT /api/devices/{id}/labels`, not through `POST /api/devices`. Every client that saves a device today sends the whole device without labels. It would wipe them on every save.
 
-## API
+## Every equipment and label route, with its permission
 
-The equipment and label endpoints use snake_case field names, like the entity
-endpoints, because the tree is the entity model's area registry and is shaped
-for the same consumers. The device's new field is `equipmentId`, camelCase,
-like the rest of the device API.
+The equipment and label endpoints use snake_case field names, like the entity endpoints. The tree is the entity model's area registry, shaped for the same consumers. The device's new field is `equipmentId`, camelCase, like the rest of the device API.
 
 | Endpoint | Permission | What |
 |---|---|---|
@@ -174,60 +111,36 @@ like the rest of the device API.
 | `POST /api/devices` | `devices.write` | Gains the optional `equipmentId`, as above |
 | `GET /api/devices/{id}` | `devices.read` | Gains `labels` next to `device` and `tags` |
 
-Every role holds `equipment.read`: where things are is what a device's site and
-area already told a viewer. Only admin holds `equipment.write`, because
-renaming or moving one node rewrites the site, area and line of every device
-under it, and that is configuration.
+Two permissions govern the routes:
 
-Every change lands in the system log, category `config`, subject
-`equipment:<id>` or `label:<label_id>`.
+* Every role holds `equipment.read`, because a device's site and area already told a viewer where things are.
+* Only admin holds `equipment.write`, because renaming or moving one node is configuration. It rewrites the site, area and line of every device under it.
 
-## MCP
+Every change lands in the system log, category `config`, subject `equipment:<id>` or `label:<label_id>`.
 
-`list_devices` and `describe_device` answer from the text, as they always did,
-and their output is unchanged. A test pins it to what the release before the
-tree answered, byte for byte, and then rearranges the tree around the device
-(an enterprise above its site, a cell below its line, a label) and checks
-nothing an agent sees moved. When the tree does change the text, a rename
-say, an agent sees the new text, the same as if somebody had typed it into the
-device. `list_entities` is where agents see the tree: it filters by a node
-and everything under it, and gives each entity's place. See
-[Agent access](/iot/mcp/#entities).
+## MCP agents see the same text they always did, plus the tree
 
-## Backup and restore
+`list_devices` and `describe_device` answer from the text, as they always did, and their output is unchanged. You can rearrange the tree around a device without moving anything an agent sees. Put an enterprise above its site, a cell below its line, or add a label. When the tree does change the text, as a rename does, an agent sees the new text. It is the same as if somebody had typed it into the device.
 
-`equipment`, `labels`, `entity_labels` and `device_labels` are in the backup,
-and so are the new `equipment_id` columns. `equipment` references itself
-(`parent_id`), which a restore cannot order: after a node moves, a parent can
-easily be stored after its child. The constraint is `DEFERRABLE INITIALLY
-DEFERRED`, so it is checked when the restore commits, once every row is in,
-and the same goes for anything else that rewrites the tree in more than one
-statement. The backup guard test allows a table to reference itself only when
-that constraint is deferred, and the round-trip test stores a child before its
-parent.
+`list_entities` is where agents see the tree. It filters by a node and everything under it, and it gives each entity's place. See [Agent access](/iot/mcp/#entities).
 
-A backup taken before this version still restores. Its `devices` and
-`entities` files have one column fewer; the restore loads them into the
-table's first columns (a new column is always added at the end) and the new
-one takes its default. Then, in the same transaction, it places every restored
-device on the tree by its text, the way the upgrade would have.
+## Backups carry the tree, and old backups still restore
 
-## The Plant screen
+`equipment`, `labels`, `entity_labels` and `device_labels` are in the backup, and so are the new `equipment_id` columns. `equipment` references itself (`parent_id`), which a restore cannot order. After a node moves, a parent can easily be stored after its child. The constraint is `DEFERRABLE INITIALLY DEFERRED`, so it is checked when the restore commits, once every row is in. The same goes for anything else that rewrites the tree in more than one statement.
 
-The tree, down the side, with a card for whichever node is picked: its path,
-the devices on it, the entities placed on it, and what is below it. An admin
-can add a node at the root or under the one picked, rename it, change its
-level, move it, delete it, place a device on it or move one off, and set a
-device's labels. The level list offers only the levels the rules allow, both
-against the parent and against the children already below, and a move offers
-only the parents a node of that level can go under, never the node itself or
-anything below it. The server checks all of it again, and a refusal (a delete
-with something still under it, say) is shown exactly as it wrote it. Moving a
-device is the same save the device editor makes, with an `equipmentId`, so the
-text follows the tree as described above.
+A backup taken before this version still restores, even though its `devices` and `entities` files have one column fewer. A new column is always added at the end, so the restore loads them into the table's first columns. The new one takes its default. The restore then places every restored device on the tree by its text, as the upgrade would have.
 
-Labels are managed at the bottom of the screen: a name, a color and a
-description, with the `label_id` chosen once and fixed. Entities get their
-place and their labels from their drawer on the Entities screen.
+## Build the tree on the Plant screen
+
+The Plant screen shows the tree down the side, with a card for whichever node is picked. The card holds its path, the devices on it, the entities placed on it, and what is below it. An admin can:
+
+* Add a node at the root or under the one picked.
+* Rename a node, change its level, move it, or delete it.
+* Place a device on a node or move one off.
+* Set a device's labels.
+
+The level list offers only the levels the rules allow, both against the parent and against the children already below. A move offers only the parents a node of that level can go under. It never offers the node itself or anything below it. The server checks all of it again. A refusal, such as a delete with something still under it, is shown exactly as the server wrote it. Moving a device is the same save the device editor makes, with an `equipmentId`. The text follows the tree as described above.
+
+Labels are managed at the bottom of the screen. Each has a name, a color and a description, and the `label_id` is chosen once and fixed. Entities get their place and their labels from their drawer on the Entities screen.
 
 Everyone else sees the same screen with nothing to press.

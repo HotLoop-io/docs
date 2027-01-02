@@ -1,23 +1,27 @@
 ---
 title: "Driver gốc cho gateway PLC"
-description: "Một gateway PLC với hai mươi driver gốc: gateway OPC UA, gateway Modbus TCP, MQTT Sparkplug B, gateway EtherNet/IP, S7comm, MTConnect và HTTP."
+description: "Cổng PLC với hai mươi mốt trình điều khiển gốc: cổng OPC UA, cổng Modbus TCP, MQTT Sparkplug B, cổng EtherNet/IP, S7comm, MTConnect và HTTP."
 ---
 
-Tài liệu này nói chính xác gateway nói được những gì, mỗi trình điều khiển đã được kiểm chứng đến đâu và phải làm gì với mọi thứ còn lại. Đây là tài liệu nên đọc đầu tiên, và là tài liệu đáng tin khi có điều gì mâu thuẫn với nó.
+:::note[Sắp có gì nữa]
+Một phần của trang này mới hơn HotLoop core 4.33.1, nên [ghi chú phát hành](/vi/releases/) cho biết bản cài của bạn có gì.
+:::
 
-Danh sách giao thức gốc được lấy từ các trình điều khiển được biên dịch vào tệp nhị phân. `/api/protocols`, màn hình Giao thức và công cụ MCP `describe_protocol` đều đọc cùng một sổ đăng ký, nên danh mục không thể quảng cáo một giao thức mà tệp nhị phân không có.
+Kết nối thiết bị bạn đang chạy, và biết trước khi bắt đầu chính xác gateway nói được gì và mỗi trình điều khiển đã được kiểm chứng đến đâu. Trang này cũng nói phải làm gì với mọi thứ còn lại. Hãy đọc nó trước, và tin nó khi có gì bất đồng với nó.
+
+Danh sách giao thức gốc đến từ các trình điều khiển được biên dịch vào binary. `/api/protocols`, màn hình Protocols và công cụ MCP `describe_protocol` đều đọc cùng một registry, nên danh mục không thể quảng cáo giao thức mà binary không có.
 
 ## Phần mềm gateway EtherNet/IP cho sàn nhà máy
 
-Đưa các tag EtherNet/IP vào cùng không gian tên với Modbus, OPC UA và MQTT. [Dùng thử HotLoop miễn phí](/vi/iot/install/).
+Đưa các tag EtherNet/IP vào cùng không gian tên với Modbus, OPC UA và MQTT. [Thiết lập bản demo miễn phí](https://hotloop.io/free-demo/).
 
 ## HotLoop có phải gateway PLC cho nhiều hơn Modbus không?
 
-Có. HotLoop đi kèm hai mươi driver gốc, trong đó có OPC UA, Modbus TCP và RTU, MQTT và Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP và SNMP. Mỗi driver cho biết nó đã được kiểm thử với gì. Là gateway PLC, nó là gateway Modbus TCP, gateway OPC UA, gateway MQTT Sparkplug B và gateway Siemens S7 trong một chương trình.
+Có. HotLoop đi kèm hai mươi mốt trình điều khiển gốc. Chúng gồm OPC UA, Modbus TCP và RTU, MQTT và Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP và SNMP. Mỗi trình điều khiển liệt kê những gì nó đã được kiểm thử. Là một cổng PLC, nó là cổng Modbus TCP, cổng OPC UA, cổng MQTT Sparkplug B và cổng Siemens S7 trong một chương trình.
 
 ## Trình điều khiển gốc
 
-HotLoop nói hai mươi giao thức một cách gốc, tất cả được biên dịch vào một tệp nhị phân duy nhất: OPC UA, Modbus TCP/RTU, MQTT và Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP và REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, IEC 61850, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, Box health và các giao thức văn bản và nối tiếp (một driver cho mỗi giao thức mà một định nghĩa mô tả, xem [Thiết bị giao thức nối tiếp và văn bản](/vi/iot/serial-protocols/)). Không có plugin nào để cài và không có gói driver nào để mua. Tám giao thức nữa (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen và FANUC FOCAS) đi vào qua [chế độ gateway](#mọi-thứ-còn-lại-chế-độ-gateway).
+HotLoop nói gốc hai mươi mốt giao thức, tất cả được biên dịch vào một tệp nhị phân. Đó là OPC UA, Modbus TCP/RTU, EtherNet/IP, S7comm, MTConnect, BACnet/IP và IEC 61850. Còn có MQTT và Sparkplug B, OPC UA PubSub, HTTP và REST, và SNMP. UniFi Network, UniFi Protect, UniFi Access, Shelly, Firmata, ONVIF và Bambu Lab cũng có ở đó. CODESYS, Box health và các giao thức văn bản và nối tiếp cũng vậy. Một trình điều khiển bao trùm mọi giao thức mà một định nghĩa mô tả (xem [Thiết bị giao thức văn bản và nối tiếp](/vi/iot/serial-protocols/)). Bạn không cài plugin nào và không mua gói trình điều khiển nào. Tám giao thức nữa (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen và FANUC FOCAS) đi vào qua [chế độ gateway](#mọi-thứ-còn-lại-chế-độ-gateway).
 
 ## Mỗi driver đã được chạy với những gì
 
@@ -31,11 +35,11 @@ Mỗi nhà cung cấp có mặc định riêng: máy chủ OPC UA đưa ra chứ
 
 Hãy ưu tiên giao thức này khi thiết bị cho phép chọn. Nó duyệt được, được bảo mật đúng cách và hỗ trợ subscribe.
 
-Trình điều khiển **subscribe thay vì thăm dò (poll)**. Máy chủ gửi giá trị khi nó thay đổi, ở tốc độ nó chịu được, thay vì bị client hỏi cùng một câu ở mỗi lần quét mà không biết có gì thay đổi hay không. Nếu máy chủ từ chối một subscription, trình điều khiển chuyển sang đọc theo lô thay vì làm thiết bị bị lỗi.
+Trình điều khiển **subscribe thay vì polling**. Máy chủ gửi một giá trị khi nó thay đổi, với tốc độ nó chịu được. Client không còn hỏi cùng một câu ở mỗi lần quét mà không biết có gì chuyển động hay không. Nếu máy chủ từ chối một subscription, trình điều khiển chuyển sang đọc theo lô thay vì làm thiết bị thất bại.
 
-Nó cũng chuyển sang đọc khi một subscription không gửi gì cả. Máy chủ gửi giá trị hiện tại của mọi node ở lần publish đầu tiên và không gửi lại cho đến khi giá trị đổi, nên mất lần publish đầu có nghĩa là một giá trị đặt sẽ đọc là bad suốt phiên. Nếu mười chu kỳ publish trôi qua (tối thiểu năm giây) mà subscription không có giá trị nào, trình điều khiển ghi một cảnh báo, xóa subscription và đọc các tag ở mỗi lần poll cho đến khi thiết bị kết nối lại. Thư viện client OPC UA mà trình điều khiển này dựa vào có thể khởi động vòng lặp publish ở trạng thái tạm dừng trên một máy chủ đang quá tải và không bao giờ gửi yêu cầu publish; tính năng này tồn tại cho trường hợp đó.
+Nó cũng chuyển sang đó khi một subscription không đưa gì cả. Máy chủ gửi giá trị hiện tại của mọi nút ở lần publish đầu tiên và không gửi lại cho đến khi nó đổi. Vì vậy lần publish đầu bị mất nghĩa là một setpoint đọc xấu suốt phiên. Nếu mười chu kỳ publish trôi qua (ít nhất năm giây) mà không có giá trị từ subscription, trình điều khiển ghi một cảnh báo và xóa subscription. Sau đó nó đọc các tag ở mỗi lần polling cho đến khi thiết bị kết nối lại. Thư viện client OPC UA mà trình điều khiển này xây dựng trên đó có thể bắt đầu vòng lặp publish ở trạng thái tạm dừng trên host đang quá tải và không bao giờ gửi yêu cầu publish; đó là trường hợp mà cơ chế này tồn tại.
 
-Nó cũng chuyển sang đọc khi một subscription dừng sau khi đã có giá trị. Thư viện giữ các keep-alive cho riêng nó, nên một vòng lặp publish đã dừng trông hệt như một nhà máy không có gì thay đổi. Sau khi subscription im lặng mười chu kỳ publish (tối thiểu ba mươi giây), trình điều khiển đọc mỗi node một lần và so với giá trị subscription gửi lần cuối. Nếu có node nào khác về giá trị hoặc chất lượng, máy chủ đang giữ thứ lẽ ra phải gửi, nên trình điều khiển ghi một cảnh báo, xóa subscription và đọc ở mỗi lần poll cho đến khi thiết bị kết nối lại. Nếu khớp, nó tiếp tục và kiểm tra lại sau cùng một khoảng im lặng. Một subscription khỏe mạnh nhưng yên tĩnh tốn một lần đọc theo lô mỗi ba mươi giây.
+Nó cũng chuyển sang đó khi subscription dừng sau khi đã có giá trị đến. Thư viện giữ keep-alive cho riêng nó, nên vòng lặp publish đã dừng trông giống hệt một nhà máy mà không gì thay đổi. Sau khi subscription yên lặng mười chu kỳ publish (ít nhất ba mươi giây), trình điều khiển đọc mọi nút một lần và so với những gì subscription đã đưa lần cuối. Nếu bất kỳ nút nào khác về giá trị hoặc chất lượng, máy chủ đang giữ thứ mà lẽ ra nó đã gửi. Khi đó trình điều khiển ghi cảnh báo, xóa subscription và đọc ở mỗi lần polling cho đến khi thiết bị kết nối lại. Nếu chúng khớp, nó tiếp tục, và kiểm tra lại sau cùng khoảng yên lặng đó. Subscription yên lặng mà khỏe mạnh tốn một lần đọc theo lô mỗi ba mươi giây.
 
 **Hãy địa chỉ hóa các node bằng namespace URI.** Điều này quan trọng hơn vẻ ngoài của nó:
 
@@ -50,13 +54,13 @@ Một chuỗi trơn không được chấp nhận làm địa chỉ. Đọc như
 
 **Discover tags khai báo mỗi tag theo kiểu mà máy chủ nói node đang giữ**: Boolean là `bool`, các kiểu số nguyên giữ nguyên độ rộng (`int16`, `uint16`, `int32`, `uint32`, `int64`, `uint64`; SByte và Byte lên cỡ kế tiếp), Float và Double là `float`, còn String, DateTime, LocalizedText và các kiểu khác mà trình điều khiển đọc dưới dạng văn bản là `string`. Một kiểu mà máy chủ không nói ra, hoặc không có tên nào tốt hơn (kiểu liệt kê, cấu trúc), vẫn là `float`. Trước công việc Ignition bên dưới, mọi tag được phát hiện đều là `float`. Trình điều khiển vẫn đọc được văn bản của node String, nhưng tag nói là float, và máy chủ OPC UA của chính Gateway phát hành tag theo kiểu đã khai báo, nên client của máy chủ đó nhận `Bad_TypeMismatch`. Ignition hiển thị `System_Status` của Emberburn đúng như vậy. Các tag nhập trước bản sửa giữ nguyên kiểu: hãy tự đổi tag văn bản sang `string`.
 
-Cấu hình: các tùy chọn bảo mật, danh tính và chứng chỉ được mô tả ở [OPC UA: bảo mật và thông tin xác thực](#opc-ua-bảo-mật-và-thông-tin-xác-thực). Phần còn lại là `subscribe`, `publishIntervalMs`, `samplingIntervalMs`, `queueSize`, `sessionTimeoutMs`, `browseMaxNodes`, `browseRoot` và `browseServerNodes`. Một tên tùy chọn mà trình điều khiển không biết là một lỗi liệt kê những tên nó biết, không phải một cài đặt bị lặng lẽ bỏ qua: nếu không, lỗi gõ ở `securityMode` sẽ kết nối không có bảo mật nào và trông hệt như một thiết bị đang chạy tốt.
+Cấu hình: các tùy chọn bảo mật, danh tính và chứng chỉ được mô tả ở [OPC UA: bảo mật và thông tin xác thực](#opc-ua-bảo-mật-và-thông-tin-xác-thực). Những tùy chọn còn lại là `subscribe`, `publishIntervalMs`, `samplingIntervalMs`, `queueSize`, `sessionTimeoutMs`, `browseMaxNodes`, `browseRoot` và `browseServerNodes`. Tên tùy chọn mà trình điều khiển không biết là một lỗi liệt kê những tên nó biết. Nó không bao giờ là cài đặt bị lặng lẽ bỏ qua, vì lỗi gõ trong `securityMode` nếu không sẽ kết nối mà không có bảo mật nào và trông giống hệt một thiết bị đang hoạt động.
 
 **Discover tags bỏ qua đối tượng `Server` của chính máy chủ** (`i=2253`: trạng thái, khả năng, chẩn đoán, mảng namespace và cấu hình). Mọi máy chủ OPC UA đều có đối tượng này, và nó có thể là hàng trăm biến lẫn với biến của nhà máy. Đặt `browseServerNodes` thành `true` trên thiết bị để lấy lại chúng, hoặc đặt `browseRoot` thành `i=2253` để chủ động nhìn vào bên trong; một lần duyệt bắt đầu từ đó vẫn đi hết.
 
 ### OPC UA: bảo mật và thông tin xác thực
 
-Cho đến 4.15.0, trình điều khiển chỉ tạo được kết nối ẩn danh, không bảo mật, và không kết nối được với bất kỳ máy chủ nào tuân theo đặc tả: nó không hỏi máy chủ cung cấp chính sách token danh tính nào, nên gửi một id chính sách token rỗng mà máy chủ tuân thủ sẽ từ chối. Điều đó gồm cả máy chủ OPC UA của chính HotLoop. Giờ trình điều khiển phát hiện các endpoint của máy chủ, chọn endpoint khớp với thiết bị và gửi lại id chính sách mà endpoint đó liệt kê.
+Cho đến 4.15.0, trình điều khiển chỉ tạo kết nối ẩn danh, không bảo mật, và thất bại với mọi máy chủ tuân theo đặc tả. Nó không bao giờ hỏi máy chủ những chính sách token danh tính nào được đưa ra, nên gửi id chính sách token rỗng, thứ mà máy chủ tuân thủ từ chối. Điều đó gồm cả máy chủ OPC UA của chính HotLoop. Giờ trình điều khiển khám phá các endpoint của máy chủ, chọn một cái khớp thiết bị, và lặp lại id chính sách mà endpoint đó liệt kê.
 
 #### Tùy chọn thiết bị
 
@@ -76,7 +80,7 @@ Một thiết bị không đặt cái nào trong số này vẫn như trước n
 
 #### Cách trình điều khiển chọn endpoint
 
-Trình điều khiển hỏi máy chủ các endpoint của nó qua một kênh không bảo mật, điều mà đặc tả yêu cầu máy chủ cho phép để phục vụ việc khám phá và không mang bí mật nào, vì danh sách endpoint vốn công khai. Nó giữ lại các endpoint có chế độ bảo mật và chính sách khớp với thiết bị, và trong số đó chọn chính sách token cho danh tính của thiết bị (ẩn danh, hoặc tên người dùng khi có `username`). Token danh tính nó gửi sau đó mang id chính sách mà endpoint đó đã liệt kê; nó không bao giờ gửi id rỗng.
+Trình điều khiển hỏi máy chủ các endpoint của nó qua kênh không bảo mật. Đặc tả yêu cầu máy chủ cho phép điều đó để khám phá, và nó không mang gì bí mật, vì danh sách endpoint vốn công khai. Nó giữ các endpoint có chế độ và chính sách bảo mật khớp thiết bị, và trong số đó là chính sách token cho danh tính của thiết bị (ẩn danh, hoặc tên người dùng khi đặt `username`). Token danh tính mà nó gửi sau đó mang id chính sách mà endpoint đó liệt kê; nó không bao giờ gửi cái rỗng.
 
 - **Nó không bao giờ chọn `Basic128Rsa15` hay `Basic256`.** Cả hai đều bị OPC Foundation đánh dấu lỗi thời. Điều này đúng cả khi một trong hai có mức bảo mật cao nhất trong danh sách, cách máy chủ xếp hạng chúng, lẫn khi nó là thứ duy nhất máy chủ đưa ra, và khi đó kết nối thất bại với lỗi nói rõ như vậy. Không thể cấu hình thiết bị để dùng một trong hai, và một chính sách token mã hóa mật khẩu bằng chúng cũng bị từ chối. Máy chủ của chính HotLoop đưa ra cả hai bên cạnh các chính sách hiện đại và không thể tắt, nên điều này được thực hiện trên một máy chủ thật, và các bài kiểm tra xác nhận URI của cả hai chính sách không xuất hiện trong những gì trình điều khiển gửi.
 - **Khi thiết bị không nêu chính sách, nó ưu tiên `Basic256Sha256`, rồi `Aes128_Sha256_RsaOaep`, rồi `Aes256_Sha256_RsaPss`**, bất kể máy chủ cho chúng mức bảo mật nào. Thứ tự dựa vào mức độ phổ biến của từng cái, không phải độ mạnh. Một số máy chủ không mở được kênh với `Aes256_Sha256_RsaPss` và đóng kết nối mà không nói lý do, nên nó chỉ được dùng khi thiết bị nêu tên nó.
@@ -354,7 +358,7 @@ coil:5                      a single coil
 
 **Địa chỉ** là thô và bắt đầu từ không. Nếu bản vẽ của bạn dùng cách đánh số truyền thống kiểu 40001, hãy đặt `oneBased: true` và viết các số từ bản vẽ: `holding:40021` và `holding:400021` đều là thanh ghi 20, `input:30002` là thanh ghi đầu vào 1, và một `holding:21` trơn cũng là thanh ghi 20. Sai lệch một đơn vị là lỗi Modbus lâu đời nhất.
 
-Các lần đọc được gộp thành khối: các thanh ghi liền kề và gần kề trở thành một yêu cầu. `maxGap` kiểm soát bao nhiêu thanh ghi không dùng đáng đọc để tránh một lượt đi về thứ hai (mặc định 8), `maxBlock` giới hạn một yêu cầu đơn (mặc định 120, trần của giao thức là 125).
+Các lần đọc được gộp thành khối: thanh ghi liền kề và gần liền kề trở thành một yêu cầu. `maxGap` điều khiển bao nhiêu thanh ghi không dùng đáng để đọc nhằm tránh một vòng đi về thứ hai (mặc định 8), và `maxBlock` giới hạn một yêu cầu (mặc định 120, trần của giao thức 125). `maxBitBlock` làm điều tương tự cho coil và discrete input (mặc định bằng `maxBlock`, trần của giao thức 2000). Khi một hộp có một cổng mang nhiều VLAN dùng lại cùng subnet, `networkInterface` gắn socket của thiết bị vào một trong số đó, như `enp2s0.14`, để mọi yêu cầu rời đi trên VLAN bạn đã nêu.
 
 Ghi một bit đơn của holding register là đọc-sửa-ghi, vì Modbus không có thao tác đặt bit nguyên tử ở đó. Mười lăm bit còn lại được giữ nguyên.
 
@@ -437,6 +441,7 @@ Phương án gom mọi thứ, cho đồng hồ năng lượng, cảm biến môi
 power.kw                      nested fields
 readings[0].value             array indexing
 zones[name=Zone1].temp        select an array element by a field value
+result[metric.container=web].value[1]   select by a field inside the element (a Prometheus query answer)
 $.data.temperature            a leading $. is accepted
 ```
 
@@ -453,6 +458,36 @@ Chính máy mà HotLoop đang chạy, như một thiết bị chỉ đọc: `cpu
 Các IED trạm biến áp, được đọc qua MMS trên TCP 102. Thêm một thiết bị với giao thức `iec61850` và địa chỉ của IED (cổng mặc định là 102). Địa chỉ của một thẻ là tham chiếu đối tượng của thuộc tính dữ liệu kèm ràng buộc chức năng trong ngoặc vuông: `IED1PROT/MMXU1.TotW.mag.f[MX]` là thiết bị logic `IED1PROT`, nút logic `MMXU1`, đối tượng dữ liệu `TotW`, thuộc tính `mag.f`, ràng buộc `MX`. Dạng MMS mà IED liệt kê (`IED1PROT/MMXU1$MX$TotW$mag$f`) cũng dùng được. Duyệt liệt kê mọi biến của mọi thiết bị logic, dưới dạng địa chỉ mà một thẻ có thể dùng, bỏ qua các điều khiển (`CO`) và cài đặt (`SP`).
 
 Một số thực được đọc như chính nó, một số nguyên hoặc bool như một con số, một điểm đôi như vị trí của máy cắt như con số mà hai bit của nó tạo thành (`01` tắt là 1, `10` bật là 2, các bit trong văn bản), và một dấu thời gian như số giây kèm thời điểm trong văn bản. Một biến mà IED từ chối được đọc với chất lượng xấu cùng lý do của IED, trong khi các biến khác trong cùng yêu cầu vẫn tốt. Các lần ghi bị từ chối: dịch vụ điều khiển Operate không thuộc driver này.
+
+### Máy in Bambu Lab
+
+HotLoop nói chuyện với máy in Bambu Lab X1, P1, A1 hoặc H2 qua MQTT cục bộ của chính máy in. Không có đám mây và không có broker của chúng tôi ở giữa. Thêm một thiết bị với giao thức `bambu`, địa chỉ của máy in, và `{"serial":"<serial number>","accessCode":"<LAN access code from the printer's screen>"}`.
+
+Trình điều khiển kết nối tới cổng 8883 với tên `bblp`. Nó kiểm tra chứng chỉ của máy in với CA của Bambu, lấy serial làm tên máy chủ. Nó hỏi toàn bộ trạng thái một lần và giữ một bản gộp của mọi báo cáo. Nhờ vậy báo cáo từng phần của P1 và báo cáo đầy đủ của X1 đọc giống nhau.
+
+Các tag tự thêm vào:
+
+- State: 0 nghỉ, 1 chuẩn bị hoặc đang in, 2 tạm dừng, 3 thất bại, 4 hoàn tất. Từ riêng của máy in nằm bên cạnh.
+- Tool0Temp và Tool0Target, BedTemp và BedTarget, ChamberTemp.
+- Progress, Layer, LayerTotal, PrintTimeLeft (phút), File và SpeedLevel.
+- Ba quạt, WifiSignal, ErrorCode, HmsList và AmsActiveTray.
+- DeveloperMode, từ trường `fun` của chính máy in.
+- Notice: các thông báo HMS của máy in bằng lời dễ hiểu.
+- Job: tên công việc, hoặc "No job".
+- Filament nói bằng lời bên trong một khe AMS có gì, như "PLA, red" hoặc "Empty". Bạn nhận một tag cho mỗi khe máy in báo cáo.
+- Type, Color và Remain cho mỗi khe, cùng độ ẩm và nhiệt độ cho mỗi bộ AMS.
+
+Tên trạng thái khớp với collector máy in của dashboard EmberNET, nên một thẻ Glass dùng được cho cả hai.
+
+Thông báo cấp phép của Bambu nói các bản đẩy trạng thái không cần cấp phép. Bắt đầu in, chuyển động, nhiệt độ, quạt và cài đặt AMS thì cần. Ngoại lệ là máy in ở chế độ LAN Only với Developer Mode bật. Các tag điều khiển là:
+
+- JobControl: pause, resume hoặc stop.
+- NozzleSet: 0 đến 300.
+- BedSet: 0 đến 120.
+- SpeedSet: 1 đến 4.
+- LightSet: đèn buồng.
+
+Chúng chỉ đọc cho đến khi một người kích hoạt. Chúng đi qua cổng ghi như mọi tag, và mỗi cái chờ máy in trả lời. G-code cho một nhiệt độ được dựng từ một số đã kiểm tra: không tag nào nhận G-code từ con người. Khi máy in kết nối, trình điều khiển gửi một yêu cầu, cho toàn bộ trạng thái (`pushall`). Nó không gửi gì cần xác minh lệnh của Bambu. Máy in tắt Developer Mode trả lời lệnh như vậy bằng HMS 0500-0500-0001-0007 trên màn hình. Khi thông báo đó nằm trong danh sách, Notice nói bằng lời dễ hiểu. Nó bảo bật LAN Only và Developer Mode. Khi Developer Mode đã bật, nó bảo khởi động lại máy in để xóa thông báo. Bắt đầu một lần in (tải lên FTPS và `project_file`) là bước kế tiếp và chưa có trong trình điều khiển này.
 
 ### Shelly
 
@@ -482,7 +517,7 @@ Mạng nhà máy như một thiết bị: một site trên một bộ điều kh
 
 ### UniFi Protect
 
-Camera, cảm biến, đèn và còi của một Protect NVR, qua Protect Integration API với khóa API từ trang Integrations của console (khóa đặt trong `{"apiKey":"..."}`, được niêm phong như mật khẩu console, và chứng chỉ được ghim bằng `certFingerprint` như với UniFi Network). Thêm thiết bị với giao thức `unifi-protect` và địa chỉ của console. Các tag tự thêm vào, chỉ đọc cho đến khi được lên cò: `cam.<id>.online`, `.motion`, và `.smart_person`, `.smart_vehicle`, `.smart_package`, `.smart_licensePlate`, `.smart_face` và `.smart_animal` cho các loại camera hỗ trợ; `sen.<id>.online`, `.open`, `.motion`, `.leak`, `.tamper`, `.temp_c`, `.humidity_pct`, `.light_lux`; `light.<id>.online`, `.on`, `.motion`; `siren.<id>.online`. Chuyển động và nhận diện thông minh của camera đến từ websocket sự kiện của console, vì bản ghi REST không có, nên chúng đọc ra lỗi, không bao giờ là "không có chuyển động", khi nó ngừng. Mọi sự kiện đều nằm trong nhật ký dưới thiết bị. `.play` của còi được lên cò để ghi (`true` phát, `false` dừng), và `alarm.<trigger>.fire` cũng vậy, nó gửi webhook của trình quản lý báo động cho id bộ kích hoạt mà người dùng đã tạo trong Protect, nên một báo động HotLoop ghi vào nó khiến các camera ghi hình. Ảnh chụp của một camera là `GET /api/unifi-protect/<device>/cameras/<camera>/snapshot`, một JPEG được lấy khi được yêu cầu. Xây từ tài liệu OpenAPI của Ubiquiti cho Protect 7.4.102; chưa chạy với console. Xem [UniFi Network](/vi/iot/unifi/#unifi-protect).
+Camera, cảm biến, đèn và còi của một Protect NVR, qua Protect Integration API với API key từ trang Integrations của bảng điều khiển (khóa đặt trong `{"apiKey":"..."}`, được niêm phong như mật khẩu bảng điều khiển, và chứng chỉ được ghim bằng `certFingerprint` như với UniFi Network). Thêm thiết bị với giao thức `unifi-protect` và địa chỉ của bảng điều khiển. Các tag tự thêm vào, chỉ đọc cho đến khi được kích hoạt: `cam.<id>.online`, `.motion`, và `.smart_person`, `.smart_vehicle`, `.smart_package`, `.smart_licensePlate`, `.smart_face` và `.smart_animal` cho các loại mà camera hỗ trợ; `sen.<id>.online`, `.open`, `.motion`, `.leak`, `.tamper`, `.temp_c`, `.humidity_pct`, `.light_lux`; `light.<id>.online`, `.on`, `.motion`; `siren.<id>.online`. Chuyển động và các phát hiện thông minh của camera đến từ websocket sự kiện của bảng điều khiển, vì bản ghi REST không có, nên chúng đọc là xấu, không bao giờ là "không có chuyển động", khi nó ngừng. Mọi sự kiện đều nằm trong logbook dưới thiết bị. `.play` của còi được kích hoạt để ghi (`true` phát, `false` dừng), và `alarm.<trigger>.fire` cũng vậy, nó gửi webhook của alarm manager cho trigger id mà người dùng đã tạo trong Protect, nên báo động HotLoop ghi vào nó sẽ làm camera ghi hình. Ảnh chụp của camera là `GET /api/unifi-protect/<device>/cameras/<camera>/snapshot`, một JPEG được lấy khi có yêu cầu. Báo động nâng lên trên tag của camera (`cam.<id>.motion` và các tag còn lại) được gửi qua email kèm ảnh chụp hiện tại của camera đó dưới dạng JPEG; camera không trả lời trong hai giây thì email giữ nguyên như cũ. Danh sách của bản thay thế và các lệnh gọi của trình điều khiển được một bài kiểm thử buộc theo tài liệu OpenAPI của Ubiquiti cho Protect 7.4.119; trình điều khiển ban đầu được viết cho 7.4.102 và đường dẫn của nó giống nhau ở cả hai. Chưa được chạy với một bảng điều khiển. Xem [UniFi Network](/vi/iot/unifi/#unifi-protect).
 
 ### UniFi Access
 
@@ -618,7 +653,7 @@ Bất kỳ tùy chọn nào khác có tên trông giống một thông tin xác 
 
 1. **Devices → Add device.** Chọn giao thức, cho nó một địa chỉ.
 2. **Discover tags** ở nơi giao thức hỗ trợ: OPC UA, EtherNet/IP, MTConnect, MQTT (sau một Sparkplug birth), HTTP, SNMP, BACnet/IP, CODESYS. Modbus và S7comm không thể liệt kê các điểm của chính chúng, nên hãy khai báo chúng từ tài liệu của thiết bị.
-3. Các tag được nhập được tạo ở dạng **chỉ đọc**. Một điểm mà thiết bị tình cờ lộ ra không phải là một điểm mà ai đó đã quyết định có thể bị ra lệnh. Hãy đánh dấu từng tag là ghi được, từng cái một, một cách có chủ ý.
+3. Các tag nhập vào được tạo **chỉ đọc**. Một điểm mà thiết bị tình cờ phơi ra không phải là điểm mà ai đó đã quyết định cho phép ra lệnh. Hãy đánh dấu tag là ghi được từng cái một, có chủ ý.
 4. Đặt `scale` và `offset` cho các số đếm thô: `engineering = raw × scale + offset`. Nếu thiết bị đo gửi một mã khi một kênh chết hoặc ngoài dải, hãy liệt kê nó trong [Giá trị không có dữ liệu](#giá-trị-không-có-dữ-liệu) để nó đọc là bad thay vì là một con số.
 5. Đặt một `deadband` cho bất cứ thứ gì nhiễu. Nó chặn việc ghi vào historian cho các thay đổi quá nhỏ để đáng kể, và nếu không có nó, một cảm biến 12 bit rung ở bit cuối sẽ ghi một hàng ở mỗi lần quét mãi mãi.
 

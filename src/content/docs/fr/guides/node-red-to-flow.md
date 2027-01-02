@@ -9,7 +9,7 @@ Vous l'avez construit dans Node-RED et ça marche. Faites tourner le même flows
 
 ## Une alternative à Node-RED que vous pouvez mettre en production
 
-L'éparpillement de Node-RED vous coûte cher. HotLoop reprend les mêmes connexions dans un système qui vous appartient, avec 20 pilotes natifs et des écrans HotLoop Glass. [Configurez une démo gratuite](https://hotloop.io/free-demo/).
+Le fouillis de Node-RED vous coûte cher. HotLoop reprend les mêmes connexions dans un système qui vous appartient, avec 21 pilotes natifs et des écrans HotLoop Glass. [Lancez une démo gratuite](https://hotloop.io/free-demo/).
 
 ## Une IHM Node-RED que vous pouvez mettre en production
 

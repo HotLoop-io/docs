@@ -5,20 +5,17 @@ description: "Add a Shelly of any generation by address. Every switch, light, sh
 editUrl: false
 ---
 
-Plug a Shelly in and give HotLoop its address. Every switch, light, shutter, input, power meter and sensor it has shows up as a tag. There is no broker and no cloud in between. Flip a relay at the wall and HotLoop knows in the same moment.
+Plug a Shelly in and give HotLoop its address. Every switch, light, shutter, input, power meter and sensor it has shows up as a tag. There is no broker and no cloud in between. Flip a relay at the wall and HotLoop sees it in the same moment.
 
-Every generation works. Gen2, Gen3 and Gen4 devices speak HotLoop's native connection (an HTTP call and a live websocket). The original Gen1 devices are read over their own HTTP interface. That covers the Shelly 1, 1PM, 2.5, Plug S, Dimmer and the rest of the first range.
+Every generation works. Gen2, Gen3 and Gen4 devices speak HotLoop's native connection, which is an HTTP call and a live websocket. The original Gen1 devices are read over their own HTTP interface. That covers the Shelly 1, 1PM, 2.5, Plug S, Dimmer and the rest of the first range.
 
-## Add one
+## Add a Shelly in three steps
 
 1. Add a device with the protocol `shelly` and the Shelly's host name or IP address.
-2. If you set a login on it, put `{"password":"..."}` in the device options. The
-   user is `admin`. A Gen2 or later device is answered with its own digest login and
-   a Gen1 device with Basic.
-3. The tags add themselves on the next poll. Nothing is armed for writing until a
-   person arms it.
+2. If you set a login on it, put `{"password":"..."}` in the device options. The user is `admin`. A Gen2 or later device is answered with its own digest login, and a Gen1 device with Basic.
+3. The tags add themselves on the next poll. Nothing is armed for writing until a person arms it.
 
-## What you get
+## Every component becomes the tags you expect
 
 | Component | Tags |
 |---|---|
@@ -33,13 +30,12 @@ Every generation works. Gen2, Gen3 and Gen4 devices speak HotLoop's native conne
 
 A field a device does not send is not made a tag. So a Shelly with no power meter has no power tags.
 
-Energy counters from a Gen1 device (which count Watt-minutes) are given in Wh like
-every other.
+Energy counters from a Gen1 device, which count Watt-minutes, are given in Wh like every other.
 
-## Control
+## Arm a tag and HotLoop sends the command through Safe writes
 
-Arm a tag for writing and HotLoop sends the command through Safe writes like any other write. That covers a switch or relay's `output` and a light's `output` and `brightness`. It covers a cover's `current_pos` and a thermostat's target. Writing a value the device would refuse (a brightness of 140) is refused before it leaves.
+Arm a tag for writing and HotLoop sends the command through Safe writes like any other write. That covers a switch or relay's `output` and a light's `output` and `brightness`. It covers a cover's `current_pos` and a thermostat's target. Writing a value the device would refuse, such as a brightness of 140, is refused before it leaves.
 
-## The moment it happens
+## A change reaches the tag the moment it happens
 
 A Gen2 or later Shelly keeps a websocket open to HotLoop. A change in any component reaches the tag at once. A button press ("input:0 double push") is in the logbook under the device. While the websocket is up, the regular poll costs the Shelly nothing. If the websocket drops, HotLoop reads the device over HTTP until it is back. So a tag never goes stale for a reason nobody saw.

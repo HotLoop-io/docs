@@ -5,20 +5,11 @@ description: "A product grade's setpoints applied in one go: checked whole, refu
 editUrl: false
 ---
 
-A recipe is a set of values that go out to the plant together. Grade A's zone
-temperatures, line speed and die gap. The changeover to the 500 ml bottle. The
-night setback. Every plant has these, and every plant has a laminated sheet
-somewhere with the numbers on it and an operator typing them in one at a time,
-and every plant has the story about the night one of them got typed in wrong.
+Every plant has a laminated sheet somewhere with the numbers for grade A: zone temperatures, line speed and die gap. An operator types them in one at a time. Every plant has the story about the night one of them went in wrong. The same goes for the changeover to the 500 ml bottle and the night setback.
 
-So the numbers live here instead, and they go out in one go: checked whole
-first, sent in order, read back from the device afterwards, every one of them
-on the record. Every recipe is also an
-entity, `scene.<id>`. It's built for equipment that can hurt somebody,
-which is why most of this page is about what happens when something goes
-wrong.
+A recipe keeps those numbers in HotLoop and sends them out together. They are checked whole first and sent in order. Each one is read back from the device afterwards, and every one is on the record. Every recipe is also an entity, `scene.<id>`. It is built for equipment that can hurt somebody. That is why most of this page is about what happens when something goes wrong.
 
-## What one looks like
+## A recipe is a set of values, in order, with a check on each
 
 ```json
 {
@@ -42,27 +33,16 @@ wrong.
 }
 ```
 
-- **`id`** is lowercase letters, digits and underscores, starting with a
-  letter. It is its entity's object id, `scene.grade_a`, and never changes.
-- **`equipment_id`** is the node of the equipment tree the recipe belongs to,
-  for finding it. The Recipes screen groups by it. Leave it out for a recipe of
-  the whole plant.
-- **`params`** are what an application takes: the same typed fields a script
-  has (`model.Field`: `number` with `min`, `max`, `step` and `unit`, `text`,
-  `boolean`, `select`, `entity`, `duration`, `alarm`, `tag`). A target reads
-  one as `vars.<name>` in a `data_expressions` entry.
-- **`precondition`** is an expression in the automation language that must be
-  true for the recipe to start. Leave it out and there is none.
-- **`targets`** are the values, **in the order they go out**. Each is an
-  entity, the service that sets it, and that service's data, as a value
-  (`data`) or computed from the parameters (`data_expressions`). Up to 200.
-- **`verify_sec`** is how long each written value is given to show up in a
-  reading from the device. 1 to 600, default 10.
+* **`id`** is lowercase letters, digits and underscores, starting with a letter. It is its entity's object id, `scene.grade_a`, and never changes.
+* **`equipment_id`** is the node of the equipment tree the recipe belongs to, for finding it. The Recipes screen groups by it. Leave it out for a recipe of the whole plant.
+* **`params`** are what an application takes. They are the same typed fields a script has. The types are `number` with `min`, `max`, `step` and `unit`, then `text`, `boolean`, `select`, `entity`, `duration`, `alarm` and `tag`. A target reads one as `vars.<name>` in a `data_expressions` entry.
+* **`precondition`** is an expression in the automation language that must be true for the recipe to start. Leave it out and there is none.
+* **`targets`** are the values, **in the order they go out**. Each is an entity, the service that sets it, and that service's data. The data is a value (`data`) or computed from the parameters (`data_expressions`). You can have up to 200.
+* **`verify_sec`** is how long each written value is given to show up in a reading from the device. It runs from 1 to 600, and the default is 10.
 
-### What a target can be
+### A target sets a value, never an action
 
-A recipe **sets values**. The services it takes are the ones that leave
-equipment holding a value:
+A recipe **sets values**. It takes the services that leave equipment holding a value:
 
 | Domain | Services |
 |---|---|
@@ -74,74 +54,58 @@ equipment holding a value:
 | `motor` | `set_speed` |
 | `loop` | `set_setpoint`, `set_mode` |
 
-A button press, a motor start, a counter reset, a valve stop: refused when you
-save. Those are actions, not values, and they belong in a
-[script](/iot/scripts/). "Apply grade A" pressing a reset button every time
-somebody applies it is not what anybody means by a recipe, and the day it
-happens during a run is the day you find out. Toggle is refused too: a recipe
-that flips a switch does the opposite thing every other time.
+A button press, a motor start, a counter reset and a valve stop are refused when you save. Those are actions, not values, and they belong in a [script](/iot/scripts/). "Apply grade A" would press a reset button every time somebody applies it. Nobody means that by a recipe, and the day it happens during a run is the day you find out. Toggle is refused too, because a recipe that flips a switch does the opposite thing every other time.
 
-A target's entity has to exist when you save, its expressions have to
-compile, and the same entity cannot be set twice by the same service (two
-values for one setting, and which one wins would depend on an order nobody
-reads). A loop's mode and its setpoint are two settings and both can be set;
-set the mode first, because a setpoint for auto means nothing to a loop left
-in manual.
+HotLoop checks three more things when you save:
 
-## Applying one
+* A target's entity has to exist.
+* Its expressions have to compile.
+* The same entity cannot be set twice by the same service. Two values for one setting would leave the winner to an order nobody reads.
 
-From the Recipes screen, the recipe's tile on the Entities screen, a rule's or
-a script's `apply_recipe` step, MCP's `apply_recipe`, or
-`POST /api/services/scene/turn_on`. Every one of them does exactly this:
+A loop's mode and its setpoint are two settings, and both can be set. Set the mode first, because a setpoint for auto means nothing to a loop left in manual.
+
+## Apply a recipe from the screen, a tile, a rule, a script, or an agent
+
+You apply one from any of these, and every one of them does exactly what follows:
+
+* The Recipes screen.
+* The recipe's tile on the Entities screen.
+* A rule's or a script's `apply_recipe` step.
+* MCP's `apply_recipe`.
+* `POST /api/services/scene/turn_on`.
 
 ### 1. Checked whole, refused whole
 
-Before a single value goes anywhere:
+Before a single value goes anywhere, HotLoop checks all of this:
 
-- The parameters are checked against their fields. **A value is never moved
-  to fit.** 450 on a field whose maximum is 400 is refused, not clamped to
-  400. `"250"` for a number is refused, not parsed. 255 on a step of 10 is
-  refused, not rounded. The number that goes to the plant is exactly the one
-  somebody entered, or nothing goes.
-- The recipe's own permission, when it names one (below), and the MCP write
-  switches, for an agent.
-- The precondition is evaluated against the plant as it is now.
-- Every data expression is evaluated. One that fails refuses the recipe; a
-  target is never sent without the value it was meant to have.
-- Nothing else in this process may be writing to one of its entities (below).
-- **Every target is put to Safe writes' own checks**, the same ones its
-  write will meet: writes on, the tag writable, the value in the tag's range,
-  the entity enabled and happy with the value (its step, its options, a loop
-  in manual for its output), the device connected. `Services.Check`, which for
-  a tag is `runtime.Manager.CheckWrite`. Nothing is written or audited.
+* The parameters are checked against their fields. **A value is never moved to fit.** The number that goes to the plant is exactly the one somebody entered, or nothing goes. For example, 450 on a field whose maximum is 400 is refused, not clamped to 400. `"250"` for a number is refused, not parsed. 255 on a step of 10 is refused, not rounded.
+* The recipe's own permission, when it names one (below), and the MCP write switches, for an agent.
+* The precondition, evaluated against the plant as it is now.
+* Every data expression. One that fails refuses the recipe, because a target is never sent without the value it was meant to have.
+* Nothing else in this process is writing to one of its entities (see Overlap below).
+* **Every target, against the same Safe writes checks its write will meet, with nothing written or audited.** The checks are:
 
-**If anything fails, the whole recipe is refused and nothing is written.**
-Not the first ten targets and then a refusal. Nothing. And you get every
-reason, not just the first: an operator told one problem fixes it and is told
-the next, and a recipe of forty targets should be fixed in one go. Each target
-says which it was: `would_write`, `refused` with the gate's words, or
-`not_sent`.
+* Writes are on.
+* The tag is writable.
+* The value is in the tag's range.
+* The entity is enabled and accepts the value. That covers its step, its options and a loop in manual for its output.
+* The device is connected.
 
-### 2. Written in order, one call id, never rolled back
+**If anything fails, the whole recipe is refused and nothing is written.** You never get the first ten targets and then a refusal. You get every reason, not just the first, so an operator fixes a forty-target recipe in one go. Each target says which it was: `would_write`, `refused` with the gate's words, or `not_sent`.
 
-Then the targets go out in order, each through `Services.Call` and so through
-`runtime.Manager.Write`, Safe writes. There is no side door. Every
-write carries the application's **call id**, so the whole application is
-`GET /api/writes?call=<id>`, in the audit trail, next to every other write
-the plant ever took.
+### 2. Written in order, under one call id, and never rolled back
 
-A check can pass and the write still fail a moment later. A PLC answers a
-write with an exception. A cable gets kicked. Somebody disarms a tag between
-the check and the write. **The first target that does not go through stops
-the application.** The ones after it are not sent, and say `skipped`.
+Then the targets go out in order, each through Safe writes, and there is no side door. Every write carries the application's **call id**. You find the whole application with `GET /api/writes?call=<id>`, in the audit trail next to every other write.
 
-**Nothing already written is undone.** This is deliberate, and it is the rule
-every HotLoop write follows. Undoing is itself a write: made without anybody
-asking for it, to equipment that has already moved, based on what we think
-the value was before, at the exact moment something has just proved the plant
-is not behaving the way we expected. That is how a half-applied recipe becomes
-a fully confused line. Deciding what to do about a half-applied recipe is the
-operator's job, and they get exactly the information to do it with:
+A check can pass and the write still fail a moment later. A PLC can answer a write with an exception. A cable can get kicked, or somebody can disarm a tag between the check and the write. **The first target that does not go through stops the application.** The ones after it are not sent, and they say `skipped`.
+
+**Nothing already written is undone.** This is deliberate and follows the rule every HotLoop write follows, because undoing is itself a write:
+
+* It is made without anybody asking for it.
+* It lands on equipment that has already moved.
+* It lands at the moment something has just proved the plant is not behaving as expected.
+
+That is how a half-applied recipe becomes a fully confused line. Deciding what to do about it is the operator's job. The operator gets exactly the information to do it with:
 
 ```text
 PARTIAL v3: 2 of 5 written before one failed, nothing undone
@@ -152,195 +116,143 @@ PARTIAL v3: 2 of 5 written before one failed, nothing undone
   5. select_option input_select.product: skipped
 ```
 
-A target is `written`, `failed` (it went out and the device said no, or said
-nothing, so whether it took is not known), `not_sent` (the gate turned it away
-at the last moment), or `skipped`. The application is `applied` (every target
-written), `partial` (some were), or `failed` (the first one was not).
+Each target ends in one of four states:
 
-The Recipes screen then offers **Apply the remaining targets**. That is a new
-application, of the targets that were not written, with the same version and
-parameters, checked whole again first, audited under a call id of its own,
-with `application:<id>` as its parent so the two are found together. It is
-never automatic. Somebody looks at what happened, fixes whatever stopped it,
-and presses the button.
+* `written`.
+* `failed`: it went out and the device said no, or said nothing, so whether it took is not known.
+* `not_sent`: the gate turned it away at the last moment.
+* `skipped`.
 
-### 3. Read back
+The application is `applied` when every target was written. It is `partial` when some were, and `failed` when the first one was not.
 
-Written is not the same as taken. A PLC can accept a write and its own logic
-overwrite it on the next scan. A scaled register can take 12.34 and hold 12.3.
-So after the last write, each written value is read back:
+The Recipes screen then offers **Apply the remaining targets**. That is a new application of the targets that were not written, with the same version and parameters. It is checked whole again first and audited under a call id of its own. Its parent is `application:<id>`, so the two are found together. It is never automatic. Somebody looks at what happened, fixes whatever stopped it, and presses the button.
 
-- for a target on a device, only from a reading **taken after its write**, so
-  the cache remembering what the device said before cannot confirm anything;
-- from the entity's state, or for a valve, a motor and a loop, the attribute
-  the service sets (`current_position`, `speed`, `setpoint`, `mode`);
-- a number within a millionth of itself (a float register gives 0.1 back as
-  0.10000000149, which is the same setpoint), anything else exactly.
+### 3. Read back, because written is not the same as taken
 
-Each written target is **`verified`** once it reads back, or **`unconfirmed`**
-if it has not within `verify_sec`, with what was read instead:
+A PLC can accept a write and its own logic can overwrite it on the next scan. A scaled register can take 12.34 and hold 12.3. So after the last write, HotLoop reads each written value back:
+
+* For a target on a device, it accepts only a reading **taken after the write**. The cache remembering what the device said before cannot confirm anything.
+* It reads from the entity's state. For a valve, a motor and a loop it reads the attribute the service sets, so one of these:
+
+* `current_position`, `speed`, `setpoint` or `mode`.
+
+* A number matches within a millionth of itself. A float register gives 0.1 back as 0.10000000149, which is the same setpoint. Anything else matches exactly.
+
+Each written target is **`verified`** once it reads back. It is **`unconfirmed`** if it has not within `verify_sec`, and the line says what was read instead:
 
 ```text
   3. set_value number.line_02_speed: written, unconfirmed (not confirmed within 10s: read back 240, not 250)
 ```
 
-Unconfirmed is shown **amber**, never green, on the Recipes screen, and it is
-a warning in the logbook and the system log. It is not a failure: the value went out and the
-device accepted it, and the application is still `applied`. It is a flag that
-says go and look, because it may not have taken. A helper holds its own value,
-so a helper target is verified straight from it.
+Unconfirmed shows **amber**, never green, on the Recipes screen. It is a warning in the logbook and the system log. It is not a failure, because the value went out, the device accepted it, and the application is still `applied`. It is a flag that says go and look, because the device has not shown the value yet. A helper holds its own value, so a helper target is verified straight from it.
 
-The answer comes back once the read-back is done, so applying a recipe takes
-up to `verify_sec`.
+The answer comes back once the read-back is done, so applying a recipe takes up to `verify_sec`.
 
-## Overlap
+## Two recipes never write to the same setpoint at once
 
-Two recipes interleaving their writes to the same setpoint leave it at
-whichever landed last, which is nobody's recipe. So while an application is
-writing and reading back, it holds every entity it targets, and another
-application that targets any of them is refused, `409`, with which recipe is
-in the way. Wait for it, then apply.
+Two recipes that interleave their writes to the same setpoint leave it at whichever landed last, which is nobody's recipe. So while an application is writing and reading back, it holds every entity it targets. Another application that targets any of them is refused with `409`. The refusal says which recipe is in the way, so wait for it, then apply.
 
-This is held in the process: an application from the Gateway and one from an
-`--mcp-stdio` process beside it are not held off each other. Run one writer,
-or keep the agent's recipes and the operators' on different equipment.
+The hold lives in the process. An application from the Gateway and one from an `--mcp-stdio` process beside it do not hold each other off. Run one writer, or keep the agent's recipes and the operators' on different equipment.
 
-## Versions
+## Every change to what a recipe writes is a new version, and a version never changes
 
-A recipe's name, description, equipment node and permission are the recipe's
-and change in place. **What it writes is a version, and a version is never
-changed.** Saving different targets, parameters, a different precondition or
-`verify_sec` stores the next version and makes it the current one. Version 3
-is exactly what it was the day it was saved, forever, and every application
-records the version and the parameters it ran with. What went out to the plant
-last Tuesday is always answerable.
+A recipe's name, description, equipment node and permission are the recipe's, and they change in place. **What it writes is a version, and a version is never changed.** Saving different targets, parameters, a precondition or `verify_sec` stores the next version and makes it the current one. Version 3 is exactly what it was the day it was saved, forever. Every application records the version and the parameters it ran with. What went out to the plant last Tuesday is always answerable.
 
-- Changing only the name, or only the note, makes no version.
-- A save made to a version somebody else has since replaced is refused, `409`,
-  rather than quietly throwing their change away. The editor sends the version
-  it was editing.
-- An older version can be applied: pick it in the apply drawer, or
-  `"version": 2`. The application says it was version 2.
-- The Versions drawer shows every version with who saved it, their note, and
-  what changed from the one before it, target by target.
+* Changing only the name, or only the note, makes no version.
+* A save made to a version somebody else has since replaced is refused with `409`. Their change is never quietly thrown away. The editor sends the version it was editing.
+* You can apply an older version by picking it in the apply drawer or sending `"version": 2`. The application says it was version 2.
+* The Versions drawer shows every version with who saved it and their note. It also shows what changed from the one before, target by target.
 
-Deleting a recipe deletes its versions. Its applications are kept: they are
-what was sent to the plant, and that history outlives the recipe.
+Deleting a recipe deletes its versions. Its applications are kept, because they are what was sent to the plant and that history outlives the recipe.
 
-## Capturing one
+## Capture a running line instead of typing forty targets
 
-Nobody writes a forty-target recipe by hand when the line is already running
-grade A. **Capture** takes the entities you pick and drafts a recipe that sets
-each back to what it holds right now, in the order you picked them: a number's
-value, a switch's on or off, a select's option, a valve's position, a motor's
-speed, a loop's mode and then its setpoint. You name it, trim it, turn the
-numbers that change per order into parameters, and save.
+Nobody writes a forty-target recipe by hand when the line is already running grade A. **Capture** takes the entities you pick and drafts a recipe. The draft sets each one back to what it holds right now, in the order you picked them:
 
-An entity whose value is not known, or not trusted, is **refused, not
-captured**: a reading of quality other than good, `unknown`, `unavailable`, a
-disabled entity. A recipe built from a bad reading writes the bad reading back
-to the plant, every time somebody applies it.
+* A number's value.
+* A switch's on or off.
+* A select's option.
+* A valve's position.
+* A motor's speed.
+* A loop's mode, and then its setpoint.
 
-## Who may apply one
+You name the draft, trim it, turn the numbers that change per order into parameters, and save.
 
-Operators apply recipes (`recipes.apply`); admins write them
-(`recipes.write`); everybody reads them (`recipes.read`). Loading grade A is
-what the operator is there to do. Deciding what grade A is, is an engineer's
-call.
+An entity whose value is not known, or not trusted, is **refused, not captured**. That covers a reading of quality other than good, `unknown`, `unavailable` and a disabled entity. A recipe built from a bad reading writes the bad reading back to the plant every time somebody applies it.
 
-A recipe can name a narrower permission of its own:
-`"apply_permission": "recipes.apply.night_setback"`. Then applying it takes
-that as well, which the operator role does not hold. Give it to the people who
-may apply that recipe through their own permission list:
+## Operators apply recipes, engineers write them
+
+Operators apply recipes (`recipes.apply`), admins write them (`recipes.write`), and everybody reads them (`recipes.read`). Loading grade A is what the operator is there to do. Deciding what grade A is is an engineer's call.
+
+A recipe can name a narrower permission of its own, such as `"apply_permission": "recipes.apply.night_setback"`. Applying it then takes that permission as well, and the operator role does not hold it. Add it to the permission list of each person allowed to apply that recipe:
 
 ```json
 ["recipes.read", "recipes.apply", "recipes.apply.night_setback"]
 ```
 
-`recipes.apply.*` grants every recipe's, and an admin holds everything. A user
-without it is refused, and **the refusal is on the record**: a refused
-application in the recipe's history, with their name on it, like any other.
-The same goes through the scene entity.
+`recipes.apply.*` grants every recipe's, and an admin holds everything.
 
-An agent holds no user's permissions, so **an agent never applies a recipe
-that names its own permission**. It can read it and ask whether it would
-apply; the answer says why not.
+A user without the permission is refused, and **the refusal is on the record**. It sits in the recipe's history with their name on it, like any other application. The scene entity works the same way.
 
-## The precondition
+An agent holds no user's permissions, so **an agent never applies a recipe that names its own permission**. It can read the recipe and ask whether it would apply, and the answer says why not.
+
+## A precondition stops the right numbers at the wrong moment
 
 ```json
 "precondition": "states['input_boolean.line_ready'] == 'on' and float(states['sensor.line_02_die_temp']) < 250"
 ```
 
-The automation language, evaluated against the plant as it is when somebody
-presses Apply, with the parameters as `vars`. False refuses the recipe,
-saying so. It is a guard against applying the right numbers at the wrong
-moment, not an interlock: an interlock lives in the PLC, where it still works
-when the network does not.
+The precondition is in the automation language. When somebody presses Apply, HotLoop evaluates it:
 
-## From a rule, a script, or an agent
+* Against the plant as it is right then.
+* With the parameters as `vars`.
 
-A rule or a script applies one with an `apply_recipe` step (see
-[Automations](/iot/automations/)):
+False refuses the recipe and says so. The precondition guards against applying the right numbers at the wrong moment, and it is not an interlock. An interlock lives in the PLC, where it still works when the network does not.
+
+## Apply a recipe from a rule, a script, or an agent
+
+A rule or a script applies one with an `apply_recipe` step (see [Automations](/iot/automations/)):
 
 ```json
 {"type": "apply_recipe", "params": {"recipeId": "grade_a", "params": {"speed": 250}}}
 ```
 
-It applies it as the rule, `automation:<id>`, or the script, `script:<id>`,
-with that run's source on every write, and the application's parent is the
-run. The step fails unless every target was written; an unconfirmed value does
-not fail it, and the trace says `NOT confirmed by read-back`. A script's dry
-run checks the recipe too.
+It applies the recipe as the rule, `automation:<id>`, or the script, `script:<id>`, with that run's source on every write. The application's parent is the run. The step fails unless every target was written. An unconfirmed value does not fail it, and the trace says `NOT confirmed by read-back`. A script's dry run checks the recipe too.
 
-Over MCP, `list_recipes` shows every recipe with its targets and parameters,
-`validate_recipe` asks whether one would apply right now, and `apply_recipe`
-applies it, with a **required** reason. An agent's writes carry the source
-`mcp`, so the gate applies to every one of them, and with writes switched off
-(`HOTLOOP_ALLOW_WRITES`) `apply_recipe` is refused before anything is checked. See [Agent access](/iot/mcp/#recipes).
+Over MCP, three tools cover it:
 
-## Its entity
+* `list_recipes` shows every recipe with its targets and parameters.
+* `validate_recipe` asks whether one would apply right now.
+* `apply_recipe` applies it, with a **required** reason.
 
-Every recipe is a `scene` entity, `scene.<id>`. Its state is when it was last
-applied (an application that wrote something), as a timestamp, and `unknown`
-until it ever has been. Its attributes say how the newest application went:
-`last_result`, `last_version`, `last_applied_by`, `last_application`, and
-`unconfirmed` when that many values of an applied one were not read back. Its
-tile has an Apply button. `scene.turn_on` applies it, with `params` and
-`version` in the data. A rule can trigger on its state, which moves once per
-application that wrote something.
+An agent's writes carry the source `mcp`, so the gate applies to every one of them. With writes switched off (`HOTLOOP_ALLOW_WRITES`), `apply_recipe` is refused before anything is checked. See [Agent access](/iot/mcp/#recipes).
 
-Deleting a recipe orphans its entity, the way deleting a script does.
+## Every recipe is an entity you can see, apply, and trigger on
 
-## The record
+Every recipe is a `scene` entity. Its state is the time of its last application that wrote something, or `unknown` before the first. Its attributes say how the newest application went:
 
-Every application, refused ones included, is a row of `recipe_applications`:
-the recipe, the version, the parameters, who, from where, why, the call id,
-what became of every target and whether it was read back. It is opened before
-the first write and finished after the read-back, so one the process dies in
-the middle of still says it started. The Gateway's next start marks it
-`failed`, `interrupted by restart`, pointing at its call id in the write
-audit. Nothing resumes it.
+* `last_result`, `last_version`, `last_applied_by` and `last_application`.
+* `unconfirmed`, when that many values of an applied one were not read back.
 
-Each application is one line in the system log under the scene, and one entry
-in the [logbook](/iot/logbook/), kind `recipe`, next to the writes it made. A
-recipe's history keeps its newest 5000 applications.
+Its tile has an Apply button, and `scene.turn_on` applies it, with `params` and `version` in the data. A rule can trigger on its state, which moves once per application that wrote something. Deleting a recipe orphans its entity, the way deleting a script does.
 
-## More than one process
+## The record keeps every application, refusals included
 
-Every change to a recipe and every application is announced to every process
-on the database, so a recipe saved on one pod is the one the other applies,
-and an application an `--mcp-stdio` process makes moves the Gateway's scene
-entity.
+Every application, refused ones included, is a row of `recipe_applications`. The row holds the recipe, the version and the parameters. It holds who applied it, from where, and why. It also holds the call id, what became of every target, and whether it was read back.
 
-## Backups
+The row is opened before the first write and finished after the read-back. An application the process dies in the middle of therefore still says it started. The Gateway's next start marks it `failed`, `interrupted by restart`, pointing at its call id in the write audit. Nothing resumes it.
 
-Recipes, every version, and every application are in backups, and come back
-exactly as they were. An application the backup caught in the middle comes
-back `applying` and is marked `failed` on the first start, like a crash. See
-[Backups and restore](/iot/backup/).
+Each application is one line in the system log under the scene. It is also one entry in the [logbook](/iot/logbook/), kind `recipe`, next to the writes it made. A recipe's history keeps its newest 5000 applications.
 
-## The API
+## Every process sees every change
+
+Every change to a recipe and every application is announced to every process on the database. A recipe saved on one pod is the one the other applies. An application an `--mcp-stdio` process makes moves the Gateway's scene entity.
+
+## Recipes, versions, and applications come back with every backup
+
+Recipes, every version and every application are in backups, and they come back exactly as they were. An application the backup caught in the middle comes back `applying`. It is marked `failed` on the first start, like a crash. See [Backups and restore](/iot/backup/).
+
+## Every recipe route in one table
 
 [The HTTP API](/iot/api/#recipes) has every route. In short:
 

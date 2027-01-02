@@ -1,23 +1,27 @@
 ---
 title: "PLC 网关的原生驱动"
-description: "拥有二十个原生驱动的 PLC 网关：OPC UA 网关、Modbus TCP 网关、MQTT Sparkplug B、EtherNet/IP 网关、S7comm、MTConnect 和 HTTP。"
+description: "带有 21 个原生驱动的 PLC 网关：OPC UA 网关、Modbus TCP 网关、MQTT Sparkplug B、EtherNet/IP 网关、S7comm、MTConnect 和 HTTP。"
 ---
 
-本文准确说明网关支持哪些协议、每个驱动已验证到什么程度，以及其余协议该怎么处理。请先读这一篇，与它不一致时，以它为准。
+:::note[也涵盖即将到来的内容]
+本页有一部分比 HotLoop core 4.33.1 更新，所以您安装的版本里有什么，请看[发布说明](/zh-hans/releases/)。
+:::
 
-原生协议列表来自编译进二进制文件的驱动。`/api/protocols`、协议界面和 MCP 的 `describe_protocol` 工具读取的是同一个注册表，因此目录不会宣称二进制文件中没有的协议。
+连接您已经在运行的设备，并在开始之前就清楚地知道网关支持什么，以及每个驱动验证到了什么程度。本页也说明其余所有情况该怎么做。请先读它，当其他内容与它不一致时，以它为准。
+
+原生协议列表来自编译进二进制文件的驱动。`/api/protocols`、协议界面和 MCP 的 `describe_protocol` 工具读取的都是同一个注册表，所以目录绝不会宣称二进制文件里没有的协议。
 
 ## 面向车间的 EtherNet/IP 网关软件
 
-把 EtherNet/IP 标签带进与 Modbus、OPC UA 和 MQTT 相同的命名空间。[免费试用 HotLoop](/zh-hans/iot/install/)。
+把 EtherNet/IP 变量带进与 Modbus、OPC UA 和 MQTT 相同的命名空间。[设置免费演示](https://hotloop.io/free-demo/)。
 
 ## HotLoop 是不止 Modbus 的 PLC 网关吗？
 
-是的。HotLoop 自带二十个原生驱动，包括 OPC UA、Modbus TCP 和 RTU、MQTT 和 Sparkplug B、EtherNet/IP、S7comm、MTConnect、BACnet/IP 和 SNMP。每个驱动都会说明它针对什么做过测试。作为 PLC 网关，它在一个程序里同时是 Modbus TCP 网关、OPC UA 网关、MQTT Sparkplug B 网关和西门子 S7 网关。
+是的。HotLoop 自带 21 个原生驱动。包括 OPC UA、Modbus TCP 和 RTU、MQTT 和 Sparkplug B、EtherNet/IP、S7comm、MTConnect、BACnet/IP 和 SNMP。每个驱动都列出它针对什么做过测试。作为 PLC 网关，它是一个 Modbus TCP 网关、一个 OPC UA 网关、一个 MQTT Sparkplug B 网关和一个 Siemens S7 网关，集于一个程序。
 
 ## 原生驱动
 
-HotLoop 原生支持二十种协议，全部编译在同一个二进制文件里：OPC UA、Modbus TCP/RTU、MQTT 和 Sparkplug B、EtherNet/IP、S7comm、MTConnect、HTTP 和 REST、UniFi Network、SNMP、BACnet/IP、CODESYS、OPC UA PubSub、IEC 61850、Shelly、Firmata、ONVIF、UniFi Protect、UniFi Access、Box health，以及文本和串行协议（每个由定义描述的协议对应一个驱动，参见[串行和文本协议设备](/zh-hans/iot/serial-protocols/)）。无需安装插件，也无需购买驱动包。另外八种协议（PROFINET、EtherCAT、HART、DNP3、FINS、MELSEC/SLMP、CANopen 和 FANUC FOCAS）通过[网关模式](#其他一切网关模式)接入。
+HotLoop 原生支持 21 种协议，全部编译进同一个二进制文件。它们是 OPC UA、Modbus TCP/RTU、EtherNet/IP、S7comm、MTConnect、BACnet/IP 和 IEC 61850。还有 MQTT 和 Sparkplug B、OPC UA PubSub、HTTP 和 REST，以及 SNMP。UniFi Network、UniFi Protect、UniFi Access、Shelly、Firmata、ONVIF 和 Bambu Lab 也在其中。CODESYS、Box health，以及文本和串口协议同样如此。一个驱动涵盖定义所描述的每一种协议（见[串口和文本协议设备](/zh-hans/iot/serial-protocols/)）。您不用安装插件，也不用购买驱动包。另外八种协议（PROFINET、EtherCAT、HART、DNP3、FINS、MELSEC/SLMP、CANopen 和 FANUC FOCAS）通过[网关模式](#其他一切网关模式)接入。
 
 ## 每个驱动都对照什么运行过
 
@@ -31,11 +35,11 @@ HotLoop 原生支持二十种协议，全部编译在同一个二进制文件里
 
 设备提供多种选择时，优先用它。它可以浏览，安全措施完善，并且支持订阅。
 
-驱动**使用订阅而不是轮询**。服务器在值变化时按它能承受的速率发送，而不是由客户端每次扫描都问同样的问题却不知道有没有变化。如果服务器拒绝订阅，驱动会改为批量读取，而不是让设备失败。
+驱动**采用订阅而不是轮询**。服务器在值变化时、以自己能承受的速率发送数值。客户端不必再每个扫描周期都问同一个问题，却不知道有没有变化。如果服务器拒绝订阅，驱动会回退到批量读取，而不是让设备失败。
 
-订阅什么都没送来时，驱动同样会改为读取。服务器在第一次 publish 时发送每个节点的当前值，之后在值变化前不再发送，所以第一次 publish 丢失，就意味着某个设定值在会话持续期间一直读为 bad。如果经过十个发布间隔(至少五秒)订阅仍没有任何值，驱动会记录警告、删除订阅，并在每次轮询时读取这些变量，直到设备下次重新连接。这个驱动所基于的 OPC UA 客户端库，在负载很高的主机上可能以暂停状态启动发布循环，而且从不发出 publish 请求；这个机制就是为这种情况准备的。
+订阅完全没有送来任何数据时，它也会回退。服务器在首次发布时发送每个节点的当前值，之后直到值变化才会再发。所以首次发布丢失，就意味着设定值在整个会话期间都读成坏值。如果十个发布间隔（至少五秒）都没有收到订阅的任何值，驱动会记录一条警告并删除该订阅。然后在设备下次重连之前，每次轮询都读取这些 tag。这个驱动所基于的 OPC UA 客户端库，在负载很高的主机上可能让发布循环一开始就处于暂停状态，而从不发出发布请求；这个机制就是为这种情况设的。
 
-订阅在已有值到达之后停止时，驱动也会改为读取。库把 keep-alive 留在内部处理，所以发布循环停止看起来就像工厂里什么都没有变化。订阅安静了十个发布间隔(至少三十秒)后，驱动会读取每个节点一次，并与订阅最后送来的值比较。只要有任何节点的值或质量不同，就说明服务器压着本该发送的内容，驱动会记录警告、删除订阅，并在每次轮询时读取，直到设备重新连接。如果一致，它继续运行，并在同样的安静时间后再次检查。一个正常而安静的订阅，代价是每三十秒一次批量读取。
+订阅在数值到达之后停止时，它同样会回退。该库把 keep-alive 留给自己处理，所以停止的发布循环看上去和一座什么都没有变化的工厂一模一样。订阅安静了十个发布间隔（至少三十秒）之后，驱动会把每个节点读一遍，并与订阅最后送来的值比较。只要有节点的值或质量不同，就说明服务器手里压着本该发出的内容。于是驱动记录警告、删除订阅，并在设备重连之前每次轮询都读取。如果一致，它就继续，并在同样的安静时长后再检查。一个正常而安静的订阅，代价是每三十秒一次批量读取。
 
 **请用命名空间 URI 来寻址节点。**这比看上去重要得多：
 
@@ -50,13 +54,13 @@ ns=3;s=Zone1_Temperature                            works until it doesn't
 
 **Discover tags 会把每个变量声明为服务器所说的节点所持有的类型**:Boolean 是 `bool`，整数类型保持其宽度(`int16`、`uint16`、`int32`、`uint32`、`int64`、`uint64`;SByte 和 Byte 取更大的一档),Float 和 Double 是 `float`,String、DateTime、LocalizedText 以及驱动按文本读取的其他类型是 `string`。服务器没有说明的类型，或没有更合适名称的类型(枚举、结构体)仍为 `float`。在下面的 Ignition 工作之前，每个发现的变量都是 `float`。驱动仍然能读出 String 节点的文本，但变量声明为 float，而网关自己的 OPC UA 服务器按声明的类型发布变量，所以该服务器的客户端对它得到 `Bad_TypeMismatch`。Ignition 里 Emberburn 的 `System_Status` 恰好就是这样。修复前导入的变量保持原类型：请手动把文本变量改为 `string`。
 
-配置：安全、身份和证书选项在 [OPC UA:安全与凭据](#opc-ua安全与凭据)中说明。其余为 `subscribe`、`publishIntervalMs`、`samplingIntervalMs`、`queueSize`、`sessionTimeoutMs`、`browseMaxNodes`、`browseRoot` 和 `browseServerNodes`。驱动不认识的选项名是一个列出已知选项的错误，而不是被悄悄忽略的设置：否则 `securityMode` 拼错后会在毫无安全保护的情况下连接，看上去和正常工作的设备一模一样。
+配置：安全、身份和证书选项在[OPC UA：安全与凭据](#opc-ua安全与凭据)中说明。其余是 `subscribe`、`publishIntervalMs`、`samplingIntervalMs`、`queueSize`、`sessionTimeoutMs`、`browseMaxNodes`、`browseRoot` 和 `browseServerNodes`。驱动不认识的选项名是错误，并会列出它认识的那些。它绝不会是被悄悄忽略的设置，因为 `securityMode` 里的一个拼写错误，否则会在毫无安全保护的情况下连上，而且看起来与正常工作的设备一模一样。
 
 **Discover tags 会省略服务器自己的 `Server` 对象**(`i=2253`:其状态、能力、诊断、命名空间数组和配置)。每个 OPC UA 服务器都有它，它可能是混在工厂自己变量中的数百个变量。在设备上把 `browseServerNodes` 设为 `true` 可以把它们找回来，或者把 `browseRoot` 设为 `i=2253` 来查看其内部；从那里开始的浏览仍会走完全部内容。
 
 ### OPC UA:安全与凭据
 
-直到 4.15.0，驱动只能建立匿名的、不加密的连接，而且连不上任何遵循规范的服务器：它从不询问服务器提供哪些身份令牌策略，而是发送一个空的令牌策略 id，合规的服务器会拒绝它。这也包括 HotLoop 自己的 OPC UA 服务器。现在驱动会发现服务器的端点，选出与设备匹配的一个，并回送该端点列出的策略 id。
+直到 4.15.0，驱动只建立匿名、无安全保护的连接，并且在任何遵循规范的服务器上都会失败。它从不询问服务器提供哪些身份令牌策略，所以发送的是空的令牌策略 id，合规的服务器会拒绝这个请求。HotLoop 自己的 OPC UA 服务器也在其中。现在驱动会发现服务器的端点，挑出与设备匹配的那个，并原样回传该端点列出的策略 id。
 
 #### 设备选项
 
@@ -76,7 +80,7 @@ ns=3;s=Zone1_Temperature                            works until it doesn't
 
 #### 驱动如何选择端点
 
-驱动通过不加密的通道向服务器询问其端点。规范要求服务器为发现而允许这样做，而且不涉及任何机密，因为端点列表本来就是公开的。它保留安全模式和策略与设备匹配的端点，并在其中选择适合设备身份(匿名，或设置了 `username` 时的用户名)的令牌策略。随后发送的身份令牌带有该端点列出的策略 id;它从不发送空的 id。
+驱动通过无安全保护的通道向服务器询问它的端点。规范要求服务器为发现而允许这样做，而且其中没有任何机密，因为端点列表在设计上就是公开的。它保留安全模式和策略与设备匹配的端点，并在其中选取与设备身份相符的令牌策略（匿名，或设置了 `username` 时的用户名）。它随后发送的身份令牌带有该端点列出的策略 id，绝不会发送空值。
 
 - **它从不选择 `Basic128Rsa15` 或 `Basic256`。**两者都已被 OPC 基金会弃用。无论其中之一在列表上具有最高安全级别(服务器就是这样排序的)，还是服务器只提供这一种，都是如此，后一种情况下连接会失败，并给出说明此事的错误。设备无法被配置为使用它们，会用它们加密密码的令牌策略同样被拒绝。HotLoop 自己的服务器在现代策略之外也提供这两种，而且无法关闭，所以这一点是在真实服务器上验证的，测试还会检查驱动发送的内容中不出现这两种策略的 URI。
 - **设备未指定策略时，它依次优先选择 `Basic256Sha256`、`Aes128_Sha256_RsaOaep`、`Aes256_Sha256_RsaPss`**，不论服务器给它们定的安全级别如何。顺序依据的是各自被支持的广泛程度，而不是强度。有些服务器无法用 `Aes256_Sha256_RsaPss` 打开通道，并且不说明原因就关闭连接，所以只有设备指定它时才会使用。
@@ -354,7 +358,7 @@ coil:5                      a single coil
 
 **寻址**是原始的，从零开始。如果你的图纸使用传统的 40001 风格编号，请设置 `oneBased: true`，并照图纸写编号：`holding:40021` 和 `holding:400021` 都是寄存器 20，`input:30002` 是输入寄存器 1，普通的 `holding:21` 也是寄存器 20。差一位是 Modbus 最古老的错误。
 
-读取会合并成块：相邻和接近相邻的寄存器合并成一个请求。`maxGap` 控制为避免第二次往返而值得多读多少个未使用的寄存器(默认 8),`maxBlock` 限制单个请求的大小(默认 120，协议上限 125)。
+读取会合并成块：相邻和近乎相邻的寄存器合成一个请求。`maxGap` 控制为避免第二次往返，值得多读多少个未使用的寄存器（默认 8），`maxBlock` 限制单个请求的大小（默认 120，协议上限 125）。`maxBitBlock` 对线圈和离散输入起同样的作用（默认与 `maxBlock` 相同，协议上限 2000）。当一台设备的一个端口承载多个复用同一子网的 VLAN 时，`networkInterface` 会把设备的套接字绑定到其中一个，例如 `enp2s0.14`，这样每个请求都从您指定的 VLAN 发出。
 
 向保持寄存器写入单个位是读取-修改-写入，因为 Modbus 在那里没有原子的置位操作。其余十五位会被保留。
 
@@ -437,6 +441,7 @@ q:2:byte          output byte QB2
 power.kw                      nested fields
 readings[0].value             array indexing
 zones[name=Zone1].temp        select an array element by a field value
+result[metric.container=web].value[1]   select by a field inside the element (a Prometheus query answer)
 $.data.temperature            a leading $. is accepted
 ```
 
@@ -453,6 +458,36 @@ HotLoop 运行所在的机器，作为只读设备：`cpu_util_pct`（自上次�
 变电站 IED，通过 TCP 102 上的 MMS 读取。用协议 `iec61850` 和 IED 的地址添加设备（端口默认为 102）。标签的地址是数据属性的对象引用，功能约束写在方括号里：`IED1PROT/MMXU1.TotW.mag.f[MX]` 指逻辑设备 `IED1PROT`、逻辑节点 `MMXU1`、数据对象 `TotW`、属性 `mag.f` 和约束 `MX`。IED 列出的 MMS 形式（`IED1PROT/MMXU1$MX$TotW$mag$f`）同样可用。浏览会把每个逻辑设备的每个变量列为标签可以使用的地址，不含控制（`CO`）和设置（`SP`）。
 
 浮点数按其本身读取，整数或布尔值读作数字，像断路器位置这样的双点读作它的两个比特组成的数字（`01` 分为 1，`10` 合为 2，比特在文本中），时间戳读作秒，具体时间在文本中。IED 拒绝的变量读作质量不良，并附上 IED 给出的原因，而同一请求中的其他变量保持良好。写入会被拒绝：Operate 控制服务不属于这个驱动。
+
+### Bambu Lab 打印机
+
+HotLoop 通过 Bambu Lab X1、P1、A1 或 H2 自己的本地 MQTT 与它通信。中间没有云，也没有我们的代理。用协议 `bambu`、打印机的地址，以及 `{"serial":"<serial number>","accessCode":"<LAN access code from the printer's screen>"}` 添加设备。
+
+驱动以 `bblp` 连接到 8883 端口。它对照 Bambu 的 CA 检查打印机的证书，以序列号作为服务器名。它向打印机请求一次完整状态，并保存每份报告合并后的副本。这样 P1 的部分报告和 X1 的完整报告读起来一样。
+
+变量会自动添加：
+
+- State：0 空闲，1 准备中或打印中，2 暂停，3 失败，4 完成。旁边附有打印机自己的说法。
+- Tool0Temp 和 Tool0Target，BedTemp 和 BedTarget，ChamberTemp。
+- Progress、Layer、LayerTotal、PrintTimeLeft（分钟）、File 和 SpeedLevel。
+- 三个风扇、WifiSignal、ErrorCode、HmsList 和 AmsActiveTray。
+- DeveloperMode，来自打印机自己的 `fun` 字段。
+- Notice：用平实的话写出打印机的 HMS 消息。
+- Job：作业的名称，或“No job”。
+- Filament 用文字说明 AMS 槽位里是什么，例如“PLA, red”或“Empty”。打印机报告的每个槽位都有一个。
+- 每个槽位的 Type、Color 和 Remain，以及每个 AMS 单元的湿度和温度。
+
+状态名称与 EmberNET 仪表板的打印机采集器一致，所以一张 Glass 卡片两者都适用。
+
+Bambu 的授权说明指出，状态推送不需要授权。开始打印、运动、温度、风扇和 AMS 设置需要授权。例外是开启了 Developer Mode 的 LAN Only 模式的打印机。控制变量有：
+
+- JobControl：暂停、恢复或停止。
+- NozzleSet：0 到 300。
+- BedSet：0 到 120。
+- SpeedSet：1 到 4。
+- LightSet：腔体灯。
+
+在有人放开之前，它们是只读的。它们像任何变量一样经过写入关卡，各自等待打印机回答。温度的 G-code 由经过检查的数字构建：没有任何变量接受来自人的 G-code。打印机连接后，驱动发送一个请求，索取完整状态（`pushall`）。它不发送任何需要 Bambu 命令验证的东西。关闭了 Developer Mode 的打印机，会对这样的命令在屏幕上回应 HMS 0500-0500-0001-0007。列出这条消息时，Notice 会用平实的话说明。它会说明要打开 LAN Only 和 Developer Mode。Developer Mode 已经打开时，它会说明要重启打印机来清除这条消息。开始打印（FTPS 上传和 `project_file`）是下一步，这个驱动里还没有。
 
 ### Shelly
 
@@ -482,7 +517,7 @@ IP 摄像机、编码器或 NVR。见 [ONVIF 摄像机](/zh-hans/iot/onvif/)。�
 
 ### UniFi Protect
 
-Protect NVR 的摄像头、传感器、灯和警报器，通过 Protect Integration API，使用控制台 Integrations 页面中的 API 密钥（密钥放入 `{"apiKey":"..."}`，像控制台密码一样被封存，证书像 UniFi Network 一样用 `certFingerprint` 固定）。用协议 `unifi-protect` 和控制台地址添加设备。变量会自动添加，在被设为待命之前保持只读：`cam.<id>.online`、`.motion`，以及摄像头支持的类型对应的 `.smart_person`、`.smart_vehicle`、`.smart_package`、`.smart_licensePlate`、`.smart_face` 和 `.smart_animal`；`sen.<id>.online`、`.open`、`.motion`、`.leak`、`.tamper`、`.temp_c`、`.humidity_pct`、`.light_lux`；`light.<id>.online`、`.on`、`.motion`；`siren.<id>.online`。摄像头的移动和智能检测来自控制台的事件 websocket，因为 REST 记录中没有这些，所以在它断开期间它们读作坏值，绝不是“没有移动”。每个事件都在该设备名下的日志中。警报器的 `.play` 被设为待命以便写入（`true` 播放，`false` 停止），`alarm.<trigger>.fire` 也是如此，它为人在 Protect 中创建的触发器 id 发送报警管理器的 webhook，所以写入它的 HotLoop 报警会让摄像头录像。摄像头的快照是 `GET /api/unifi-protect/<device>/cameras/<camera>/snapshot`，在被请求时获取的 JPEG。根据 Ubiquiti 针对 Protect 7.4.102 的 OpenAPI 文档构建；尚未针对控制台运行。参见 [UniFi Network](/zh-hans/iot/unifi/#unifi-protect)。
+Protect NVR 的摄像头、传感器、灯和警报器，通过 Protect Integration API 接入，使用控制台 Integrations 页面里的 API 密钥（密钥放在 `{"apiKey":"..."}` 中，像控制台密码一样被封存，证书则与 UniFi Network 一样用 `certFingerprint` 固定）。用协议 `unifi-protect` 和控制台的地址添加设备。变量会自动添加，在启用之前只读：摄像头有 `cam.<id>.online`、`.motion`，以及按摄像头支持的类型提供的 `.smart_person`、`.smart_vehicle`、`.smart_package`、`.smart_licensePlate`、`.smart_face` 和 `.smart_animal`；传感器有 `sen.<id>.online`、`.open`、`.motion`、`.leak`、`.tamper`、`.temp_c`、`.humidity_pct`、`.light_lux`；灯有 `light.<id>.online`、`.on`、`.motion`；警报器有 `siren.<id>.online`。摄像头的移动和智能检测来自控制台的事件 websocket，因为 REST 记录里没有这些，所以它断开期间读数为坏值，绝不会显示“无移动”。每个事件都记在设备下的日志簿里。警报器的 `.play` 已启用写入（`true` 播放，`false` 停止），`alarm.<trigger>.fire` 也是如此，它会为人在 Protect 中创建的触发器 id 发出警报管理器的 webhook，所以写入它的 HotLoop 报警会让摄像头开始录像。摄像头的快照是 `GET /api/unifi-protect/<device>/cameras/<camera>/snapshot`，在被请求时获取的 JPEG。在摄像头的变量（`cam.<id>.motion` 等）上触发的报警，会通过电子邮件发出，并附上该摄像头当前快照的 JPEG；2 秒内没有应答的摄像头，邮件里就没有快照。测试用的替身返回的列表和驱动的调用，都经测试核对过 Ubiquiti 针对 Protect 7.4.119 的 OpenAPI 文档；驱动最初按 7.4.102 编写，两者的路径相同。尚未对真实控制台运行。参见 [UniFi Network](/zh-hans/iot/unifi/#unifi-protect)。
 
 ### UniFi Access
 
@@ -618,7 +653,7 @@ multi-state-value:2           present value of a multi-state value
 
 1. **Devices → Add device。**选择协议，给它一个地址。
 2. 在协议支持的地方使用 **Discover tags**:OPC UA、EtherNet/IP、MTConnect、MQTT(Sparkplug birth 之后)、HTTP、SNMP、BACnet/IP、CODESYS。Modbus 和 S7comm 无法枚举自己的点，所以请根据设备文档来声明它们。
-3. 导入的变量以**只读**方式创建。设备碰巧暴露出来的点，并不是有人决定可以对其下命令的点。请有意地、逐个把变量标记为可写。
+3. 导入的 tag 创建为**只读**。设备碰巧暴露的一个点，并不等于有人已经决定可以对它下指令。请有意识地逐个把 tag 标记为可写。
 4. 对原始计数设置 `scale` 和 `offset`:`engineering = raw × scale + offset`。如果仪表在通道失效或超量程时发送一个代码，请把它列在[无数据值](#无数据值)下，让它读为 bad，而不是一个数字。
 5. 对任何有噪声的变量设置 `deadband`。它会抑制对小到无关紧要的变化的历史数据库写入；没有它，最低位抖动的 12 位传感器会永远在每次扫描时写入一行。
 

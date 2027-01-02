@@ -3,9 +3,13 @@ title: "Rilevamento MQTT"
 description: "Puntate ESPHome, Zigbee2MQTT, Tasmota o uno Shelly al broker e compare da solo, in sola lettura finché un admin lo accetta e arma ogni punto."
 ---
 
+:::note[Comprende anche ciò che sta arrivando]
+Una parte di questa pagina è più recente di HotLoop core 4.33.1, quindi le [note di rilascio](/it/releases/) dicono cosa contiene la tua installazione.
+:::
+
 Puntate un dispositivo al broker di HotLoop e compare. I suoi sensori leggono, i suoi interruttori mostrano il loro stato, le sue entità hanno i nomi, le unità e le classi che ha annunciato. Nessuno digita un elenco di tag.
 
-E non può comandare nulla. Ogni punto che il rilevamento crea è in sola lettura, e resta tale finché un admin accetta il dispositivo e poi arma ogni punto a mano, guardando l'esatto topic a cui andrà il comando. Un dispositivo che si annuncia è un dispositivo che vi dice cos'è. È utile. Non è un dispositivo che si guadagna il diritto di azionare un relè del vostro impianto, e HotLoop non finge che lo sia.
+La discovery non comanda mai nulla da sola. Ogni punto che crea è di sola lettura, e resta tale finché un amministratore non accetta il dispositivo. Poi l'amministratore arma ogni punto a mano, guardando il topic esatto a cui andrà il comando. Un dispositivo che si annuncia è un dispositivo che ti dice cos'è. È utile. Non gli dà il diritto di azionare un relè del tuo stabilimento.
 
 Questa è la regola per uno stabilimento, ed è quella predefinita. Una casa è l'unico posto in cui viene invertita: vedi [Il profilo domestico](#il-profilo-domestico).
 
@@ -22,11 +26,11 @@ Cosa fa, esattamente:
 - Ogni tag viene armato una sola volta. Un punto che una persona disattiva resta disattivato, e un dispositivo che una persona ha accettato da sé le resta in carico.
 - Ognuna di queste azioni è una riga di audit sul dispositivo, "home profile armed N point(s)", e le scritture stesse passano per la stessa porta di scrittura, con gli stessi controlli di intervallo e lo stesso audit di qualsiasi altra.
 
-Ciò che non cambia: uno stabilimento, un dispositivo Edge e ogni installazione senza il profilo mantengono la regola precedente e `safety.allowWrites: false`. Ciò che una persona può comandare resta definito dai ruoli di HotLoop: un bambino continua a non poter sbloccare la porta, perché il ruolo contiene `light`, `fan` e `switch` e nient'altro ([Autenticazione e utenti](/it/iot/authentication/)). Il profilo arma i punti; il ruolo della persona decide chi può usarli.
+Ciò che non cambia: uno stabilimento, un dispositivo Edge e ogni installazione senza il profilo mantengono la regola sopra. Mantengono anche `safety.allowWrites: false`. Ciò che una persona può comandare resta affare dei ruoli di HotLoop. Un bambino continua a non poter aprire la porta, perché il ruolo contiene solo `light`, `fan` e `switch` ([Autenticazione e utenti](/it/iot/authentication/)). Il profilo arma i punti, e il ruolo della persona decide chi può usarli.
 
-## Chi lo parla
+## Quali dispositivi si annunciano da soli
 
-Il formato è quello dei topic come `homeassistant/sensor/kitchen/power/config`. Porta il nome del progetto che lo ha definito; HotLoop lo parla perché lo fanno i publisher, e questo è tutto il rapporto.
+Il formato è quello dei topic come `homeassistant/sensor/kitchen/power/config`. Porta il nome del progetto che lo ha definito. HotLoop lo parla perché lo pubblicano i produttori, e questa è tutta la relazione.
 
 | Publisher | Come arriva qui | Contro cosa lo testiamo |
 |---|---|---|
@@ -38,16 +42,16 @@ Il formato è quello dei topic come `homeassistant/sensor/kitchen/power/config`.
 
 ESPHome è vincolato a registrazioni di nodi reali, come Zigbee2MQTT.
 
-Le registrazioni sono messaggi che un'installazione reale ha pubblicato, catturati da chi la gestisce, con publisher, versione e dispositivo annotati e nulla cambiato tranne gli spazi del JSON.
+Le registrazioni sono messaggi pubblicati da un'installazione reale. Chi la gestiva li ha catturati, annotando produttore, versione e dispositivo e senza cambiare altro che gli spazi del JSON.
 
 ## Tasmota
 
-L'attuale Tasmota non pubblica il formato `homeassistant/`. La sua documentazione dice che è stato rimosso da ogni build. Ciò che pubblica, retained, è il suo:
+Il Tasmota attuale non pubblica il formato `homeassistant/`, perché la sua documentazione dice che è stato rimosso da ogni build. Ciò che pubblica, retained, è il suo formato:
 
 - `tasmota/discovery/<MAC>/config`: il dispositivo (il suo topic, il suo schema di full topic, i suoi relè e luci, le sue parole di acceso e spento, le sue parole di last will);
 - `tasmota/discovery/<MAC>/sensors`: ciò che i suoi sensori leggono in quel momento.
 
-Entrambi sono scritti da `TasDiscovery` in `xdrv_12_discovery.ino` di Tasmota (letto su arendst/Tasmota `development` 5c295fb, 2026-10-12). HotLoop trasforma i due negli stessi componenti che crea ogni altro publisher, così tutto ciò che segue (la schermata dei rilevati, l'accettazione, l'armamento, Safe writes, la lettura) è un unico percorso di codice. Il MAC è l'identità del dispositivo; un dispositivo che annuncia anche nel formato `homeassistant/` (un vecchio firmware con SetOption19) è lo stesso dispositivo.
+Entrambi sono scritti da `TasDiscovery` in `xdrv_12_discovery.ino` di Tasmota (letto su arendst/Tasmota `development` 5c295fb, 2026-10-12). HotLoop trasforma i due negli stessi componenti che crea ogni altro publisher. Tutto il resto è un unico percorso di codice: la schermata Discovered, l'accettazione, l'armamento, Safe writes e la lettura. Il MAC è l'identità del dispositivo. Un dispositivo che si annuncia anche nel formato `homeassistant/` (un vecchio firmware con SetOption19) è lo stesso dispositivo.
 
 | Tasmota dice | HotLoop crea |
 |---|---|
@@ -56,17 +60,25 @@ Entrambi sono scritti da `TasDiscovery` in `xdrv_12_discovery.ino` di Tasmota (l
 | ogni numero nel messaggio dei sensori | un sensore ciascuno, letto da `tele/<topic>/SENSOR` dal suo percorso (`ENERGY` `Power`, `SCD40` `CarbonDioxide`), con l'unità e la classe che Tasmota dà a quel nome. L'array di un contatore trifase è un sensore per fase |
 | il suo last will | disponibilità: `tele/<topic>/LWT`, con le parole Online e Offline del dispositivo |
 
-I topic sono costruiti come li costruisce Tasmota: il suo full topic con `%prefix%` e `%topic%` compilati, così un dispositivo il cui proprietario ha cambiato il full topic (`tasmota/35D7A0/%prefix%/`, oppure `bi/test/%topic%/%prefix%`) legge e comanda sui topic che usa davvero.
+I topic sono costruiti come li costruisce Tasmota: il suo full topic con `%prefix%` e `%topic%` riempiti. Un dispositivo il cui proprietario ha cambiato il full topic legge e comanda sui topic che usa davvero. Esempi sono `tasmota/35D7A0/%prefix%/` e `bi/test/%topic%/%prefix%`.
 
-Ciò che non legge, lo dice, nei problemi della sorgente e mai col silenzio: tapparelle, un ingresso interruttore, un pulsante, un iFan, una telecamera, i colori di una luce colorata e la luminosità di un dispositivo con più di una luce. Nelle registrazioni nulla mostra che uno di questi funzioni, quindi qui non si dichiara di leggerli.
+HotLoop dice ciò che non legge, nei problemi della sorgente, e non tace mai al riguardo. Vale per tapparelle, un ingresso interruttore, un pulsante, un iFan e una telecamera, e per i colori di una luce colorata e la luminosità di un dispositivo con più di una luce. Nelle registrazioni nulla mostra che uno di questi funzioni, quindi qui non si afferma di leggerli.
 
-**Chiedere.** Tasmota segnala un relè quando cambia e tutto ogni cinque minuti. Quindi quando un dispositivo inizia a essere letto, HotLoop invia un messaggio vuoto a `cmnd/<topic>/POWER`, a cui Tasmota risponde con lo stato di ogni relè senza muovere nulla; senza di esso un dispositivo che non è cambiato legge sconosciuto fino a cinque minuti dopo l'avvio di HotLoop. Il messaggio è vuoto, verso un topic che termina con `POWER` e nient'altro, e una sorgente in sola ascolto non invia nulla.
+**La richiesta.** Tasmota segnala un relè quando cambia e tutto il resto ogni cinque minuti. Quando un dispositivo inizia a essere letto, HotLoop invia quindi un messaggio vuoto a `cmnd/<topic>/POWER`. Tasmota risponde con lo stato di ogni relè e non muove nulla. Senza di esso, un dispositivo che non è cambiato legge sconosciuto fino a cinque minuti dopo l'avvio di HotLoop. Il messaggio è vuoto e va a un topic che termina con `POWER`. Una sorgente in sola ascolto non invia nulla.
 
-**La luminosità di una luce** arriva con la telemetria di Tasmota (ogni cinque minuti salvo che il `TelePeriod` del dispositivo sia più breve), non nel momento in cui cambia. Acceso e spento arrivano subito.
+**La luminosità di una luce** arriva con la telemetria di Tasmota, ogni cinque minuti a meno che il `TelePeriod` del dispositivo sia più breve. Non arriva nel momento in cui cambia. Accensione e spegnimento arrivano subito.
 
-**Su ogni broker** il formato è un interruttore (`tasmota` sul broker, in Impostazioni, MQTT). Un broker aggiunto ora lo ha attivo; il broker integrato lo ha sempre; un broker già esistente continua ad ascoltare esattamente come prima, quindi è disattivato finché qualcuno lo attiva. Disattivato significa che HotLoop non si iscrive nemmeno a `tasmota/discovery/#` lì.
+**Su ogni broker** il formato è un interruttore (`tasmota` sul broker, in Impostazioni, MQTT). Un broker aggiunto adesso lo ha attivo, e il broker integrato lo ha sempre. Un broker già esistente continua ad ascoltare esattamente come prima, quindi resta spento finché qualcuno non lo accende. Spento significa che HotLoop non si iscrive nemmeno a `tasmota/discovery/#` lì.
 
-Una configurazione non è attendibile, come ogni altra. Una pubblicata con un MAC che non è quello che dichiara, un full topic senza `%topic%` o con un carattere jolly, un topic con una barra, una parola di acceso con un apice, una versione che non conosce: ognuna viene rifiutata con il motivo e non viene creato nulla. Il nome di un sensore con un apice non raggiunge mai un template.
+Una configurazione non è affidabile, come tutte le altre. HotLoop rifiuta ciascuno di questi casi indicandone il motivo, e non crea nulla:
+
+- un messaggio pubblicato sotto un MAC diverso da quello che nomina;
+- un full topic senza `%topic%`, o con un carattere jolly;
+- un topic con una barra al suo interno;
+- una parola di accensione con un apice;
+- una versione che non conosce.
+
+ Un nome di sensore con un apice non arriva mai a un modello.
 
 **Contro cosa è stato testato.** I messaggi reali di nove dispositivi, catturati dalla console stessa di Tasmota:
 
@@ -82,13 +94,13 @@ Una configurazione non è attendibile, come ogni altra. Una pubblicata con un MA
 | tuyamcu-energy-meter-custom-fulltopic-14.5.0 | contatore di energia TuyaMCU, full topic modificato | github.com/arendst/Tasmota/issues/23165 |
 | wemos-2relay-15.1.0.1 | due relè, dal log della console dell'autore stesso di Tasmota | github.com/arendst/Tasmota/issues/24006 |
 
-Sono registrazioni, non un dispositivo sul banco. Ciò che le registrazioni non hanno è la luminosità (la riga `tele/STATE` del dimmer era illeggibile nel suo log di origine; la sua chiave `Dimmer` è nello `STATUS11` della stessa registrazione, che Tasmota costruisce con la stessa funzione) e la richiesta di potenza con la sua risposta (le registrazioni mostrano la domanda e la risposta, dalla console di Tasmota, non HotLoop che chiede).
+Oggi questo è verificato su registrazioni dell'output di dispositivi reali. Le registrazioni lasciano fuori due cose. La prima è la luminosità, perché la riga `tele/STATE` del dimmer era illeggibile nel suo log d'origine: la sua chiave `Dimmer` si trova nello `STATUS11` della stessa registrazione, che Tasmota costruisce con la stessa funzione. La seconda è la risposta alla richiesta di stato. Le registrazioni mostrano la domanda e la risposta dalla console di Tasmota, ma non HotLoop che chiede: quel passaggio non è quindi dimostrato qui.
 
 ## Shelly
 
-Uno Shelly Gen2, Gen3 o Gen4 non annuncia nulla. Non c'è nessun topic di configurazione da attendere. Quello che fa, una volta attivato MQTT e attive le sue notifiche di stato, è pubblicare lo stato completo di ogni componente su `<prefix>/status/<component>` (`switch:0`, `cover:0`, `light:0`, `input:0`, un `boolean:200` virtuale) a ogni cambiamento, e il suo last will su `<prefix>/online`. Quindi HotLoop conosce il dispositivo da ciò che dice: i componenti che ha pubblicato, i campi che ciascuno ha portato e il MAC dal suo stato `sys`. Il prefisso è per impostazione predefinita l'id del dispositivo (`shellyplus2pm-485519968144`), che è il suo modello e il suo MAC, quindi un dispositivo con il prefisso predefinito non aspetta nemmeno `sys`. Uno con un prefisso digitato da qualcuno (`ShellyLichtGarten`) deve pubblicare `sys` prima di poter essere distinto da un altro, e finché non lo fa viene nominato nei problemi della sorgente e non viene creato.
+Uno Shelly Gen2, Gen3 o Gen4 non annuncia nulla. Non c'è un topic di configurazione da aspettare. Con MQTT attivo e le notifiche di stato attive, il dispositivo pubblica lo stato completo di ogni componente su `<prefix>/status/<component>` a ogni cambiamento. I componenti sono `switch:0`, `cover:0`, `light:0`, `input:0` e un `boolean:200` virtuale. La sua last will va su `<prefix>/online`. HotLoop conosce quindi il dispositivo da ciò che dice: i componenti che ha pubblicato, i campi che ciascuno ha portato e il MAC dal suo stato `sys`. Il prefisso è per impostazione predefinita l'id del dispositivo (`shellyplus2pm-485519968144`), cioè il suo modello e il suo MAC. Un dispositivo sul prefisso predefinito non aspetta `sys`. Un dispositivo su un prefisso digitato da qualcuno (`ShellyLichtGarten`) deve pubblicare prima `sys`. Fino ad allora HotLoop non può distinguerlo da un altro: i problemi della sorgente lo nominano e HotLoop non crea nulla.
 
-Ciò che è stato appreso viene conservato, per prefisso, e può solo crescere. Un componente che tace non è stato rimosso, e uno stato con meno contenuto del precedente non toglie nulla, così un riavvio non fa perdere parti a un dispositivo. Tutto il resto è lo stesso percorso di ogni altro publisher: la schermata dei rilevati, l'accettazione, l'armamento di ogni punto, Safe writes, la lettura.
+Ciò che è stato appreso viene conservato, per prefisso, e può solo crescere. Un componente che tace non è stato rimosso. Uno stato con meno contenuto del precedente non toglie nulla. Un riavvio non fa quindi perdere pezzi a un dispositivo. Tutto il resto segue il percorso di ogni altro editore: la schermata Discovered, l'accettazione, l'armamento di ogni punto, Safe writes e la lettura.
 
 | Shelly dice | HotLoop crea |
 |---|---|
@@ -101,17 +113,25 @@ Ciò che è stato appreso viene conservato, per prefisso, e può solo crescere. 
 | `boolean:n`, `number:n`, `enum:n` (componenti virtuali) | sensori in sola lettura. Impostare un componente virtuale è una chiamata RPC, che questo non fa, e ciascuno è indicato nei problemi della sorgente |
 | il suo last will `online` | disponibilità, con i `true` e `false` propri di Shelly |
 
-I comandi sono quelli che la pagina MQTT del costruttore elenca sotto MQTT Control, e i test vincolano HotLoop a quell'elenco: `on`, `off` e `toggle` per un interruttore; `set,<bool>,<brightness>` per una luce; `open`, `close`, `stop` e `pos,<n>` per una tapparella. Ognuno è una scrittura attraverso il cancello, armata da una persona.
+La pagina MQTT del produttore elenca questi comandi sotto MQTT Control, e i test tengono HotLoop a quell'elenco. Un interruttore accetta `on`, `off` e `toggle`. Una luce accetta `set,<bool>,<brightness>`, e una tapparella accetta `open`, `close`, `stop` e `pos,<n>`. Ognuno è una scrittura che passa dal gate, armata da una persona.
 
-**Chiedere.** Uno Shelly pubblica un componente quando cambia, quindi un dispositivo che non è cambiato leggerebbe sconosciuto finché non cambia. Quando un dispositivo inizia a essere letto, HotLoop invia `status_update` a `<prefix>/command`, che secondo la stessa pagina fa pubblicare al dispositivo lo stato dei suoi componenti e non muove nulla. È quella sola parola, verso un topic che termina con `/command` e nient'altro, e una sorgente in sola ascolto non invia nulla. Accade ogni volta che la lettura del dispositivo inizia, quindi armare più punti di fila chiede più volte.
+**La richiesta.** Uno Shelly pubblica un componente quando cambia, quindi un dispositivo invariato leggerebbe sconosciuto fino ad allora. Quando un dispositivo inizia a essere letto, HotLoop invia `status_update` a `<prefix>/command`. La stessa pagina dice che questo fa pubblicare al dispositivo lo stato dei suoi componenti e non muove nulla. È quella sola parola, inviata a un topic che termina con `/command`, mentre una sorgente in sola ascolto non invia nulla. Succede ogni volta che la lettura del dispositivo parte, quindi armare più punti di fila fa la richiesta più volte.
 
-**Cosa deve avere attivo il dispositivo.** MQTT abilitato, con l'indirizzo del broker; notifiche di stato attive (`status_ntf`); e, per i comandi, il controllo attivo (`enable_control`). Il broker di HotLoop ha un profilo di accesso `shelly`, che prende il nome dal prefisso del dispositivo, e gli permette di pubblicare i suoi stati e di sentire `<prefix>/command` e nient'altro.
+**Cosa va attivato sul dispositivo.** Attiva MQTT, con l'indirizzo del broker, e le notifiche di stato (`status_ntf`), e per i comandi attiva il controllo (`enable_control`). Il broker di HotLoop ha un profilo di login `shelly`, che prende il nome dal prefisso del dispositivo. Permette al dispositivo di pubblicare i suoi stati e di ascoltare `<prefix>/command`, e nient'altro.
 
-**Ciò che non legge.** Detto, nei problemi della sorgente, mai col silenzio: un componente di un tipo che non gli è stato mostrato (`lora:100` su un Gen4 con il modulo LoRa, un `pm1`, un `em`), uno switch o un cover che ha omesso il campo da cui si legge, e l'impostazione di un componente virtuale. Gli eventi di ingresso (una doppia pressione, una pressione lunga) arrivano sul topic di notifica RPC, `<prefix>/events/rpc`, e non sono letti; si legge solo lo `state` di un ingresso. Un prefisso con più di due livelli (`home/garage/boiler`) non viene sentito; uno o due sì. Non si invia nulla via RPC.
+**Cosa non legge.** I problemi della sorgente lo dicono, e HotLoop non tace mai. Vale per un componente di un tipo che non gli è stato mostrato, come `lora:100` su un Gen4 con l'add-on LoRa, un `pm1` e un `em`. Vale per un interruttore o una tapparella a cui manca il campo da cui si legge, e per l'impostazione di un componente virtuale. Gli eventi di ingresso (doppia pressione, pressione lunga) arrivano sul topic di notifica RPC, `<prefix>/events/rpc`. HotLoop non li legge e legge solo lo `state` di un ingresso. Un prefisso con più di due livelli (`home/garage/boiler`) non viene ascoltato; uno o due sì. Non viene inviato nulla via RPC.
 
-**Su ogni broker** è un interruttore (`shelly` sul broker, in Impostazioni, MQTT). Un broker aggiunto ora lo ha attivo; il broker integrato lo ha sempre; un broker già esistente continua ad ascoltare esattamente come prima, quindi è disattivato finché qualcuno lo attiva. È un interruttore perché i topic su cui ascolta, `+/status/+`, sono ampi, e un broker che trasporta qualcos'altro sotto `*/status/*` lo vuole disattivato. Disattivato significa che HotLoop non vi si iscrive.
+**Su ogni broker** è un interruttore (`shelly` sul broker, in Impostazioni, MQTT). Un broker aggiunto adesso lo ha attivo, e il broker integrato lo ha sempre. Un broker già esistente continua ad ascoltare esattamente come prima, quindi resta spento finché qualcuno non lo accende. È un interruttore perché i topic su cui ascolta, `+/status/+`, sono ampi. Un broker che trasporta altro sotto `*/status/*` lo vuole spento. Spento significa che HotLoop non si iscrive a quei topic lì.
 
-Non è attendibile, come ogni altro topic. Vengono ignorati un prefisso che non sia lettere, cifre e `_.-`, un componente che non sia `kind:number`, un payload che non sia un oggetto o superi 64 KiB, un dispositivo che dichiari più di 64 componenti e più di 512 dispositivi appresi contemporaneamente, e una struttura conservata sotto un prefisso che dichiara di essere un altro viene rifiutata.
+Non è affidabile, come ogni altro topic. HotLoop ignora ciascuno di questi casi:
+
+- un prefisso che non è fatto di lettere, cifre e `_.-`;
+- un componente che non è `kind:number`;
+- un payload che non è un oggetto, o supera 64 KiB;
+- un dispositivo che dichiara più di 64 componenti;
+- più di 512 dispositivi appresi contemporaneamente.
+
+Rifiuta una struttura conservata sotto un prefisso che dichiara di essere un altro.
 
 **Contro cosa è stato testato.** Quindici serie di messaggi reali e la documentazione stessa del costruttore.
 
@@ -133,40 +153,40 @@ Non è attendibile, come ogni altro topic. Vengono ignorati un prefisso che non 
 | official-docs-mqtt-control | i comandi MQTT Control del costruttore | lo stesso |
 | official-docs-mqtt-page, official-docs-notifications | la pagina MQTT del costruttore e i suoi esempi di notifica | lo stesso |
 
-Due di questi non possono diventare un dispositivo, e i test lo dicono: il prefisso del Pro 4PM contiene l'oscuramento dell'autore (`xxxx`) e nessun `sys`, e quello della luce del giardino è un prefisso proprio che non ne ha nemmeno. Entrambi aspettano il loro MAC, come farebbe uno reale.
+Due di essi non possono diventare un dispositivo, e i test lo dicono. Il prefisso del Pro 4PM contiene l'oscuramento di chi ha postato il messaggio (`xxxx`) e non ha `sys`. Quello della luce del giardino è un prefisso a sé, anch'esso senza `sys`. Entrambi aspettano il loro MAC, come farebbe un dispositivo vero.
 
-**Questo è verificato su registrazioni e sulla documentazione, e non su uno Shelly sul banco.** Qui non ce n'è ancora nessuno. Gli stati sono ciò che dispositivi reali hanno pubblicato, i topic che HotLoop legge sono topic che quei dispositivi hanno usato, e i comandi hanno le forme che il costruttore documenta. Ciò che le registrazioni non possono mostrare: un comando che muove davvero un relè, una tapparella che raggiunge davvero una posizione, e la risposta a `status_update`. Quando uno Shelly sarà sul banco, queste sono le tre cose da provare per prime.
+**Questo è verificato su registrazioni e documentazione, non su uno Shelly sul banco.** Qui non ce n'è ancora uno: gli stati sono quindi quelli che dispositivi reali hanno pubblicato. I topic che HotLoop legge sono topic che quei dispositivi hanno usato. I comandi sono nelle forme che il produttore documenta. Le registrazioni non mostrano un comando che muove un relè, né una tapparella che va a una posizione, né la risposta a `status_update`. Quando uno Shelly sarà sul banco, sono le tre cose da provare per prime.
 
 ## Cosa succede quando qualcosa si annuncia
 
-1. **Compare.** Sul broker integrato, un dispositivo che si annuncia è subito un dispositivo HotLoop: protocollo `mqtt`, non collocato nell'albero, con il nome che si è dato (`kitchen-plug`, poi `-2` in caso di collisione), in lettura. I suoi tag prendono il nome di ciò che ha annunciato (`power`, `relay`). Le sue entità ricevono il nome, la classe di dispositivo, la classe di stato, l'unità, la categoria e l'icona che la configurazione ha dato loro, e un'entità che la configurazione dichiara disattivata per impostazione predefinita parte disabilitata.
-2. **Nulla è armato.** Ogni tag viene creato in sola lettura. Un interruttore, un numero o un testo riceve subito la sua entità di controllo, non armata (`armed: false`), così una schermata o un'automazione può nominare `switch.kitchen_plug_relay` dal primo giorno. Comincia a funzionare nel momento in cui una persona arma il punto, e non prima.
-3. **Decide un admin.** Dispositivi, Rilevati. Chi l'ha annunciato (sul broker integrato, l'accesso e l'id client che hanno pubblicato la sua configurazione), ogni componente che creerebbe, ogni topic che legge, ogni topic di comando per intero, e cosa guardare:
+1. **Compare.** Sul broker integrato, un dispositivo che si annuncia è subito un dispositivo HotLoop. Ha il protocollo `mqtt` e non è collocato nell'albero. Prende il nome con cui si è chiamato (`kitchen-plug`, poi `-2` in caso di collisione). Legge. I suoi tag prendono il nome che ha annunciato (`power`, `relay`). Le sue entità ricevono il nome, la classe del dispositivo, la classe di stato, l'unità, la categoria e l'icona che la configurazione ha dato loro. Un'entità che la configurazione disattiva per impostazione predefinita parte disattivata.
+2. **Nulla è armato.** Ogni tag nasce di sola lettura. Un interruttore, un numero o un testo riceve subito la sua entità di controllo, non armata (`armed: false`). Una schermata o un'automazione può nominare `switch.kitchen_plug_relay` fin dal primo giorno. Comincia a funzionare nel momento in cui una persona arma il punto, e non prima.
+3. **Decide un amministratore.** Dispositivi, Discovered. La pagina mostra chi l'ha annunciato (sul broker integrato, il login e il client id che hanno pubblicato la sua configurazione). Elenca ogni componente che il dispositivo creerebbe e ogni topic che legge. Dà ogni topic di comando per intero, e cosa guardare:
 
    - un topic di comando al di fuori dei topic che il componente legge (una "lampada" i cui comandi vanno a `cmnd/boiler/POWER`);
    - un topic di comando all'interno del prefisso di rilevamento, o uno che anche un altro dispositivo rivendica;
    - una configurazione che chiede comandi retained, perché un comando retained si ripete a ogni riconnessione del dispositivo;
    - template che HotLoop non sa valutare, e chiavi di configurazione che il formato non definisce.
 
-   **Accetta** lo mantiene in lettura e rende i suoi punti armabili, uno alla volta, nell'editor dei tag. Non arma nulla. Se il dispositivo ha suggerito un'area e un nodo dell'albero ha esattamente quel nome, la finestra di accettazione la precompila. Un publisher non può archiviarsi da solo sotto Locale caldaie; una persona fa clic su accetta. **Ignora** scarta il dispositivo, i tag e le entità (lo storico resta, come per qualunque dispositivo) e lo tiene scartato quando si annuncia di nuovo. Eliminare un dispositivo rilevato equivale a ignorarlo, perché uno che continua ad annunciarsi tornerebbe subito.
+   **Accetta** lo tiene in lettura e rende armabili i suoi punti, uno alla volta, nell'editor dei tag. Non arma nulla. Se il dispositivo ha suggerito un'area e un nodo dell'albero ha esattamente quel nome, la finestra di accettazione la precompila. Un publisher non può archiviarsi da solo sotto Sala caldaie: una persona clicca accetta. **Ignora** elimina il dispositivo, i tag e le entità (la storia resta, come per ogni dispositivo) e lo tiene eliminato quando si annuncia di nuovo. Cancellare un dispositivo scoperto equivale a ignorarlo, perché uno che continua ad annunciarsi tornerebbe subito.
 
-## Quando cambia idea
+## Cosa succede quando un dispositivo cambia il suo annuncio
 
-**Un accesso diverso viene trattenuto per revisione, qualunque cosa dica.** Sul broker integrato, un dispositivo ricorda l'accesso da cui è stato accettato. Lo stesso dispositivo annunciato da un altro accesso viene trattenuto per revisione con i due accessi affiancati, anche quando la configurazione è identica parola per parola, e il log riceve un avviso. O qualcuno ha spostato il dispositivo su un nuovo accesso, o un accesso annuncia un dispositivo che non è suo. Applica, e il nuovo accesso è quello da cui è accettato. Rifiuta, e quell'accesso che annuncia la stessa cosa resta rifiutato.
+**Un login diverso viene trattenuto per la revisione, qualunque cosa dica.** Sul broker integrato, un dispositivo ricorda il login con cui è stato accettato. Un altro login che annuncia lo stesso dispositivo viene trattenuto per la revisione, con i due login affiancati. Vale anche quando la configurazione è identica parola per parola, e il log riceve un avviso. O qualcuno ha spostato il dispositivo a un nuovo login, o un login sta annunciando un dispositivo che non è suo. Applica, e il nuovo login diventa quello da cui è accettato. Rifiuta, e quel login che annuncia la stessa cosa resta rifiutato.
 
-**Una configurazione che cambia sotto un dispositivo accettato viene trattenuta per revisione.** La configurazione accettata continua a funzionare. La schermata Rilevati mostra il cambiamento campo per campo, in esecuzione contro annunciato, e un admin lo applica o lo rifiuta. Un'unità che passa da °C a °F, o un topic di stato puntato altrove, è esattamente il modo in cui un numero sbagliato si guadagna una faccia affidabile. Applicare un cambiamento non cambia mai se un punto è armato: quella è stata la decisione di una persona e resta tale.
+**Una configurazione che cambia sotto un dispositivo accettato viene trattenuta per la revisione.** La configurazione accettata continua a girare. La schermata Discovered mostra il cambiamento campo per campo, in esecuzione contro annunciato, e un amministratore lo applica o lo rifiuta. Un'unità che passa da °C a °F è il modo in cui un numero sbagliato si fa passare per affidabile. Lo stesso vale per un topic di stato puntato altrove. Applicare un cambiamento non modifica mai se un punto è armato: era la decisione di una persona e resta tale.
 
 Un aggiornamento del firmware, un nuovo nome del dispositivo, un nuovo modello o un'icona diversa si applicano da soli. Nessuno dovrebbe dover fare clic per un cambio di versione.
 
 Prima che qualcuno accetti un dispositivo, l'annuncio più recente si applica sempre: nessuno ci ha ancora costruito sopra.
 
-**Una configurazione vuota ritira un componente.** I suoi punti leggono male, dicendo "ritirato dal publisher alle 14:02", e nulla viene eliminato. Un allarme su quel punto mantiene il suo obiettivo e dice perché è cattivo. Se lo stesso componente ritorna, viene ripristinato, e finché non invia un nuovo valore legge "annunciato di nuovo dopo un ritiro; in attesa del suo prossimo valore" invece di spacciare il valore di prima che se ne andasse. Un dispositivo che nessuno ha accettato e che ritira tutti i suoi componenti sparisce, perché nessuno ci ha costruito sopra.
+**Una configurazione vuota ritira un componente.** I suoi punti leggono non valido, con il messaggio «ritirato dal publisher alle 14:02», e nulla viene cancellato. Un allarme su quel punto mantiene il suo bersaglio e dice perché è non valido. Se lo stesso componente torna, viene ripristinato. Finché non invia un nuovo valore legge «annunciato di nuovo dopo un ritiro; in attesa del prossimo valore». Non spaccia mai per attuale il valore di prima della sua uscita. Un dispositivo che nessuno ha accettato e che ritira tutti i suoi componenti sparisce, perché nessuno ci ha costruito sopra.
 
-**Zigbee2MQTT che rinomina un dispositivo** cancella i suoi vecchi topic di configurazione e ne annuncia di nuovi con gli stessi ID univoci. HotLoop identifica i componenti dall'ID univoco, quindi è un ritiro e un ripristino a un secondo di distanza, e nulla va perso.
+**Quando Zigbee2MQTT rinomina un dispositivo**, cancella i suoi vecchi topic di configurazione e ne annuncia di nuovi con gli stessi ID univoci. HotLoop identifica i componenti dall'ID univoco: è quindi un ritiro e un ripristino a un secondo di distanza, e nulla va perso.
 
-## Lettura
+## Come legge un dispositivo scoperto
 
-Uno stato passa per il template di valore del componente, se ne ha uno, e poi per la corrispondenza propria del componente: `payload_on`/`payload_off` per un sensore binario (`ON`/`OFF` per impostazione predefinita), `state_on`/`state_off` per un interruttore, un numero per un numero, una delle opzioni per un select. **Tutto ciò che non combacia è una lettura errata con il motivo**, mostrato sulla tessera:
+Uno stato passa dal template di valore del componente, se ne ha uno, e poi dalla corrispondenza propria del componente: un sensore binario usa `payload_on`/`payload_off` (`ON`/`OFF` per impostazione predefinita). Un interruttore usa `state_on`/`state_off`. Un numero si legge come numero, e una selezione come una delle sue opzioni. **Tutto ciò che non corrisponde è una lettura non valida con il suo motivo**, mostrato sul riquadro:
 
 - `"CLOSE" is neither payload_on "CLOSED" nor payload_off "OPEN"`
 - `value_json has no key 'temperature'`
@@ -174,25 +194,25 @@ Uno stato passa per il template di valore del componente, se ne ha uno, e poi pe
 - `the publisher sent no value` (ha inviato `None`, `null`, nulla, o `unknown`)
 - `no update for 300 s (expire_after)`
 
-Il primo è reale: Zigbee2MQTT 1.41.0 annuncia così il sensore finestra di un Avatto TRV07, e chi lo ha catturato ha aperto una segnalazione perché la finestra non compariva mai. HotLoop lo mostra come errato e dice perché invece di indovinare.
+Il primo caso è reale: Zigbee2MQTT 1.41.0 annuncia così il sensore finestra di un Avatto TRV07. La persona che l'ha catturato ha aperto una segnalazione perché la finestra non compariva mai. HotLoop la mostra non valida e dice perché, invece di indovinare.
 
-**La disponibilità** è il collegamento del dispositivo, non una lettura. Finché il dispositivo dice di essere offline sul suo topic di disponibilità, risulta disconnesso con le sue stesse parole ("the device says it is offline (plug/status = offline)") e le sue entità non sono disponibili. Finché non arriva il primo messaggio di disponibilità, un dispositivo con disponibilità configurata non è disponibile. È la regola del formato, ed è quella giusta. La sessione con il broker non viene interrotta per questo: è condivisa con ogni altro dispositivo su quel broker.
+**La disponibilità** è il collegamento del dispositivo, non una lettura. Finché il dispositivo si dice offline sul suo topic di disponibilità, appare disconnesso, e lo dice con parole sue: «the device says it is offline (plug/status = offline)». Le sue entità non sono disponibili. Finché non arriva il primo messaggio di disponibilità, un dispositivo con la disponibilità configurata non è disponibile. È la regola del formato, ed è quella giusta. La sessione del broker non viene abbattuta per questo: è condivisa con ogni altro dispositivo di quel broker.
 
-`expire_after` rende errato un valore dopo quel numero di secondi senza aggiornamento. `off_delay` spegne un sensore binario dopo quel numero di secondi, perché la configurazione dice che il dispositivo non invia mai lo spegnimento. Gli attributi JSON arrivano sull'entità, fino a 64 chiavi e 8 KiB, sotto quelli propri di HotLoop (`friendly_name`, `source`, `armed` e gli altri vincono sempre).
+`expire_after` rende non valido un valore dopo quel numero di secondi senza aggiornamenti. `off_delay` spegne un sensore binario dopo quel numero di secondi: la configurazione dice che il dispositivo non invia mai lo spegnimento. Gli attributi JSON arrivano sull'entità, fino a 64 chiavi e 8 KiB. Gli attributi propri di HotLoop (`friendly_name`, `source`, `armed` e gli altri) vincono sempre.
 
 Un componente senza topic di stato legge male per sempre. HotLoop non assume mai uno stato da un comando.
 
-## Comandi
+## Arma un comando, punto per punto
 
 Nulla viene comandato finché tre cose non sono vere, in quest'ordine:
 
-1. **Una persona ha accettato il dispositivo.** Fino ad allora l'editor dei tag non arma alcun punto su di esso ("accetta prima il dispositivo"), e Safe writes rifiuta da solo i suoi comandi, così una riga modificata a mano o un vecchio backup con il punto armato non porta a nulla nemmeno così.
+1. **Una persona ha accettato il dispositivo.** Fino ad allora l'editor dei tag non arma alcun punto su di esso e dice «accetta prima il dispositivo». Anche Safe writes rifiuta i suoi comandi, quindi una riga modificata a mano o un vecchio backup armato non portano a nulla.
 2. **Una persona ha armato il punto**, nell'editor dei tag, uno alla volta. Prima della casella, l'editor dice dove vanno i comandi e cosa inviano: "Commands go to `plug/relay/set`, sending ON or OFF."
-3. **Safe writes lascia passare il comando**, come ogni altra scrittura: scritture attive, l'interruttore MCP per un agente, l'intervallo del tag, i controlli propri dell'entità, una sessione attiva. Registrata in audit con il suo call id, rifiutata o no. La prova a secco pone esattamente le stesse domande.
+3. **Safe writes lascia passare il comando**, come ogni altra scrittura. Servono le scritture attive e, per un agente, l'interruttore MCP, oltre all'intervallo del tag, ai controlli propri dell'entità e a una sessione attiva. La chiamata è registrata con il suo id di chiamata, rifiutata o no, e la prova a secco pone esattamente le stesse domande.
 
-Ciò che esce è ciò che dice la configurazione: `payload_on` e `payload_off` per un interruttore, `payload_press` per un pulsante, l'opzione per un select, il valore per un numero o un testo (un numero intero come intero, `5` e non `5.0`), attraverso il template di comando della configurazione se ne ha uno. Un pulsante si preme una volta. Il suo "rilascio" sarebbe un secondo comando che il dispositivo non ha mai chiesto, quindi un pulsante rilevato è a colpo singolo.
+Ciò che parte è ciò che dice la configurazione. Un interruttore invia `payload_on` e `payload_off`, un pulsante invia `payload_press` e una selezione invia l'opzione. Un numero o un testo invia il valore. Un numero intero parte come intero (`5` e non `5.0`), e il template di comando della configurazione si applica quando ce n'è uno. Un pulsante preme una volta. Il suo «rilascio» sarebbe un secondo comando che il dispositivo non ha mai chiesto: un pulsante scoperto è quindi a colpo singolo.
 
-Una luce riceve `payload_on`/`payload_off` (una luce con schema JSON, `{"state":"ON"}`), e una luminosità in percentuale scalata al proprio `brightness_scale` e arrotondata, sul suo topic di comando della luminosità (una luce con schema JSON, `{"state":"ON", "brightness":128}`). Una tapparella riceve `payload_open`, `payload_close` o `payload_stop`, e una posizione scalata dalla percentuale ai propri `position_closed`..`position_open` tramite `set_position_template`. Una valvola riceve i suoi payload di apertura e chiusura (una valvola che riporta una posizione, i suoi `position_open` e `position_closed`), una posizione sul suo topic di comando e `payload_stop` una volta: come un pulsante, lo stop di una valvola rilevata è a colpo singolo. Un payload che la configurazione disattiva con `null` (una tapparella senza stop) è un comando che il cancello rifiuta dicendo perché.
+Una luce riceve `payload_on`/`payload_off`, e una luce con schema JSON riceve `{"state":"ON"}`. La luminosità va sul suo topic di comando della luminosità, in percentuale, scalata al `brightness_scale` della luce e arrotondata. Una luce con schema JSON riceve `{"state":"ON", "brightness":128}`. Una tapparella riceve `payload_open`, `payload_close` o `payload_stop`, e anche una posizione, scalata dalla percentuale al suo `position_closed`..`position_open` tramite `set_position_template`. Una valvola riceve i suoi payload di apertura e chiusura. Una che riporta una posizione riceve anche `position_open` e `position_closed`, una posizione sul suo topic di comando, e `payload_stop` una volta. L'arresto di una valvola scoperta è a colpo singolo, come un pulsante. Un payload che la configurazione disattiva con `null` è un comando che il gate rifiuta, con il motivo. Una tapparella senza arresto ne è un caso.
 
 Il cancello rifiuta un comando, con il motivo, quando:
 
@@ -201,17 +221,17 @@ Il cancello rifiuta un comando, con il motivo, quando:
 - il publisher ha ritirato il componente;
 - il suo template di comando è fuori dal sottoinsieme ("command template not supported: filter `regex_replace` is not supported at column 12"). Non è mai "invia il valore grezzo";
 - la sua configurazione non ha un topic di comando;
-- la sua configurazione non ha un payload per ciò che è stato chiesto: uno stop su una tapparella la cui configurazione dice `payload_stop: null`, un'opzione che un select non ha, una luminosità oltre il 100%. Il payload viene generato nel controllo, quindi anche la simulazione dice di no.
+- la sua configurazione non ha un payload per ciò che è stato chiesto: per esempio un arresto su una tapparella la cui configurazione dice `payload_stop: null`, un'opzione che una selezione non ha, o una luminosità oltre il 100%. Il payload viene prodotto nel controllo, quindi anche la prova a secco dice no.
 
-**I comandi retained seguono la configurazione.** Se una configurazione chiede `retain: true`, HotLoop pubblica retained i comandi di quel componente, e lo dice ovunque una persona decide in merito: la schermata Rilevati lo segnala e l'editor dei tag lo dice con parole semplici. Capite cosa significa prima di armarne uno: il broker conserva l'ultimo comando e lo consegna al dispositivo a ogni riconnessione, alle tre di notte, senza la mano di nessuno su nulla. Il comando è comunque passato dal cancello ed è ancora nella traccia di audit con un nome accanto; semplicemente accade di nuovo.
+**I comandi retained seguono la configurazione.** Se una configurazione chiede `retain: true`, HotLoop pubblica i comandi di quel componente come retained. Lo dice ovunque una persona decida al riguardo: la schermata Discovered lo segnala e l'editor dei tag lo dice a parole chiare. Capisci cosa significa prima di armarne uno. Il broker conserva l'ultimo comando e lo consegna al dispositivo a ogni riconnessione, anche alle tre di notte, senza la mano di nessuno su nulla. Il comando è comunque passato dal gate ed è ancora nella traccia di audit con un nome accanto. Semplicemente accade di nuovo.
 
-Non esiste da nessuna parte un "pubblica questo su quel topic": non nelle automazioni, non negli script, non in MCP. Sarebbe una porta laterale intorno al cancello con un nome più carino. Nel codice, due cose nel rilevamento pubblicano: la scrittura del driver, che solo il cancello raggiunge, e la nascita. Un test di guardia controlla i tipi del pacchetto del driver e fa fallire la build se qualsiasi altra cosa chiama l'una o l'altra, con un bypass piantato per dimostrare che morde.
+Non esiste da nessuna parte un «pubblica questo su quel topic»: né nelle automazioni, né negli script, né in MCP. Sarebbe una porta di servizio attorno al gate con un nome più gentile. Nel codice, solo due cose nella scoperta pubblicano: la scrittura del driver, che solo il gate raggiunge, e la nascita. Un test di guardia controlla i tipi del pacchetto del driver e fa fallire la build se qualsiasi altra cosa chiama l'una o l'altra, e un aggiramento piantato dimostra che il test morde.
 
 ## Template
 
-Niente Python, niente motore Jinja. Niente cicli, quindi un template costa quanto costa la sua lunghezza.
+Niente Python, niente motore Jinja. Copre le ricerche, una condizione, un dizionario usato come tabella di corrispondenza e qualche filtro. Niente cicli: un template costa quanto costa la sua lunghezza.
 
-`{% set name = value %}` c'è, e solo in quella forma: Zigbee2MQTT scrive la modalità di ogni termostato come `{% set values = {'manual':'heat', ...} %}` e poi la consulta, e un termostato la cui modalità non si può leggere è un termostato di cui non ci si può fidare. Niente namespace, niente spacchettamento, niente forma a blocco. C'è anche `.keys()`, solo come lato destro di `in`, perché è l'unico posto in cui quei template lo usano.
+`{% set name = value %}` è supportato, e solo in quella forma. Zigbee2MQTT scrive la modalità di ogni termostato come `{% set values = {'manual':'heat', ...} %}` e poi la consulta. Non ci si può fidare di un termostato la cui modalità non si legge. Non ci sono namespace, spacchettamento né forma a blocco. `.keys()` è supportato, ma solo a destra di `in`, perché è lì che quei template lo usano.
 
 | <span class="sr-only">Dettagli</span> | <span class="sr-only">Dettagli</span> |
 |---|---|
@@ -222,15 +242,15 @@ Niente Python, niente motore Jinja. Niente cicli, quindi un template costa quant
 | Filtri | `float`, `int`, `round`, `bool`, `default`/`d`, `string`, `lower`, `upper`, `capitalize`, `title`, `trim`, `replace`, `truncate`, `abs`, `length`/`count`, `min`, `max`, `tojson`, `to_json`, `from_json`, `is_defined`, `iif` |
 | Funzioni | `float()`, `int()`, `bool()`, `iif()`, `min()`, `max()` |
 
-Dove il formato documenta un filtro in modo diverso dal Jinja standard, HotLoop segue il formato. Quello che conta: **`float` e `int` senza valore predefinito falliscono** su qualcosa che non è un numero. Il Jinja standard restituisce in silenzio `0`, ed è lo zero che dice che il serbatoio è vuoto quando il sensore ha smesso di rispondere.
+Dove il formato documenta un filtro diversamente dal Jinja standard, HotLoop segue il formato. Quello che conta: **`float` e `int` senza valore predefinito falliscono** su ciò che non è un numero. Il Jinja standard restituisce in silenzio `0`, lo zero che dice che il serbatoio è vuoto quando il sensore ha smesso di rispondere.
 
 I valori vengono resi come li rende lo `str()` di Python, perché è contro quello che sono state scritte le configurazioni di ogni publisher: `True`, `None`, `21.0` resta `21.0`. Non è estetica. Il sensore di contatto di Zigbee2MQTT annuncia `payload_on: false` e corrisponde al `False` reso.
 
-**Una chiave mancante è un errore a meno che sia stata gestita.** `{{ value_json.temperature }}` su un payload che non la ha è una lettura errata che lo dice, non una stringa vuota. `default`, `is defined` e un semplice `{% if value_json.x %}` la gestiscono e vanno bene.
+**Una chiave mancante è un errore, a meno che tu l'abbia gestita.** Senza `temperature` nel payload, `{{ value_json.temperature }}` è una lettura non valida che lo dice. Non è mai una stringa vuota. Usa `default`, `is defined` o un semplice `{% if value_json.x %}` per gestirla.
 
-**Fuori dal sottoinsieme, rifiutato quando arriva la configurazione**, con il punto: "value template not supported: filter `regex_findall_index` is not supported at column 12". Il componente viene comunque creato, così si vede che esiste, e legge male con quel motivo. Non c'è un rendering parziale al meglio né un "usa il payload grezzo". Due template reali sono rifiutati: `now()` (un valore che dipende da quando HotLoop lo ha valutato non è una lettura del dispositivo), e un template di evento di Zigbee2MQTT che costruisce pattern regex con namespace e `regex_findall`.
+**Fuori dal sottoinsieme, rifiutato all'arrivo della configurazione**, con il punto: «value template not supported: filter `regex_findall_index` is not supported at column 12». Il componente viene comunque creato, così puoi vedere che esiste, e legge non valido con quel motivo. Non c'è un rendering parziale al meglio né un «usa invece il payload grezzo». Due template reali vengono rifiutati. `now()` è uno, perché il suo valore dipende da quando HotLoop l'ha valutato, non dal dispositivo. L'altro è un template di evento Zigbee2MQTT che costruisce pattern regex con namespace e `regex_findall`.
 
-Limiti: 4 KiB di template, annidamento di 32 livelli, 64 KiB di output, interi a 64 bit (un overflow è un errore, non un wrap).
+Limiti: 4 KiB di template, 32 livelli di annidamento, 64 KiB di output e interi a 64 bit. Un overflow è un errore, mai un avvolgimento.
 
 I filtri propri del formato, che non sono Jinja standard, hanno casi scritti a mano che citano il comportamento documentato a cui ciascuno ci vincola. Ogni template nelle registrazioni deve essere analizzato.
 
@@ -267,58 +287,58 @@ I filtri propri del formato, che non sono Jinja standard, hanno casi scritti a m
 | `camera` | `string`, un hash breve dell'ultima immagine; l'immagine stessa è tenuta in memoria | una telecamera |
 | `image` | lo stesso, per un'immagine su `image_topic`; oppure `string`, l'URL da `url_topic` | un'immagine |
 
-Per una luce, una tapparella, una valvola, un evento, un trigger e ogni componente nelle righe successive, le entità di lettura proprie dei tag vengono create nascoste: la cosa è una sola entità nelle schermate. Ogni tag viene comunque armato per conto suo, quindi una tapparella della cui posizione vi fidate e della cui apertura e chiusura no può essere esattamente quello. Una cosa che acquisisce un valore dopo l'accettazione (un firmware che inizia a riportare una luminosità) è un cambiamento da rivedere, e quando una persona lo applica l'entità riceve il ruolo insieme al tag.
+Una luce, una tapparella, una valvola, un evento, un trigger e le righe che li seguono nascondono le entità proprie dei tag: la cosa è una sola entità sulle schermate. Ogni tag resta armato per conto suo. Una tapparella di cui ti fidi della posizione ma non di apertura e chiusura può quindi essere esattamente così. Una cosa che acquisisce un valore dopo essere stata accettata è un cambiamento da rivedere, per esempio un firmware che inizia a riportare una luminosità. Quando una persona applica il cambiamento, l'entità riceve il ruolo insieme al tag.
 
-I messaggi di stato di una luce con schema JSON vengono uniti, perché lo schema invia ciò che è cambiato: un messaggio con solo una luminosità, o il solo `last_seen` di Zigbee2MQTT, lascia la luce accesa. Il suo colore, la temperatura di colore e l'effetto sono mostrati come attributi, non comandati; acceso, spento e luminosità lo sono, e la schermata Rilevati lo dice per una luce che ha il colore. I topic di colore di una luce con schema predefinito sono uguali: non letti, non comandati, ed elencati. Lo schema template non è supportato e lo dice. L'inclinazione di una tapparella non è letta né comandata, e lo dice.
+I messaggi di stato di una luce con schema JSON vengono fusi, perché lo schema invia ciò che è cambiato. Un messaggio con la sola luminosità, o il solo `last_seen` di Zigbee2MQTT, lascia la luce accesa. Il suo colore, la temperatura di colore e l'effetto sono mostrati come attributi e non sono comandati. Accensione, spegnimento e luminosità sono comandati. La schermata Discovered lo dice per una luce con colore. I topic di colore di una luce con schema predefinito seguono la stessa regola: non letti, non comandati, ma elencati. Lo schema template non è supportato e lo dice. L'inclinazione di una tapparella non è letta né comandata, e lo dice.
 
 Un trigger di dispositivo scatta solo sul proprio `payload`: Zigbee2MQTT mette ogni azione di un pulsante su un solo topic, e ogni trigger ne è una. Un trigger senza `payload` scatta su qualsiasi cosa sul suo topic.
 
-La velocità di una ventola si legge sul `speed_range_min`..`speed_range_max` proprio della configurazione come fa il formato: il primo gradino sopra lo spento è il primo percento. Un livello che la configurazione dice impossibile (una ventola ESPHome che annuncia quattro gradini e riporta 25) è una lettura errata che lo dice, non 625 percento.
+La velocità di una ventola si legge sul `speed_range_min`..`speed_range_max` della configurazione, come fa il formato. Il primo gradino sopra lo spento è il primo per cento. Un livello che la configurazione dice impossibile è una lettura non valida che lo dice: una ventola ESPHome che annuncia quattro gradini e riporta 25 ne è un caso, e non legge mai 625 per cento.
 
-La schermata Rilevati elenca ogni topic a cui possono andare i comandi di un componente: il topic della luminosità di una luce, quello della velocità di una ventola, oltre a quello principale, e segnala ognuno che è fuori da ciò che il componente legge, dentro il prefisso, o rivendicato da un altro dispositivo.
+La schermata Discovered elenca ogni topic a cui possono andare i comandi di un componente, compreso il topic della luminosità di una luce e quello della velocità di una ventola, oltre a quello principale. Segnala ogni topic che è fuori da ciò che il componente legge, dentro il prefisso, o rivendicato da un altro dispositivo.
 
-L'intervallo del setpoint di un termostato o di uno scaldacqua è quello della configurazione, e quello predefinito del formato quando non ne dà (da 7 a 35 °C per un termostato, da 43,3 a 60 °C per uno scaldacqua, in °F quando la configurazione dice `temperature_unit: F`). È l'intervallo del tag, quindi il cancello rifiuta 31 °C a una valvola di radiatore che arriva al massimo a 30 prima che venga inviato qualcosa. Le sue modalità sono l'elenco della configurazione, e una modalità che non elenca viene rifiutata allo stesso modo. Le schermate offrono esattamente quelle, e quando un cambiamento applicato porta una nuova modalità, anche le schermate la ricevono.
+L'intervallo del setpoint di un termostato o di uno scaldabagno è quello della configurazione. Quando la configurazione non ne dà, si applica il valore predefinito del formato: da 7 a 35 °C per un termostato e da 43,3 a 60 °C per uno scaldabagno, in °F quando la configurazione dice `temperature_unit: F`. È l'intervallo del tag: il gate rifiuta quindi 31 °C a una valvola per radiatore che arriva al massimo a 30, prima che venga inviato qualcosa. Le sue modalità sono l'elenco della configurazione, e una modalità che non elenca viene rifiutata allo stesso modo. Le schermate offrono esattamente quelle, e quando un cambiamento applicato porta una nuova modalità, la ottengono anche le schermate.
 
-Il `code` di un pannello di allarme è ciò che la schermata di un consumatore chiede prima di inviare qualcosa. In HotLoop, chi può armare o disarmare è decisione del cancello, con il tag armato da una persona e ogni comando sottoposto ad audit, quindi l'azione esce come dice la configurazione. Un pannello il cui template di comando vuole il codice stesso (`{{ code }}`) non può essere comandato: HotLoop non ha un codice da metterci, e la schermata Rilevati lo dice. Il `send_command_topic` di un aspirapolvere non viene usato: un comando arbitrario è esattamente ciò che HotLoop non può verificare rispetto alla configurazione.
+Il `code` di un pannello d'allarme è ciò che la schermata di un utente consumer chiede prima di inviare qualsiasi cosa. In HotLoop è il gate a decidere chi può armare o disarmare. Una persona arma il tag e ogni comando è registrato: l'azione parte quindi come dice la configurazione. Un pannello il cui template di comando vuole il codice stesso (`{{ code }}`) non può essere comandato: HotLoop non ha alcun codice da metterci, e la schermata Discovered lo dice. Il `send_command_topic` di un aspirapolvere non viene usato: un comando arbitrario è esattamente ciò che HotLoop non può verificare rispetto alla configurazione.
 
-L'immagine di una camera o di un image è tenuta in memoria, l'ultima per componente, fino a 4 MiB, e servita da `GET /api/entities/{entity_id}/image`. HotLoop la conserva solo se i byte sono un JPEG, PNG, GIF o WebP, qualunque cosa dichiari il `content_type` della configurazione: un SVG è un documento che esegue script, e un'"immagine" che esegue script su chiunque apra la schermata Glass è una falla. Il suo tag contiene un hash breve, così lo storico dice quando l'immagine è cambiata senza un database pieno di JPEG. Un'immagine annunciata tramite URL è un collegamento: HotLoop lo mostra, solo se è http o https, e non lo scarica mai, perché un server che scarica qualunque indirizzo un dispositivo nomini può essere puntato su qualunque cosa nella rete. Nessuna è registrata nel registro eventi; una camera cambia ogni secondo e tag_history ha già ogni cambiamento.
+L'immagine di una telecamera o di un componente immagine è tenuta in memoria, l'ultima per componente, fino a 4 MiB. È servita da `GET /api/entities/{entity_id}/image`. HotLoop la conserva solo se i byte sono un JPEG, un PNG, un GIF o un WebP, qualunque cosa dichiari il `content_type` della configurazione. Un SVG esegue script, e una «immagine» che esegue script per chiunque apra la schermata Glass è una falla. Il suo tag contiene un hash breve: la storia dice così quando l'immagine è cambiata, senza un database pieno di JPEG. Un'immagine annunciata tramite URL è un link, che HotLoop mostra solo se è http o https e non scarica mai: un server che scarica qualsiasi indirizzo nominato da un dispositivo può essere puntato su qualsiasi cosa della rete. Nessuna delle due entra nel registro: una telecamera cambia ogni secondo, e tag_history ha già ogni cambiamento.
 
 Ogni componente che il formato definisce diventa qualcosa. Un componente che non definisce (un `kettle`) viene memorizzato con ciò che ha annunciato ed elencato come uno che non crea nulla. Il formato non ha un componente data, ora o datetime, quindi nemmeno questo elenco.
 
-Gli ID delle entità sono di HotLoop, costruiti dal dispositivo e dal tag. L'`object_id` e il `default_entity_id` di una configurazione sono ignorati: una configurazione non sceglie un nome nello spazio dei nomi di HotLoop, e una ostile sceglierebbe `switch.boiler_main`.
+Gli ID delle entità sono di HotLoop, formati dal dispositivo e dal tag. HotLoop ignora `object_id` e `default_entity_id` di una configurazione, perché una configurazione non sceglie il proprio nome: una ostile sceglierebbe `switch.boiler_main` nel namespace di HotLoop.
 
-## Tutto non affidabile
+## Ogni annuncio non è affidabile finché una persona non lo accetta
 
 Tutto ciò che dice una configurazione viene da chiunque possa pubblicare sul prefisso. Quindi:
 
-- nomi e testi hanno un limite e vengono ripuliti dai caratteri di controllo, e la schermata li mette nella pagina come testo, mai HTML;
-- un topic con un carattere jolly, un topic `$`, o una `~` senza una base dove metterla viene rifiutato con il motivo;
-- una configurazione oltre 64 KiB viene rifiutata; un dispositivo non può avere più di 512 componenti; non più di 256 dispositivi possono attendere una decisione su un broker; i messaggi di configurazione oltre 200 al secondo vengono scartati e contati. Ogni rifiuto viene contato e mostrato nella schermata Rilevati, mai scartato senza una parola;
-- HotLoop si iscrive a `<prefix>/+/+/config` e `<prefix>/+/+/+/config`, mai a `#` sotto il prefisso, così un topic profondo vagante non può fargli analizzare nulla;
+- nomi e testi hanno un limite di lunghezza e sono privati dei caratteri di controllo, e la schermata li mostra come testo, mai come HTML;
+- HotLoop rifiuta un topic con un carattere jolly, un topic `$` e una `~` senza una base da mettere al suo posto. Ne dà il motivo;
+- HotLoop rifiuta una configurazione oltre 64 KiB. Un dispositivo ha al massimo 512 componenti, e al massimo 256 dispositivi aspettano una decisione su un broker. I messaggi di configurazione oltre 200 al secondo vengono scartati e contati. Ogni rifiuto è contato e mostrato nella schermata Discovered, mai scartato senza una parola;
+- HotLoop si iscrive a `<prefix>/+/+/config` e `<prefix>/+/+/+/config`, mai a `#` sotto il prefisso: un topic profondo sperduto non può fargli analizzare nulla;
 - un payload di stato oltre 256 KiB, o che non è UTF-8, è una lettura errata.
 
-Con le connessioni anonime consentite sul broker integrato, chiunque nella rete può annunciare dispositivi e pubblicare su qualunque topic di comando, e la schermata Rilevati lo dice in rosso. Date a ogni dispositivo il proprio accesso creato in HotLoop, dal suo profilo, con il nome del suo topic ([Il broker MQTT integrato](/it/iot/broker/)): così può annunciarsi e nient'altro, e non può toccare il topic di comando di un altro dispositivo.
+Con le connessioni anonime sul broker integrato, chiunque sulla rete può annunciare dispositivi e pubblicare su qualsiasi topic di comando. La schermata Discovered lo dice in rosso. Dai a ogni dispositivo il suo login creato in HotLoop, dal suo profilo, con il nome del suo topic ([Il broker MQTT integrato](/it/iot/broker/)). Allora può annunciare se stesso e nient'altro, e non può toccare il topic di comando di un altro dispositivo.
 
-## Il lato broker
+## Configura il lato broker
 
-Il rilevamento gira sul broker integrato (vedi [il broker MQTT integrato](/it/iot/broker/)), attivo per impostazione predefinita ogni volta che lo è il broker. Il client di HotLoop accede con un accesso creato a ogni avvio e tenuto solo in memoria: non c'è nulla da configurare e nulla in un backup che possa trapelare. Pubblica una sola cosa sua, la nascita (`<prefix>/status` = `online`), che fa annunciare di nuovo i publisher che la ascoltano.
+La scoperta gira sul broker integrato (vedi [il broker MQTT integrato](/it/iot/broker/)), attiva per impostazione predefinita ogni volta che lo è il broker. Il client di HotLoop accede con un login creato a ogni avvio e tenuto solo in memoria: non c'è nulla da configurare e nulla in un backup che possa trapelare. Pubblica una sola cosa sua, la nascita (`<prefix>/status` = `online`). Gli editori che lo ascoltano si annunciano di nuovo.
 
 | Variabile | Predefinito | <span class="sr-only">Dettagli</span> |
 |---|---|---|
 | `HOTLOOP_BROKER_DISCOVERY` | `true` | Ascolta gli annunci sul broker integrato |
 | `HOTLOOP_BROKER_DISCOVERY_PREFIX` | `homeassistant` | Il prefisso di topic sotto cui arrivano |
 
-Un client per broker, `hotloop-disc-embedded`, condiviso dal listener e dal driver di ogni dispositivo rilevato. Un helper `--mcp-stdio` non ne apre nessuno: un secondo client con lo stesso id scalzerebbe quello del Gateway dal broker ogni pochi secondi. Con più repliche su un solo database, ascolta solo quella che detiene il blocco di rilevamento.
+Un client per broker, `hotloop-disc-embedded`, condiviso dal listener e dal driver di ogni dispositivo scoperto. Un helper `--mcp-stdio` non ne apre nessuno. Un secondo client con lo stesso id scaccerebbe quello del Gateway dal broker ogni pochi secondi. Con più repliche su un unico database, ascolta solo quella che detiene il lock della scoperta.
 
-## Altri broker
+## Usa un broker diverso da quello di HotLoop
 
-Molti impianti hanno già un broker: un Mosquitto che è la UNS, quello che una scatola Zigbee2MQTT si è portata dietro. HotLoop ascolta anche quelli. Impostazioni, MQTT, aggiungi un broker: un id (che dà il nome al broker in ogni dispositivo che ne proviene), dove si trova, un accesso e il prefisso sotto cui i suoi publisher annunciano. Il broker non deve essere attivo, e HotLoop non ha bisogno di quello integrato per farlo.
+Molti stabilimenti hanno già un broker: un Mosquitto che fa da UNS, quello che una scatola Zigbee2MQTT si è portata dietro, e HotLoop ascolta anche quelli. Vai in Impostazioni, MQTT, e aggiungi un broker. Richiede un id, che dà il nome al broker in ogni dispositivo che ne proviene, oltre all'indirizzo del broker, un login e il prefisso sotto cui i suoi editori si annunciano. Il broker integrato non deve essere attivo: HotLoop non ne ha bisogno per farlo.
 
 Tre cose sono diverse dal broker di HotLoop:
 
-- **I dispositivi aspettano nella casella.** Su un broker d'impianto molto attivo, "compaiono da soli" significa trecento dispositivi a schermo prima di pranzo. Quindi un dispositivo annunciato viene elencato nella schermata Rilevati, senza creare nulla e senza leggere, finché qualcuno lo accetta. Poi viene creato, legge, e i suoi punti si possono armare come ogni altro. Un broker di cui vi fidate abbastanza da scaricarci tutto si può passare a "i dispositivi compaiono da soli".
-- **Nessun last will.** HotLoop si connette senza. Un will `offline` su un broker condiviso direbbe a ogni altro publisher che qualcosa se n'è andato, quando era solo HotLoop. I test controllano il pacchetto CONNECT stesso, e staccano la connessione per dimostrare che non viene detto nulla.
-- **Le sue ACL sono sue.** HotLoop non può vedere chi ha pubblicato cosa sul broker di qualcun altro, quindi lì non esiste "annunciato da accesso", e ciò che ogni accesso può toccare è affare di quel broker. Date a HotLoop un accesso che legga il prefisso e i topic dei dispositivi che accettate, e scriva la nascita e i topic di comando, nient'altro. Per Mosquitto:
+- **I dispositivi aspettano nella posta in arrivo.** Il broker di uno stabilimento molto attivo può mostrare trecento nuovi dispositivi prima di pranzo. Un dispositivo annunciato viene quindi elencato nella schermata Discovered, senza creare né leggere nulla, finché qualcuno non lo accetta. Allora viene creato, legge, e i suoi punti possono essere armati come ogni altro. Un broker di cui ti fidi che ti riversi addosso tutto può essere impostato su «i dispositivi compaiono da soli».
+- **Nessuna last will.** HotLoop si connette senza. Una will `offline` su un broker condiviso direbbe a ogni altro editore che qualcosa è sparito, mentre sarebbe solo HotLoop. I test controllano il pacchetto CONNECT stesso e staccano la connessione per dimostrare che non viene detto nulla.
+- **Le sue ACL sono sue.** HotLoop non può vedere chi ha pubblicato cosa sul broker di qualcun altro, quindi lì non esiste un «annunciato dal login». Ciò che ogni login può toccare è affare di quel broker. Dai a HotLoop un login che legge il prefisso e i topic dei dispositivi che accetti. Scrive la nascita e i topic di comando, e nient'altro. Per Mosquitto:
 
   ```
   user hotloop
@@ -330,27 +350,33 @@ Tre cose sono diverse dal broker di HotLoop:
   topic write zigbee2mqtt/+/set
   ```
 
-**Solo ascolto** è per un broker su cui HotLoop non deve parlare: l'UNS di produzione, l'impianto di qualcun altro. HotLoop non vi pubblica mai nulla. Né nascita né comandi. È la regola della sessione, non della schermata: la sua pubblicazione rifiuta, e Safe writes rifiuta ogni comando ai suoi dispositivi con "il broker plant-uns è solo ascolto", prova a secco compresa, anche su un dispositivo che qualcuno ha accettato e un punto che qualcuno ha armato. Il suo accesso non richiede altro che righe `topic read`.
+**Solo ascolto** serve per un broker su cui HotLoop non deve parlare: l'UNS di produzione, lo stabilimento di qualcun altro. HotLoop non vi pubblica mai nulla, né una nascita né un comando. È la regola della sessione, non della schermata, perché la sua pubblicazione rifiuta. Safe writes rifiuta ogni comando ai suoi dispositivi con «the broker plant-uns is listen-only». Comprende una prova a secco, e vale anche per un dispositivo che qualcuno ha accettato e un punto che qualcuno ha armato. Il suo login non ha bisogno d'altro che di righe `topic read`.
 
-La password è sigillata con la chiave delle credenziali dei dispositivi (`HOTLOOP_SECRET_KEY_FILE`), come quella di una console UniFi, e non esce mai dall'API. Senza chiave un broker con password viene rifiutato, non memorizzato in chiaro. Un backup la porta sigillata e si ripristina con la stessa regola delle credenziali di un dispositivo ([Backup e ripristino](/it/iot/backup/)). Un broker la cui password non si può aprire viene elencato, non connesso, e dice perché.
+La password è sigillata con la chiave delle credenziali dei dispositivi (`HOTLOOP_SECRET_KEY_FILE`), come quella di una console UniFi. Non esce mai più dall'API. Senza chiave, un broker con una password viene rifiutato, non memorizzato in chiaro. Un backup la porta sigillata e si ripristina con la stessa regola delle credenziali di un dispositivo ([Backup e ripristino](/it/iot/backup/)). Un broker la cui password non può essere aperta viene elencato, non connesso, e dice perché.
 
 Modificate un broker e il listener e ogni dispositivo che ne proviene si riconnettono con le nuove impostazioni. Disattivatene uno e i suoi dispositivi restano, leggono male e dicono che il loro broker qui non è in esecuzione. Rimuoverne uno porta via la casella, ed è rifiutato, nominandoli, finché esistono dispositivi che qualcuno ha accettato da lì.
 
-## Su un Relay
+## Esegui la scoperta su un Relay
 
-Anche un Relay rileva, con lo stesso codice, ma non ha un database in cui conservare una decisione né una schermata su cui prenderla. Quindi prende ciò che sente, lo legge e lo inoltra via Sparkplug, e nulla di ciò che trova può essere armato: i suoi tag sono in sola lettura come ogni tag rilevato, i suoi dispositivi non vengono mai accettati, e il relay non ha alcun percorso di scrittura. Indicate i broker nel suo file dei dispositivi; vedi il [riferimento del Relay](/it/relay/reference/#discovery-41810). Un dispositivo che si può comandare arriva dall'altro lato: accettato e armato su un Gateway, in un file che quello invia. Dimentica ciò che ha sentito quando si ferma, e lo risente dal broker.
+Anche un Relay scopre, con lo stesso codice. Non ha un database in cui tenere una decisione né una schermata su cui prenderla: prende quindi tutto ciò che sente, lo legge e lo inoltra via Sparkplug. Nulla di ciò che trova può essere armato, perché i suoi tag sono di sola lettura e i suoi dispositivi non vengono mai accettati. Il Relay non ha alcun percorso di scrittura. Nomina i broker nel suo file dei dispositivi; vedi [Riferimento del Relay](/it/relay/reference/#discovery-41810). Un dispositivo che vuoi comandare prende l'altra strada: lo accetti e lo armi su un Gateway, in un file che il Gateway invia. Dimentica ciò che ha sentito quando si ferma, e lo risente dal broker.
 
 ## Riavvii e riproduzioni
 
 I dispositivi accettati funzionano dalle loro righe di dispositivo. HotLoop non ha bisogno di un solo messaggio retained per ripartire con il suo impianto.
 
-Il broker integrato non conserva nulla attraverso un riavvio, quindi ogni configurazione "manca" dopo. **Una configurazione mancante non è un ritiro**: lo è solo una vuota esplicita. Qualsiasi altra cosa ritirerebbe l'intero impianto a ogni riavvio della macchina. Finché un dispositivo non invia il suo prossimo stato, le sue entità leggono sconosciuto, mai il valore di prima del riavvio spacciato per attuale.
+Il broker integrato non conserva nulla tra un riavvio e l'altro, quindi ogni configurazione è poi «mancante». **Una configurazione mancante non è un ritiro**: lo è solo una configurazione esplicitamente vuota. Altrimenti l'intero stabilimento verrebbe ritirato a ogni riavvio della macchina. Finché un dispositivo non invia il suo stato successivo, le sue entità leggono sconosciuto. Non mostrano mai il valore di prima del riavvio travestito da attuale.
 
-Un broker che riproduce centinaia di configurazioni retained in una volta è un solo lotto: due secondi di quiete, un passaggio, un ricaricamento. Una riproduzione di ciò che è già registrato non cambia nulla e non ricarica nulla.
+Un broker che rigioca centinaia di configurazioni retained in una volta è un unico lotto. HotLoop aspetta due secondi di quiete, poi fa un solo passaggio e un solo ricaricamento. Il replay di ciò che è già registrato non cambia nulla e non ricarica nulla.
 
 ## Backup
 
-`mqtt_devices` (chi ha accettato e ignorato cosa), `mqtt_configs` (ogni configurazione com'è arrivata, byte per byte) e `mqtt_discovered` (ogni componente, normalizzato) sono in ogni backup. Le decisioni sono la parte che nessun dispositivo può annunciare di nuovo.
+Ogni backup contiene tre tabelle:
+
+- `mqtt_devices` registra chi ha accettato e ignorato cosa.
+- `mqtt_configs` contiene ogni configurazione com'è arrivata, byte per byte.
+- `mqtt_discovered` contiene ogni componente, normalizzato.
+
+Le decisioni sono la parte che nessun dispositivo può annunciare di nuovo.
 
 ## L'API
 
@@ -358,4 +384,4 @@ Sotto `/api/discovery`. Vedi [l'API HTTP](/it/iot/api/#rilevamento-mqtt).
 
 ## Trovato sulla rete
 
-La stessa schermata elenca i dispositivi che HotLoop ha sentito sulla rete dell'impianto tramite mDNS, SSDP e DHCP, decisi allo stesso modo. Vedi [Rilevamento di rete](/it/iot/network-discovery/).
+La stessa schermata elenca i dispositivi che HotLoop ha sentito sulla rete dello stabilimento via mDNS, SSDP e DHCP. Decidi su di essi allo stesso modo. Vedi [Scoperta di rete](/it/iot/network-discovery/).

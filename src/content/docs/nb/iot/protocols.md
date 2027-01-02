@@ -1,23 +1,27 @@
 ---
 title: "Native drivere for en PLS-gateway"
-description: "Et PLS-gateway med tjue native drivere: OPC UA-gateway, Modbus TCP-gateway, MQTT Sparkplug B, EtherNet/IP-gateway, S7comm, MTConnect og HTTP."
+description: "En PLS-gateway med tjueen innebygde drivere: OPC UA-gateway, Modbus TCP-gateway, MQTT Sparkplug B, EtherNet/IP-gateway, S7comm, MTConnect og HTTP."
 ---
 
-Dette dokumentet sier nøyaktig hva gatewayen snakker, nøyaktig hvor langt hver driver er verifisert, og hva du gjør med alt annet. Det er det første du bør lese, og det du kan stole på når noe er uenig med det.
+:::note[Dekker også det som kommer]
+Noe av denne siden er nyere enn HotLoop core 4.33.1, så [utgivelsesnotatene](/nb/releases/) sier hva installasjonen din inneholder.
+:::
 
-Listen over native protokoller utledes fra driverne som er kompilert inn i binærfilen: `/api/protocols`, Protokoller-skjermen og MCP-verktøyet `describe_protocol` leser alle samme register. Katalogen kan ikke love en protokoll som binærfilen ikke har.
+Koble til utstyret du allerede kjører, og vit før du begynner nøyaktig hva gatewayen snakker og hvor langt hver driver er verifisert. Denne siden sier også hva du gjør med alt annet. Les den først, og stol på den når noe er uenig med den.
+
+Listen over native protokoller kommer fra driverne som er kompilert inn i binærfilen. `/api/protocols`, protokollskjermen og MCP-verktøyet `describe_protocol` leser alle samme register, så katalogen kan ikke love en protokoll binærfilen ikke har.
 
 ## EtherNet/IP-gateway-programvare for fabrikkgulvet
 
-Ta EtherNet/IP-tagger inn i samme navnerom som Modbus, OPC UA og MQTT. [Prøv HotLoop gratis](/nb/iot/install/).
+Ta EtherNet/IP-tagger inn i samme navnerom som Modbus, OPC UA og MQTT. [Sett opp en gratis demo](https://hotloop.io/free-demo/).
 
 ## Er HotLoop en PLS-gateway for mer enn Modbus?
 
-Ja. HotLoop leveres med tjue native drivere, blant dem OPC UA, Modbus TCP og RTU, MQTT og Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP og SNMP. Hver driver oppgir hva den er testet mot. Som PLS-gateway er det en Modbus TCP-gateway, en OPC UA-gateway, en MQTT Sparkplug B-gateway og en Siemens S7-gateway i ett program.
+Ja. HotLoop leveres med tjueen innebygde drivere. Blant dem er OPC UA, Modbus TCP og RTU, MQTT og Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP og SNMP. Hver driver lister hva den ble testet mot. Som PLS-gateway er den en Modbus TCP-, OPC UA-, MQTT Sparkplug B- og Siemens S7-gateway i ett program.
 
 ## Innebygde drivere
 
-HotLoop snakker tjue protokoller nativt, alle kompilert inn i én binærfil: OPC UA, Modbus TCP/RTU, MQTT og Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP og REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, IEC 61850, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, Box health og tekst- og serieprotokollene (én driver for hver protokoll en definisjon beskriver, se [Serie- og tekstprotokollenheter](/nb/iot/serial-protocols/)). Ingen plugin å installere og ingen driverpakke å kjøpe. Åtte protokoller til (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen og FANUC FOCAS) kommer inn gjennom [gateway-modus](#alt-annet-gateway-modus).
+HotLoop snakker tjueen protokoller innebygd, alle kompilert inn i den ene binærfilen. De er OPC UA, Modbus TCP/RTU, EtherNet/IP, S7comm, MTConnect, BACnet/IP og IEC 61850. De er også MQTT og Sparkplug B, OPC UA PubSub, HTTP og REST, og SNMP. UniFi Network, UniFi Protect, UniFi Access, Shelly, Firmata, ONVIF og Bambu Lab er der også. Det samme gjelder CODESYS, Box health og tekst- og seriellprotokollene. Én driver dekker hver protokoll en definisjon beskriver (se [Serielle og tekstprotokoll-enheter](/nb/iot/serial-protocols/)). Du installerer ingen plugin og kjøper ingen driverpakke. Åtte protokoller til (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen og FANUC FOCAS) kommer inn gjennom [gateway-modus](#alt-annet-gateway-modus).
 
 ## Hva hver driver er kjørt mot
 
@@ -31,11 +35,11 @@ Leverandører er ulike når det gjelder standardverdier: hvilke sertifikater og 
 
 Foretrekk denne når en enhet gir deg et valg. Den utforsker, den er ordentlig sikret, og den abonnerer.
 
-Driveren **abonnerer i stedet for å polle**. Serveren sender en verdi når den endres, i et tempo den klarer, i stedet for å bli stilt det samme spørsmålet hver skanning av en klient som ikke vet om noe har beveget seg. Hvis en server avviser et abonnement, faller driveren tilbake til samlede lesinger i stedet for å la enheten feile.
+Driveren **abonnerer i stedet for å polle**. Serveren sender en verdi når den endrer seg, i en takt den klarer. En klient spør ikke lenger det samme spørsmålet ved hver skanning uten å vite om noe har beveget seg. Hvis en server avviser et abonnement, faller driveren tilbake til samlede lesinger i stedet for å la enheten feile.
 
-Den faller også tilbake når et abonnement ikke leverer noe i det hele tatt. En server sender hver nodes gjeldende verdi i sin første publisering og ikke igjen før den endres, så en tapt første publisering betyr et settpunkt som leses som dårlig så lenge økten varer. Hvis ti publiseringsintervaller går (minst fem sekunder) uten noen verdi fra abonnementet, logger driveren en advarsel, sletter abonnementet og leser taggene ved hver polling til enheten kobler til igjen. OPC UA-klientbiblioteket driveren er bygget på kan starte publiseringsløkken sin satt på pause på en belastet vert og aldri sende en publiseringsforespørsel; det er tilfellet dette finnes for.
+Den faller også tilbake når et abonnement ikke leverer noe i det hele tatt. En server sender den gjeldende verdien til hver node ved første publisering og aldri igjen før den endrer seg. En tapt første publisering betyr derfor et settpunkt som leser dårlig så lenge sesjonen varer. Går ti publiseringsintervaller (minst fem sekunder) uten verdi fra abonnementet, logger driveren en advarsel og sletter abonnementet. Deretter leser den taggene ved hver polling til enheten kobler til på nytt. OPC UA-klientbiblioteket driveren er bygd på, kan starte publiseringsløkken pauset på en belastet vert og aldri sende en publiseringsforespørsel; det er tilfellet dette finnes for.
 
-Den faller også tilbake når et abonnement stopper etter at verdier har kommet. Biblioteket beholder keep-alive-meldingene for seg selv, så en stoppet publiseringsløkke ser akkurat ut som et anlegg der ingenting endrer seg. Etter at et abonnement har vært stille i ti publiseringsintervaller (minst tretti sekunder), leser driveren hver node én gang og sammenligner den med det abonnementet sist leverte. Hvis en node er forskjellig i verdi eller kvalitet, holder serveren tilbake noe den ville ha sendt, så driveren logger en advarsel, sletter abonnementet og leser ved hver polling til enheten kobler til igjen. Hvis de stemmer, fortsetter den og sjekker på nytt etter samme stillhet. Et friskt, stille abonnement koster én samlet lesing hvert trettiende sekund.
+Den faller også tilbake når et abonnement stopper etter at verdier har kommet. Biblioteket holder keep-alive for seg selv, så en stoppet publiseringsløkke ser akkurat ut som en fabrikk der ingenting endrer seg. Når et abonnement har vært stille i ti publiseringsintervaller (minst tretti sekunder), leser driveren hver node én gang og sammenligner den med det abonnementet sist leverte. Hvis noen node skiller seg i verdi eller kvalitet, holder serveren noe den ville ha sendt. Driveren logger da en advarsel, sletter abonnementet og leser ved hver polling til enheten kobler til på nytt. Hvis de stemmer, fortsetter den og sjekker igjen etter samme stillhet. Et friskt, stille abonnement koster én samlet lesing hvert tretti sekund.
 
 **Adresser nodene med namespace-URI.** Dette betyr mer enn det ser ut:
 
@@ -50,13 +54,13 @@ En ren streng avvises som adresse. Lest som `ns=0;s=Temperature` ville en skrive
 
 **Oppdag tagger deklarerer hver tag som den typen serveren sier noden har**: Boolean er `bool`, heltallstypene beholder bredden sin (`int16`, `uint16`, `int32`, `uint32`, `int64`, `uint64`; SByte og Byte tar neste størrelse opp), Float og Double er `float`, og String, DateTime, LocalizedText og de andre typene driveren leser som tekst er `string`. En type serveren ikke oppgir, eller en uten bedre navn (en oppregning, en struktur), forblir `float`. Frem til Ignition-arbeidet nedenfor var hver oppdaget tag `float`. Driveren leste fortsatt teksten til en String-node, men taggen sa float, og Gatewayens egen OPC UA-server publiserer en tag som den typen den er deklarert som, så en klient av den serveren fikk `Bad_TypeMismatch`. Ignition viste Emberburns `System_Status` nøyaktig slik. Tagger importert før rettelsen beholder typen sin: endre en teksttag til `string` for hånd.
 
-Konfigurasjon: sikkerhets-, identitets- og sertifikatalternativene er beskrevet under [OPC UA: sikkerhet og legitimasjon](#opc-ua-sikkerhet-og-legitimasjon). De øvrige er `subscribe`, `publishIntervalMs`, `samplingIntervalMs`, `queueSize`, `sessionTimeoutMs`, `browseMaxNodes`, `browseRoot` og `browseServerNodes`. Et alternativnavn driveren ikke kjenner er en feil som lister de den kjenner, ikke en innstilling som stille ignoreres: en skrivefeil i `securityMode` ville ellers koble til helt uten sikkerhet og se akkurat ut som en fungerende enhet.
+Konfigurasjon: Alternativene for sikkerhet, identitet og sertifikater står under [OPC UA: sikkerhet og legitimasjon](#opc-ua-sikkerhet-og-legitimasjon). De øvrige er `subscribe`, `publishIntervalMs`, `samplingIntervalMs`, `queueSize`, `sessionTimeoutMs`, `browseMaxNodes`, `browseRoot` og `browseServerNodes`. Et alternativnavn driveren ikke kjenner, er en feil som lister de den kjenner. Det er aldri en innstilling som stille ignoreres, for en skrivefeil i `securityMode` ville ellers koblet til helt uten sikkerhet og sett ut akkurat som en fungerende enhet.
 
 **Oppdag tagger utelater serverens eget `Server`-objekt** (`i=2253`: status, kapabiliteter, diagnostikk, namespace-tabell og konfigurasjon). Hver OPC UA-server har ett, og det kan være hundrevis av variabler blandet med anleggets egne. Sett `browseServerNodes` til `true` på enheten for å få dem tilbake, eller sett `browseRoot` til `i=2253` for å se inni det; en browsing som starter der går likevel gjennom det.
 
 ### OPC UA: sikkerhet og legitimasjon
 
-Frem til 4.15.0 kunne driveren bare lage en anonym, usikret tilkobling, og ikke til noen server som følger spesifikasjonen: den spurte aldri serveren hvilke identitetstoken-policyer den tilbød, så den sendte en tom token-policy-id, som en samsvarende server avviser. Det inkluderte HotLoops egen OPC UA-server. Driveren oppdager nå serverens endepunkter, velger ett som passer enheten, og gjentar policy-id-en det endepunktet listet.
+Til og med 4.15.0 gjorde driveren bare anonyme, usikrede tilkoblinger, og den feilet mot enhver server som følger spesifikasjonen. Den spurte aldri serveren hvilke identitetstoken-policyer den tilbød, så den sendte en tom policy-id, som en samsvarende server avviser. Det gjaldt også HotLoops egen OPC UA-server. Driveren oppdager nå endepunktene til serveren, velger ett som passer enheten, og gjentar policy-id-en det endepunktet listet.
 
 #### Enhetsalternativer
 
@@ -76,7 +80,7 @@ En enhet uten noen av disse er det den alltid har vært: anonym, over en usikret
 
 #### Hvordan driveren velger et endepunkt
 
-Driveren ber serveren om endepunktene sine over en usikret kanal, noe spesifikasjonen krever at servere tillater for oppdagelse og som ikke bærer noe hemmelig, siden endepunktlisten er offentlig av design. Den beholder endepunktene der sikkerhetsmodus og policy samsvarer med enheten, og blant dem token-policyen for enhetens identitet (anonym, eller brukernavn når et `username` er satt). Identitetstokenet den deretter sender bærer policy-id-en det endepunktet listet; den sender aldri en tom.
+Driveren ber serveren om endepunktene sine over en usikret kanal. Spesifikasjonen krever at servere tillater det for oppdagelse, og det bærer ingenting hemmelig, siden endepunktlisten er offentlig av design. Den beholder endepunktene der sikkerhetsmodus og policy passer enheten, og blant dem token-policyen for identiteten til enheten (anonym, eller brukernavn når et `username` er satt). Identitetstokenet den så sender, bærer policy-id-en det endepunktet listet; den sender aldri en tom.
 
 - **Den velger aldri `Basic128Rsa15` eller `Basic256`.** Begge er foreldet hos OPC Foundation. Dette gjelder når en har høyeste sikkerhetsnivå på listen, som er slik servere rangerer dem, og når en er det eneste serveren tilbyr, og da feiler tilkoblingen med en feil som sier det. En enhet kan ikke konfigureres til å bruke en, og en token-policy som ville kryptert et passord med en av dem avvises også. HotLoops egen server tilbyr begge ved siden av de moderne policyene og kan ikke slå dem av, så dette prøves mot en ekte server, og testene sjekker at URI-en til ingen av dem dukker opp i det driveren sender.
 - **Når enheten ikke nevner noen policy, foretrekker den `Basic256Sha256`, så `Aes128_Sha256_RsaOaep`, så `Aes256_Sha256_RsaPss`**, uansett hvilket sikkerhetsnivå serveren gir dem. Rekkefølgen er etter hvor utbredt hver er, ikke etter styrke. Noen servere klarer ikke å åpne en kanal med `Aes256_Sha256_RsaPss` og lukker tilkoblingen uten å si hvorfor, så den brukes bare når en enhet nevner den.
@@ -354,7 +358,7 @@ coil:5                      a single coil
 
 **Adresseringen** er rå og nullbasert. Hvis tegningene dine bruker den tradisjonelle nummereringen i 40001-stil, sett `oneBased: true` og skriv numrene fra tegningene: `holding:40021` og `holding:400021` er begge register 20, `input:30002` er inngangsregister 1, og et enkelt `holding:21` er også register 20. Å ta feil med én er den eldste Modbus-feilen som finnes.
 
-Lesinger slås sammen til blokker: tilstøtende og nesten tilstøtende registre blir én forespørsel. `maxGap` styrer hvor mange ubrukte registre det er verdt å lese for å unngå en ekstra runde (standard 8), `maxBlock` setter tak på én forespørsel (standard 120, protokollens tak 125).
+Lesinger slås sammen til blokker: Tilstøtende og nesten tilstøtende registre blir én forespørsel. `maxGap` styrer hvor mange ubrukte registre det er verdt å lese for å unngå en ekstra runde (standard 8), `maxBlock` setter tak på én forespørsel (standard 120, protokolltak 125). `maxBitBlock` gjør det samme for coils og discrete inputs (standard som `maxBlock`, protokolltak 2000). Når en boks har én port som fører flere VLAN med samme subnett, binder `networkInterface` socketen til enheten til ett av dem, for eksempel `enp2s0.14`, så hver forespørsel går ut på VLAN-et du navnga.
 
 Å skrive én enkelt bit i et holding-register er en les-endre-skriv, fordi Modbus ikke har noen atomisk bitsetting der. De andre femten bitene bevares.
 
@@ -437,6 +441,7 @@ Samlepunktet, for energimålere, miljøsensorer, OEM-kontrollere og REST-siden a
 power.kw                      nested fields
 readings[0].value             array indexing
 zones[name=Zone1].temp        select an array element by a field value
+result[metric.container=web].value[1]   select by a field inside the element (a Prometheus query answer)
 $.data.temperature            a leading $. is accepted
 ```
 
@@ -453,6 +458,36 @@ Maskinen HotLoop kjører på, som en skrivebeskyttet enhet: `cpu_util_pct` (CPU-
 Understasjons-IED-er, lest over MMS på TCP 102. Legg til en enhet med protokollen `iec61850` og IED-ens adresse (porten er 102 som standard). Adressen til en tagg er objektreferansen til dataattributtet med funksjonell begrensning i klammer: `IED1PROT/MMXU1.TotW.mag.f[MX]` er den logiske enheten `IED1PROT`, den logiske noden `MMXU1`, dataobjektet `TotW`, attributtet `mag.f` og begrensningen `MX`. MMS-formen IED-en lister (`IED1PROT/MMXU1$MX$TotW$mag$f`) fungerer også. Bla gjennom lister hver variabel i hver logiske enhet, som adresser en tagg kan bruke, og utelater kontroller (`CO`) og innstillinger (`SP`).
 
 En float leses som seg selv, et heltall eller en bool som et tall, et dobbeltpunkt som posisjonen til en bryter som tallet de to bitene danner (`01` av er 1, `10` på er 2, bitene i teksten), og et tidsstempel som sekunder med klokkeslettet i teksten. En variabel IED-en avviser, leses med dårlig kvalitet og IED-ens årsak, mens de andre i samme forespørsel forblir gode. Skriving avvises: kontrolltjenesten Operate er ikke en del av denne driveren.
+
+### Bambu Lab-skriver
+
+HotLoop snakker med en Bambu Lab X1, P1, A1 eller H2 over skriverens egen lokale MQTT. Ingen sky og ingen megler av vår står imellom. Legg til en enhet med protokollen `bambu`, skriverens adresse og `{"serial":"<serial number>","accessCode":"<LAN access code from the printer's screen>"}`.
+
+Driveren kobler til port 8883 som `bblp`. Den sjekker skriverens sertifikat mot Bambus CA, med serienummeret som servernavn. Den ber om hele tilstanden én gang og holder en sammenslått kopi av hver rapport. Slik leses en P1s delvise rapporter og en X1s fulle likt.
+
+Taggene legger seg til selv:
+
+- State: 0 inaktiv, 1 forbereder eller skriver ut, 2 pauset, 3 feilet, 4 ferdig. Skriverens eget ord står ved siden av.
+- Tool0Temp og Tool0Target, BedTemp og BedTarget, ChamberTemp.
+- Progress, Layer, LayerTotal, PrintTimeLeft (minutter), File og SpeedLevel.
+- De tre viftene, WifiSignal, ErrorCode, HmsList og AmsActiveTray.
+- DeveloperMode, fra skriverens eget `fun`-felt.
+- Notice: skriverens HMS-meldinger i klare ord.
+- Job: jobbens navn, eller "No job".
+- Filament sier med ord hva som ligger i et AMS-spor, som "PLA, red" eller "Empty". Du får én for hvert spor skriveren rapporterer.
+- Type, Color og Remain for hvert spor, og fuktighet og temperatur for hver AMS-enhet.
+
+State-navnene stemmer med EmberNET-dashbordets skriverinnsamler, så ett Glass-kort passer begge.
+
+Bambus autorisasjonsmerknad sier at statuspush ikke trenger autorisasjon. Å starte en utskrift, bevegelse, temperaturer, vifter og AMS-innstillinger gjør det. Unntaket er en skriver i LAN Only-modus med Developer Mode på. Kontroll-taggene er:
+
+- JobControl: pause, resume eller stop.
+- NozzleSet: 0 til 300.
+- BedSet: 0 til 120.
+- SpeedSet: 1 til 4.
+- LightSet: kammerlyset.
+
+De er skrivebeskyttet til et menneske armerer dem. De går gjennom skriveporten som enhver tag, og hver venter på at skriveren svarer. G-koden for en temperatur bygges fra et sjekket tall: ingen tag tar G-kode fra et menneske. Når skriveren kobler til, sender driveren én forespørsel, for hele tilstanden (`pushall`). Den sender ingenting som trenger Bambus kommandoverifisering. En skriver med Developer Mode av, svarer på en slik med HMS 0500-0500-0001-0007 på skjermen sin. Når den meldingen er listet, sier Notice det i klare ord. Den sier at du skal slå på LAN Only og Developer Mode. Når Developer Mode allerede er på, sier den at du skal starte skriveren på nytt for å fjerne meldingen. Å starte en utskrift (en FTPS-opplasting og `project_file`) er neste steg og er ikke i denne driveren ennå.
 
 ### Shelly
 
@@ -482,7 +517,7 @@ Anleggsnettverket som en enhet: ett område på én UniFi-konsoll, svitsjene, hv
 
 ### UniFi Protect
 
-Kameraene, sensorene, lysene og sirenene til en Protect-NVR, gjennom Protect Integration API med en API-nøkkel fra konsollens Integrations-side (nøkkelen går i `{"apiKey":"..."}`, forseglet som et konsollpassord, og sertifikatet festes med `certFingerprint` som for UniFi Network). Legg til en enhet med protokollen `unifi-protect` og konsollens adresse. Taggene legger seg til selv, skrivebeskyttet til de armeres: `cam.<id>.online`, `.motion`, og `.smart_person`, `.smart_vehicle`, `.smart_package`, `.smart_licensePlate`, `.smart_face` og `.smart_animal` for typene et kamera støtter; `sen.<id>.online`, `.open`, `.motion`, `.leak`, `.tamper`, `.temp_c`, `.humidity_pct`, `.light_lux`; `light.<id>.online`, `.on`, `.motion`; `siren.<id>.online`. Et kameras bevegelse og smarte deteksjoner kommer fra konsollens hendelses-websocket, siden REST-posten ikke har noen, så de leses som dårlige, aldri som "ingen bevegelse", mens den er nede. Hver hendelse er i loggboken under enheten. En sirenes `.play` er armert for skriving (`true` spiller, `false` stopper), og det samme er `alarm.<trigger>.fire`, som sender alarmbehandlerens webhook for utløser-id-en personen laget i Protect, slik at en HotLoop-alarm som skriver den får kameraene til å ta opp. Et kameras øyeblikksbilde er `GET /api/unifi-protect/<device>/cameras/<camera>/snapshot`, en JPEG hentet når det blir bedt om. Bygget fra Ubiquitis OpenAPI-dokument for Protect 7.4.102; ikke ennå kjørt mot en konsoll. Se [UniFi Network](/nb/iot/unifi/#unifi-protect).
+Kameraene, sensorene, lysene og sirenene til en Protect-NVR, gjennom Protect Integration API med en API-nøkkel fra Integrations-siden til konsollen (nøkkelen står i `{"apiKey":"..."}`, forseglet som et konsollpassord, og sertifikatet festes med `certFingerprint` som for UniFi Network). Legg til en enhet med protokollen `unifi-protect` og adressen til konsollen. Tagger legger seg til selv, skrivebeskyttet til de armeres: `cam.<id>.online`, `.motion` og `.smart_person`, `.smart_vehicle`, `.smart_package`, `.smart_licensePlate`, `.smart_face` og `.smart_animal` for typene et kamera støtter; `sen.<id>.online`, `.open`, `.motion`, `.leak`, `.tamper`, `.temp_c`, `.humidity_pct`, `.light_lux`; `light.<id>.online`, `.on`, `.motion`; `siren.<id>.online`. Bevegelse og smarte deteksjoner fra et kamera kommer fra hendelses-websocketen til konsollen, siden REST-oppføringen ikke har noen, så de leser dårlig, aldri "ingen bevegelse", mens den er nede. Hver hendelse står i loggboken under enheten. `.play` på en sirene er armert for skriving (`true` spiller, `false` stopper), og det samme er `alarm.<trigger>.fire`, som sender webhooken til alarmbehandleren for trigger-id-en personen laget i Protect, så en HotLoop-alarm som skriver den, får kameraene til å ta opp. Et kameras øyeblikksbilde er `GET /api/unifi-protect/<device>/cameras/<camera>/snapshot`, en JPEG som hentes når den etterspørres. En alarm som utløses på taggen til et kamera (`cam.<id>.motion` og resten), sendes på e-post med det gjeldende øyeblikksbildet fra det kameraet vedlagt som JPEG; et kamera som ikke svarer på to sekunder, lar e-posten gå ut som den var. Listene til attrappen og kallene til driveren holdes av en test mot OpenAPI-dokumentet til Ubiquiti for Protect 7.4.119; driveren ble først skrevet mot 7.4.102, og banene er de samme i begge. Ikke kjørt mot en konsoll ennå. Se [UniFi-nettverk](/nb/iot/unifi/#unifi-protect).
 
 ### UniFi Access
 
@@ -618,7 +653,7 @@ Ethvert annet alternativ med et navn som ser ut som legitimasjon (det inneholder
 
 1. **Enheter → Legg til enhet.** Velg protokollen, gi den en adresse.
 2. **Oppdag tagger** der protokollen støtter det: OPC UA, EtherNet/IP, MTConnect, MQTT (etter en Sparkplug-fødsel), HTTP, SNMP, BACnet/IP, CODESYS. Modbus og S7comm kan ikke telle opp sine egne punkter, så deklarer dem fra enhetens dokumentasjon.
-3. Importerte tagger opprettes **skrivebeskyttet**. Et punkt enheten tilfeldigvis eksponerer er ikke et punkt noen har bestemt kan kommanderes. Merk tagger som skrivbare én om gangen, med vilje.
+3. Importerte tagger lages **skrivebeskyttet**. Et punkt enheten tilfeldigvis viser, er ikke et punkt noen har bestemt at det er lov å styre. Marker tagger som skrivbare én om gangen, med vilje.
 4. Sett `scale` og `offset` for rå tellinger: `engineering = raw × scale + offset`. Hvis instrumentet sender en kode når en kanal er død eller utenfor område, list den under [Verdier uten data](#verdier-uten-data) slik at den leses dårlig i stedet for som et tall.
 5. Sett en `deadband` på alt som er støyende. Den undertrykker historian-skriving for endringer som er for små til å bety noe, og uten den skriver en 12-bits sensor som jitrer i siste bit en rad hver skanning for alltid.
 

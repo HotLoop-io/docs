@@ -9,7 +9,7 @@ Bạn đã xây nó trong Node-RED và nó chạy tốt. Hãy chạy cùng flows
 
 ## Giải pháp thay Node-RED bạn có thể đưa vào sản xuất
 
-Sự tràn lan của Node-RED đang tốn kém của bạn. HotLoop đưa chính những kết nối đó vào một hệ thống do bạn sở hữu, với 20 trình điều khiển gốc và các màn hình HotLoop Glass. [Thiết lập bản demo miễn phí](https://hotloop.io/free-demo/).
+Sự lan tràn Node-RED đang tốn kém của bạn. HotLoop đưa cùng các kết nối đó vào một hệ thống bạn sở hữu, với 21 trình điều khiển gốc và các màn hình HotLoop Glass. [Đặt một bản demo miễn phí](https://hotloop.io/free-demo/).
 
 ## HMI Node-RED bạn có thể đưa vào sản xuất
 

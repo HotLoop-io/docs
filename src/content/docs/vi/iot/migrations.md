@@ -3,33 +3,37 @@ title: "Migration chỉ thêm vào"
 description: "Vì sao một migration không bao giờ xóa, đổi tên hay đổi kiểu thứ gì, để bản cập nhật hỏng có thể quay về bản phát hành trước mà không mất một dòng nào."
 ---
 
-Một migration thêm vào. Nó không bao giờ xóa, đổi tên hay đổi kiểu bất cứ thứ gì, không bao giờ siết chặt một cột hay ràng buộc mà bản phát hành trước ghi qua, và không bao giờ xóa dữ liệu. Đó là toàn bộ quy tắc, và một bài kiểm thử làm bản dựng thất bại khi một migration vi phạm nó.
+:::note[Sắp có gì nữa]
+Một phần của trang này mới hơn HotLoop core 4.33.1, nên [ghi chú phát hành](/vi/releases/) cho biết bản cài của bạn có gì.
+:::
 
-## Vì sao
+Một bản cập nhật xấu chỉ nên tốn của bạn một lần quay lui và không gì hơn, và đúng là vậy, vì migration chỉ thêm. Nó không bao giờ xóa, đổi tên hay đổi kiểu bất cứ gì. Nó không bao giờ siết một cột hay ràng buộc mà bản phát hành trước ghi vào, và không bao giờ xóa dữ liệu. Đó là toàn bộ quy tắc, và một bài kiểm thử làm hỏng bản build khi migration vi phạm nó.
 
-Mỗi hộp theo dõi `:stable` và tính năng tự cập nhật của Podman di chuyển nó. Khi một bản phát hành migrate cơ sở dữ liệu rồi không qua được kiểm tra sức khỏe, bản cập nhật được hoàn tác, và bản phát hành trước khởi động trên lược đồ mà bản mới để lại. Một migration không thể hoàn tác cùng với nó. Vì vậy bản phát hành trước phải chạy được trên lược đồ mới, và cách duy nhất để cam kết điều đó là lược đồ mới chứa mọi thứ lược đồ cũ có, cùng hình dạng, chấp nhận cùng các lần ghi.
+## Vì sao bản phát hành trước luôn chạy được trên schema mới
 
-Thêm một cột và bản phát hành cũ không bao giờ nhìn tới nó. Xóa một cột và truy vấn đầu tiên của bản phát hành cũ là một lỗi, ở một nhà máy, lúc ba giờ sáng, không còn gì để quay về.
+Mọi hộp theo `:stable` và auto-update của Podman di chuyển nó. Khi một bản phát hành di chuyển cơ sở dữ liệu rồi thất bại ở kiểm tra sức khỏe, bản cập nhật được quay lui. Bản phát hành trước khi đó khởi động trên schema mà bản mới để lại. Migration không quay lui được cùng bản cập nhật. Vì vậy bản phát hành trước phải chạy được trên schema mới. Cách duy nhất để hứa điều đó là schema mới giữ mọi thứ schema cũ giữ. Nó có cùng hình dạng và chấp nhận cùng các lệnh ghi.
 
-Helm chart có cùng vấn đề: `helm rollback` đặt lại image cũ và để cơ sở dữ liệu ở nơi bản mới đã chuyển nó tới.
+Thêm một cột và bản phát hành cũ không bao giờ nhìn tới nó. Xóa một cột và truy vấn đầu tiên của bản cũ là một lỗi. Điều đó xảy ra ở nhà máy, lúc ba giờ sáng, khi không còn gì để quay lui.
 
-## Những thay đổi trông như cần nhiều hơn
+Chart Helm có cùng vấn đề. `helm rollback` đặt lại image cũ. Nó để cơ sở dữ liệu ở nơi bản mới đã đưa nó tới.
 
-Bạn không thể xóa, nên một thay đổi có vẻ cần xóa được thực hiện bằng cách thêm vào rồi để yên thứ cũ.
+## Thay đổi có vẻ cần xóa được làm bằng cách thêm
 
-- **Đổi tên một cột.** Thêm cột mới với giá trị mặc định. Bản phát hành mới đọc cột mới và ghi vào cả hai. Cột cũ ở lại, không dùng, mãi mãi.
+Migration không xóa được. Thay đổi có vẻ cần xóa sẽ thêm cái mới và để yên cái cũ.
+
+- **Đổi tên cột.** Thêm cột mới với giá trị mặc định, và bản mới đọc cột mới và ghi cả hai. Cột cũ ở lại, không dùng, mãi mãi.
 - **Đổi kiểu.** Tương tự: một cột mới với kiểu mới, bản phát hành mới ghi vào cả hai, cột cũ ở lại.
-- **Một cột nay phải là NOT NULL.** Thực thi nó trong ứng dụng. Nếu thật sự cần một ràng buộc, nó được đặt trên một bảng mới.
-- **Ngừng dùng một bảng.** Ngừng sử dụng nó. Nó ở lại.
+- **Cột giờ phải là NOT NULL.** Hãy áp nó trong ứng dụng, vì ràng buộc thật sự cần được đặt trên bảng mới.
+- **Cho một bảng nghỉ hưu.** Ngừng dùng nó, và nó ở lại.
 - **Dọn dữ liệu cũ.** Ứng dụng làm việc đó khi chạy (tính năng lưu giữ đã làm vậy), không phải một migration.
 
-Các cột chết tốn vài byte. Một migration không thể hoàn tác trong khi bản phát hành chứa nó có thể hoàn tác sẽ tốn cả một nhà máy.
+Cột chết tốn vài byte. Migration không hoàn tác được đặt cạnh bản phát hành hoàn tác được thì tốn cả một nhà máy.
 
 ## Lớp bảo vệ: ứng dụng từ chối một lược đồ mà nó không thể tin cậy
 
-Thêm vào chỉ an toàn trong một bản phát hành, không phải mãi mãi. Một bản phát hành chỉ được chứng minh trên lược đồ ngay sau nó, nên ứng dụng đếm xem cơ sở dữ liệu đi trước bao xa.
+Thêm là an toàn cho một bản phát hành, không phải mãi mãi. Bản phát hành chỉ được chứng minh trên schema ngay sau nó. Vì vậy ứng dụng đếm cơ sở dữ liệu đang đi trước bao xa.
 
-`schema_migrations` ghi lại, bên cạnh mỗi migration, bản phát hành nào đã áp dụng nó (`app_version`). Khi khởi động, trước khi chạm vào bất cứ thứ gì, ứng dụng so sánh các migration trong cơ sở dữ liệu với những cái được tích hợp sẵn trong nó:
+`schema_migrations` ghi lại, cạnh mỗi migration, bản phát hành nào đã áp dụng nó (`app_version`). Khi khởi động, trước khi chạm vào bất cứ gì, ứng dụng so sánh các migration trong cơ sở dữ liệu với những cái được tích hợp trong nó:
 
 | Cơ sở dữ liệu có | Điều xảy ra |
 |---|---|
@@ -48,10 +52,10 @@ HotLoop 4.20.0 or newer against this database (an update to :stable gets
 there), or restore a backup taken by HotLoop 4.18.10 or earlier
 ```
 
-Trên một hộp theo dõi `:stable`, bản cập nhật tiếp theo sẽ sửa được, vì `:stable` chuyển sang bản phát hành mới nhất, bản biết mọi migration. Khi đó unit nằm ở trạng thái "activating". Một hộp ngừng hoạt động và nói rõ lý do tốt hơn một hộp đang chạy mà sai.
+Trên hộp theo `:stable`, bản cập nhật kế tiếp sửa việc đó. Đó là vì `:stable` chuyển sang bản phát hành mới nhất, biết mọi migration. Unit ở trạng thái "activating" cho đến khi đó. Chúng tôi để nó ở đó vì hộp ngừng mà nói rõ vì sao tốt hơn hộp chạy mà sai.
 
-Lớp bảo vệ chạy dù lúc khởi động có migrate hay không (`HOTLOOP_DB_MIGRATE`), và khi khôi phục, vốn mở cơ sở dữ liệu theo cùng cách. Một cơ sở dữ liệu từ trước khi có lớp bảo vệ không có cột `app_version` và không thể chứa migration mới hơn bản phát hành đang đọc nó, nên nó khởi động; cột được thêm vào ở lần khởi động đầu tiên của một bản phát hành có lớp bảo vệ.
+Guard chạy dù lần khởi động có migrate hay không (`HOTLOOP_DB_MIGRATE`). Nó cũng chạy khi khôi phục, vốn mở cơ sở dữ liệu theo cùng cách. Cơ sở dữ liệu từ trước guard không có cột `app_version`. Nó không thể giữ migration mới hơn bản phát hành đang đọc nó, nên nó khởi động. Cột được thêm ở lần khởi động đầu của bản phát hành có guard.
 
-## Chứng minh cho một bản phát hành thật
+## Trước khi phát hành, bản phát hành trước phải chạy được trên cơ sở dữ liệu mới
 
-Trước khi một bản phát hành ra mắt, bản phát hành trước được khởi động trên cơ sở dữ liệu mà bản mới đã migrate và buộc phải đăng nhập, đọc thiết bị và tag, ghi qua cổng và đọc lịch sử. Nếu nó không làm được, bản phát hành không ra mắt.
+Trước khi phát hành, chúng tôi khởi động bản phát hành trước trên cơ sở dữ liệu mà bản mới đã migrate. Nó phải đăng nhập, đọc thiết bị và tag, ghi qua cổng và đọc lịch sử. Nếu không làm được, bản phát hành không được phát hành.

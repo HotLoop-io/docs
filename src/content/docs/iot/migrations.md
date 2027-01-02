@@ -5,52 +5,39 @@ description: "Why a migration never drops, renames or retypes anything, so a bad
 editUrl: false
 ---
 
-A migration adds. It never drops, renames or retypes anything, never tightens a
-column or a constraint the last release writes through, and never deletes data.
-That is the whole rule, and a test fails the build when a migration breaks it.
+:::note[Covers what is coming]
+This page is partly newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
+:::
 
-## Why
+A bad update should cost you a rollback and nothing else, and it does, because a migration adds. It never drops, renames or retypes anything. It never tightens a column or a constraint the last release writes through, and it never deletes data. That is the whole rule, and a test fails the build when a migration breaks it.
 
-Every box follows `:stable` and Podman's auto-update moves it. When a release
-migrates the database and then fails its health check, the update is rolled
-back, and the previous release starts on the schema the new one left. A
-migration can't be rolled back with it. So the previous release has to work on
-the new schema, and the only way to promise that is for the new schema to hold
-everything the old one did, in the same shape, accepting the same writes.
+## Why the previous release can always run on the new schema
 
-Add a column and the old release never looks at it. Drop one and the old
-release's first query is an error, on a plant, at three in the morning, with
-nothing left to roll back to.
+Every box follows `:stable` and Podman's auto-update moves it. When a release migrates the database and then fails its health check, the update is rolled back. The previous release then starts on the schema the new one left. A migration can't be rolled back with the update. So the previous release has to work on the new schema. The only way to promise that is a new schema that holds everything the old one did. It has the same shape and accepts the same writes.
 
-The Helm chart has the same problem: `helm rollback` puts the old image back
-and leaves the database where the new one moved it.
+Add a column and the old release never looks at it. Drop one and the old release's first query is an error. That happens on a plant, at three in the morning, with nothing left to roll back to.
 
-## The changes that look like they need more
+The Helm chart has the same problem. `helm rollback` puts the old image back. It leaves the database where the new one moved it.
 
-You can't drop, so a change that seems to need one is done by adding and then
-leaving the old thing alone.
+## A change that seems to need a drop is done by adding
 
-- **Rename a column.** Add the new column with a default. The new release reads
-  the new one and writes both. The old column stays, unused, for good.
+A migration can't drop. A change that seems to need a drop adds the new thing and leaves the old thing alone.
+
+- **Rename a column.** Add the new column with a default, and the new release reads the new one and writes both. The old column stays, unused, for good.
 - **Change a type.** Same: a new column of the new type, the new release writes
   both, the old column stays.
-- **A column that must now be NOT NULL.** Enforce it in the application. If a
-  constraint is truly needed, it goes on a table that is new.
-- **Retire a table.** Stop using it. It stays.
+- **A column that must now be NOT NULL.** Enforce it in the application, because a constraint that is truly needed goes on a table that is new.
+- **Retire a table.** Stop using it, and it stays.
 - **Clean up old data.** The application does it at runtime (retention does this
   already), not a migration.
 
-Dead columns cost a few bytes. A migration that can't be undone while the
-release it belongs to can be costs a plant.
+Dead columns cost a few bytes. A migration that can't be undone beside a release that can be costs a plant.
 
 ## The guard: an app refuses a schema it can't be trusted on
 
-Adding is safe for one release, not for ever. A release has only been proven on
-the schema right after it, so the app counts how far ahead the database is.
+Adding is safe for one release, not for ever. A release has only been proven on the schema right after it. So the app counts how far ahead the database is.
 
-`schema_migrations` records, beside each migration, which release applied it
-(`app_version`). On start, before it touches anything, the app compares the
-migrations in the database with the ones built into it:
+`schema_migrations` records, beside each migration, which release applied it (`app_version`). On start, before it touches anything, the app compares the migrations in the database with the ones built into it:
 
 | The database has | What happens |
 |---|---|
@@ -69,17 +56,10 @@ HotLoop 4.20.0 or newer against this database (an update to :stable gets
 there), or restore a backup taken by HotLoop 4.18.10 or earlier
 ```
 
-On a box that follows `:stable` the next update fixes it, because `:stable`
-moves to the newest release, which knows every migration. The unit then sits
-"activating" until it does. A box that is down and says why
-beats a box that is up and wrong.
+On a box that follows `:stable` the next update fixes it. That is because `:stable` moves to the newest release, which knows every migration. The unit sits "activating" until it does. We leave it there because a box that is down and says why beats one that is up and wrong.
 
-The guard runs whether or not the start migrates (`HOTLOOP_DB_MIGRATE`), and on
-a restore, which opens the database the same way. A database from before the
-guard has no `app_version` column and can't hold a migration newer than the
-release that is reading it, so it starts; the column is added on the first
-start of a release that has the guard.
+The guard runs whether or not the start migrates (`HOTLOOP_DB_MIGRATE`). It also runs on a restore, which opens the database the same way. A database from before the guard has no `app_version` column. It can't hold a migration newer than the release that is reading it, so it starts. The column is added on the first start of a release that has the guard.
 
-## Proving it for a real release
+## Before a release ships, the previous release must run on the new database
 
-Before a release ships, the previous release is started on the database the new one migrated and made to log in, read devices and tags, write through the gate, and read history. If it cannot, the release does not ship.
+Before a release ships, we start the previous release on the database the new one migrated. It has to log in, read devices and tags, write through the gate, and read history. If it cannot, the release does not ship.

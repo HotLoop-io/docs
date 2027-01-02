@@ -1,15 +1,15 @@
 ---
 title: "Cài đặt HotLoop IoT {{hotloop}}"
-description: "Cài HotLoop IoT lên k3s bằng Helm, hoặc lên PC nhỏ dưới dạng dịch vụ systemd bằng Podman Quadlet, với PostgreSQL hoặc tệp SQLite."
+description: "Cài HotLoop IoT trên k3s bằng Helm, hoặc chạy trên PC nhỏ bằng Podman Quadlet. Dùng PostgreSQL hoặc một tệp SQLite, không cần khóa giấy phép."
 sidebar:
   label: "Cài đặt"
 ---
 
-HotLoop IoT ra mắt lần đầu trong 4.18.10. Image là `ghcr.io/hotloop-io/hotloop-iot:{{hotloop}}`, build cho amd64, arm64 và arm/v7, còn chart là `hotloop-iot` trong cùng kho Helm với phần còn lại của dòng sản phẩm. Cả hai đều tải về không cần đăng nhập. Không có đường Docker hay Compose, và đó là còn một lệnh `podman run` trần chạy từ shell chết theo phiên thì không phải là cài đặt.
+Bạn muốn HotLoop IoT chạy trên một hộp ngay hôm nay, không cần đăng nhập và không cần khóa giấy phép. Nó lần đầu phát hành ở 4.18.10. Image là `ghcr.io/hotloop-io/hotloop-iot:{{hotloop}}`, dựng cho amd64, arm64 và arm/v7. Chart là `hotloop-iot` trong cùng kho Helm với các sản phẩm còn lại. Cả hai đều tải về không cần đăng nhập. Helm và Podman Quadlet là hai đường vào, và một lệnh `podman run` trần từ shell chết cùng phiên không phải là cài đặt.
 
-Có hai cách. Cụm máy chủ dùng Helm. Một bo mạch ARM giá rẻ, NUC hoặc PC công nghiệp nhỏ không có cụm dùng Podman Quadlet. Dù cách nào, cơ sở dữ liệu chỉ chọn một lần: PostgreSQL 17 (mặc định) hoặc một tệp SQLite không cần container cơ sở dữ liệu nào.
+Cluster dùng Helm, còn hộp giá rẻ, một chiếc NUC hay một PC công nghiệp nhỏ không có cluster dùng Podman Quadlet. Dù cách nào, bạn chọn cơ sở dữ liệu một lần: PostgreSQL 17 (mặc định), hoặc một tệp SQLite không cần container cơ sở dữ liệu nào.
 
-## Helm
+## Cài trên cluster bằng Helm
 
 ```bash
 helm repo add hotloop https://hotloop.io/hotloop
@@ -36,7 +36,7 @@ SQLite là một bộ ghi trên một đĩa cục bộ, nên chỉ có một b�
 
 Chart cũng tạo `<release>-secret-key` (`hotloop-secret-key` với các lệnh ở trên). Nó giữ khóa mã hóa mọi mật khẩu HotLoop lưu cho một thiết bị. Khóa không bao giờ nằm trong cơ sở dữ liệu hay trong bản sao lưu, nên nó là một phần dữ liệu của bạn: bản sao lưu chỉ khôi phục thông tin xác thực ở nơi khóa đó được gắn. Chart giữ lại Secret sau `helm uninstall`. Hãy cất nó ở nơi khác, không phải cạnh các bản sao lưu của bạn, vì một chiếc khóa nằm cạnh những bản sao lưu nó bảo vệ thì chẳng bảo vệ gì. [Cài đặt Gateway](/vi/gateway/install/#sao-lưu-khóa-trước-khi-bạn-cần-đến-nó) có toàn bộ câu chuyện, và đó là cùng một khóa.
 
-### Đăng nhập
+### Đăng nhập với tư cách admin và mở UI
 
 Người dùng là `admin`. Ghi chú cài đặt in ra lệnh đọc lại mật khẩu:
 
@@ -48,7 +48,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 
 Mở `http://localhost:8080`. Tài khoản quản trị đó là để khởi tạo, không phải công tắc đặt lại: khi nó đã có, đổi `auth.admin.password` rồi nâng cấp không có tác dụng gì, nên mật khẩu ai đó đặt trong giao diện không bao giờ bị lần triển khai sau ghi đè.
 
-Giờ hãy thêm một thiết bị, khám phá các tag của nó và thử ghi vào một tag. Bạn không ghi được. Thao tác ghi được giao ở trạng thái tắt, mọi tag chỉ đọc cho đến khi ai đó kích hoạt, và `safety.allowWrites` giữ `false` cho đến khi bạn quyết định bản triển khai này được phép điều khiển máy móc. [Cổng ghi](/vi/gateway/write-gate/) có từng bước kiểm tra, theo thứ tự.
+Bây giờ hãy thêm một thiết bị và khám phá các tag của nó. Lệnh ghi được giao ở trạng thái tắt: mọi tag đều chỉ đọc cho đến khi ai đó kích hoạt, và `safety.allowWrites` giữ `false` cho đến khi bạn quyết định triển khai này được phép di chuyển máy móc. [Cổng ghi](/vi/gateway/write-gate/) có mọi kiểm tra, theo thứ tự.
 
 ### Cần đặt gì trước khi một nhà máy thật nhìn thấy nó
 
@@ -69,7 +69,7 @@ Giờ hãy thêm một thiết bị, khám phá các tag của nó và thử ghi
 | `opcuaClient.persistence.enabled` | `false` | Bật trước khi thêm thiết bị OPC UA có bảo mật, để chứng chỉ của máy khách sống sót qua khởi động lại. |
 | `ingress` | bật, mọi host | Ingress trả lời mọi host mà lớp ingress của bạn phục vụ. Đặt `ingress.hosts[0].host` để cố định vào một tên, hoặc `ingress.enabled: false` để không dùng. |
 
-## Podman Quadlet
+## Cài trên hộp bằng Podman Quadlet
 
 Dành cho hộp không nằm trong cụm. Quadlet biến các container thành dịch vụ systemd thật: chúng khởi động khi bật máy mà không cần ai đăng nhập, khởi động lại khi chết, và ghi nhật ký vào journal. Nó cần **Podman 5.0 trở lên**. Debian Bookworm đi kèm 4.3, bản không có Quadlet, nên bo mạch cần Debian Trixie trở lên. Đặt volume cơ sở dữ liệu trên SSD USB chứ không phải thẻ SD, vì lịch sử ghi cả ngày và thẻ SD chết đúng vì điều đó.
 
@@ -102,15 +102,15 @@ Unit theo dõi `:stable`, và Podman cập nhật nó khi bộ hẹn giờ bật
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Image mới sẽ chuyển đổi cơ sở dữ liệu khi lên, và nếu không khởi động được, Podman đặt lại image trước đó. Container cơ sở dữ liệu không theo `:stable`, nên nâng cấp cơ sở dữ liệu luôn là một bước do bạn thực hiện. [Cập nhật an toàn](/vi/install/auto-update/) nói một bản cập nhật làm gì, việc quay lui không hoàn tác được gì, và cách giữ các bản cập nhật lại cho đến khi bạn cho phép. Hãy sao lưu trước khi bật cập nhật.
+Image mới di chuyển cơ sở dữ liệu trong lúc khởi động. Nếu nó không khởi động được, Podman đặt lại cái trước. Container cơ sở dữ liệu không theo `:stable`, nên nâng cấp cơ sở dữ liệu luôn là một bước bạn tự làm. [Cập nhật an toàn](/vi/install/auto-update/) cho biết một lần cập nhật làm gì, việc quay lui không hoàn tác được gì, và cách giữ cập nhật cho đến khi bạn nói. Hãy sao lưu trước khi bật cập nhật.
 
-## Nâng lên sản phẩm lớn hơn
+## Nâng lên sản phẩm lớn hơn và giữ từng giờ lịch sử
 
-Từ IoT lên Edge lên Gateway vẫn giữ mọi thiết bị, tag, thực thể, tự động hóa, báo động, người dùng và từng giờ lịch sử, và [dòng sản phẩm](/vi/products/) nói cách làm. Việc chuyển này đã được chạy trên Quadlet và dưới dạng `helm upgrade` trên một cụm thật. Hạ xuống sản phẩm nhỏ hơn không phải việc nên làm trên một hộp bạn coi trọng, nên hãy sao lưu trước.
+IoT lên Edge lên Gateway giữ mọi thiết bị, tag, thực thể, tự động hóa, báo động, người dùng và từng giờ lịch sử, và [danh mục sản phẩm](/vi/products/) có cách làm. Việc chuyển đã được chạy trên Quadlet và như một `helm upgrade` trên cluster thật. Đi ngược xuống sản phẩm nhỏ hơn là việc dành cho hộp dự phòng, nên hãy sao lưu trước.
 
-## Đã chạy đến đâu
+## Bằng chứng: nó đã chạy dưới systemd và trên hộp giá rẻ thật
 
-Các unit Quadlet của IoT cho SQLite và PostgreSQL đã chạy dưới systemd, không root, từ các tệp đã commit, và một bo mạch thật dưới systemd với quyền root cùng các image arm 32 bit đã chạy trên phần cứng thật, trên máy vật lý (2026-11-17).
+Các unit Quadlet SQLite và PostgreSQL của IoT đã chạy dưới systemd, rootless, từ các tệp đã commit. Một hộp giá rẻ thật đã chạy chúng dưới systemd với quyền root. Các image arm 32 bit đã chạy trên phần cứng thật, trên bare metal (2026-11-17).
 
 ## Giấy phép
 

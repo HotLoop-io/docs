@@ -13,7 +13,7 @@ Et samlet navnerom er ett sted, vanligvis en MQTT-megler, der hver maskin publis
 | Knutepunkt | [Den innebygde megleren](/nb/iot/broker/), eller din egen | Bærer navnerommet. |
 | Primærvert | [Gateway](/nb/gateway/overview/) | Følger fødsler og dødsfall, beholder historikken, utløser alarmer og skriver målinger til databasen din. |
 
-## Programvare for samlet navnerom, matet av 20 innebygde drivere
+## Programvare for samlet navnerom, matet av 21 innebygde drivere
 
 Slutt å la dataene ligge i separate strømmer, for HotLoop skriver dem inn i ett navnerom du eier. [Sett opp en gratis demo](https://hotloop.io/free-demo/).
 

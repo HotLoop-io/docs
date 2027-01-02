@@ -3,9 +3,13 @@ title: "HTTP API リファレンス"
 description: "HotLoop が HTTP で応答するすべての呼び出しと、必要なもの、受け取るもの、返すものをまとめています。Web UI はこれ以外を使いません。"
 ---
 
-Gateway が HTTP で応答するすべての呼び出しについて、必要なもの、受け取るもの、返すものをまとめています。Web UI はこれ以外を使いません。画面の裏に非公開の API はないので、UI でできることは、同じ呼び出しと同じ権限でスクリプトからもできます。
+:::note[今後の内容も含みます]
+このページの一部は HotLoop core 4.33.1 より新しい内容なので、お使いの環境に何が入っているかは[リリースノート](/ja/releases/)で確認できます。
+:::
 
-このページはコードと照合して検査されます。そのため、ルートの一覧と呼び出せる人は、かつての API の説明ではありません。以下のリクエストとレスポンスの形は、稼働中の Gateway から取得したものです。テストはこれを検査しないので、ハンドラーを変更したら、このページの該当セクションも変更してください。
+Web UIでできることは、同じ呼び出しと同じ権限でスクリプトからもできます。このページには、Gatewayが HTTP で応答するすべての呼び出しについて、必要なもの、受け取るもの、返すものを載せています。画面の裏にプライベートなAPIはないので、Web UIが使うのはこれだけです。
+
+ビルドのたびに、このファイルをコードと照合します。[エンドポイント索引](#エンドポイント索引)にルートが欠けていると失敗します。索引に存在しないルートが載っている場合や、ここに書いた権限がコードの確認する権限と違う場合も失敗します。[権限の表](#権限)にも同じ照合をかけています。そのため、ルートの一覧と呼び出せる人は、現在動作しているAPIと一致します。以下のリクエストとレスポンスの形は稼働中のGatewayから取ったもので、照合はこれを対象にしません。そのため、ハンドラーを変更すればここの該当セクションも変わります。
 
 各機能の背景は、それぞれのページにあります。[認証とユーザー](/ja/iot/authentication/)、[エンティティ](/ja/iot/entities/)、[プラントツリー](/ja/iot/equipment/)、[オートメーション](/ja/iot/automations/)、[スケジュールレポート](/ja/gateway/reports/)、[フリート管理](/ja/gateway/fleet/)、[アラーム通知](/ja/iot/notifications/)、[バックアップと復元](/ja/iot/backup/)、[エージェントアクセス](/ja/iot/mcp/)。このページは一覧で、理由は各ページに書かれています。
 
@@ -13,11 +17,11 @@ Gateway が HTTP で応答するすべての呼び出しについて、必要な
 
 ### 場所
 
-すべてアプリの HTTP ポート 1 つで動きます(`HOTLOOP_LISTEN_ADDR`、既定は `:8080`)。アプリをあるパスの下で提供するプロキシの背後では、`HOTLOOP_BASE_PATH` を設定すると Gateway がそのパスを取り除くので、`/hotloop/api/devices` と `/api/devices` は同じ呼び出しです。以下のパスはそれを除いた形で書いています。
+すべてアプリのHTTPポート1つ（`HOTLOOP_LISTEN_ADDR`、既定は `:8080`）にあります。アプリをパスの下で提供するプロキシの背後では、`HOTLOOP_BASE_PATH` を設定するとGatewayがそのパスを取り除きます。すると `/hotloop/api/devices` と `/api/devices` は同じ呼び出しになります。以下のパスはそのパスなしで書いています。
 
 ### ログイン: Cookie またはベアラートークン
 
-すべての `/api/` ルートにはセッションが必要です。例外は、ログイン(パスワード、またはキオスクパネルでの PIN やバッジ)、受信 Webhook、アラームの確認リンクで、これらはそれぞれリクエストの中に独自の証明を持っています。`POST /api/auth/login` はトークンを返し、同じ値を `iiot_session` Cookie にも設定します(HttpOnly、SameSite=Lax、リクエストが TLS または `X-Forwarded-Proto: https` で届いた場合は Secure)。ブラウザーは Cookie を使い、トークンを目にすることはありません。スクリプトは代わりにトークンを送ります。
+すべての `/api/` ルートにはセッションが必要です。例外は、ログイン（パスワード、またはキオスクパネルのPINやバッジ）、受信Webhook、アラーム確認リンクです。これらはそれぞれ、リクエストの中に独自の証明を持っています。`POST /api/auth/login` はトークンを返し、同時に `iiot_session` クッキーとして設定します（HttpOnly、SameSite=Lax、リクエストがTLSまたは `X-Forwarded-Proto: https` で届いた場合は Secure）。ブラウザーはクッキーを使い、トークンを目にすることはありません。スクリプトは代わりにトークンを送ります。
 
 ```
 Authorization: Bearer 3f9c...e1
@@ -34,7 +38,7 @@ WWW-Authenticate: Bearer realm="hotloop"
 
 取り消された、または期限切れのトークンには `"the session is invalid or has expired"`、無効にされたアカウントには `"this account no longer has access"` と応答します。
 
-`HOTLOOP_AUTH_INSECURE=true` ではログインが一切ありません。何も検査されず、以下のすべての権限が全員に与えられ、書き込みに記録される名前はプロキシの `X-EmberNET-User`、`X-Forwarded-User`、`X-Auth-Request-User`、`X-Remote-User`、`X-Forwarded-Email` のいずれかのヘッダーから取られ、どれも設定されていなければ `operator` になります。ダッシュボードのプロキシ以外をポッドに到達させない NetworkPolicy の背後でのみ妥当な設定です。[認証とユーザー](/ja/iot/authentication/#ログインなしでの運用)を参照してください。
+`HOTLOOP_AUTH_INSECURE=true` の場合、ログインはまったくありません。何も確認されず、以下のすべての権限が全員に付与され、書き込みに記録される名前は、プロキシの `X-EmberNET-User`、`X-Forwarded-User`、`X-Auth-Request-User`、`X-Remote-User`、`X-Forwarded-Email` のいずれかのヘッダーから取られ、どれも設定されていなければ `operator` になります。ダッシュボードのプロキシだけをPodに到達させるNetworkPolicyの背後でのみ妥当です。[認証とユーザー](/ja/iot/authentication/#ログインなしでの運用)を参照してください。
 
 MCP は別扱いです。独自のベアラートークン(`HOTLOOP_MCP_TOKEN`)を持ち、セッションは一切見ません。[MCP](#mcp) を参照してください。
 
@@ -74,7 +78,7 @@ API 自身が出す失敗は、すべて同じ形の JSON です。
 
 API が分類できないものはすべて 500 であり、400 ではありません。データベース障害を 400 で返すと、オペレーターは自分の入力が間違っていたと受け取り、存在しない入力ミスを探し回ることになります。
 
-API から来ない失敗が 2 つあり、JSON ではなくプレーンテキストです。どのルートにも一致しないパスは `404 page not found`、既知のパスを間違ったメソッドで呼ぶと `405 method not allowed` と応答します。
+APIから来ない失敗が2つあり、JSONではなくプレーンテキストです。どのルートにも一致しないパスは `404 page not found` を返し、既知のパスを誤ったメソッドで呼ぶと `405 method not allowed` を返します。
 
 拒否された書き込みは決して 500 になりません。ポリシーによる拒否をサーバー障害として表示するプラントの画面は、オペレーターにエラーを無視するよう教えてしまいます。
 
@@ -98,7 +102,7 @@ API から来ない失敗が 2 つあり、JSON ではなくプレーンテキ�
 "config": {"clientId": "docs-api-tankfarm", "password": "[redacted]", "username": "tank"}
 ```
 
-デバイスを保存するときは、保存済みの値を維持するならプレースホルダーを送る(またはキーを省く)、置き換えるなら新しい値を送る、消去するなら `""` か `null` を送ります。新しいデバイスはプレースホルダーでは保存できません。また、維持した認証情報のままデバイスを別のホストへ移す保存は拒否されます。保存済みのパスワードが他人のリスナーへ持ち出されないようにするためです。詳しい規則は[認証とユーザー](/ja/iot/authentication/#デバイスの資格情報は書き込み専用です)にあります。Gateway が保持するほかの認証情報も同じです。設定には `set` または `not set` が表示され、診断は送信先の MCP ターゲットから認証情報を除去し、ログインが渡す 1 つを除いて、この API はパスワードのハッシュもセッショントークンも返しません。
+デバイスを保存するときに、プレースホルダーを送る（またはキーを省く）と、保存済みの値が維持されます。新しい値を送ると置き換わり、`""` または `null` を送ると消去されます。新しいデバイスはプレースホルダーでは保存できません。維持された認証情報のままデバイスを別のホストへ移す保存は拒否されるため、保存済みのパスワードを他人のリスナーへ持ち出すことはできません。完全なルールは[認証とユーザー](/ja/iot/authentication/#デバイスの資格情報は書き込み専用です)にあります。Gatewayが保持するほかのすべての認証情報も同じです。設定は `set` か `not set` を示し、診断は送信側のMCPターゲットから認証情報を消し、このAPIは、ログインが渡すもの以外にパスワードハッシュやセッショントークンを返しません。
 
 ### camelCase、ただし snake_case のところを除く
 
@@ -427,6 +431,8 @@ HotLoop は 1 つのコードベースから IoT、Edge、Gateway、Relay とし
 | `GET` | `/api/dashboards/{id}/export` | `dashboards.read` | all |
 | `POST` | `/api/dashboards/import` | `dashboards.write` | all |
 | `POST` | `/api/dashboards/import/perspective` | `dashboards.write` | all |
+| `GET` | `/api/screen-templates` | `dashboards.write` | all |
+| `GET` | `/api/screen-templates/{id}` | `dashboards.write` | all |
 | `GET` | `/api/panels` | `dashboards.read` | all |
 | `GET` | `/api/panels/compile` | `dashboards.read` | all |
 | `GET` | `/api/scripts` | `scripts.read` | all |
@@ -665,7 +671,7 @@ OPC UA サーバーへのサインイン用にユーザーに紐づけられた�
 
 ### `DELETE /api/users/{username}/certificates/{thumbprint}`
 
-証明書を忘れさせます。再び紐づければ再び使えます。このユーザーのものでなければ `404` です。ユーザーを削除すると、その証明書も削除されます。
+証明書を削除します。同じ証明書をもう一度付ければ、再び使えます。そのユーザーのものでない場合は `404` です。ユーザーを削除すると、その証明書も削除されます。
 
 ## ステータスと診断
 
@@ -689,7 +695,7 @@ OPC UA サーバーへのサインイン用にユーザーに紐づけられた�
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.33.1"
+  "version": "4.34.6"
 }
 ```
 
@@ -843,7 +849,7 @@ AI による定義ビルダーです。`document`(PDF またはテキストフ�
 
 ### `DELETE /api/devices/{id}`
 
-デバイスと、そのタグ、タグのエンティティを削除します。**履歴は残ります。** `{"deleted":"tank-farm"}`、または `404`。
+デバイスと、そのタグおよびエンティティを削除します。**履歴は残ります。**`{"deleted":"tank-farm"}` が返り、なければ `404` です。
 
 ### `POST /api/devices/{id}/enabled`
 
@@ -1346,7 +1352,7 @@ mDNS、SSDP、DHCP でプラントのネットワーク上に聞こえたデバ�
 
 ## MQTT ブローカー
 
-HotLoop 自身のもの以外で、ディスカバリーが待ち受けるブローカーです。プラントの Mosquitto や、Zigbee2MQTT の機器が持ち込んだブローカーなどです。[MQTT ディスカバリー](/ja/iot/mqtt-discovery/#他のブローカー)を参照してください。パスワードはデバイス認証情報キー(`HOTLOOP_SECRET_KEY_FILE`)で封印され、返されることはありません。`passwordSet` は保存済みのものがあるか、`passwordProblem` は保存済みのものが開けない理由を示します。変更はすべてログに残り、すぐに有効になります。そのブローカーのリスナーとデバイスが再接続します。
+ディスカバリーが待ち受ける、HotLoop自身のものではないブローカーです。工場のMosquittoや、Zigbee2MQTTのボックスが持ち込んだブローカーなどです。[MQTTディスカバリー](/ja/iot/mqtt-discovery/#hotloop-自身のもの以外のブローカーを使う)を参照してください。これらのパスワードはデバイス認証情報キー（`HOTLOOP_SECRET_KEY_FILE`）で封印され、応答には出てきません。`passwordSet` は保存されているかどうか、`passwordProblem` は保存済みのものを開けない理由を示します。変更はすべてログに残り、すぐに反映されます。そのブローカーのリスナーとデバイスが再接続します。
 
 ### `GET /api/mqtt/brokers`
 
@@ -1415,7 +1421,7 @@ HotLoop 自身のもの以外で、ディスカバリーが待ち受けるブロ
 
 保存されたタグを返します。`writable: true` で保存すると、そのとおりにログに残ります。タグを有効化するのは安全に関わる判断なので、名前が付きます。タグのエンティティはレスポンスの前に作成または更新されるので、クライアントはすぐに要求できます。
 
-誰も受け入れていない発見済みデバイスのタグは、有効化できません。`400`、「accept the device first」です。[MQTT ディスカバリー](/ja/iot/mqtt-discovery/#コマンド)を参照してください。
+まだ誰も承認していない検出済みデバイスのタグは、アーム（有効化）できません。`400`、「先にデバイスを承認してください」となります。[MQTTディスカバリー](/ja/iot/mqtt-discovery/#コマンドをポイントごとに有効にする)を参照してください。
 
 ### `DELETE /api/tags/{device}/{name}`
 
@@ -2388,6 +2394,14 @@ Home Assistant のバックアップを取り込みます。そのオートメ�
 ```
 
 欠けている参照は、最初の1つだけでなくすべてが一覧になります。`kind` は `file`(画面ファイルではない、形式が違う、このビルドが読むより新しい形式バージョン、または未知のフィールド)、`screen`(Glass画面自体の規則: 不正なカード、存在しないロール、大きすぎる)、`tag`、`entity`、`script`、`recipe`、`device`、`equipment`、`writable`(書き込み不可のタグのボタンまたは設定値)、`assignment`(別のGlass画面が持つ画面名またはロールのホーム)、`exists`(id が使用済み)のいずれかです。問題が1つでもあるインポートは何も保存せず、`400` になります。問題が `exists` または `assignment` だけの場合は、同じレポートとともに `409` です。成功は `201`、既存のものを置き換えた場合は `200` で、レポートと保存された `dashboard` が付きます。サブジェクト `dashboard:<id>` の `config` イベントとして記録されます。
+
+### `GET /api/screen-templates`
+
+HotLoopに画面ファイルとして同梱されているGlass画面を、idごとに示します。ラインのオペレーター画面、機械の保守画面、EmberNET App StoreのPrometheusアプリを読むコンテナ使用量の画面です。各エントリーには `id`、`name`、`description`、`cards`、`tags`（読み取る対象）、`writes`（そのうちボタンや設定値が書き込むタグの数）があります。`dashboards.write` が必要です。工場側には何も置かれません。SCREEN-TEMPLATES.md を参照してください。
+
+### `GET /api/screen-templates/{id}`
+
+テンプレート1つを画面ファイルとして返します。`<id>.hotloop-screen.json` という名前の添付ファイルで、[`POST /api/dashboards/import`](#post-apidashboardsimport) にそのまま渡せます。インポートでは、必要なものを読み取り、各タグを自分のタグに対応づけ、作成済みの画面が通るすべてのチェックを通して保存します。テンプレートではないidは `404` になります。
 
 ### `POST /api/dashboards/import/perspective`
 

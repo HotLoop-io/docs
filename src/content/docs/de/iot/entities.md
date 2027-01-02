@@ -1,17 +1,23 @@
 ---
-title: "Entitäten"
-description: "Das Entitätenregister, auf dem alle Automatisierungen, Helfer, Skripte und Bildschirme aufbauen: feste IDs, Domänen, Dienste und die API, die sie liest."
+title: "Entitäten mit festen IDs"
+description: "Die Entity-Registry, auf der jede Automation, jeder Helper, jedes Skript und jeder Bildschirm aufbaut: IDs, die sich nie ändern, Domänen, Dienste und die API."
+sidebar:
+  label: "Entitäten"
 ---
 
-Das Entitätenregister und die Engine, die den Zustand der Entitäten berechnet, sind das Fundament, auf dem jede Automatisierung, jeder Helfer, jedes Skript und jeder Bildschirm in HotLoop aufbaut.
+:::note[Enthält auch, was noch kommt]
+Ein Teil dieser Seite ist neuer als HotLoop core 4.33.1, die [Versionshinweise](/de/releases/) sagen daher, was Ihre Installation enthält.
+:::
+
+Ihr Team spricht von der Temperatur in Zone 1 und vom Laufschalter des Förderbands, während ein Treiber von Registern spricht. Das Entity-Register gibt jedem Punkt und jeder Maschine einen Namen, der sich nie ändert. Die Engine dahinter berechnet den Zustand, den jede Automation, jeder Helper, jedes Skript und jeder Bildschirm in HotLoop liest.
 
 ## Warum Entitäten, wenn wir schon Tags haben
 
-Ein Tag ist das, wovon ein Treiber spricht: ein Halteregister, eine NodeId, ein S7-DB-Offset. Er wird über Gerät und Tag-Namen angesprochen, lässt sich nicht umbenennen und bedeutet genau einen Punkt an einer Leitung.
+Ein Tag ist das, wovon ein Treiber spricht: ein Holding-Register, eine NodeId, ein S7-DB-Offset. Es wird über Gerät und Tag-Namen geführt, lässt sich nicht umbenennen und steht für einen Punkt an einer Leitung.
 
-Eine Entität ist das, wovon Menschen und Regeln sprechen: "die Temperatur der Zone 1", "der Betriebsschalter des Förderbands". Sie hat einen eigenen, stabilen Namen (`sensor.zone_1_temperature`), einen Typ, der sagt, wie sie angezeigt wird und was man mit ihr tun kann, und eine Reihe von Bindungen an die Tags, aus denen sie besteht.
+Eine Entität ist das, wovon Menschen und Regeln sprechen: "die Temperatur in Zone 1", "der Laufschalter des Förderbands". Sie hat einen eigenen stabilen Namen (`sensor.zone_1_temperature`). Ihr Typ legt fest, wie sie angezeigt wird und was man mit ihr tun kann. Dazu kommen die Bindungen an die Tags, aus denen sie besteht.
 
-Entitäten umhüllen Tags. Sie ersetzen sie nicht, und an den Tags hat sich nichts geändert, um ihnen Platz zu machen. Es gibt keine zweite Wertepipeline und keinen zweiten Historian: Der Zustand einer Entität wird aus demselben Live-Cache berechnet, den `/api/values`, die Alarm-Engine und der OPC-UA-Server schon lesen. Jeder bestehende Tag-Endpunkt, das Board, `/api/write`, die MCP-Werkzeuge und die Automatisierungsregeln, die es vor den Entitäten gab, verhalten sich genau wie vorher; Entitäten kommen neben sie, nicht an ihre Stelle.
+Entitäten umhüllen Tags. Sie ersetzen sie nicht, und an den Tags hat sich nichts geändert, um Platz für sie zu machen. Es gibt keine zweite Wert-Pipeline und keinen zweiten Historian. Der Zustand einer Entität kommt aus demselben Live-Cache, den `/api/values`, die Alarm-Engine und der OPC-UA-Server lesen. Jeder Tag-Endpunkt, das Board, `/api/write`, die MCP-Tools und die älteren Automationsregeln verhalten sich genau wie zuvor. Entitäten stehen neben ihnen, nicht an ihrer Stelle.
 
 ## Was Sie ohne Handgriff bekommen
 
@@ -30,19 +36,19 @@ Sobald ein Tag zum ersten Mal beschreibbar gemacht wird, erhält er außerdem ei
 | int- und float-Familien | `number` |
 | `string`, `text`, `char` | `text` |
 
-Eine Steuerungs-Entität wird nie entfernt, weil ihr Tag entschärft wurde. Safe writes lehnt Schreibzugriffe auf ein entschärftes Tag ab wie immer, und das Attribut `armed` der Entität wird `false`, damit ein Bildschirm das Bedienelement ausgrauen kann. Die Entität zu behalten ist der Sinn: Eine Automatisierung oder ein Glass-Bildschirm, der `switch.press_01_pump` nennt, soll nicht kaputtgehen, nur weil jemand die Pumpe für eine Schicht entschärft hat.
+Eine Steuer-Entität wird nie entfernt, nur weil ihr Tag unscharf geschaltet wurde. Safe writes lehnt Schreibzugriffe auf ein unscharfes Tag ab, wie es das schon immer tat. Das Attribut `armed` der Entität geht auf `false`, sodass ein Bildschirm das Bedienelement ausgrauen kann. Die Entität zu behalten heißt, dass eine Automation oder ein Glass-Bildschirm, der `switch.press_01_pump` nennt, weiterläuft, während die Pumpe unscharf ist.
 
-Bestehende Tags bekommen ihre Entitäten im Upgrade selbst: Die Migration `0005_entities.sql` legt für jeden Tag eine Lese-Entität und für jeden bereits beschreibbaren Tag eine Steuer-Entität an, in derselben Transaktion, die die Tabellen erstellt. Entweder hat jeder Tag seine Entität, wenn die neue Version ihre erste Anfrage bedient, oder es hat sich nichts geändert.
+Bestehende Tags bekommen ihre Entitäten im Upgrade selbst. Die Migration `0005_entities.sql` legt für jedes Tag eine Lese-Entität und für jedes beschreibbare Tag eine Steuer-Entität nach. Sie läuft in derselben Transaktion, die die Tabellen anlegt. Entweder hat jedes Tag seine Entität, wenn die neue Version ihre erste Anfrage bedient, oder nichts hat sich geändert.
 
 Jede Alarmdefinition bekommt ebenfalls eine **Alarm-Entität**, auf dieselbe Weise: siehe [Alarm-Entitäten](#alarm-entitäten).
 
-Eine Steuerungs-Entität zu bedienen (einen Schalter einschalten, eine Zahl setzen) ist ein Dienstaufruf, und ein Dienstaufruf sind Tag-Schreibzugriffe über `runtime.Manager.Write` und Safe writes wie jeder andere Schreibzugriff. Es gibt keine andere Tür. Siehe [Dienste](#dienste).
+Eine Steuer-Entität zu befehlen (einen Schalter einschalten, eine Zahl setzen) ist ein Dienstaufruf. Ein Dienstaufruf sind Tag-Schreibzugriffe über `runtime.Manager.Write` und Safe writes, wie jeder andere Schreibzugriff. Eine andere Tür gibt es nicht. Siehe [Dienste](#dienste-aufrufen-um-eine-entität-zu-ändern).
 
-Ein Betriebsmittel, das aus mehr als einem Tag besteht (eine Pumpe mit Einschaltbefehl, Rückmeldekontakt und Störung; ein Ventil mit Endschaltern; ein PID-Regelkreis), ist ein **Komposit**, das Sie gezielt aus den Tags aufbauen, aus denen es besteht. Siehe [Zusammengesetzte Anlagen](#zusammengesetzte-anlagen).
+Ein Gerät aus mehr als einem Tag ist ein **Komposit**, das Sie aus diesen Tags bauen. Eine Pumpe hat einen Laufbefehl, einen Rückmeldekontakt und eine Störung, ein Ventil hat Endschalter. Bauen Sie beides wie unter [Zusammengesetzte Geräte](#zusammengesetzte-anlagen) beschrieben.
 
-## Entitäts-IDs
+## Entitäts-IDs ändern sich nie
 
-Eine `entity_id` hat die Form `<domain>.<object_id>`: Kleinbuchstaben, Ziffern und Unterstriche, höchstens 255 Zeichen. Die automatische ID eines Tags ist `<domain>.<device>_<tag>`, wobei beide Hälften in Kleinbuchstaben umgewandelt werden und jede Folge von Zeichen, die kein ASCII-Buchstabe oder keine Ziffer ist, zu einem einzigen Unterstrich wird:
+Eine `entity_id` ist `<domain>.<object_id>`: Kleinbuchstaben, Ziffern und Unterstriche, höchstens 255 Zeichen. Die automatische für ein Tag ist `<domain>.<device>_<tag>`. Beide Hälften werden kleingeschrieben, und jede Folge von Zeichen, die kein ASCII-Buchstabe oder keine Ziffer ist, wird zu einem Unterstrich:
 
 | Gerät | Tag | Lese-Entität |
 |---|---|---|
@@ -52,7 +58,7 @@ Eine `entity_id` hat die Form `<domain>.<object_id>`: Kleinbuchstaben, Ziffern u
 
 Zwei Tags, die auf dasselbe Ergebnis kommen, bekommen `_2`, `_3` und so weiter, in der Reihenfolge ihrer Registrierung. Ein Name, der für 255 Zeichen zu lang ist, wird vor dem Suffix gekürzt, nie durch es hindurch.
 
-**Eine `entity_id` wird einmal erzeugt, gespeichert und nie neu erzeugt.** Die Beschreibung eines Tags ändern, seinen Datentyp ändern, ihn auf ein anderes Register verlegen: Nichts davon berührt die entity_id. Das Einzige, was sie ändert, ist eine ausdrückliche Umbenennung über `PUT /api/entities/{entity_id}`, die eine Administratoraktion ist und im Systemprotokoll landet (Kategorie `config`, Betreff die neue ID, die alte ID in Meldung und Detail).
+**Eine `entity_id` wird einmal erzeugt, gespeichert und nie neu erzeugt.** Die Beschreibung eines Tags umzubenennen, den Datentyp zu ändern, es auf ein anderes Register zu verlegen: Nichts davon berührt die entity_id. Nur eine ausdrückliche Umbenennung über `PUT /api/entities/{entity_id}` ändert sie. Das ist eine Admin-Aktion. Sie landet im Systemprotokoll unter der Kategorie `config`, mit der neuen ID als Betreff.
 
 Eine Umbenennung behält die Domäne. Die Identität einer Entität ist ihre Datenbank-`id` und ihre `unique_id`, und keine von beiden ändert sich je:
 
@@ -63,33 +69,33 @@ Eine Umbenennung behält die Domäne. Die Identität einer Entität ist ihre Dat
 | eine Alarm-Entität | `alarm:<definition id>` |
 | ein Komposit | `composite:<32 random hex digits>` |
 
-Die ersten drei leiten sich von dem ab, was die Entität umhüllt, und genau das lässt einen gelöschten Tag oder eine gelöschte Alarmdefinition, die zurückkommt, ihre Entität wieder übernehmen. Ein Komposit hat nichts Vergleichbares, wovon sich eine ID ableiten ließe: Zwei identische Pumpen an einer SPS sind an verschiedene Tags gebunden, und dieselben Tags können absichtlich zwei Komposite tragen. Seine `unique_id` ist daher zufällig, einmal bei der Erstellung vergeben. Sie kann nie mit der einer anderen Entität kollidieren, auch nicht mit der eines gelöschten und neu aufgebauten Komposits, das eine neue Entität ist und es auch sein soll.
+Die ersten drei stammen aus dem, was die Entität umhüllt. Ein gelöschtes Tag oder eine gelöschte Alarmdefinition, die zurückkehrt, übernimmt also ihre Entität wieder. Für ein Komposit gibt es nichts, woraus sich eine ableiten ließe. Zwei gleiche Pumpen an einer SPS benutzen verschiedene Tags, und dieselben Tags können zwei Komposite tragen. Seine `unique_id` ist daher zufällig, wird einmal erzeugt und kollidiert nie mit der einer anderen. Ein Komposit, das gelöscht und neu gebaut wurde, ist eine neue Entität, wie es sein soll.
 
 ## Gelöschte Tags, verwaiste Entitäten und Wiederübernahme
 
-Wird ein Tag gelöscht, werden seine Entitäten **verwaist**, nicht gelöscht: `orphaned_at` wird gesetzt und der Zustand wird `unavailable`. Kommt derselbe Tag zurück, über den Tag-Editor oder einen erneuten Import per Browse, findet das Register die verwaiste Entität über `unique_id` und übernimmt sie wieder. Ihre entity_id, ihr Name, ihre Geräteklasse, ihr Symbol und jede andere Anpassung kommen mit ihr zurück.
+Löschen Sie ein Tag, werden seine Entitäten **verwaist**, nicht gelöscht: `orphaned_at` wird gesetzt, und der Zustand geht auf `unavailable`. Bringen Sie dasselbe Tag über den Tag-Editor oder einen erneuten Browse-Import zurück, findet das Register die verwaiste Entität über die `unique_id` und übernimmt sie wieder. Ihre entity_id, ihr Name, ihre Geräteklasse, ihr Icon und jede andere Anpassung kommen mit.
 
-In einem Werk wird ein Tag viel öfter gelöscht und neu importiert, als jemand "vergiss alles über diesen Punkt" meint, und eine Automatisierung, die `sensor.oven_temperature` nennt, soll dabei weiterlaufen.
+Das ist Absicht. Eine Anlage löscht und importiert Tags viel öfter, als irgendjemand "vergiss alles über diesen Punkt" meint. Eine Automation, die `sensor.oven_temperature` nennt, läuft daher weiter.
 
 Ein ganzes Gerät zu löschen ist etwas anderes: Seine Entitäten gehen mit ihm, genau wie seine Tags. Das schließt ein Komposit ein, dessen Tags alle auf diesem Gerät liegen. Ein Komposit, das mehrere Geräte umspannt, gehört zu keinem und verliert nur seinen Zustand, wenn eines davon geht.
 
-Alarm-Entitäten folgen ihren Alarmdefinitionen nach denselben Regeln: Löschen Sie die Definition, wird ihre Entität verwaist; speichern Sie eine Definition mit derselben ID, wird sie wieder übernommen.
+Alarm-Entitäten folgen ihren Alarmdefinitionen nach denselben Regeln. Löschen Sie die Definition, wird ihre Entität verwaist, und speichern Sie eine Definition mit derselben ID, um sie wieder zu übernehmen.
 
-Ein Komposit wird nie verwaist. Es wurde gebaut und bleibt deshalb, bis jemand es löscht; solange einer seiner Tags fehlt, ist es `unavailable`.
+Ein Komposit wird nie verwaist, weil Sie es gebaut haben. Es bleibt, bis jemand es löscht, und ist `unavailable`, solange eines seiner Tags fehlt.
 
-`DELETE /api/entities/{entity_id}` löscht ein Komposit oder eine verwaiste Entität. Es lehnt (409) die Entität eines Tags oder einer Alarmdefinition ab, die noch hat, was sie umhüllt, und sagt, wie sie verschwindet: erst den Tag oder die Definition löschen, dann die verwaiste Entität. Eine lebendige zu löschen würde nur dazu führen, dass der nächste Abgleich sie unter einer neuen ID wieder anlegt und bis dahin alles bricht, was sie nennt. Um sie von Bildschirmen zu nehmen, blenden Sie sie aus oder deaktivieren Sie sie.
+`DELETE /api/entities/{entity_id}` löscht ein Komposit oder eine verwaiste Entität. Es lehnt (409) die Entität eines Tags oder einer Alarmdefinition ab, solange das Umhüllte noch existiert. Es sagt, wie man sie entfernt: erst das Tag oder die Definition löschen, dann die verwaiste Entität. Eine lebende zu löschen führt nur dazu, dass der nächste Abgleich sie unter einer neuen ID wiederherstellt, was alles bricht, das sie nennt. Um eine von den Bildschirmen zu nehmen, blenden Sie sie aus oder deaktivieren Sie sie.
 
 ## Wie das Register auf dem Laufenden bleibt
 
-Das Register hängt sich nicht an jede Stelle, an der sich ein Tag ändern kann. Es gleicht ab: Es liest jeden Tag und jede Entität, legt an, was fehlt, verwaist, was seinen Tag verloren hat, und übernimmt wieder, was ihn zurückbekommen hat. Ein Abgleich kann keinen Weg übersehen, den jemand nächstes Jahr hinzufügt, und ihn zweimal auszuführen ist dasselbe wie einmal. Er läuft:
+Das Register hakt sich nicht an jeder Stelle ein, an der sich ein Tag ändern kann. Es gleicht stattdessen ab. Es liest jedes Tag und jede Entität, legt an, was fehlt, verwaist, was sein Tag verloren hat, und übernimmt wieder, was zurückkam. Ein Abgleich kann keinen Weg übersehen, den jemand nächstes Jahr hinzufügt, und ihn zweimal auszuführen ist wie einmal. Er läuft:
 
 - beim Start, was ein Upgrade und eine Wiederherstellung aus einer Sicherung abdeckt;
 - nach jedem Neuladen der Runtime, das jede Tag- und Geräteänderung ohnehin auslöst;
-- synchron in den API-Handlern, die Tags ändern (`POST /api/tags`, `DELETE /api/tags/...`, `POST /api/devices/{id}/import`, `DELETE /api/devices/{id}`) und Alarmdefinitionen (`POST /api/alarms`, `DELETE /api/alarms/{id}`), sodass ein Client, der einen Tag oder eine Definition anlegt und sofort nach der Entität fragt, sie findet.
+- synchron in den API-Handlern für Tags (`POST /api/tags`, `DELETE /api/tags/...`, `POST /api/devices/{id}/import`, `DELETE /api/devices/{id}`) und Alarmdefinitionen (`POST /api/alarms`, `DELETE /api/alarms/{id}`). Ein Client, der ein Tag oder eine Definition anlegt und sofort nach ihrer Entität fragt, findet sie.
 
-Die Registrierung wird über die Replikate mit einer Advisory-Sperre der Datenbank serialisiert, sodass zwei Replikate, die dasselbe Gerät importieren, nicht dasselbe `_2` vergeben können. Jeder Abgleich, der etwas ändert, schreibt eine Zeile ins Systemprotokoll, nicht eine je Entität: Der Import von fünftausend Punkten ist ein einziges Ereignis.
+Eine Advisory-Sperre der Datenbank serialisiert die Registrierung über Replikate hinweg, sodass zwei Replikate, die ein Gerät importieren, nie dasselbe `_2` vergeben. Jeder Abgleich, der etwas ändert, schreibt eine Systemprotokollzeile, nicht eine pro Entität. Ein Import von fünftausend Punkten ist ein Ereignis.
 
-## Zustand
+## Den Zustand einer Entität lesen
 
 `GET /api/states/{entity_id}`:
 
@@ -110,9 +116,9 @@ Die Registrierung wird über die Replikate mit einer Advisory-Sperre der Datenba
 }
 ```
 
-`state` ist der Wert ohne seine Einheit: eine Zahl, wie `/api/values` sie anzeigt, `on` oder `off` für `binary_sensor` und `switch`, der Text selbst bei einer Zeichenkette. Die Einheit ist ein Attribut. Ein Zustand, der manchmal `212.5` und manchmal `212.5 F` lautet, ist ein Zustand, den nichts vergleichen kann.
+`state` ist der Wert ohne seine Einheit. Eine Zahl liest sich so, wie `/api/values` sie anzeigt. Ein `binary_sensor` oder `switch` liest `on` oder `off`, und ein String liest sich als sein eigener Text. Die Einheit ist ein Attribut. Ein Zustand, der mal `212.5` und mal `212.5 F` lautet, ist ein Zustand, den nichts vergleichen kann.
 
-Die Regeln, in der Reihenfolge, in der sie angewendet werden. Es sind dieselben Regeln, die der OPC-UA-Server für seine Statuscodes verwendet, aus demselben Grund: **Ein Zustand ist nie besser als der Beleg dafür.**
+Die Regeln gelten in dieser Reihenfolge. Der OPC-UA-Server wendet dieselben Regeln auf seine Statuscodes an, denn **ein Zustand ist nie besser als sein Beleg.**
 
 | Bedingung | `state` | `quality` |
 |---|---|---|
@@ -123,13 +129,13 @@ Die Regeln, in der Reihenfolge, in der sie angewendet werden. Es sind dieselben 
 | Guter Messwert, aber andere Punkte am Gerät schlagen fehl (eingeschränkt) | der Wert | `uncertain` |
 | Guter Messwert | der Wert | `good` |
 
-Die Regel zum schlechten Messwert ist wichtiger, als sie aussieht. Ein Treiber meldet einen Punkt, den er nicht lesen konnte, als schlechten Messwert mit dem Wert null, und diese Null als Zustand anzuzeigen macht aus "der Füllstandsgeber antwortet nicht mehr" ein "der Tank ist leer". Die Entität zeigt weiter den letzten Wert, dem man trauen konnte, und sagt in `quality`, dass sie dafür nicht mehr einstehen kann.
+Die Regel für schlechte Messwerte wiegt mehr, als es scheint. Ein Treiber meldet einen Punkt, den er nicht lesen konnte, als schlechten Messwert mit Null. Diese Null als Zustand zu zeigen, würde aus "der Füllstandsgeber antwortet nicht mehr" ein "der Tank ist leer" machen. Deshalb zeigt die Entität weiter den letzten Wert, dem sie trauen konnte, und `quality` sagt, dass sie nicht dafür einstehen kann.
 
-Beachten Sie den Unterschied zwischen einem ausfallenden Punkt und einem ausfallenden Gerät. Ein Modbus-Gerät, bei dem jeder Block fehlschlägt, verwirft seine Sitzung und verbindet sich neu, seine Entitäten werden also `unavailable`. Ein Gerät, das für manche Punkte antwortet und für andere nicht, bleibt verbunden (eingeschränkt), und nur die Entitäten der ausfallenden Punkte zeigen `bad`.
+Beachten Sie den Unterschied zwischen dem Ausfall eines Punkts und dem eines Geräts. Ein Modbus-Gerät, bei dem jeder Block scheitert, verwirft seine Sitzung und verbindet neu, seine Entitäten gehen also auf `unavailable`. Ein Gerät, das auf manche Punkte antwortet und auf andere nicht, bleibt verbunden (eingeschränkt). Nur die Entitäten der ausfallenden Punkte zeigen `bad`.
 
-**Wie schnell ein totes Modbus-Gerät sichtbar wird.** Eines, das die Verbindung verweigert oder schließt, ist bei seiner nächsten Abfrage `unavailable`. Eines, das einfach nicht mehr antwortet (ein gezogenes Kabel, eine hängende SPS, ein Switch, der neu gestartet ist), hält seinen Socket offen und wird nach seinem Abfrage-Timeout beurteilt: Seine Entitäten sind innerhalb eines Abfrageintervalls plus dem doppelten Timeout des Geräts `unavailable`, plus höchstens eine Sekunde für die Rückfall-Neuberechnung der Engine. Meist ist es ein Timeout; zwei, wenn das Gerät mitten in einer Abfrage stirbt, weil die Anfrage, die schon auf der Leitung ist, ihr volles Timeout bekommt. Bis dahin wurde nichts Neues gelesen, die Entität zeigt also noch ihren letzten Messwert, wie er war. Ein hängendes Gerät, das noch Verbindungen annimmt, wird sofort neu verbunden, danach wechseln seine Entitäten also zwischen `unavailable` und `unknown` (verbunden, nichts gelesen), bis es wieder antwortet; keines von beiden wird je mit einem Wert verwechselt. Das Timeout ist der Regler: Ein Gerät mit 20 Sekunden Timeout kann nach seinem Ausfall 20 bis 40 Sekunden lang in Ordnung aussehen, stellen Sie es also nicht länger ein, als das Gerät zum Antworten braucht.
+**Wie schnell ein totes Modbus-Gerät sichtbar wird.** Eines, das die Verbindung verweigert oder schließt, ist bei der nächsten Abfrage `unavailable`. Eines, das einfach nicht mehr antwortet, hält seinen Socket offen, daher urteilt sein Abfrage-Timeout. Ein gezogenes Kabel, eine hängende SPS und ein neu gestarteter Switch tun alle das. Seine Entitäten sind innerhalb eines Abfrageintervalls plus des doppelten Timeouts des Geräts `unavailable`. Der Backstop-Neuberechner der Engine addiert höchstens eine Sekunde. Meist ist es ein Timeout. Es sind zwei, wenn das Gerät mitten in der Abfrage stirbt, denn die Anfrage, die schon unterwegs ist, bekommt ihr volles Timeout. Bis dahin wurde nichts Neues gelesen, die Entität zeigt also noch ihre letzte Lesung, wie sie war. Ein hängendes Gerät, das noch Verbindungen annimmt, wird sofort neu verbunden. Seine Entitäten wechseln dann zwischen `unavailable` und `unknown` (verbunden, nichts gelesen), bis es antwortet. Keines von beiden wird je mit einem Wert verwechselt. Das Timeout ist der Regler: Ein Gerät mit 20 Sekunden Timeout kann nach seinem Tod 20 bis 40 Sekunden lang gesund aussehen. Setzen Sie es nicht länger, als das Gerät zum Antworten braucht.
 
-Diese Tabelle gilt für Entitäten eines einzelnen Tags. Ein Komposit ist strenger (ein schlechter Messwert behält nie seinen letzten Wert, siehe [Wie der Zustand eines Komposits bestimmt wird](#wie-der-zustand-eines-komposits-bestimmt-wird)), und der Zustand einer Alarm-Entität ist der der Alarm-Engine (siehe [Alarm-Entitäten](#alarm-entitäten)).
+Diese Tabelle gilt für Entitäten eines Tags. Ein Komposit ist strenger, denn ein schlechter Messwert behält nie seinen letzten Wert (siehe [Wie der Zustand eines Komposits bestimmt wird](#wie-der-zustand-eines-komposits-bestimmt-wird)). Der Zustand einer Alarm-Entität ist der der Alarm-Engine (siehe [Alarm-Entitäten](#alarm-entitäten)).
 
 ### Zeitstempel
 
@@ -137,7 +143,7 @@ Diese Tabelle gilt für Entitäten eines einzelnen Tags. Ein Komposit ist streng
 - `last_updated` bewegt sich, wenn sich `state`, `quality` oder ein Attribut ändert.
 - `last_reported` ist der Zeitstempel des Messwerts, aus dem der Zustand stammt. Er fehlt, bis es einen gibt.
 
-Der Zustand wird berechnet, nicht gespeichert, aber das Logbuch hält den neuesten Zustand jeder Entität und wann er sich zuletzt geändert hat (`entity_last_state`, siehe [Logbuch](/de/iot/logbook/)). Nach einem Neustart **behält** eine Entität, deren Zustand gleich zurückkommt, ihr `last_changed`: Eine Pumpe, die seit Dienstag läuft, sagt weiter Dienstag. Die Zustände unavailable und unknown, die der Tag einer Entität durchläuft, während sein Gerät sich neu verbindet, zählen nicht als Änderung. Ein Zustand, der sich geändert hat, während das Gateway stand, bekommt ein neues `last_changed` und eine Zeile im Logbuch. Numerische Entitäten (Sensoren, Zahlen, Regelkreise, Zähler) und Tasten werden nicht verfolgt, ihr Wert beginnt, wie das `last_updated` jeder Entität, nach dem Neustart von vorn.
+Der Zustand wird berechnet, nicht gespeichert. Das Logbuch hält den neuesten Zustand jeder Entität und wann er sich zuletzt geändert hat (`entity_last_state`, siehe [Logbuch](/de/iot/logbook/)). Nach einem Neustart **behält** eine Entität, deren Zustand gleich zurückkommt, ihr `last_changed`. Eine Pumpe, die seit Dienstag läuft, sagt weiter Dienstag. Das unavailable und unknown, durch das eine Tag-Entität geht, während ihr Gerät neu verbindet, zählt nicht als Änderung. Ein Zustand, der sich änderte, während das Gateway aus war, bekommt ein neues `last_changed` und eine Zeile im Logbuch. Numerische Entitäten (Sensoren, Zahlen, Regler, Zähler) und Tasten werden nicht verfolgt. Ihr `last_changed` beginnt beim Neustart neu, wie das `last_updated` jeder Entität.
 
 ### Attribute
 
@@ -155,13 +161,13 @@ Jede Entität trägt `friendly_name` und `source` (die Tag-Schlüssel, an die si
 
 ### Deaktiviert und ausgeblendet
 
-Eine **deaktivierte** Entität hat gar keinen Zustand: Sie fehlt in `/api/states`, und wer sie per ID abfragt, erfährt, dass sie deaktiviert ist, statt dass sie fehlt. Eine **ausgeblendete** Entität hat ihren Zustand wie gewohnt; das Flag dient dazu, dass Bildschirme sie aus den Standardansichten lassen.
+Eine **deaktivierte** Entität hat gar keinen Zustand. Sie fehlt in `/api/states`, und wer sie per ID abfragt, erfährt, dass sie deaktiviert ist, nicht dass sie fehlt. Eine **ausgeblendete** Entität hat ihren Zustand wie gewohnt; das Flag ist dafür da, dass Bildschirme sie aus Standardansichten lassen.
 
 ### Wie die Engine läuft
 
-Die Engine abonniert den Tag-Bus als `entities` mit einer Warteschlange von 256 Stapeln, demselben verlustbehafteten Vertrag wie die Alarm- und Automatisierungs-Engine: Ein langsamer Verbraucher verliert Stapel, er blockiert nie eine Abfrage. Ein hier verlorener Stapel kostet höchstens eine Sekunde, weil die Engine außerdem alle Entitäten einmal pro Sekunde aus dem Cache neu berechnet. Dieser Takt fängt auch Änderungen auf, die nichts ankündigt, etwa das Eintreffen der ersten Abfrage eines Geräts.
+Die Engine abonniert den Tag-Bus als `entities` mit einer Warteschlange von 256 Batches. Das ist derselbe verlustbehaftete Vertrag wie bei der Alarm- und der Automations-Engine. Ein langsamer Verbraucher verliert Batches und hält nie eine Abfrage auf. Ein verworfener Batch kostet höchstens eine Sekunde, denn die Engine berechnet jede Entität jede Sekunde neu aus dem Cache. Dieser Takt fängt auch Änderungen ab, die nichts ankündigt, etwa die erste Abfrage eines Geräts.
 
-Abonnenten im Prozess registrieren sich mit `Engine.OnStateChanged`. Sie werden in der eigenen Goroutine der Engine aufgerufen, in der Reihenfolge, in der die Änderungen geschahen, was eine Regel braucht, die sich für "von X auf Y" interessiert. Sie müssen schnell sein. Die Engine wartet nie auf sie; geraten sie mehr als 10.000 Änderungen in Rückstand, werden die ältesten verworfen und gezählt.
+Abonnenten im Prozess registrieren sich mit `Engine.OnStateChanged`. Sie laufen auf der eigenen Goroutine der Engine in der Reihenfolge, in der die Änderungen geschahen. Eine Regel über "von X nach Y" braucht das. Sie müssen schnell sein. Die Engine wartet nie auf sie; fallen sie mehr als 10.000 Änderungen zurück, werden die ältesten verworfen und gezählt.
 
 `GET /api/diagnostics` meldet es unter `entities`:
 
@@ -173,10 +179,10 @@ Abonnenten im Prozess registrieren sich mit `Engine.OnStateChanged`. Sie werden 
 
 ## Geräteklassen und Einheiten
 
-Eine Geräteklasse sagt, was ein Wert ist (`temperature`, `pressure`, `volume_flow_rate`, `running`, `problem`), damit ein Bildschirm ein Symbol wählen kann und ein Statistikverbraucher weiß, was er damit tun soll. Jede Klasse hat die Einheiten, in denen sie üblicherweise vorkommt. Die vollständige Tabelle ist `model.DeviceClasses`.
+Eine Geräteklasse sagt, was ein Wert ist (`temperature`, `pressure`, `volume_flow_rate`, `running`, `problem`). Ein Bildschirm kann dann ein Icon wählen, und ein Statistik-Verbraucher weiß, was er damit tun soll. Jede Klasse hat die Einheiten, in denen sie üblicherweise vorkommt. Die vollständige Tabelle ist `model.DeviceClasses`.
 
 - Eine für die Domäne unbekannte Geräteklasse wird abgelehnt.
-- Eine Einheit, die die Klasse üblicherweise nicht hat, wird **gespeichert, mit einer Warnung** in der Antwort. Werke beschriften Dinge, wie Werke Dinge beschriften, und `degF` an einer Temperatur ist kein Speicherverbot wert. Einfaches `F` und `C` werden für die Temperatur ohne Warnung akzeptiert, weil das die meisten SPS-Tag-Datenbanken tatsächlich führen.
+- Eine Einheit, die die Klasse nicht üblicherweise hat, wird **gespeichert, mit einer Warnung** in der Antwort. Anlagen beschriften Dinge, wie Anlagen Dinge beschriften, und `degF` an einer Temperatur ist keinen blockierten Speichervorgang wert. Schlichtes `F` und `C` werden für Temperatur ohne Warnung akzeptiert, weil die meisten SPS-Tag-Datenbanken genau das führen.
 - `state_class` (`measurement`, `total`, `total_increasing`) gibt es nur für Sensoren.
 - **Es gibt keine Einheitenumrechnung.** Die Einheit ist eine Beschriftung.
 
@@ -194,10 +200,10 @@ Die Entitäts-Endpunkte verwenden Feldnamen in snake_case (`entity_id`, `last_ch
 | `DELETE /api/entities/{entity_id}` | `entities.write` | Löscht ein Komposit oder eine verwaiste Entität. Alles andere ist 409 |
 | `GET /api/states` | `entities.read` | Der Zustand jeder aktivierten Entität, nach entity_id sortiert. Filter: `?domain=` |
 | `GET /api/states/{entity_id}` | `entities.read` | Ein Zustand |
-| `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` für `alarm`) | Ruft einen Dienst auf einer Entität auf. Siehe [Dienste](#dienste). `?dry_run=true` fragt, was er tun würde, statt es zu tun; siehe [Erst fragen](#erst-fragen-der-probelauf) |
+| `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` für `alarm`) | Ruft einen Dienst auf einer Entität auf. Siehe [Dienste](#dienste-aufrufen-um-eine-entität-zu-ändern). `?dry_run=true` fragt, was er tun würde, statt es zu tun; siehe [Erst fragen](#erst-fragen-der-probelauf) |
 | `GET /api/writes?entity={entity_id}` | `values.read` | Jeder Schreibzugriff, den Dienstaufrufe auf einer Entität gemacht haben oder der abgelehnt wurde, neueste zuerst |
 
-Jede Rolle hat `entities.read`: Der Zustand einer Entität ist der Wert eines Tags unter anderem Namen, den ein Betrachter schon lesen kann. Nur der Administrator hat `entities.write`: Die entity_id ist der Name, unter dem jede Automatisierung, jede Glass-Bildschirmseite und jeder Agent die Entität anspricht, und ihn zu ändern ist Konfiguration, nicht Betrieb.
+Jede Rolle hat `entities.read`: Der Zustand einer Entität ist der Wert eines Tags unter anderem Namen, den ein Viewer ohnehin lesen darf. Nur der Admin hat `entities.write`. Die entity_id ist der Name, den jede Automation, jeder Glass-Bildschirm und jeder Agent benutzt, sie zu ändern ist also Konfiguration, nicht Bedienung.
 
 Ein `PUT`-Body ändert nur die Felder, die er nennt. Unbekannte Felder werden abgelehnt, ebenso die Identitätsfelder (`unique_id`, `domain`, `platform`, das Gerät und die Bindungen):
 
@@ -216,13 +222,13 @@ Ein `PUT`-Body ändert nur die Felder, die er nennt. Unbekannte Felder werden ab
 }
 ```
 
-`options` nimmt bei einem `number` `min`, `max` und `step` (sie engen ein, was ein Bildschirm anbietet; Safe writes prüft trotzdem den eigenen Bereich des Tags) und bei einem `text` `max_length` und `pattern`. Die Optionen eines Verbunds sind seine eigenen (siehe jede Domäne weiter unten), und ein `PUT`, das sie ändert, wird gegen seine Tags genau wie das Anlegen geprüft. `sensor`, `binary_sensor`, `switch` und `alarm` nehmen keine.
+`options` nimmt bei einer `number` `min`, `max` und `step`. Sie engen ein, was ein Bildschirm anbietet, und Safe writes prüft weiterhin den eigenen Bereich des Tags. Bei einem `text` nimmt es `max_length` und `pattern`. Die Optionen eines Komposits sind seine eigenen (siehe jede Domäne unten). Ein `PUT`, der sie ändert, wird gegen seine Tags geprüft wie das Anlegen. Die Domänen `sensor`, `binary_sensor`, `switch` und `alarm` nehmen keine.
 
-Eine Entität hat außerdem einen Platz im Anlagenbaum und eine Reihe von Bezeichnungen: `equipment_id` (null, um ihrem Gerät zu folgen), die schreibgeschützte `area_id`, nach der Clients gruppieren, und `labels`. `PUT` nimmt `equipment_id` und `labels` wie jedes andere Feld. Siehe [Anlagenbaum](/de/iot/equipment/).
+Eine Entität hat außerdem einen Platz im Anlagenbaum und eine Menge Labels. Das sind `equipment_id` (null, um ihrem Gerät zu folgen), die schreibgeschützte `area_id`, nach der Clients gruppieren, und `labels`. `PUT` nimmt `equipment_id` und `labels` wie jedes andere Feld. Siehe [Anlagenbaum](/de/iot/equipment/).
 
-## Dienste
+## Dienste aufrufen, um eine Entität zu ändern
 
-Ein Dienst ist das, was man mit einer Entität tun kann: `switch.turn_on`, `number.set_value`. Er benennt, was mit der Entität geschehen soll, und darunter sind es nichts als Tag-Schreibzugriffe.
+Ein Dienst ist das, was Sie mit einer Entität tun können, etwa `switch.turn_on` oder `number.set_value`. Er nennt die gewünschte Aktion, und darunter sind es nichts als Tag-Schreibzugriffe.
 
 ```
 POST /api/services/switch/turn_on
@@ -328,9 +334,9 @@ Die Schreibzugriffe eines Aufrufs gehen der Reihe nach hinaus, der erste, der ni
 
 Es gibt eine Ausnahme, und das ist der kurzzeitige Befehl: der Druck einer Taste, das Zurücksetzen eines Motors, der Stopp eines Ventils, das Zurücksetzen eines Zählers an einem Bit. Das sind zwei Schreibzugriffe, der Druck und, pulse_ms später, das Loslassen, und das Loslassen lässt man nicht leichtfertig aus, weil sonst ein Taster gedrückt bleibt. Deshalb:
 
-- Das Loslassen wird trotzdem gesendet, wenn der Druck hinausging und einen Fehler meldete (`failed`): Er kann gewirkt haben. Es wird nur übersprungen, wenn der Druck `not_sent` war, denn dann wird nichts gehalten.
+- Die Freigabe wird trotzdem gesendet, wenn der Druck hinausging und einen Fehler meldete (`failed`): Ob er angekommen ist, weiß man nicht. Sie entfällt nur, wenn der Druck `not_sent` war, denn dann hält nichts.
 - Das Loslassen wird auch gesendet, wenn der Aufrufer während des Impulses auflegt. Der Aufruf läuft ohne ihn weiter.
-- Wurde der Druck geschrieben und das Loslassen abgelehnt oder ist fehlgeschlagen, schlägt der Aufruf mit 500 fehl und sagt es: Der Tag **hält womöglich noch den Druckwert**, prüfen Sie ihn und lassen Sie ihn von Hand los. Die Ablehnung oder der Fehler des Loslassens steht im Audit-Protokoll unter derselben Aufruf-ID, und der Aufruf wird unter der Entität mit der Schwere Fehler, nicht Warnung, protokolliert.
+- Wurde der Druck geschrieben und die Freigabe abgelehnt oder ist sie gescheitert, schlägt der Aufruf mit einem 500 fehl und sagt das: Das Tag **kann noch den Druckwert halten**, prüfen Sie es also und geben Sie es von Hand frei. Die Ablehnung oder der Fehler der Freigabe steht im Audit unter derselben Call-ID, und der Aufruf wird an der Entität mit Schweregrad error protokolliert, nicht warning.
 
 Ein Impuls dauert `pulse_ms`, standardmäßig 500, höchstens 10.000. Der Aufruf antwortet, wenn das Loslassen erledigt ist, der Aufrufer wartet also auf den Impuls.
 
@@ -362,7 +368,7 @@ Die Befehlsabfrage auf dem Bildschirm Entitäten und im Entitätsfenster nutzt i
 
 ## Zusammengesetzte Anlagen
 
-Ein Tag entspricht einer Entität. Eine Pumpe entspricht nicht einem Tag: Sie hat einen Einschaltbefehl, einen Rückmeldekontakt, eine Störung, ein Reset und vielleicht eine Drehzahl, und der Bediener sieht sie als ein Ding. Ein Komposit ist dieses eine Ding, an jeden seiner Tags in einer benannten **Rolle** gebunden.
+Ein Tag bildet eine Entität ab, aber eine Pumpe bildet kein Tag ab. Sie hat einen Laufbefehl, einen Rückmeldekontakt, eine Störung, ein Reset und vielleicht eine Drehzahl, und der Bediener denkt an sie als eine Maschine. Ein Komposit ist diese eine Maschine, an jedes ihrer Tags in einer benannten **Rolle** gebunden.
 
 Ein Administrator baut eines mit `POST /api/entities`:
 
@@ -510,7 +516,7 @@ Eine Taste hat keine Rückmeldung. Ihr Zustand ist der Zeitpunkt ihres letzten D
 
 ## Lichter, Rollläden und Ereignisse
 
-Von der [MQTT-Erkennung](/de/iot/mqtt-discovery/) für ein Gerät erzeugt, das sich angemeldet hat, gebunden an die Tags, die die Erkennung dafür angelegt hat. Niemand baut diese aus SPS-Tags, deshalb nimmt `POST /api/entities` sie nicht an. Dieselben Regeln wie bei jedem Komposit: Der Zustand ist das, was die Rückmeldung sagt, nie das, was HotLoop zuletzt gesendet hat, und jeder Dienst besteht aus Schreibzugriffen durch das Tor, jeder Tag vorher von einem Menschen scharf geschaltet.
+[MQTT-Erkennung](/de/iot/mqtt-discovery/) erzeugt diese für ein Gerät, das eines angekündigt hat, gebunden an die Tags, die die Erkennung dafür angelegt hat. Niemand baut sie aus SPS-Tags, daher nimmt `POST /api/entities` sie nicht an. Es gelten dieselben Regeln wie für jedes Komposit. Der Zustand ist das, was die Rückmeldung sagt, nie das, was HotLoop zuletzt gesendet hat, und jeder Dienst sind Schreibzugriffe durch das Gate, wobei zuerst ein Mensch jedes Tag scharfschaltet.
 
 | Domäne | Rolle | Tag-Typ | <span class="sr-only">Details</span> |
 |---|---|---|---|
@@ -573,7 +579,7 @@ Der Zustand eines Ereignisses ist, **wann** es zuletzt ausgelöst wurde (RFC 333
 
 ## Alarm-Entitäten
 
-Jede Alarmdefinition ist eine Entität: `alarm.<definition id>` (auf dieselbe Weise zum Slug gemacht wie bei einem Tag, `oven-temp-hi` wird also `alarm.oven_temp_hi`), Plattform `alarm`, `unique_id` `alarm:<definition id>`, benannt nach der Definition. Sie hat keine Bindungen und kein Gerät: Ihr Zustand ist der der Alarm-Engine, nicht der eines Tags, und eine Definition gehört nicht wie ein Tag zu ihrem Gerät (das Löschen eines Geräts lässt seine Alarmdefinitionen bestehen). Der Tag, den sie überwacht, ist ihr Attribut `source`.
+Jede Alarmdefinition ist eine Entität: `alarm.<definition id>`, gebildet wie bei einem Tag, aus `oven-temp-hi` wird also `alarm.oven_temp_hi`. Ihre Plattform ist `alarm`, ihre `unique_id` ist `alarm:<definition id>`, und sie heißt wie die Definition. Sie hat keine Bindungen und kein Gerät, weil ihr Zustand der der Alarm-Engine ist, nicht der eines Tags. Eine Definition gehört nicht wie ein Tag zu ihrem Gerät, das Löschen eines Geräts lässt seine Alarmdefinitionen also stehen. Das Tag, das sie überwacht, ist ihr Attribut `source`.
 
 Der Zustand ist der ISA-18.2-Zustand, den die Alarm-Engine hält, so geschrieben, wie ein Entitätszustand geschrieben wird:
 
@@ -633,7 +639,7 @@ Beide folgen dem Hook `OnStateChanged` der Engine, weshalb die Regeln in [Wie di
 
 ## Bildschirme
 
-**Entitäten** listet jede Entität unter ihrem Platz im Anlagenbaum (ihrem eigenen, sonst dem ihres Geräts), mit dem Baum an der Seite, und filtert nach Platz, Domäne, Bezeichnung, Text und Qualität. Innerhalb eines Platzes kommen zuerst die Anlagen (Alarme, Motoren, Ventile, Regelkreise, Selects, Tasten, Zähler), dann das, was bedient werden kann, dann die Rohmesswerte.
+**Entities** listet jede Entität unter ihrem Platz im Anlagenbaum, ihrem eigenen oder dem ihres Geräts, mit dem Baum an der Seite. Sie filtern nach Platz, Domäne, Label, Text und Qualität. Innerhalb eines Platzes steht zuerst die Ausrüstung (Alarme, Motoren, Ventile, Regler, Selects, Tasten, Zähler), dann das, was sich befehlen lässt, dann die rohen Messwerte.
 
 Standardmäßig zeigt der Bildschirm jedes Signal einmal. Das Entitätsmodell gibt einem Punkt mehrere Entitäten, und jede behält ihre ID, aber als Kacheln gezeichnet ist das dasselbe Signal zwei- oder dreimal: Ein scharfer Tag ist ein Sensor und ein Schalter, und ein in einen Motor gebundener Tag ist immer noch sein eigener Sensor. An einer echten Linie verdoppelte das ungefähr die Kacheln und begrub die Anlagen. Also faltet der Bildschirm:
 
@@ -666,7 +672,7 @@ Das Fenster zeigt den Zustand und seine Zeitstempel, die Bedienelemente, eine St
 
 ## Sicherung und Wiederherstellung
 
-`entities` und `entity_bindings` sind in der Sicherung, entity_id, Anpassungen und alles. Das schließt Komposite ein, jede Rolle und jede Option, was für sie mehr zählt als für alles andere: Die Entität eines Tags ließe sich aus ihrem Tag neu aufbauen, aber nichts kann ein Komposit neu aufbauen außer der Sicherung. Alarm-Entitäten kommen mit ihren Definitionen zurück, und eine wiederhergestellte Definition ohne Entität bekommt beim ersten Abgleich eine. Eine Sicherung, die vor dieser Version erstellt wurde, hat keine der beiden Tabellen; stellen Sie sie wieder her, starten Sie das Gateway, und der erste Abgleich des Registers gibt jedem wiederhergestellten Tag seine Entität. `entity_labels` ist ebenfalls in der Sicherung, und die Wiederherstellung einer Sicherung aus der Zeit vor dem Anlagenbaum wird in [Anlagenbaum](/de/iot/equipment/) behandelt.
+`entities` und `entity_bindings` sind im Backup, samt entity_id, Anpassungen und allem. Das schließt Komposite, jede Rolle und jede Option ein. Das ist bei Kompositen am wichtigsten, denn die Entität eines Tags lässt sich aus ihrem Tag neu aufbauen, während ein Komposit nur das Backup wiederherstellen kann. Alarm-Entitäten kommen mit ihren Definitionen zurück, und eine wiederhergestellte Definition ohne Entität bekommt beim ersten Abgleich eine. Ein Backup aus der Zeit vor dieser Version hat keine der beiden Tabellen; stellen Sie es wieder her, starten Sie das Gateway, und der erste Abgleich des Registers gibt jedem wiederhergestellten Tag seine Entität. Auch `entity_labels` ist im Backup, und die Wiederherstellung eines Backups aus der Zeit vor dem Anlagenbaum steht unter [Anlagenbaum](/de/iot/equipment/).
 
 Die Migration 0007 fügt `write_audit` drei Spalten hinzu. Eine Sicherung, die davor erstellt wurde, lässt sich weiterhin wiederherstellen: Die Wiederherstellung lädt eine Datei mit weniger Spalten als die heutige Tabelle in die vorderen Spalten und lässt die neuen ihre Standardwerte nehmen, weil eine Migration, die eine Spalte hinzufügt, sie immer hinten anhängt. Eine Sicherung aus einer neueren Version wird weiterhin abgelehnt. Siehe [Sicherungen und Wiederherstellung](/de/iot/backup/).
 

@@ -3,21 +3,24 @@ title: "UniFi-nettverk"
 description: "Svitsjer, porter, PoE, WAN-failover og klienter fra UniFi-konsoll som vanlige tags, med skjermbilder, hendelser og kommandoer som er av til du slår på."
 ---
 
-Nettverket på et anlegg er utstyr. Når en PLS blir stille, er det første spørsmålet «er det PLS-en, eller porten på svitsjen den er koblet til», og til nå lå svaret i UniFi-appen på telefonen til noen. Derfor leser HotLoop selve UniFi-konsollen: hver svitsj, hver port, PoE-forbruk, WAN-lenkene og helsen til lokasjonen, som vanlige tags. Da fungerer alarmer, trender, entiteter, automasjoner, OPC UA og MCP på dem uten å vite at UniFi finnes.
+:::note[Dekker også det som kommer]
+Noe av denne siden er nyere enn HotLoop core 4.33.1, så [utgivelsesnotatene](/nb/releases/) sier hva installasjonen din inneholder.
+:::
 
-Dette er driveren, OT-overvåkingen oppå den, skjermene, hendelsesstrømmen og de første kommandoene (U1 til U5 i [veikartet](/nb/roadmap/)). **Den leser nettverket, og endrer det bare når en person har armert en tag for det.** Hver tag er skrivebeskyttet. De få punktene som er kommandoer (nedenfor, «Kommandoer») går gjennom Safe writes som alle tagger: ingenting sender en før noen markerer taggen som skrivbar, og en konsollkonto med bare visning blir avvist av konsollen selv. For alt unntatt kommandoene kan kontoen den bruker være en visningskonto.
+Nettverket i en fabrikk er også utstyr. Når en PLS blir stille, er det første spørsmålet om feilen sitter i PLS-en eller i switchporten den står på. Til nå lå svaret i UniFi-appen på telefonen til en eller annen. Derfor leser HotLoop selve UniFi-konsollen. Hver switch, hver port, PoE-forbruket, WAN-linjene og tilstanden til anlegget kommer inn som helt vanlige tagger. Da virker alarmer, trender, entiteter, automasjoner, OPC UA og MCP på dem uten å vite at UniFi finnes.
 
-## Legge til en konsoll
+Denne siden dekker driveren og OT-overvåkingen oppå den, i tillegg til skjermbildene, hendelsesstrømmen og de første kommandoene (U1 til U5 på [veikartet](/nb/roadmap/)). **Den leser nettverket, og endrer det bare når et menneske har armert en tag for det.** Hver tag lages skrivebeskyttet. De få punktene som er kommandoer (under, "Commands") går gjennom Safe writes som alle andre tagger. Ingenting sendes før noen markerer taggen som skrivbar. Selve konsollen avviser en konsollkonto som bare er View Only. For alt bortsett fra kommandoene kan kontoen den bruker være View Only.
 
-Én HotLoop-enhet er **én lokasjon på én konsoll**. Cloud Gateway og Express bak den er to konsoller, altså to enheter, med to innlogginger, fordi hver konsoll har sine egne lokale kontoer.
+## Legg til UniFi-konsollen din
 
-1. **Opprett en lokal konto på konsollen.** Settings, Admins & Users, Add Admin, huk av **Restrict to Local Access Only**, rolle **View Only**. En Ubiquiti-skykonto kan bare logge inn fra appen: den krever MFA, og konsollen svarer et skript med 403. Vår heter `hotloop-ro`.
-2. **Legg til enheten.** Protokoll `unifi`, adresse konsollens URL: `https://host` for en konsoll som kjører UniFi OS (Cloud Gateway, Dream Machine, UniFi OS Server), `https://host:8443` for den selvdrevne Network Application. Et pollingintervall på 15 s er passe; driveren leser aldri en konsoll oftere enn hvert 10. sekund, uansett hva den er satt til.
-3. **Lagre uten fingeravtrykk.** Den første tilkoblingen feiler, med fingeravtrykket til sertifikatet konsollen viste frem. Sjekk at det er din konsoll (konsollen viser sertifikatet sitt, eller `openssl s_client -connect host:443` sendt gjennom `openssl x509 -pubkey -noout | openssl pkey -pubin -outform der
-   | sha256sum` gir det samme), lim det inn i `certFingerprint` og lagre.
+Én HotLoop-enhet er **ett anlegg på én konsoll**. Cloud Gateway og Express bak den er to konsoller. Det er to enheter med to innlogginger, fordi hver konsoll har sine egne lokale kontoer.
+
+1. **Lag en lokal konto på konsollen.** Settings, Admins & Users, Add Admin, huk av **Restrict to Local Access Only**, rolle **View Only**. En Ubiquiti-skykonto kan ikke logge inn fra noe annet enn appen. Den krever MFA, og konsollen svarer et skript med 403. Vår heter `hotloop-ro`.
+2. **Legg til enheten.** Bruk protokollen `unifi` og URL-en til konsollen som adresse. For en konsoll med UniFi OS (Cloud Gateway, Dream Machine, UniFi OS Server) er det `https://host`. For den selvhostede Network Application er det `https://host:8443`. Et pollingintervall på 15 s passer bra. Driveren leser aldri en konsoll oftere enn hvert 10. sekund, uansett hva intervallet sier.
+3. **Lagre uten fingeravtrykk.** Den første tilkoblingen feiler og oppgir fingeravtrykket til sertifikatet konsollen viste fram. Sjekk at det er din konsoll, for konsollen viser sertifikatet sitt, og du kan også regne ut fingeravtrykket selv. Send `openssl s_client -connect host:443` gjennom `openssl x509 -pubkey -noout`, så gjennom `openssl pkey -pubin -outform der`, så gjennom `sha256sum`. Lim resultatet inn i `certFingerprint` og lagre.
 4. Taggene opprettes av seg selv ved neste polling. Se nedenfor.
 
-En UniFi-enhet kan bare lagres når HotLoop har en nøkkel å kryptere passordet med (`HOTLOOP_SECRET_KEY_FILE`, som chartet setter opp selv). Se [Sikkerhetskopier og gjenoppretting](/nb/iot/backup/#enhetslegitimasjon-og-den-hemmelige-nøkkelen).
+HotLoop lagrer en UniFi-enhet bare når den har en nøkkel å kryptere passordet med. Det er `HOTLOOP_SECRET_KEY_FILE`, som chartet setter opp av seg selv. Se [Sikkerhetskopier og gjenoppretting](/nb/iot/backup/#enhetslegitimasjon-og-den-hemmelige-nøkkelen).
 
 | Valg | Standard | Hva det gjør |
 |---|---|---|
@@ -30,23 +33,23 @@ En UniFi-enhet kan bare lagres når HotLoop har en nøkkel å kryptere passordet
 
 ### Hvorfor sertifikatet pinnes
 
-Konsoller leveres med selvsignerte sertifikater, og det late svaret er å hoppe over verifiseringen. Det går fint for å lese en måler. Det går ikke for en innlogging som kan se hele anleggsnettverket og, fra skrive-PR-ene og utover, slå portene av og på. En pinnet konsoll som viser et annet sertifikat blir avvist under TLS-håndtrykket, **før brukernavn eller passord sendes**, og feilen nevner begge fingeravtrykkene. Pinnen sitter på den offentlige nøkkelen, så en konsoll som utsteder sertifikatet på nytt med samme nøkkel fortsetter å virke.
+Konsoller leveres med selvsignerte sertifikater, og det late svaret er å hoppe over kontrollen. Det går for en måleravlesning, men ikke for en innlogging som ser hele fabrikknettverket. Fra skrive-PR-ene og utover kan den også slå porter av og på. En festet konsoll som viser fram et annet sertifikat, avvises i TLS-håndtrykket. Det skjer **før brukernavn eller passord sendes**. Feilmeldingen nevner begge fingeravtrykkene. Festet ligger på den offentlige nøkkelen, så en konsoll som utsteder sertifikatet på nytt med samme nøkkel, virker fortsatt.
 
-Det finnes ingen stille «trust on first use». Det eneste øyeblikket det betyr noe å stole på et sertifikat, er når et menneske ser på det, og det er da det skjer.
+Det finnes ingen stille "trust on first use". Å stole på et sertifikat betyr noe bare når et menneske ser på det, så det er da det skjer.
 
 ## Innlogginger: én gang, og ikke igjen med mindre det må
 
 Å logge inn ved hver sjekk fikk vår egen Cloud Gateway til å svare 429 og låse kontoen. To ganger. Derfor:
 
 - **Én sesjon per konsoll per prosess.** Hver polling, og hver lokasjon på konsollen, bruker samme innlogging. To enheter for to lokasjoner på én konsoll med samme konto er én sesjon.
-- **Den logger inn på nytt bare når konsollen sier at sesjonen er borte** (401), én kaller om gangen, og **aldri oftere enn én gang i minuttet**, uansett hva som skjer. En sesjon som dør to ganger i løpet av ett minutt gjør at enheten leser dårlig til minuttet er over, og det er avveiningen vi vil ha.
-- **En avvist innlogging prøves ikke på nytt.** Feil passord, en skykonto eller en 429-sperre venter minst fem minutter, lenger hvis konsollens `Retry-After` sier det, og enhetens feil sier hvilken det var. Å slå enheten av og på kjøper ikke et nytt forsøk: prosessen husker det.
-- **Den logger ut** når den siste enheten som bruker en konsoll stopper, så omstarter ikke hoper opp sesjoner på konsollen.
-- **En `--mcp-stdio`-hjelper logger aldri inn.** Den kjører ved siden av Gateway, som allerede har sesjonen, og en ekstra innlogging fra samme boks er akkurat det som gir 429. UniFi-enhetene dens står nede der mens de kjører i Gateway.
+- **Den logger bare inn igjen når konsollen sier at sesjonen er borte** (401). Én kaller gjør det om gangen, og **aldri oftere enn én gang i minuttet**. En sesjon som dør to ganger i løpet av et minutt, gir dårlig lesing på enheten til minuttet er gått. Den avveiningen vil vi ha.
+- **En avvist innlogging prøves ikke på nytt.** Feil passord, en skykonto eller en 429-sperre venter minst fem minutter. Lenger hvis `Retry-After` fra konsollen sier det. Feilen på enheten sier hvilken av dem det var. Å slå enheten av og på gir ikke et nytt forsøk: Prosessen husker det.
+- Den logger ut når den siste enheten som bruker en konsoll stopper, slik at omstarter aldri hoper opp sesjoner.
+- **En `--mcp-stdio`-hjelper logger aldri inn.** Den kjører ved siden av Gateway, som allerede har sesjonen. En ny innlogging fra samme boks er nøyaktig det som gir 429. UniFi-enhetene dens står nede der mens de kjører i Gateway.
 
-## Tags
+## Hver switch, port og WAN-linje kommer inn som en tag
 
-Hver tag lages av driveren, er skrivebeskyttet til en person armerer den, og navngis etter MAC-adresser og portnumre, aldri visningsnavn, så å gi en svitsj nytt navn i UniFi-appen ødelegger ingenting. `<mac>` er enhetens MAC med små bokstaver uten skilletegn, `<nn>` portnummeret med to sifre.
+Driveren lager hver tag, og den er skrivebeskyttet til et menneske armerer den. Tagger får navn fra MAC-adresser og portnumre, aldri visningsnavn, så å endre navn i UniFi-appen ødelegger ingenting. Her er `<mac>` MAC-adressen til enheten med små bokstaver og uten skilletegn, og `<nn>` er portnummeret med to sifre.
 
 | Tag | Type | Hva det er |
 |---|---|---|
@@ -77,17 +80,17 @@ Hver tag lages av driveren, er skrivebeskyttet til en person armerer den, og nav
 | `site.last_event` | tekst | Den nyeste hendelsen konsollen rapporterte på lokasjonen, med sine egne ord |
 | `d.<mac>.last_event` | tekst | Den nyeste hendelsen om den enheten. Tom til den har hatt en |
 
-Enhetsklassene går videre til entitetene, så en ports lenke kommer ut som en binær tilkoblingssensor og PoE-forbruket som en effektsensor uten at noen setter det opp.
+Enhetsklassene går videre til entitetene, så linker blir tilkoblingssensorer og PoE-forbruk blir effektsensorer. Ingen trenger å stille inn noen av dem.
 
-**Tags legger seg til selv og forsvinner aldri av seg selv.** En svitsj som adopteres neste uke dukker opp som tags ved neste polling, på samme sesjon, uten at noe startes på nytt. En svitsj som er koblet fra, leser `online` 0 og portene får dårlig kvalitet, så en alarm på den sier det i stedet for å forsvinne sammen med den. Å slette taggene er en persons avgjørelse. En tag som noen har slått av, forblir av: driveren har ingen stemme.
+**Tagger legger seg til selv, og forsvinner aldri av seg selv.** En switch som adopteres neste uke, dukker opp som tagger ved neste polling, i samme sesjon og uten omstart. En switch som er trukket ut, leser `online` 0, og portene får dårlig kvalitet. En alarm på den sier fra om det, i stedet for å forsvinne med den. Å slette taggene er et menneskes beslutning. En tag som noen har skrudd av, forblir av: Driveren har ingen stemme.
 
-Bare adopterte enheter får tags. En svitsj som noen har koblet til og ingen har adoptert, er ikke en del av anleggets nettverk ennå. Et punkt konsollen ikke rapporterer, leser dårlig, aldri en funnet opp null: en svitsj som ikke rapporterer PoE-forbruk, har `poe_w`-taggene sine dårlige.
+Bare adopterte enheter får tagger. En switch som noen har koblet til og ingen har adoptert, er ennå ikke en del av fabrikkens nettverk. Et punkt som konsollen ikke rapporterer, leser dårlig, aldri som en oppdiktet null. En switch som ikke rapporterer PoE-forbruk, får `poe_w`-taggene sine lest som dårlige.
 
 Relay kan også polle en konsoll. Den leser taggene enhetsfilen deklarerer og legger ikke til noen, fordi den ikke har noe sted å lagre dem.
 
-## Kommandoer
+## Armer en kommando før HotLoop sender den
 
-Åtte slags punkter er kommandoer. Hvert opprettes skrivebeskyttet som alle andre tagger, og gjør ingenting før noen markerer det skrivbart. Kontoen HotLoop logger inn med må være lokal administrator for disse; som bare-visning svarer konsollen HTTP 403 og HotLoop sier det, og ingenting endres.
+Åtte typer punkter er kommandoer. Hver lages skrivebeskyttet som alle andre tagger, og gjør ingenting før noen markerer den som skrivbar. Kontoen HotLoop logger inn med, må være lokal administrator for disse. Som View Only svarer konsollen med HTTP 403, og HotLoop sier det. Ingenting endres.
 
 | Tag | Skriv | Hva konsollen gjør |
 |---|---|---|
@@ -100,42 +103,42 @@ Relay kan også polle en konsoll. Den leser taggene enhetsfilen deklarerer og le
 | `w.<id>.enabled` | `true` eller `false` | Slår et trådløst nettverk på eller av. Bare det feltet sendes, så passordfrasen og alle andre innstillinger blir. `<id>` er konsollens id for nettverket, som ikke endres av å gi det nytt navn. |
 | `c.<mac>.blocked` | `true` eller `false` | Blokkerer en overvåket klient fra nettverket, eller slipper den inn igjen. Punktet finnes for en klient konsollen har sett. |
 
-Den har ingen lokalisering, ingen PoE-modus og ingen portdeaktivering, klienthandlingene er bare gjestegodkjenning (ingen blokkering), og en oppdatering av Wifi Broadcast erstatter hele nettverket. Den krever også en API-nøkkel, en andre legitimasjon. Så HotLoop sender alt dette gjennom konsollens egne kommandoer, én økt og én pålogging for alt, slik webgrensesnittet gjør.
+Den har ingen locate, ingen PoE-modus og ingen portdeaktivering, og klienthandlingene dekker bare gjestegodkjenning. En oppdatering av Wifi Broadcast erstatter hele nettverket, og API-et vil ha en nøkkel, en ekstra legitimasjon. Derfor sender HotLoop alt dette gjennom konsollens egne kommandoer. Den bruker én sesjon og én innlogging til alt, slik nettgrensesnittet gjør.
 
-**Hvordan en port slås av.** Konsollens egen portstatus «Disabled» er en portoverstyring med `port_security_enabled` på og ingenting i listen over tillatte MAC-adresser (`port_security_mac_address` tom): ingen enhet slipper gjennom. Konsollen skriver så selv `forward: "disabled"` og `tagged_vlan_mgmt: "block_all"`, og port-tabellen leser `enabled` falsk. En portoverstyring av bare `forward: "disabled"` lagres tilbake som `all`, og konsollen har ingen innebygd Disabled-portprofil (`rest/portconf` er tom) å peke en port mot, som er grunnen til at 10.6 så ut til ikke å klare det. Å ta overstyringen bort slår porten på.
+**Slik slås en port av.** Konsollens egen "Disabled"-tilstand for porter er en port override med `port_security_enabled` på. Listen over tillatte MAC-adresser er tom (`port_security_mac_address`). Ingen enhet slipper gjennom. Konsollen skriver deretter `forward: "disabled"` og `tagged_vlan_mgmt: "block_all"` selv, og porttabellen viser `enabled` false. En port override med bare `forward: "disabled"` lagres tilbake som `all`. Konsollen har ingen innebygd Disabled-portprofil å peke en port mot, fordi `rest/portconf` er tom. Derfor virket det som om 10.6 ikke kunne gjøre det. Det er samme form som den vedlikeholdte Terraform-leverandøren for UniFi endte opp med (<https://github.com/ubiquiti-community/terraform-provider-unifi/pull/470>). Tar du override-en bort igjen, slås porten på.
 
-En strømsyklus kan skade et anlegg (en automasjon som slår en PLS av og på hvert andre minutt koker strømforsyningen), så to regler gjelder uansett hvem som ber om det: en port sykles høyst én gang per 15 minutter (tidspunktet for siste syklus lagres i databasen, så en omstart glemmer det ikke, og en syklus der tidspunktet ikke kan sjekkes, avvises), og en port som bærer nettverket sykles aldri. Det er en opplenke, og enhver port annet utstyr henger på, etter konsollens egen topologi; porten som forsyner en 5G-reserve er en av dem. Et avslag sier hvilken regel det var. En kommando konsollen selv avviser, bruker ikke opp ventetiden.
+En strømsykling kan skade en fabrikk, for en automasjon som sykler en PLS hvert andre minutt, steker strømforsyningen. Derfor gjelder to regler, uansett hvem som spør. En port sykles høyst én gang per 15 minutter. Tidspunktet for forrige sykling ligger i databasen, så en omstart glemmer det ikke. HotLoop avviser en sykling der den ikke kan kontrollere tidspunktet. En port som bærer nettverket, sykles aldri. Det er en opplenke og enhver port som annet utstyr henger på, slik konsollens egen topologi viser. Porten som gir strøm til en 5G-reserve, er en av dem. En avvisning sier hvilken regel det var. En kommando som konsollen selv avviser, bruker ikke opp ventetiden.
 
 ## Klienter, OT-nettverk og hvor en PLS er koblet til
 
 To oppgaver, begge skrivebeskyttet.
 
-**Hvor er den koblet til.** En PLS blir stille, og det første spørsmålet er om det er PLS-en eller svitsjporten. Koble HotLoop-enheten til klienten sin på nettverket én gang, så sier skuffen «på USW Lite 8 PoE port 5, lenke nede» før noen åpner UniFi-appen. Koblingen gir også klient-tags på konsollens enhet, så portens tilstand går i trend og alarm ved siden av Modbus-verdiene som stoppet.
+**Hvor står den koblet til?** En PLS blir stille, og det første spørsmålet er om det er PLS-en eller switchporten. Koble HotLoop-enheten til klienten sin i nettverket én gang. Skuffen viser da "on USW Lite 8 PoE port 5, link down" før noen åpner UniFi-appen. Koblingen gir også klienten tagger på konsollens enhet. Så tilstanden til porten får trend og alarm ved siden av Modbus-verdiene som sluttet å komme.
 
-**Hva som er på SCADA-nettverket.** Marker et nettverk som OT, godta det som hører hjemme der, og alt annet som dukker opp, gir en alarm som nevner det. Noen kobler en laptop til SCADA-svitsjen klokken 2 om natten, du vet det klokken 2 om natten.
+**Hva er på SCADA-nettverket?** Marker et nettverk som OT og godkjenn det som hører hjemme der. Alt annet som dukker opp, utløser en alarm som nevner det ved navn. Noen kobler en laptop til SCADA-switchen klokka 02, og du vet det klokka 02.
 
 ### Ingenting identifiseres med IP
 
-Konsollens klientliste henger etter. Derfor:
+Altså:
 
-- **En klient er MAC-en sin.** Koblingen foreslår en klient etter IP, fordi det er det du vet om PLS-en din, men en person bekrefter den én gang, og fra da av er MAC-en nøkkelen. IP-taggen sier at det er konsollens oppfatning.
-- **Online betyr ikke «i listen».** En klient er online når konsollen så den innenfor `clientTimeoutSec` (90 s) **og**, for en kablet, svitsjporten dens har lenke. Porten er den raske halvdelen: trekk ut kabelen, og porten leser nede ved neste lesing, mens listen fortsatt henger etter.
+- **En klient er MAC-adressen sin.** Koblingen foreslår en klient etter IP, for det er den du kjenner til PLS-en. Et menneske bekrefter det én gang, og fra da av er MAC-adressen nøkkelen. IP-taggen viser at det er konsollens oppfatning.
+- **Online er ikke det samme som "står i listen".** En klient er online når konsollen har sett den innenfor `clientTimeoutSec` (90 s). En kablet klient trenger **i tillegg** en link på switchporten. Porten er den raske halvdelen av dette. Trekk ut kabelen, så leser porten ned ved neste lesing mens listen fortsatt henger etter.
 
 ### Koble til en enhet
 
-Åpne en enhets skuff. Hvis en UniFi-konsoll HotLoop leser, lister en klient på enhetens IP, foreslår Network-delen den; en administrator klikker **Link**. Ingen IP å gå på (en enhet adressert med navn): koble den med MAC. Eller gjennom API-et, `PUT /api/devices/{id}/network`, se [HTTP-API-et](/nb/iot/api/#put-apidevicesidnetwork).
+Åpne skuffen til en enhet. Hvis en UniFi-konsoll som HotLoop leser, viser en klient med IP-en til enheten, foreslår Network-delen den. En admin klikker **Link**. En enhet som er adressert med navn, har ingen IP å gå etter, så koble den med MAC. Du kan også koble den gjennom API-et, `PUT /api/devices/{id}/network`, se [HTTP-API-et](/nb/iot/api/#put-apidevicesidnetwork).
 
-Klienten til en tilkoblet enhet får tags og en alarm, **«PLC-07 off the network»**, prioritet 1, med 120 s på-forsinkelse så en PLS som starter på nytt ikke varsler noen.
+Klienten til en koblet enhet får tagger og en alarm, **"PLC-07 off the network"**, med prioritet 1. Alarmen har 120 s på-forsinkelse, så en PLS som starter på nytt, ikke varsler noen.
 
 ### OT-nettverk og listen over kjente
 
-Marker et nettverk som OT (`PUT /api/unifi/{id}/networks/{network}` med `{"ot": true}`), og godta så det som er der: alt slik det er nå i ett kall (`POST .../accept-all`), eller én enhet om gangen. Markeringen lager alarmen **«Unknown device on SCADA»**, prioritet 1, på `n.<network>.unknown`. Den nyeste fremmede nevnes i `n.<network>.unknown_last`, med MAC, hva den kaller seg selv, IP-en og svitsjporten eller SSID-en den kom inn på.
+Marker et nettverk som OT (`PUT /api/unifi/{id}/networks/{network}` med `{"ot": true}`). Godkjenn så det som er på det, enten alt på én gang (`POST .../accept-all`) eller én enhet om gangen. Markeringen lager alarmen **"Unknown device on SCADA"**, prioritet 1, på `n.<network>.unknown`. `n.<network>.unknown_last` nevner den nyeste fremmede. Den oppgir MAC-adressen, enhetens eget navn, IP-en og switchporten eller SSID-en den kom inn på.
 
-En kjent enhet kan **overvåkes** (`"watch": true`): den får de samme taggene og samme alarm for ute av nettverket som en koblet. En overvåket enhet på en kabel hører hjemme på switchporten den satt i da den ble godkjent, og en andre alarm, **«PLC-07 på en annen port»**, utløses når den dukker opp et annet sted: en annen port, en annen switch, eller i lufta. Noen flyttet kabelen, eller noen er i racket. Flyttet med vilje? Godkjenn den på nytt som den er, med `{"watch": true, "rehome": true}`, så er den porten hjemmet. En enhet godkjent i de første sekundene på nettverket, før konsollen har plassert den på en port, får hjemmet sitt fra porten konsollen først plasserer den på. En PLS overvåkes. En vedlikeholdslaptop som er tillatt, men kommer og går, er kjent og ikke overvåket, ellers varsler den noen hver gang den drar.
+Du kan **overvåke** en kjent enhet (`"watch": true`). Den får de samme taggene og den samme off-the-network-alarmen som en koblet enhet. En overvåket enhet på kabel hører hjemme på switchporten den satt i da den ble godkjent. En andre alarm, **"PLC-07 on a different port"**, går når den dukker opp et annet sted. Det kan være en annen port, en annen switch eller lufta. Noen har flyttet kabelen, eller noen er i skapet. Flyttet med vilje? Godkjenn den på nytt som den er, med `{"watch": true, "rehome": true}`, så er den porten hjemmet. Konsollen har ikke plassert en enhet som ble godkjent i de første sekundene på nettverket. Den får hjemmet sitt fra den første porten konsollen setter den på. En PLS overvåkes. En vedlikeholdslaptop som har lov til å være på nettverket, men kommer og går, holder du kjent og ikke overvåket. Ellers varsler den noen hver gang den går.
 
-Alarmene er vanlige alarmdefinisjoner. Utsett dem, kvitter dem, send dem til Discord, endre forsinkelsen. Fjern overvåkingen, koblingen eller OT-markeringen, så fjerner HotLoop alarmen den lagde for den, så en tag ingen leser lenger, holder ikke en alarm åpen. En som en administrator har skrevet for hånd, røres aldri.
+Alarmene er vanlige alarmdefinisjoner. Sett dem på vent, kvitter dem, send dem til Discord og endre forsinkelsen. Tar du bort overvåkingen, koblingen eller OT-markeringen, fjerner HotLoop alarmen den lagde for den. En tag som ingen leser lenger, holder aldri en alarm åpen. En som en admin har skrevet for hånd, blir aldri rørt.
 
-Oppføringen tilhører HotLoop, i HotLoops egen database (`unifi_networks`, `unifi_known`, `unifi_links`, alle i sikkerhetskopiene), aldri konsollen. En endring når den kjørende driveren ved neste lesing, på sesjonen den allerede har: den starter ikke enheten på nytt, fordi en omstart logger ut og budsjettet på én innlogging i minuttet da ville holde den ute i et minutt.
+Oppføringen tilhører HotLoop, i HotLoops egen database (`unifi_networks`, `unifi_known`, `unifi_links`, alle med i sikkerhetskopiene), aldri konsollen. En endring når den kjørende driveren ved neste lesing, i sesjonen den allerede har. Enheten starter ikke på nytt. En omstart logger ut, og innloggingsbudsjettet på én gang i minuttet ville holdt den ute i et minutt.
 
 ### Taggene
 
@@ -155,28 +158,28 @@ Oppføringen tilhører HotLoop, i HotLoops egen database (`unifi_networks`, `uni
 
 `<network>` er konsollens ID for nettverket, så å gi SCADA nytt navn i appen ødelegger ingenting. Et nettverk markert OT som konsollen siden har slettet, leser dårlig med den grunnen, aldri en stille null. En klient konsollen aldri har sett, leser `online` 0 og resten dårlig, og sier det.
 
-Bare overvåkede og tilkoblede klienter får `c.*`-tags. Et gjestenettverk med 300 telefoner som kommer og går, lager ikke 300 tag-sett.
+Bare overvåkede og koblede klienter får `c.*`-tagger, så et gjestenett med 300 telefoner som kommer og går, ikke lager 300 tag-sett.
 
 ### Lese uten å spørre konsollen
 
-`GET /api/unifi/{id}/networks`, `/clients` og `/known`, skuffen og MCP-verktøyet `find_network_client` leser alle driverens siste lesing. Ingen av dem gjør en egen forespørsel, så et skjermbilde som står åpent, eller en agent som spør i en løkke, koster konsollen ingenting og kan ikke være det som gir 429. Baksiden: en `--mcp-stdio`-hjelper, som aldri logger inn, sier at det ikke finnes noen konsolllesing i prosessen sin.
+`GET /api/unifi/{id}/networks`, `/clients` og `/known`, skuffen og MCP-verktøyet `find_network_client` leser alle den siste lesingen til driveren. Ingen av dem sender noen egen forespørsel, så de rører aldri konsollen. Et skjermbilde som står åpent, eller en agent som spør i en løkke, koster konsollen ingenting og gir ikke 429. Baksiden: En `--mcp-stdio`-hjelper, som aldri logger inn, sier at det ikke finnes noen konsolllesing i prosessen sin.
 
-## Skjermbildene
+## Skjermbilder for nettverket
 
-UniFi-fanen har seks visninger og en konsollvelger. Alt på den er driverens siste lesing av konsollen, så å la den stå åpen koster konsollen ingenting og kan ikke være det som gir 429. Den spør HotLoop på nytt hvert par sekunder, og tegner bare om når noe har endret seg, så et kart noen har rullet til hjørnet blir stående der de la det.
+UniFi-fanen har seks visninger og en konsollvelger. Alt på den er driverens siste lesing av konsollen. Å la den stå åpen koster konsollen ingenting og gir ikke 429. Den spør HotLoop på nytt hvert par sekunder og tegner bare om når noe har endret seg. Et kart som noen har scrollet til hjørnet, blir stående der de la det.
 
-- **Oversikt.** Ett kort per konsoll. Øverst på en gateways kort er WAN-stripen: ett segment per WAN, grønt når gatewayens egen helsesjekk sier at det lever, rødt når det ikke gjør det, det som bærer trafikk med ramme. Når stedet kjører på en reserve blir hele stripen gul og sier hvilken og siden når. Det «siden» er når HotLoop først leste det slik, ikke når gatewayen byttet, og en HotLoop som startet mens stedet allerede var på 5G sier det fra sin egen start. Vi skriver ikke ut et tidspunkt vi ikke har. Under: enheter online, klienter kablet og trådløst, klienter per nettverk, enhetene konsollen har mistet og de siste hendelsene. Et WAN konsollen ikke sier noe om, er grått og sier «ingen aktivitet rapportert», aldri grønt. Hvert WAN som rapporterer en latens har et spor ved siden av tallet, den samme linjen som entitetsflisene tegner, fra HotLoops eget buffer for den taggen. Hvert levende WAN har også en nedlasting og en opplasting, hver med sitt spor, fra gatewayens egne tellere, i Mbit/s eller Gbit/s. En administrator får **Lag de vanlige alarmene** nederst på kortet, se [startalarmene](#startalarmene).
-- **Kart.** Fra venstre til høyre fra gatewayen. Det tegnes likt hver gang (et ryddig tre, ingen fysikk, samme innlesing og samme piksler ut), så det hopper ikke på en veggtavle. Kablene er konsollens egen `downlink_table`: en svitsj er koblet til en annen bare fordi konsollen sier det. En enhet ingenting lister som koblet til noe, står for seg selv og sier «no uplink listed». Vi henger den ikke på gatewayen på en gjetning for så å ta feil om hvor PLS-nettverket går. Kablede klienter sitter på svitsjen og porten konsollen lærte dem på, trådløse på AP-en og SSID-en sin, talt i en brikke på kortet. Klikk på en enhet, og alt som ikke er nedstrøms fra den, dempes, og sidepanelet lister det som er det, klientene dens og linjene i Plant-treet den mater: HotLoop-enhetene som er koblet til en klient under den, hver med utstyrsbanen den står på. Kartet zoomer og flyttes: klyp med to fingre, dra med én, ctrl og rulling eller klyping på en pekeplate rundt pekeren, eller knappene pluss, minus og Fit, fra hele kartet og opp til åtte ganger. Det er ren SVG, så det forblir skarpt i alle skalaer, og der du legger det, blir det liggende mens skjermen oppdateres. Et drag som slutter på en enhet, velger den ikke. **Plant overlay** setter HotLoop-enhetene som er koblet til en klient i en stiplet boks per linje i Plant-treet, til høyre for nettverket og merket med linjens bane, hver med en kabel til svitsjporten den er koblet til, hva nettverket sier om den (oppe, nede eller ikke sett) og hva HotLoop sier om den. En enhet som er koblet men ikke på noen linje, står i en boks som heter «Not on the Plant tree». Den forblir på når du har slått den på. To konsoller er ett bilde: en boks fra en annen konsoll HotLoop leser, som denne konsollen lister som kablet klient, tegnes her med sitt eget undertre, stiplet og merket «separate console». Kartet eksporteres som SVG til anleggsmappen.
-- **Enheter.** En tabell, og klikk på en for frontplaten: portene tegnet som frontpanelet, én rad for en liten svitsj, to for 24 og 48 porter med de odde over de like. Grønt for en lenke, grått for ingen, **rødt for en port som var oppe og gikk ned** (HotLoop husker at den var oppe siden den begynte å følge med), stiplet for en deaktivert, et PoE-lyn (wattene står i verktøytipset og detaljene til porten), en pil på opplenken. Klikk på en port for å se hvem som er på den, hva som er koblet til den, PoE-modus, watt og trafikk, med et spor av hva den har mottatt og sendt. En enhet konsollen har mistet, viser ingen tall og ingen portlenker, fordi det den sa sist, ikke er aktuelt.
-- **Klienter.** Søkbar på navn, MAC eller IP, med hvor den er, når konsollen sist så den, kjent eller ukjent på et OT-nettverk, og HotLoop-enheten som er koblet til den. Administratorer godtar en ukjent fra raden.
-- **Nettverk.** OT-bryteren, per nettverk, og «godta alt slik det er». Det endrer HotLoops oppføring, ikke konsollen.
+- **Overview.** Det er ett kort per konsoll, og kortet til en gateway åpner med WAN-stripen, ett segment per WAN. Et segment er grønt når gatewayens egen helsesjekk sier at WAN-et lever, og rødt når det ikke gjør det. Det som bærer trafikken, har omriss. Når anlegget går på en reserve, blir hele stripen gul og sier hvilken og siden når. Den "siden" er når HotLoop først leste det slik, ikke når gatewayen byttet. En HotLoop som startet mens anlegget allerede gikk på 5G, sier det fra sin egen start. Vi skriver ikke ut et tidspunkt vi ikke har. Under ser du enheter online, klienter kablet og trådløse, og klienter per nettverk. Du ser også enhetene konsollen har mistet og de siste hendelsene. Et WAN konsollen ikke sier noe om, er grått og sier "no liveness reported", aldri grønt. Hvert WAN som rapporterer en latens, har en kurve ved siden av tallet. Det er samme linje som entitetsflisene tegner, fra HotLoops eget buffer for den taggen. Hvert levende WAN har også en nedlasting og en opplasting, hver med sin egen kurve. De kommer fra gatewayens egne tellere, i Mbit/s eller Gbit/s. En admin får **Create the usual alarms** nederst på kortet, se [startalarmene](#startalarmene).
+- **Map.** Det går fra venstre til høyre fra gatewayen og legges ut på samme måte hver gang. Det er et ryddig tre uten fysikk, så én lesing tegner ett bilde og en veggtavle står stille. Kablene er konsollens egen `downlink_table`: En switch er koblet til en annen bare fordi konsollen sier det. En enhet som ingenting lister som koblet til noe, står for seg selv og sier "no uplink listed". HotLoop henger den ikke på gatewayen på gjetning. En gjetning ville tatt feil om hvor nettverket til PLS-en går. Kablede klienter sitter på switchen og porten konsollen lærte dem på. Trådløse sitter på AP-en og SSID-en sin, talt i en chip på kortet. Klikk på en enhet, så dempes alt som ikke ligger under den. Sidepanelet lister det som ligger under, klientene og linjene i Plant-treet den mater. Det er HotLoop-enhetene som er koblet til en klient under, hver med utstyrsstien den står på. Kartet kan zoomes og flyttes. Knip med to fingre, dra med én eller ctrl-scroll. Et knip på pekeflaten zoomer rundt pekeren, og knappene pluss, minus og Fit virker også. Det går fra hele kartet og opp til åtte ganger. Det er ren SVG, så det holder seg skarpt i alle skalaer. Der du la det, blir det liggende mens skjermen oppdateres. Et drag som ender på en enhet, velger den ikke. **Plant overlay** legger HotLoop-enhetene som er koblet til en klient, i en stiplet boks per linje i Plant-treet. Boksen står til høyre for nettverket og viser stien til linjen. Hver enhet har en kabel til switchporten den er koblet til. Den viser også hva nettverket sier om den (oppe, nede eller ikke sett) og hva HotLoop sier om den. En enhet som er koblet, men ikke står på noen linje, ligger i en boks som heter "Not on the Plant tree". Den blir stående på når du har slått den på. To konsoller er ett bilde. En boks fra en annen konsoll som HotLoop leser, tegnes her med sitt eget undertre, stiplet og merket "separate console". Denne konsollen lister den som en kablet klient. Kartet eksporteres som SVG til anleggsmappen.
+- **Devices.** Det er en tabell, og du klikker på en enhet for å se frontplaten. Frontplaten tegner portene som frontpanelet. En liten switch får én rad, og 24 og 48 porter får to, med oddetallene over partallene. Grønt betyr link og grått betyr ingen. Rødt betyr en port som var oppe og gikk ned, og HotLoop husker at den var oppe siden den begynte å følge med. Stiplet betyr en deaktivert port. Et PoE-lyn markerer PoE, med watt i tooltipen og detaljene til porten, og en pil markerer opplenken. Klikk på en port for å se hvem som er på den og hva som er koblet til. Du ser også PoE-modus, watt og trafikk, med en kurve over det den har mottatt og sendt. En enhet som konsollen har mistet, viser ingen tall og ingen portlinker, fordi det den sa sist, ikke er aktuelt.
+- **Clients.** Søk på navn, MAC eller IP, og hver klient viser hvor den er og når konsollen sist så den. På et OT-nettverk viser den kjent eller ukjent, og den viser HotLoop-enheten som er koblet til den. Admins godkjenner en ukjent rett fra raden.
+- **Networks.** Den har OT-bryteren per nettverk og "accept all as they are", som begge endrer HotLoops oppføring, ikke konsollen.
 - **WiFi.** SSID-ene, om hver sender, hvilket nettverk den ligger på og hvor mange klienter som er på den. Hvis konsollen ikke viser kontoen de trådløse nettverkene sine, sier skjermen det i stedet for å påstå at det ikke finnes noen.
 
 Rutene bak er `GET /api/unifi/consoles`, `.../overview`, `.../topology`, `.../devices`, `.../wifi` og `.../events`, dokumentert i [HTTP-API-et](/nb/iot/api/).
 
 ### Startalarmene
 
-Alarmene et anlegg vil ha på nettverket sitt før noen har måttet tenke over det, laget av det konsollen har nå. **Create the usual alarms** på Oversikt (eller `POST /api/unifi/{id}/starter-alarms`, se [HTTP-API-et](/nb/iot/api/)) lager:
+Dette er alarmene en fabrikk vil ha på nettverket sitt før noen har måttet tenke på det. HotLoop lager dem ut fra det konsollen har nå. **Create the usual alarms** i Overview (eller `POST /api/unifi/{id}/starter-alarms`, se [HTTP-API-et](/nb/iot/api/)) lager:
 
 | Alarm | På | Prioritet | På-forsinkelse |
 |---|---|---|---|
@@ -185,24 +188,24 @@ Alarmene et anlegg vil ha på nettverket sitt før noen har måttet tenke over d
 | en gateway på en reserve-WAN | `d.<mac>.wan.failover`, for en gateway med to eller flere WAN | 2 | 30 s |
 | en PoE-port over en grense | `p.<mac>.<nn>.poe_w`, bare når du oppgir en grense i watt | 3 | 30 s |
 
-De er vanlige alarmdefinisjoner: utsett dem, kvitter dem, send dem til Discord, endre forsinkelsen eller grensen, slett en. Å trykke igjen etter at du har adoptert mer utstyr, legger bare til det nye, og en tag som allerede har en alarm, laget for hånd eller av et tidligere trykk, lar vi være. PoE-alarmen tar en grense du oppgir i stedet for en HotLoop velger, fordi ingen konsoll vi leser sier hva budsjettet til en port er, og et tall vi hadde gjettet, ville vært et tall noen stolte på. «Unknown device on an OT network» og «a watched client off the network» er ikke med i knappen: de lages når et nettverk markeres som OT og når en enhet overvåkes eller kobles til, sammen med oppføringen som gir dem en mening.
+De er vanlige alarmdefinisjoner, så du kan sette dem på vent, kvittere, redigere eller slette dem, og sende dem til Discord. Trykker du på nytt etter å ha adoptert mer utstyr, legges bare det nye utstyret til. En tag som allerede har en alarm, laget for hånd eller ved et tidligere trykk, blir latt i fred. PoE-alarmen tar en grense du oppgir, ikke en HotLoop velger. Ingen konsoll vi leser, sier hva budsjettet til en port er. Et tall vi gjettet, ville blitt et tall noen stolte på. Knappen lager ikke "Unknown device on an OT network" eller "a watched client off the network". HotLoop lager de taggene når et nettverk er OT eller en enhet er overvåket eller koblet.
 
 ## Hendelser
 
-Konsollens hendelses-websocket (`/proxy/network/wss/s/<site>/events` på UniFi OS, `/wss/s/<site>/events` på den selvdrevne applikasjonen), på samme sesjon som alt annet. Den logger aldri inn på egen hånd: et avvist håndtrykk med 401 går gjennom samme innloggingsbudsjett som en lesing, og en avvist innlogging avventes, ikke prøves på nytt.
+Hendelses-websocketen til konsollen deler sesjon med alle andre kall. Stien er `/proxy/network/wss/s/<site>/events` på UniFi OS og `/wss/s/<site>/events` på den selvhostede applikasjonen. Den logger aldri inn på egen hånd. Et avvist håndtrykk med 401 går gjennom samme innloggingsbudsjett som en lesing. HotLoop venter ut en avvist innlogging i stedet for å prøve på nytt.
 
-**Pollingen er fortsatt sannheten.** En hendelse skriver aldri en tag. Det den gjør:
+**Polling er fortsatt sannheten.** En hendelse skriver aldri en tag, og den gjør dette:
 
-1. Den havner i **loggboken** i det øyeblikket den kommer, med kontrollerens egen setning («Switch[...] was disconnected») og nøkkelen sin. En svitsj som faller ut, står på tidslinjen når det skjer, ikke når neste polling merker det. Den føres under svitsjen, tilgangspunktet eller gatewayen den handler om, ikke under konsollens egen enhet, fordi konsollen er boksen kontrolleren kjører på og ikke det som falt ut. En hendelse som bare nevner en klient (konsollen sier hvem som koblet seg til, ikke hvor) føres under svitsjen eller AP-en siste lesing har den klienten på, og hvis klienten er ny, venter den på lesingen hendelsen nettopp har bedt om, opptil tretti sekunder, og havner så under konsollen hvis den lesingen fortsatt ikke har den. Loggbokens **Where**-filter finner en hendelse fra anlegget: en HotLoop-enhet koblet til klienten sin, svitsjen konsollen sier den klienten er på, og hver svitsj mellom der og gatewayen etter konsollens egen downlink-tabell. En svitsj som har falt ut, står på tidslinjen til hver linje den mater og på ingen den ikke mater. Å spørre om selve konsollen fungerer som det alltid har gjort: systemloggen på `subject` lik konsollens id, og loggboken med konsollen blant enhetene i omfanget, gir alle hendelsene til den konsollen, også de per svitsj.
-2. Den går i loggen Oversikt viser, og inn i `site.last_event` og `d.<mac>.last_event`, så en automasjon kan utløses av en.
-3. Den ber om neste lesing nå. Lesegulvet er ti sekunder; en hendelse forkorter det til fem, så taggene og entitetene tar igjen ved neste polling i stedet for opptil ti sekunder senere. Et travelt WiFi sender en hendelse for hver telefon som går forbi, og konsollen leses ikke for hver av dem.
+1. Den havner i **loggboken** i det den kommer, med kontrollerens egen setning ("Switch[...] was disconnected") og nøkkelen. En switch som faller ut, vises på tidslinjen når det skjer, ikke når neste polling oppdager det. Den føres under switchen, aksesspunktet eller gatewayen den gjelder, ikke under konsollens egen enhet. Konsollen er boksen kontrolleren kjører på, ikke det som falt ut. En hendelse som bare nevner en klient, føres under switchen eller AP-en der forrige lesing plasserte den. Konsollen sier hvem som ble med, ikke hvor. Er klienten ny, venter den opptil tretti sekunder på lesingen hendelsen nettopp har bedt om. Har heller ikke den lesingen klienten, havner hendelsen under konsollen. Where-filteret i loggboken finner en hendelse fra fabrikken. Start fra en HotLoop-enhet som er koblet til klienten sin, eller fra switchen konsollen setter klienten på. Du kan også starte fra hver switch mellom der og gatewayen etter konsollens egen downlink-tabell. En switch som faller ut, står på tidslinjen til hver linje den mater, og ingen den ikke mater. Å spørre etter selve konsollen virker som alltid. Systemloggen med `subject` lik id-en til konsollen gir alle hendelsene til den konsollen, også de per switch. Det gjør loggboken også, med konsollen blant enhetene i omfanget.
+2. Den går inn i loggen Overview viser og i `site.last_event` og `d.<mac>.last_event`. En automasjon kan trigge på begge.
+3. Den ber om neste lesing med en gang. Gulvet for lesing er ti sekunder, og en hendelse kutter det til fem. Så tagger og entiteter henger med ved neste polling, ikke opptil ti sekunder senere. Et travelt WiFi sender en hendelse for hver telefon som går forbi. Konsollen leses ikke for hver av dem.
 
-Kontrolleren flagger hendelsene som betyr at noe gikk galt (`is_negative`: en svitsj som mister kontakten er en, en klient som kobler fra er det ikke), og disse er advarsler i loggboken. Alt annet er informasjon, også nøkler HotLoop aldri har sett.
+Kontrolleren flagger hendelsene som betyr at noe gikk galt (`is_negative`), og de er advarsler i loggboken. En switch som mister kontakten er en, en klient som kobler fra er ikke det. Alt annet er informasjon, også nøkler HotLoop aldri har sett.
 
-**En død websocket koster fart, aldri korrekthet.** Den kobler til igjen med en backoff fra to sekunder opp til ett minutt. Den pinger, og en strøm som ikke svarer på 90 sekunder er død uansett hva nettverket sier, så den lukkes og åpnes på nytt. Mens den er nede, leser `site.events_live` 0, Oversikt sier «polling only» med grunnen, og pollingen fortsetter akkurat som før.
+**En død websocket koster fart, aldri riktighet.** Den kobler til på nytt med en backoff fra to sekunder opp til ett minutt, og den sender ping. En strøm som ikke svarer på noe på 90 sekunder, er død uansett hva nettverket sier, så HotLoop lukker og åpner den på nytt. Mens den er nede, leser `site.events_live` 0, og Overview sier "polling only" med årsaken. Pollingen fortsetter akkurat som før.
 ## SmartPower PDU-uttak
 
-En SmartPower PDU tas i bruk i Network Application som en hvilken som helst enhet, og dens `outlet_table` lager taggene til uttakene, i samme enhet. Et uttak er `o.<mac>.<nn>.…`:
+En SmartPower PDU adopteres i Network Application som alle andre enheter. `outlet_table` lager taggene for uttakene, i samme enhet. Et uttak er `o.<mac>.<nn>.…`:
 
 | Tag | Skriving | Hva det er |
 |---|---|---|
@@ -211,16 +214,16 @@ En SmartPower PDU tas i bruk i Network Application som en hvilken som helst enhe
 | `o.<mac>.<nn>.power_w`, `.current_a`, `.voltage_v`, `.pf` | | Det uttaket måler. |
 | `d.<mac>.pdu_power_w` | | PDU-ens totale forbruk, som mater energiarbeidet. |
 
-Et uttak kan være en maskin, så ingenting her slår om et uttak med mindre en person har armert den taggen, og hver skriving går gjennom porten. Uttakets egen syklus (PDU-ens automatiske gjenoppretting, `cycle_enabled`) røres ikke. PDU-testene kjører mot en konsoll som holder tilstand og tar PUT, og en konsoll lærer uttakstabellen til en PDU bare fra enhetens egen inform, så testene gir den det på den måten.
+Et uttak kan være en maskin. Derfor slår ingenting her av eller på et uttak med mindre et menneske har armert den taggen, og hver skriving går gjennom gaten. Uttakets egen sykling (auto-recovery i PDU-en, `cycle_enabled`) røres ikke. PDU-testene kjører mot en konsoll som holder tilstand og tar imot PUT. En konsoll lærer uttakstabellen til en PDU bare fra enhetens egen inform, så testene gir den slik.
 
 ## UniFi Protect
 
-En egen enhet, protokoll `unifi-protect`, fordi Protect har sitt eget API og sin egen nøkkel. Se [Innebygde drivere](/nb/iot/protocols/#unifi-protect) for taggene, hendelsesstrømmen og skrivingene. Integration API er den konsollen dokumenterer (`/proxy/protect/integration/v1`, nøkkelen i `X-API-KEY`-headeren), og nøkkelen lages på konsollens Integrations-side; den kan tilbakekalles alene, noe som ikke berører Network-påloggingen. Sertifikatet festes som for Network-enheten. Kamerabevegelse trenger hendelses-websocketen: mens den er nede, leses kameraets bevegelse som dårlig og `site.events_live` leser 0. Sensorenes egen tilstand ligger i REST-posten og forblir god.
+En egen enhet med protokollen `unifi-protect`, fordi Protect har sitt eget API og sin egen nøkkel. Se [Native drivers](/nb/iot/protocols/#unifi-protect) for tagger, hendelser og skriving. Integration API er det konsollen dokumenterer (`/proxy/protect/integration/v1`, nøkkelen i `X-API-KEY`-headeren). Du lager nøkkelen på Integrations-siden til konsollen. Du kan trekke den tilbake alene, og det rører ikke Network-innloggingen. Sertifikatet festes som for Network-enheten. Kamerabevegelse trenger hendelses-websocketen: Mens den er nede, leser bevegelsen til kameraet dårlig og `site.events_live` 0. Sensorenes egen tilstand ligger i REST-oppføringen og forblir god.
 
 ## UniFi Access
 
-En egen enhet, protokoll `unifi-access`, med API-token og port 12445. Se [Innebygde drivere](/nb/iot/protocols/#unifi-access). Å låse opp er en skriving som alle andre: en person armerer `door.<id>.unlock`, og Safe writes og revisjonen gjelder, fra skjermen, en automasjon eller MCP.
+Det er en egen enhet med protokollen `unifi-access`, med sitt eget API-token og port 12445 (se [Native drivers](/nb/iot/protocols/#unifi-access)). Å låse opp er en skriving som alle andre. Et menneske armerer `door.<id>.unlock`, og Safe writes og revisjonsloggen gjelder, enten det kommer fra skjermbildet, en automasjon eller MCP.
 
-## Hva som er verifisert
+## Hva den er kjørt mot
 
 UniFi-driveren og skjermbildene er kjørt mot ekte UniFi Network Applications og UniFi OS-konsoller, skrivebeskyttet som en View Only-konto, og på ekte maskinvare 2026-11-17: innloggingen og den ene sesjonen, tagene for enhet, port, PoE, WAN og klient, den levende hendelsesstrømmen og skjermbildene bygget på dem.

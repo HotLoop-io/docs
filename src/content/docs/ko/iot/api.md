@@ -3,9 +3,13 @@ title: "HTTP API 안내"
 description: "HotLoop이 HTTP로 응답하는 모든 호출과 필요한 것, 받는 것, 돌려주는 것을 담았습니다. 웹 UI는 이것 외에는 아무것도 쓰지 않습니다."
 ---
 
-Gateway가 HTTP로 응답하는 모든 호출과 각 호출에 필요한 것, 받는 것, 돌려주는 것을 정리한 문서입니다. 웹 UI는 이것만 사용합니다. 화면 뒤에 숨은 비공개 API는 없으므로, UI에서 할 수 있는 일은 스크립트가 같은 호출과 같은 권한으로 모두 할 수 있습니다.
+:::note[곧 나올 내용도 다룹니다]
+이 페이지의 일부는 HotLoop core 4.33.1보다 새로운 내용이므로, 지금 설치하신 버전에 무엇이 들어 있는지는 [릴리스 노트](/ko/releases/)에서 확인하십시오.
+:::
 
-이 페이지는 코드와 대조해 검사합니다. 따라서 경로 목록과 호출 가능한 사용자는 예전 API를 설명한 것이 아닙니다. 아래의 요청과 응답 형식은 실행 중인 Gateway에서 가져온 것이며 테스트는 이를 검사하지 않으므로, 핸들러를 바꾸면 이 페이지의 해당 섹션도 함께 바꾸십시오.
+웹 UI에서 할 수 있는 일은 같은 호출과 같은 권한으로 스크립트에서도 할 수 있습니다. 이 페이지는 Gateway가 HTTP로 응답하는 모든 호출과 그 호출에 필요한 것, 받는 것, 돌려주는 것을 나열합니다. 화면 뒤에 비공개 API는 없으므로 웹 UI도 이것만 사용합니다.
+
+빌드할 때마다 이 파일을 코드와 대조합니다. [엔드포인트 색인](#엔드포인트-색인)에 라우트가 빠져 있으면 실패합니다. 색인에 존재하지 않는 라우트가 올라 있거나, 여기 적힌 권한이 코드가 확인하는 권한과 다를 때도 실패합니다. [권한 표](#권한)도 같은 검사를 받습니다. 그래서 라우트 목록과 호출할 수 있는 사람은 오늘 동작하는 API와 일치합니다. 아래의 요청과 응답 형태는 실행 중인 Gateway에서 가져온 것이고 검사는 이를 건너뜁니다. 그래서 핸들러가 바뀌면 여기 해당 섹션도 바뀝니다.
 
 각 기능의 배경은 해당 기능 페이지에 있습니다. [인증과 사용자](/ko/iot/authentication/), [엔티티](/ko/iot/entities/), [플랜트 트리](/ko/iot/equipment/), [자동화](/ko/iot/automations/), [예약 보고서](/ko/gateway/reports/), [플릿 관리](/ko/gateway/fleet/), [알람 알림](/ko/iot/notifications/), [백업과 복원](/ko/iot/backup/), [에이전트 액세스](/ko/iot/mcp/). 이 페이지는 목록이고, 그 페이지들은 이유를 설명합니다.
 
@@ -13,11 +17,11 @@ Gateway가 HTTP로 응답하는 모든 호출과 각 호출에 필요한 것, �
 
 ### 위치
 
-모든 것은 앱의 HTTP 포트 하나(`HOTLOOP_LISTEN_ADDR`, 기본값 `:8080`)에서 동작합니다. 앱을 특정 경로 아래에서 제공하는 프록시 뒤에서는 `HOTLOOP_BASE_PATH`를 설정하면 Gateway가 그 경로를 제거하므로, `/hotloop/api/devices`와 `/api/devices`는 같은 호출입니다. 아래 경로는 그 경로를 뺀 형태로 적었습니다.
+모든 것은 앱의 HTTP 포트 하나(`HOTLOOP_LISTEN_ADDR`, 기본값 `:8080`)에 있습니다. 앱을 경로 아래에서 제공하는 프록시 뒤에서는 `HOTLOOP_BASE_PATH`를 설정하면 Gateway가 그 경로를 제거합니다. 그러면 `/hotloop/api/devices`와 `/api/devices`는 같은 호출입니다. 아래의 경로는 그 경로 없이 적었습니다.
 
 ### 로그인: 쿠키 또는 bearer 토큰
 
-모든 `/api/` 경로에는 세션이 필요합니다. 예외는 로그인(비밀번호, 또는 키오스크 패널의 PIN이나 배지), 수신 웹훅, 알람 확인 링크이며, 이들은 각각 요청 안에 자체 증명을 담고 있습니다. `POST /api/auth/login`은 토큰을 응답하고 같은 값을 `iiot_session` 쿠키로도 설정합니다(HttpOnly, SameSite=Lax, 요청이 TLS 또는 `X-Forwarded-Proto: https`로 들어온 경우 Secure). 브라우저는 쿠키를 사용하며 토큰을 직접 보지 않습니다. 스크립트는 대신 토큰을 보냅니다.
+모든 `/api/` 라우트에는 세션이 필요합니다. 로그인(비밀번호, 또는 키오스크 패널의 PIN이나 배지), 인바운드 웹훅, 알람 확인 링크만 예외입니다. 이들은 각각 요청 안에 자체 증명을 담고 있습니다. `POST /api/auth/login`은 토큰으로 응답하면서 `iiot_session` 쿠키로도 설정합니다(HttpOnly, SameSite=Lax, 요청이 TLS나 `X-Forwarded-Proto: https`로 들어왔을 때는 Secure). 브라우저는 쿠키를 쓰고 토큰은 보지 못합니다. 스크립트는 대신 토큰을 보냅니다.
 
 ```
 Authorization: Bearer 3f9c...e1
@@ -34,7 +38,7 @@ WWW-Authenticate: Bearer realm="hotloop"
 
 폐기되었거나 만료된 토큰에는 `"the session is invalid or has expired"`, 비활성화된 계정에는 `"this account no longer has access"`로 응답합니다.
 
-`HOTLOOP_AUTH_INSECURE=true`이면 로그인이 전혀 없습니다. 아무것도 검사하지 않고, 아래의 모든 권한이 모든 사람에게 부여되며, 쓰기에 기록되는 이름은 프록시의 `X-EmberNET-User`, `X-Forwarded-User`, `X-Auth-Request-User`, `X-Remote-User`, `X-Forwarded-Email` 헤더에서 가져오고, 설정된 것이 없으면 `operator`입니다. 대시보드 프록시만 파드에 접근하게 하는 NetworkPolicy 뒤에서만 합리적인 설정입니다. [인증과 사용자](/ko/iot/authentication/#로그인-없이-실행하기)를 참고하십시오.
+`HOTLOOP_AUTH_INSECURE=true`이면 로그인이 전혀 없습니다. 아무것도 확인하지 않고, 아래의 모든 권한이 모두에게 부여되며, 쓰기에 기록되는 이름은 프록시의 `X-EmberNET-User`, `X-Forwarded-User`, `X-Auth-Request-User`, `X-Remote-User`, `X-Forwarded-Email` 헤더에서 오고, 아무것도 없으면 `operator`입니다. 대시보드 프록시만 파드에 닿게 하는 NetworkPolicy 뒤에서만 쓸 만합니다. [인증과 사용자](/ko/iot/authentication/#로그인-없이-실행하기)를 참고하세요.
 
 MCP는 별개입니다. 자체 bearer 토큰(`HOTLOOP_MCP_TOKEN`)이 있으며 세션은 전혀 보지 않습니다. [MCP](#mcp)를 참고하십시오.
 
@@ -74,7 +78,7 @@ API 자체가 만드는 모든 실패는 한 가지 형태의 JSON입니다.
 
 API가 분류할 수 없는 것은 모두 500이며 400이 아닙니다. 데이터베이스 장애를 400으로 응답하면 운영자는 자신이 잘못 입력했다고 생각하고 존재하지 않는 오타를 찾아다니게 됩니다.
 
-두 가지 실패는 API에서 오는 것이 아니며 JSON이 아닌 일반 텍스트입니다. 어떤 경로와도 맞지 않으면 `404 page not found`, 알려진 경로를 잘못된 메서드로 호출하면 `405 method not allowed`로 응답합니다.
+API에서 오지 않는 두 가지 실패는 JSON이 아닌 일반 텍스트입니다. 어떤 라우트와도 맞지 않는 경로는 `404 page not found`로 응답하고, 알려진 경로를 잘못된 메서드로 호출하면 `405 method not allowed`로 응답합니다.
 
 거부된 쓰기는 절대 500이 아닙니다. 정책 거부를 서버 오류처럼 보여 주는 현장 화면은 운영자에게 오류를 무시하라고 가르치는 셈입니다.
 
@@ -98,7 +102,7 @@ API가 분류할 수 없는 것은 모두 500이며 400이 아닙니다. 데이�
 "config": {"clientId": "docs-api-tankfarm", "password": "[redacted]", "username": "tank"}
 ```
 
-장치를 저장할 때 저장된 값을 유지하려면 자리 표시자를 보내거나 키를 생략하고, 교체하려면 새 값을 보내며, 지우려면 `""` 또는 `null`을 보냅니다. 새 장치는 자리 표시자로 저장할 수 없고, 유지된 자격 증명을 가진 채 장치를 다른 호스트로 옮기는 저장은 거부됩니다. 저장된 비밀번호가 남의 리스너로 넘어가지 못하게 하기 위해서입니다. 전체 규칙은 [인증과 사용자](/ko/iot/authentication/#장치-자격-증명은-쓰기-전용입니다)에 있습니다. Gateway가 가진 다른 모든 자격 증명도 마찬가지입니다. 설정에는 `set` 또는 `not set`이 표시되고, 진단 정보는 나가는 MCP 대상에서 자격 증명을 제거하며, 로그인이 건네주는 토큰 하나를 제외하면 이 API는 비밀번호 해시나 세션 토큰을 돌려주지 않습니다.
+장치를 저장할 때 자리표시자를 보내거나(또는 키를 빼면) 저장된 값이 유지됩니다. 새 값을 보내면 교체되고, `""`나 `null`을 보내면 지워집니다. 새 장치는 자리표시자로 저장할 수 없습니다. 유지된 자격 증명으로 장치를 다른 호스트로 옮기는 저장은 거부되므로, 저장된 비밀번호를 다른 사람의 리스너로 가져갈 수 없습니다. 전체 규칙은 [인증과 사용자](/ko/iot/authentication/#장치-자격-증명은-쓰기-전용입니다)에 있습니다. Gateway가 보관하는 다른 모든 자격 증명도 마찬가지입니다. 설정은 `set` 또는 `not set`으로 표시하고, 진단은 나가는 MCP 대상에서 자격 증명을 지우며, 이 API는 로그인이 건네주는 것 외에는 비밀번호 해시나 세션 토큰을 돌려주지 않습니다.
 
 ### camelCase, 단 snake_case인 곳은 예외
 
@@ -427,6 +431,8 @@ HotLoop은 하나의 코드베이스에서 IoT, Edge, Gateway, Relay로 제공�
 | `GET` | `/api/dashboards/{id}/export` | `dashboards.read` | all |
 | `POST` | `/api/dashboards/import` | `dashboards.write` | all |
 | `POST` | `/api/dashboards/import/perspective` | `dashboards.write` | all |
+| `GET` | `/api/screen-templates` | `dashboards.write` | all |
+| `GET` | `/api/screen-templates/{id}` | `dashboards.write` | all |
 | `GET` | `/api/panels` | `dashboards.read` | all |
 | `GET` | `/api/panels/compile` | `dashboards.read` | all |
 | `GET` | `/api/scripts` | `scripts.read` | all |
@@ -665,7 +671,7 @@ OPC UA 서버 로그인을 위해 사용자에 연결된 모든 X.509 인증서�
 
 ### `DELETE /api/users/{username}/certificates/{thumbprint}`
 
-인증서를 잊습니다. 다시 연결하면 다시 동작합니다. 이 사용자의 것이 아니면 `404`입니다. 사용자를 삭제하면 그 인증서도 삭제됩니다.
+인증서를 삭제합니다. 같은 인증서를 다시 붙이면 다시 동작합니다. 이 사용자의 것이 아니면 `404`이며, 사용자를 삭제하면 그 인증서도 삭제됩니다.
 
 ## 상태와 진단
 
@@ -689,7 +695,7 @@ OPC UA 서버 로그인을 위해 사용자에 연결된 모든 X.509 인증서�
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.33.1"
+  "version": "4.34.6"
 }
 ```
 
@@ -843,7 +849,7 @@ AI 정의 작성기입니다. `document`(PDF 또는 텍스트 파일) 또는 `te
 
 ### `DELETE /api/devices/{id}`
 
-장치와 그 태그, 태그의 엔티티를 삭제합니다. **이력은 보존됩니다.** `{"deleted":"tank-farm"}` 또는 `404`.
+장치와 그 태그, 엔티티를 삭제하며, **이력은 그대로 남습니다.** `{"deleted":"tank-farm"}`를 돌려주고, 없으면 `404`입니다.
 
 ### `POST /api/devices/{id}/enabled`
 
@@ -1346,7 +1352,7 @@ mDNS, SSDP, DHCP로 공장 네트워크에서 들린 장치와, 각 장치에 �
 
 ## MQTT 브로커
 
-HotLoop 자체 브로커가 아닌, 디스커버리가 수신하는 브로커입니다. 공장의 Mosquitto나 Zigbee2MQTT 장비가 가져온 브로커 등입니다. [MQTT 디스커버리](/ko/iot/mqtt-discovery/#다른-브로커)를 참고하십시오. 비밀번호는 장치 자격 증명 키(`HOTLOOP_SECRET_KEY_FILE`)로 봉인되며 응답으로 돌려주지 않습니다. `passwordSet`은 저장된 것이 있는지, `passwordProblem`은 저장된 것을 열 수 없는 이유를 알려 줍니다. 모든 변경은 로그에 남고 즉시 적용되며, 그 브로커의 리스너와 장치가 다시 연결됩니다.
+디스커버리가 듣는, HotLoop 자체가 아닌 브로커입니다. 공장의 Mosquitto나 Zigbee2MQTT 박스가 가져온 브로커 같은 것입니다. [MQTT 디스커버리](/ko/iot/mqtt-discovery/#hotloop-자체가-아닌-브로커-사용하기)를 참고하세요. 이 브로커의 비밀번호는 장치 자격 증명 키(`HOTLOOP_SECRET_KEY_FILE`)로 봉인되며 응답에 나오지 않습니다. `passwordSet`은 저장된 것이 있는지, `passwordProblem`은 저장된 것을 열 수 없는 이유를 알려 줍니다. 모든 변경은 로그에 남고 즉시 적용됩니다. 그 브로커의 리스너와 장치가 다시 연결됩니다.
 
 ### `GET /api/mqtt/brokers`
 
@@ -1415,7 +1421,7 @@ HotLoop 자체 브로커가 아닌, 디스커버리가 수신하는 브로커입
 
 저장된 태그를 응답합니다. `writable: true`로 저장하면 그대로 로그에 남습니다. 태그를 활성화하는 것은 안전에 관한 결정이므로 이름이 함께 기록됩니다. 태그의 엔티티는 응답 전에 만들거나 갱신되므로, 클라이언트는 바로 요청할 수 있습니다.
 
-아무도 수락하지 않은 발견된 장치의 태그는 활성화할 수 없습니다. `400`, "accept the device first"입니다. [MQTT 디스커버리](/ko/iot/mqtt-discovery/#명령)를 참고하십시오.
+아무도 수락하지 않은 디스커버리 장치의 태그는 무장할 수 없습니다. `400`, "먼저 장치를 수락하세요"입니다. [MQTT 디스커버리](/ko/iot/mqtt-discovery/#명령은-포인트마다-활성화하십시오)를 참고하세요.
 
 ### `DELETE /api/tags/{device}/{name}`
 
@@ -2388,6 +2394,14 @@ Home Assistant 백업을 가져옵니다. 그 자동화, 스크립트, 씬은 Ho
 ```
 
 빠진 참조는 첫 번째만이 아니라 모두 나열됩니다. `kind`는 `file`(화면 파일이 아님, 잘못된 형식, 이 빌드가 읽는 것보다 새로운 형식 버전, 또는 모르는 필드), `screen`(Glass 화면 자체의 규칙: 잘못된 카드, 존재하지 않는 역할, 너무 큼), `tag`, `entity`, `script`, `recipe`, `device`, `equipment`, `writable`(쓸 수 없는 태그의 버튼 또는 설정값), `assignment`(다른 Glass 화면이 가진 화면 이름 또는 역할의 홈), `exists`(id가 이미 쓰임) 중 하나입니다. 문제가 하나라도 있는 가져오기는 아무것도 저장하지 않습니다. `400`이며, 문제가 `exists`나 `assignment`뿐이면 같은 보고서와 함께 `409`입니다. 성공은 `201`이고, 기존 것을 교체하면 `200`이며 보고서와 저장된 `dashboard`가 함께 옵니다. 주체 `dashboard:<id>`에 대한 `config` 이벤트로 기록됩니다.
+
+### `GET /api/screen-templates`
+
+HotLoop에 화면 파일로 함께 제공되는 Glass 화면을 id별로 보여 줍니다. 라인의 운영자 화면, 기계의 정비 화면, EmberNET App Store의 Prometheus 앱을 읽는 컨테이너 사용량 화면입니다. 각 항목에는 `id`, `name`, `description`, `cards`, `tags`(읽는 대상), `writes`(그중 버튼이나 설정값이 쓰는 태그 수)가 있습니다. `dashboards.write`가 필요합니다. 현장에는 아무것도 배치되지 않습니다. SCREEN-TEMPLATES.md를 참고하세요.
+
+### `GET /api/screen-templates/{id}`
+
+템플릿 하나를 화면 파일로 돌려줍니다. `<id>.hotloop-screen.json`이라는 이름의 첨부 파일이며 [`POST /api/dashboards/import`](#post-apidashboardsimport)에 바로 쓸 수 있습니다. 가져오기는 필요한 것을 읽고, 각 태그를 내 태그에 연결하게 해 주며, 만들어 둔 화면이 통과하는 모든 검사를 거쳐 저장합니다. 템플릿이 아닌 id는 `404`입니다.
 
 ### `POST /api/dashboards/import/perspective`
 

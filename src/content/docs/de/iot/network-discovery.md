@@ -3,19 +3,27 @@ title: "Netzwerk-Erkennung"
 description: "HotLoop lauscht per mDNS, SSDP und DHCP und zeigt, was im Werksnetz ist, und sendet nichts, solange Sie kein Netzwerk zum Sondieren angeben."
 ---
 
-HotLoop lauscht im Werksnetz und sagt Ihnen, was darin ist: den ESPHome-Knoten im Hof, den Shelly am Kompressor, den OPC-UA-Server an Linie 3, die UPnP-Box, die jemand angesteckt und vergessen hat, das Ding, das gerade eine Adresse angefragt hat. Jedes erscheint unter Devices, Discovered, unter den Geräten, die sich über MQTT angekündigt haben ([MQTT-Erkennung](/de/iot/mqtt-discovery/)), mit dem, was es ist und wie HotLoop mit ihm sprechen könnte.
+Ein Gerät, das jemand angesteckt und vergessen hat, ist das, das Sie um drei Uhr nachts erwischt. HotLoop hört das Werksnetz ab und sagt Ihnen, was darin ist:
 
-Dann entscheidet ein Mensch. Nichts, was im Netz gehört wird, wird je von selbst hinzugefügt, und nichts wird je scharfgeschaltet.
+* Der ESPHome-Knoten im Hof.
+* Der Shelly am Kompressor.
+* Der OPC-UA-Server an Linie 3.
+* Die UPnP-Box, an die sich keiner erinnert.
+* Das Ding, das gerade um eine Adresse gebeten hat.
 
-## Lauschen, nicht scannen
+Jedes erscheint unter Geräte, Entdeckt, unter den Geräten, die sich selbst über MQTT angekündigt haben ([MQTT-Erkennung](/de/iot/mqtt-discovery/)). Es kommt mit dem, was es ist und wie HotLoop mit ihm spricht.
 
-In einem OT-Netz, das Sie lesen, scannt man nicht. Ein Portscan hat schon mehr als eine SPS umgeworfen, die ein Paket beantwortete, das sie nie erwartet hatte, und »es ist ja nur Erkennung« tröstet um drei Uhr nachts niemanden. Deshalb sendet HotLoop standardmäßig überhaupt nichts:
+Dann entscheidet ein Mensch. Nichts, was im Netzwerk gehört wird, wird je von selbst hinzugefügt, und nichts wird je scharf geschaltet.
 
-- **mDNS** (an): Geräte kündigen ihre Dienste beim Start an, und jede Antwort auf die Frage von irgendjemandem geht per Multicast an das ganze Segment. Ein Handy, das eine App öffnet, oder ein Laptop, der einen Drucker sucht, fragt; HotLoop hört mit.
-- **SSDP** (an): UPnP-Geräte senden per Multicast `NOTIFY ssdp:alive`, wenn sie beitreten und danach alle paar Minuten. HotLoop hört auch diese mit.
-- **DHCP** (aus, siehe unten): Ein Gerät, das dem Netz beitritt, sendet per Broadcast eine Adressanfrage mit seiner MAC und meist seinem Namen.
+## Lauschen, nicht scannen: HotLoop sendet nichts, bis Sie ein Netzwerk eintragen
 
-Fragen ist **Sondieren**, und es wird pro Netz durch die Installation eingeschaltet, nie durch eine Schaltfläche:
+In einem OT-Netzwerk lesen Sie, Sie scannen nicht. Ein Portscan hat schon mehr als eine SPS umgeworfen, die ein Paket beantwortete, mit dem sie nie gerechnet hatte. „Es ist ja nur Erkennung“ ist um drei Uhr nachts kein Trost. Darum sendet HotLoop standardmäßig gar nichts:
+
+* **mDNS** (an): Geräte kündigen ihre Dienste beim Start an. Jede Antwort auf die Frage von irgendwem geht per Multicast an das ganze Segment. Ein Telefon, das eine App öffnet, oder ein Laptop, der einen Drucker sucht, fragt, und HotLoop hört mit.
+* **SSDP** (an): UPnP-Geräte senden per Multicast `NOTIFY ssdp:alive`, wenn sie beitreten, und danach alle paar Minuten. HotLoop hört auch diese mit.
+* **DHCP** (aus, siehe unten): Ein Gerät, das dem Netzwerk beitritt, sendet per Broadcast eine Anfrage nach einer Adresse. Die Anfrage trägt seine MAC und meist seinen Namen.
+
+Zu fragen heißt **Probing**. Die Bereitstellung schaltet es pro Netzwerk ein, und ein Knopf tut es nie:
 
 | Variable | Standard | <span class="sr-only">Details</span> |
 |---|---|---|
@@ -25,7 +33,14 @@ Fragen ist **Sondieren**, und es wird pro Netz durch die Installation eingeschal
 | `HOTLOOP_NETDISC_PROBE_NETWORKS` | leer | die Netze, für die das Sondieren an ist, als CIDRs: `10.20.0.0/24,192.168.7.0/24` |
 | `HOTLOOP_NETDISC_PROBE_INTERVAL` | `15m` | wie oft dort eine Sondierung läuft |
 
-In einem aufgeführten Netz sendet eine Sondierung eine mDNS-Frage für jeden Diensttyp und für die, die HotLoop kennt, fragt erneut nach jedem aufgetauchten Typ, sendet ein `M-SEARCH` per SSDP und liest die Beschreibung jedes UPnP-Geräts (Name, Hersteller und Modell) vom Gerät. In jedem anderen Netz sendet es nichts, und die Schaltfläche Probe now wird abgelehnt, wo nichts aufgeführt ist. Führen Sie die Netze auf, die Sie meinen: Ein /8 sind 16 Millionen Adressen, und HotLoop fragt dort, wenn Sie es ihm sagen.
+In einem eingetragenen Netzwerk tut ein Probe vier Dinge:
+
+* Es sendet eine mDNS-Frage für jeden Diensttyp, einschließlich der Typen, für die HotLoop einen Namen hat.
+* Es fragt erneut nach jedem Typ, der aufgetaucht ist.
+* Es sendet ein einzelnes SSDP-`M-SEARCH`.
+* Es liest die Beschreibung jedes UPnP-Geräts (Name, Hersteller und Modell) vom Gerät.
+
+In jedem anderen Netzwerk sendet es nichts, und der Knopf Probe now wird abgelehnt, wo nichts eingetragen ist. Tragen Sie die Netzwerke ein, die Sie meinen. Ein /8 sind 16 Millionen Adressen, und HotLoop fragt darauf, wenn Sie es ihm sagen.
 
 ## Womit es sprechen kann
 
@@ -40,52 +55,52 @@ In einem aufgeführten Netz sendet eine Sondierung eine mDNS-Frage für jeden Di
 | DHCP | ein Gerät, das eine Adresse anfragt: MAC, Hostname, Vendor Class | vermerkt es |
 | eine UDP-Suche auf 48899 (Probing an) | ein serieller Server: ein USR IoT USR-W610 (Schlüsselwort `www.usr.cn`, antwortet mit IP, MAC, MID und Version, nach Search in LAN im Handbuch des USR-W610) oder ein Hi-Flying-Modul wie das Elfin EW11 (`HF-A11ASSISTHREAD`, antwortet `ip,mac,model`, so wie es die Erkennung anderer Projekte nutzt) | erfasst ihn und legt kein Gerät an: HotLoop kann nicht wissen, was an der seriellen Leitung des Adapters hängt. Die Karte sagt, wie Sie das Gerät hinzufügen (Protokoll `serialdef`, Adresse `tcp://` oder `rfc2217://` und die Definition der Ausrüstung, siehe [Serielle und Textprotokoll-Geräte](/de/iot/serial-protocols/)) |
 
-»Vermerkt es« ist trotzdem einen Klick wert. In einem Werksnetz sollte jede Box eine sein, von der jemand weiß, und ein akzeptierter Fund ist eine Entscheidung mit Namen und Uhrzeit. Das nächste unbekannte Ding fällt auf.
+„Es festhalten“ ist trotzdem einen Klick wert. In einem Werksnetz sollte jede Box eine sein, von der jemand weiß. Ein akzeptierter Fund ist eine Entscheidung mit Namen und Zeit. Das nächste unbekannte Ding fällt auf.
 
-Eine Karte sagt, wann zwei Funde dieselbe Box sind: die mDNS-MAC eines ESPHome-Knotens und seine MQTT-Ankündigung, eine DHCP-Anfrage und ein mDNS-Host auf derselben Adresse.
+Eine Karte sagt, wenn zwei Funde dieselbe Box sind. Ein Beispiel ist die mDNS-MAC eines ESPHome-Knotens und seine MQTT-Ankündigung. Ein anderes ist eine DHCP-Anfrage und ein mDNS-Host an derselben Adresse.
 
-Akzeptieren schaltet nichts scharf. Ein Gerät, das durch das Akzeptieren entsteht, hat keine Tags, bis jemand sie auswählt, und jeder Punkt darauf ist schreibgeschützt, bis jemand ihn im Tag-Editor scharfschaltet, über dieselben Safe writes wie alles andere. Die Adresse im Vorschlag stammt aus der eigenen Ankündigung des Geräts, und der Dialog zeigt sie an, damit Sie prüfen können, ob es die Box ist, für die Sie sie halten.
+Akzeptieren schaltet nichts scharf. Ein Gerät, das das Akzeptieren anlegt, hat keine Tags, bis jemand welche auswählt. Jeder Punkt darauf ist schreibgeschützt, bis jemand ihn im Tag-Editor scharf schaltet. Das Scharfschalten läuft über dieselben Safe writes wie alles andere. Die Adresse im Vorschlag stammt aus der eigenen Ankündigung des Geräts. Der Akzeptieren-Dialog zeigt sie, damit Sie prüfen können, dass es die Box ist, für die Sie sie halten.
 
-**Ignore** blendet einen Fund aus und hält ihn ausgeblendet, wenn er wieder gehört wird. **Un-ignore** holt ihn zurück.
+**Ignore** blendet einen Fund aus und hält ihn ausgeblendet, wenn er wieder gehört wird. **Un-ignore** bringt ihn zurück.
 
-## Alles ist nicht vertrauenswürdig
+## Jedes Paket ist nicht vertrauenswürdig, darum wird jede Zeichenkette bereinigt
 
-Jeder, der ein Paket auf das Segment legen kann, kann behaupten, alles Mögliche zu sein. Deshalb:
+Jeder, der ein Paket auf das Segment legen kann, kann behaupten, alles Mögliche zu sein. Darum behandelt HotLoop alles davon als nicht vertrauenswürdig:
 
-- jede Zeichenkette wird gekürzt und von Steuerzeichen befreit, und der Bildschirm setzt sie als Text auf die Seite, nie als HTML;
-- eine UPnP-Beschreibung wird nur von der Adresse gelesen, von der die Ankündigung kam, nur in einem Sondierungsnetz, nie über eine Weiterleitung und nie mehr als 64 KiB. Ein gefälschtes `NOTIFY`, das `LOCATION` auf die Webseite einer SPS oder auf HotLoop selbst zeigen lässt, bewirkt, dass nichts abgerufen wird;
-- jeder Listener nimmt 500 Datagramme pro Sekunde an und verwirft und zählt den Rest;
-- der Bestand hält 1.024 Funde. Neue darüber hinaus werden verworfen und gezählt, bis sich jemand um einige gekümmert hat, und der Bildschirm sagt es;
-- eine Frage auf der Leitung ist die Frage von jemandem, keine Ankündigung: Die bekannten Antworten, die sie trägt, sind die Annahmen des Fragenden, und damit wird nichts gemacht.
+* Jede Zeichenkette wird gekürzt und von Steuerzeichen befreit. Der Bildschirm setzt sie als Text auf die Seite, nie als HTML.
+* Eine UPnP-Beschreibung wird nur von der Adresse gelesen, von der die Ankündigung kam. Sie wird nur in einem Probe-Netzwerk gelesen, nie über eine Weiterleitung und nie mehr als 64 KiB. Ein gefälschtes `NOTIFY`, das `LOCATION` auf die Webseite einer SPS oder auf HotLoop selbst richtet, bekommt nichts abgerufen.
+* Jeder Listener nimmt 500 Datagramme pro Sekunde an und verwirft und zählt den Rest.
+* Der Bestand hält 1.024 Funde. Neue darüber hinaus werden verworfen und gezählt, bis sich jemand um einige gekümmert hat, und der Bildschirm sagt es.
+* Eine Frage im Netz ist die Frage von jemandem und keine Ankündigung. Die bekannten Antworten, die sie trägt, sind die Annahmen des Fragenden, und daraus wird nichts gemacht.
 
-## Wo HotLoop sitzen muss, um etwas zu hören
+## HotLoop muss im Werkssegment sitzen, um etwas zu hören
 
-Multicast und Broadcast überqueren weder einen Router noch ein NAT noch ein Container-Netz. HotLoop hört das Segment, in dem es sitzt, und sonst nichts:
+Multicast und Broadcast überqueren keinen Router, kein NAT und kein Container-Netzwerk. HotLoop hört das Segment, in dem es sitzt, und nichts anderes:
 
-- **Eine Box im Werksnetz** (das Binary oder Podman mit `--network host`): hört alles.
-- **Kubernetes mit Pod-Netz**: hört nichts vom Werk. Der Bildschirm Discovered zeigt die Schnittstellen, auf denen es lauscht, so finden Sie es heraus. Geben Sie dem Pod `hostNetwork: true` oder eine zweite Schnittstelle im Werkssegment (Multus mit macvlan), dann hört es das Werk. Das Chart tut keines von beidem für Sie: Einen Pod ins Netz des Hosts zu setzen ist eine Entscheidung über den Knoten, kein Standard.
+* **Eine Box im Werksnetz** (das Binary oder Podman mit `--network host`) hört alles.
+* **Kubernetes mit einem Pod-Netzwerk** hört nichts vom Werk. Der Bildschirm Entdeckt zeigt die Schnittstellen, auf denen es lauscht, so erfahren Sie es. Geben Sie dem Pod `hostNetwork: true` oder eine zweite Schnittstelle im Werkssegment, und er hört das Werk. Die zweite Schnittstelle ist Multus mit macvlan. Das Chart tut beides nicht für Sie. Einen Pod ins Netzwerk des Hosts zu setzen ist eine Entscheidung über den Knoten und kein Standard.
 
-mDNS (5353) und SSDP (1900) sind gewöhnliche Ports über 1024 und brauchen daher keine Rechte. HotLoop teilt sie mit allem, was sie schon hält, einschließlich eines avahi-daemon auf dem Host.
+mDNS (5353) und SSDP (1900) sind gewöhnliche Ports über 1024, sie brauchen also keine Berechtigung. HotLoop teilt sie mit allem, was sie schon hält, auch mit einem avahi-daemon auf dem Host.
 
-## DHCP
+## DHCP braucht zwei Dinge, die ein Container nicht von Haus aus bekommt
 
-Machbar, ehrlich gesagt, aber es braucht zwei Dinge, die ein Container standardmäßig nicht bekommt, weshalb es aus ist:
+Das Lauschen auf DHCP ist machbar und standardmäßig aus, weil es zwei Dinge braucht:
 
-1. **Die Broadcasts des Werks.** Eine DHCP-Anfrage geht an 255.255.255.255, also muss HotLoop im Segment sein: Host-Netz oder eine Schnittstelle darin, wie oben.
-2. **UDP-Port 67**, der unter 1024 liegt. Das Image von HotLoop läuft als uid 65532. Geben Sie entweder dem Binary `CAP_NET_BIND_SERVICE` (`setcap cap_net_bind_service=+ep /hotloop`), oder setzen Sie das `net.ipv4.ip_unprivileged_port_start` des Hosts auf 67 oder weniger. In Kubernetes macht das Hinzufügen von `NET_BIND_SERVICE` zu den Capabilities eines Non-Root-Containers sie nicht von allein wirksam; das tun die Datei-Capability oder das Sysctl.
+1. **Die Broadcasts des Werks.** Eine DHCP-Anfrage geht an 255.255.255.255, HotLoop muss also im Segment sein. Das heißt Host-Netzwerk oder eine Schnittstelle darin, wie oben.
+2. **UDP-Port 67**, der unter 1024 liegt. Das Image von HotLoop läuft als uid 65532. Geben Sie entweder dem Binary `CAP_NET_BIND_SERVICE` mit `setcap cap_net_bind_service=+ep /hotloop`. Oder setzen Sie `net.ipv4.ip_unprivileged_port_start` des Hosts auf 67 oder niedriger. In Kubernetes macht das Hinzufügen von `NET_BIND_SERVICE` zu den Fähigkeiten eines Containers ohne Root sie nicht von selbst wirksam. Die Datei-Fähigkeit oder der sysctl tut das.
 
-Es braucht nie einen Raw-Socket oder einen privilegierten Container: Ein gewöhnlicher UDP-Socket auf Port 67 empfängt die Broadcasts. Es antwortet nie, bietet nie eine Adresse an, sendet nie ein Byte. Es teilt sich den Port, sodass ein DHCP-Server auf demselben Host, der ihn ebenfalls teilt, weiterläuft; einer, der den Port für sich allein hält, lässt den Listener von HotLoop scheitern, und der Bildschirm sagt warum, ohne den Server anzufassen.
+HotLoop braucht nie einen Raw-Socket oder einen privilegierten Container. Ein gewöhnlicher UDP-Socket auf Port 67 empfängt die Broadcasts. Er antwortet nie, bietet nie eine Adresse an und sendet nie ein Byte. Er teilt den Port, ein DHCP-Server auf demselben Host, der ihn ebenfalls teilt, arbeitet also weiter. Ein Server, der den Port für sich allein hält, lässt den Listener von HotLoop scheitern. Der Bildschirm sagt, warum, und der Server bleibt unberührt.
 
-Was es nicht sehen kann: Erneuerungen, die per Unicast an den Server gehen. HotLoop hört ein Gerät, wenn es beitritt, nicht jede Stunde danach.
+Das DHCP-Lauschen kann keine Verlängerungen sehen, die per Unicast an den Server gehen. HotLoop hört ein Gerät, wenn es beitritt, und nicht jede Stunde danach.
 
-## Mehrere Replikate
+## Mehrere Replikate teilen sich einen Listener
 
-Nur das Replikat, das die Sperre der Netzwerk-Erkennung hält, lauscht und sondiert; die anderen versuchen es alle 30 Sekunden erneut, sodass eines übernimmt, wenn der Halter ausfällt. Zwei, die sondieren, würden jedes Gerät zweimal fragen.
+Nur das Replikat, das die Sperre der Netzwerkerkennung hält, lauscht und probt. Die anderen versuchen es alle 30 Sekunden erneut, damit eines übernimmt, wenn der Halter ausfällt. Zwei, die proben, würden jedes Gerät doppelt fragen.
 
-## Backups
+## Sicherungen behalten, wer was akzeptiert oder ignoriert hat
 
-`net_finds` und `net_finds_adapters` sind in jedem Backup. Die seriellen Server haben eine eigene Tabelle. Sie halten fest, was gehört wurde und wer was angenommen oder ignoriert hat. Die Entscheidungen sind der Teil, den das Netz nie wieder sagt.
+`net_finds` und `net_finds_adapters` sind in jeder Sicherung, und die seriellen Server haben eine eigene Tabelle. Beide halten, was gehört wurde und wer was akzeptiert oder ignoriert hat. Die Entscheidungen sind der Teil, den das Netzwerk nie wieder sagt.
 
-## Wie es getestet wird
+## Die Erkennung lief in echten Netzwerken gegen echte Melder
 
-Die Erkennung wurde in echten Netzen gegen echte Ankündiger betrieben, ESPHome-, Shelly- und OPC-UA-Knoten, einen UPnP-Medienserver und DHCP-Clients, und am 2026-11-17 auf echter Hardware.
+Die Erkennung ist in echten Netzwerken gegen echte Melder gelaufen. Die Melder waren ESPHome-, Shelly- und OPC-UA-Knoten, ein UPnP-Medienserver und DHCP-Clients. Sie lief auch auf Bare Metal, am 2026-11-17.

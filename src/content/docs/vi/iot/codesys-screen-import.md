@@ -3,30 +3,34 @@ title: "Nhập màn hình CODESYS"
 description: "Xuất một trực quan hóa CODESYS từ IDE và nhập nó thành màn hình HotLoop trên các biến của PLC, với các phần tử không đặt được liệt kê trước tiên."
 ---
 
-Người vận hành của bạn đã có sẵn một màn hình CODESYS. Hãy xuất nó từ IDE, nhập vào HotLoop, và nó mở ra như một màn hình HotLoop trên các biến của cùng PLC đó. Đây là con đường rời khỏi WebVisu: PLC vẫn chạy chương trình của nó, HotLoop đọc nó qua trình kết nối OPC UA, và màn hình thuộc về HotLoop. HotLoop for CODESYS chạy Edge, nên đây cũng là phần nhập của nó.
+:::note[Sắp có gì nữa]
+Trang này còn nói về một vài thứ mới hơn HotLoop core 4.33.1, bản phát hành mới nhất. Một số phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết cái gì đã thay đổi.
+:::
 
-## Cách dùng
+Operator của bạn đã biết màn hình CODESYS của họ, nên nó đi cùng bạn. Xuất nó từ IDE và nhập vào HotLoop. Nó mở ra như màn hình HotLoop trên các biến của cùng PLC. Đây là đường rời WebVisu. PLC tiếp tục chạy chương trình của nó trong khi HotLoop đọc nó qua kết nối OPC UA, và màn hình là của HotLoop. HotLoop for CODESYS chạy Edge, nên đây cũng là cách nhập của nó.
 
-Trong CODESYS IDE, chọn trực quan hóa trong cây dự án và dùng **Project, Export** (kiểu xuất gốc của CODESYS, một tệp `.export`). Không phải **Export PLCopenXML**: tệp đó không có trực quan hóa nào, và HotLoop sẽ báo như vậy nếu bạn chọn nó.
+## Xuất màn hình, nhập tệp, và đọc những gì nó tìm thấy trước khi lưu bất cứ gì
 
-Trên màn hình Glass, chọn **Nhập**, chọn tệp `.export`, rồi **Đọc tệp**. Nó cho bạn biết:
+Trong CODESYS IDE, chọn visualization trong cây dự án và dùng **Project, Export**. Đó là xuất gốc của CODESYS, một tệp `.export`. Hãy bỏ qua **Export PLCopenXML**, vì tệp đó không có visualization. HotLoop nói vậy nếu bạn chọn nó.
+
+Trên màn hình Glass, chọn **Import**, chọn tệp `.export`, và chọn **Read the file**. Nó cho bạn biết:
 
 * trực quan hóa mà nó tìm thấy (tệp có nhiều trực quan hóa sẽ hỏi bạn chọn cái nào),
-* mọi tag mà màn hình đọc mà bản cài đặt này chưa có. Các biến đến dưới dạng `plc/<GVL>.<variable>`: ánh xạ thiết bị `plc` tới thiết bị HotLoop mà PLC đang nối vào và mọi tag chuyển cùng lúc, hoặc ánh xạ từng tag một,
-* **đáng xem lại**: mọi phần tử nó không đặt được lên màn hình, kèm lý do, trước khi lưu bất cứ thứ gì.
+* mọi tag mà màn hình đọc mà bản cài này không có. Các biến đến dưới dạng `plc/<GVL>.<variable>`, nên hãy ánh xạ thiết bị `plc` tới thiết bị HotLoop và mọi tag chuyển cùng lúc. Bạn có thể ánh xạ từng tag một thay vào đó,
+* **worth a look**: mọi phần tử nó không đặt lên màn hình, kèm lý do, trước khi bất cứ gì được lưu.
 
-Không có gì được lưu cho đến khi không còn gì vướng. Việc nhập cần `dashboards.write`, và một nút hay một giá trị đặt trên tag không được đánh dấu là ghi được sẽ bị từ chối ở đây, giống như khi dựng màn hình, nên màn hình không bao giờ có một điều khiển mà cổng sẽ từ chối.
+Không gì được lưu cho đến khi không còn gì cản. Việc nhập cần `dashboards.write`. Nút hoặc setpoint trên tag không ghi được bị từ chối, như khi dựng. Vì vậy màn hình không bao giờ có điều khiển mà cổng sẽ từ chối.
 
-Qua API là `POST /api/dashboards/import` với `codesys` (nội dung của tệp) thay cho `file`, và `visualization` để chọn một trong nhiều:
+Qua API đó là `POST /api/dashboards/import`. Gửi `codesys` (nội dung tệp) thay cho `file`, và `visualization` để nêu tên một trong nhiều cái:
 
 ```json
 {"codesys": "<ExportFile>...", "visualization": "Overview", "dryRun": true,
  "remap": {"devices": {"plc": "line-3"}}}
 ```
 
-Báo cáo có các mục quen thuộc `problems`, `warnings` và `remapped`, cùng một `conversion` với `mapped` (mỗi phần tử và nó đã trở thành gì) và `unmapped` (mỗi phần tử và vì sao không).
+Báo cáo có `problems`, `warnings` và `remapped` thông thường. Nó thêm một `conversion` với `mapped` (mỗi phần tử và nó đã thành gì) và `unmapped` (mỗi phần tử và vì sao không).
 
-## Những gì được chuyển sang
+## Mỗi phần tử giữ vị trí của nó, và phần lớn hộp công cụ chuyển sang
 
 | Phần tử CODESYS | Trong HotLoop |
 |---|---|
@@ -40,37 +44,41 @@ Báo cáo có các mục quen thuộc `problems`, `warnings` và `remapped`, cù
 | Biến **Invisible** của một phần tử (`bInvisible`), hoặc của nhóm của nó | một quy tắc `show` trên ký hiệu: nó chỉ được vẽ khi biến cho biết phần tử sẽ hiển thị (`NOT x` đảo lại) |
 | Biến **Toggle color** của một phần tử | một quy tắc `colors` trên ký hiệu: khi biến bật, nó được tô bằng tông gần nhất với màu báo động riêng của phần tử (đỏ là `bad`, vàng và cam là `warn`, xanh dương là `info`, xanh lá là `ok`; một phần tử không có màu báo động riêng là `bad`, vì khung báo động mặc định của CODESYS màu đỏ) |
 
-Mỗi phần tử giữ nguyên vị trí theo điểm ảnh: trang là thẻ biểu tượng, được vẽ như một hình được co giãn, nên màn hình giữ nguyên hình dạng ở mọi kích thước và trên điện thoại.
+Mỗi phần tử giữ vị trí pixel của nó. Trang là thẻ ký hiệu, vẽ thành một hình được co giãn. Nhờ vậy màn hình giữ hình dạng ở mọi kích cỡ và trên điện thoại.
 
-## Phần còn lại sang như thế nào
+## Những gì không chuyển sang được liệt kê trong việc nhập, mỗi cái một dòng
 
-Được nêu trong lúc nhập, mỗi thứ một dòng, không bao giờ bị bỏ lặng lẽ:
+Không gì bị bỏ lặng lẽ. Việc nhập liệt kê từng cái sau đây kèm lý do, để bạn biết chính xác cần đặt bằng tay những gì:
 
-* **Các phần tử không có ký hiệu HotLoop** (một vết, một bảng, một thanh trượt, một phần tử ảnh và phần còn lại của hộp công cụ) được liệt kê kèm lý do, nên bạn đặt một thẻ HotLoop cho mỗi cái.
-* **Một biến là biểu thức** (`Temp * 2`, `a AND b`, một phần tử mảng): HotLoop hiển thị một tag, nên hãy thêm tag cho biểu thức và trỏ một ô hiển thị vào đó.
-* **Biến ẩn hoặc đổi màu trên một hình được vẽ vào ảnh nền** (một đường ống, một bình, một khung): ảnh chỉ là một, nên hình vẫn được vẽ và giữ màu, và phần nhập nói điều đó kèm biến.
-* **Mọi thiết lập khác do giá trị PLC điều khiển** (biến màu cho nền, khung hoặc chữ, một chuyển động, một nhấp nháy, một danh sách chữ): ký hiệu sang như đã vẽ, và quy tắc được báo khi biến của nó là biến đơn giản.
-* **Đường cong bezier** được vẽ thành các đoạn thẳng giữa các điểm, và phần tử bị xoay giữ nguyên vị trí và được vẽ không xoay.
-* **Kích thước trang**, mà tệp xuất không giữ: trang lớn bằng phần tử ngoài cùng cộng một lề.
+* **Phần tử không có ký hiệu HotLoop** được liệt kê kèm lý do, để bạn đặt một thẻ HotLoop cho mỗi cái. Điều đó gồm trace, bảng, slider, phần tử hình ảnh và phần còn lại của hộp công cụ.
+* **Biến là một biểu thức** (`Temp * 2`, `a AND b`, một phần tử mảng). HotLoop hiển thị một tag, nên hãy thêm tag cho biểu thức và trỏ một ô hiển thị vào nó.
+* **Biến ẩn hoặc biến màu toggle trên hình vẽ vào ảnh nền** (ống, bình, khung). Ảnh là một hình, nên hình vẽ vẫn được vẽ và giữ màu của nó. Việc nhập nói vậy kèm tên biến.
+* **Mọi cài đặt khác do giá trị PLC điều khiển** đều được liệt kê. Điều đó gồm biến màu tô, khung hoặc văn bản, chuyển động, nhấp nháy và danh sách văn bản. Ký hiệu được vẽ như cũ, và quy tắc được báo cáo khi biến của nó là biến thường.
+* **Đường cong bezier** được vẽ thành các đoạn thẳng giữa các điểm của nó. Phần tử xoay giữ vị trí và được vẽ không xoay.
+* **Kích thước trang**, mà bản xuất không có. Trang lớn bằng phần tử ngoài cùng, cộng thêm lề.
 * **Chữ dài hơn 40 ký tự** bị cắt, và mặt đồng hồ sang dưới dạng số.
 
-Kiểu chữ, phông chữ và màu của phong cách CODESYS là của HotLoop: màn hình theo giao diện của HotLoop.
+Các kiểu chữ, phông và màu của phong cách CODESYS là của HotLoop: màn hình theo giao diện của HotLoop.
 
-## Cách nó đọc tệp
+## Cách nó đọc tệp, để không màn hình nào được nhập là đầy đủ khi nó không phải
 
-CODESYS ghi tài liệu rằng bản xuất gốc tồn tại và là XML, nhưng không ghi trong đó có gì. Bộ đọc ở đây theo những gì chính IDE ghi ra (CODESYS 3.5 SP22, Visualization 4.10): mỗi phần tử lưu cài đặt của nó dưới dạng danh sách các thành viên có đánh số, và số đó là CRC-32 của đường dẫn thành viên trong mô tả của phần tử, chẳng hạn `m_StaticPosition.iX`, mà IDE cài đặt ngay bên cạnh nó. Các cây phần tử của chính IDE liệt kê mọi đường dẫn kèm id của nó (`ITypeNode.CompletePath` và `CRCIdNumber`); các id của biến ẩn (`m_pStateVariables..State.bInvisible`, 2880254039) và biến đổi màu (`m_pColorVariables..ToggleColor`, 1999528970) lấy từ đó, và id đầu là id mà ví dụ Refrigerator của CODESYS dùng để lưu `NOT Glob_Var.DoorOpen` của nhóm nó. Các bài kiểm thử chứa giá trị đọc từ bản xuất của chính IDE. Ví dụ Refrigerator của chính CODESYS (Live_Visu của nó, xuất từ IDE) được nhập với 23 trong 27 phần tử được đặt; 4 phần tử được báo cáo là các đa giác có nhóm bị biến cửa ẩn đi, và chúng nằm lại trong ảnh nền (được nói khi nhập, mỗi cái kèm lý do). Một cài đặt mang biến mà không đọc được sẽ được báo cáo như trên, nên một màn hình không bao giờ được nhập như đầy đủ khi nó không đầy đủ.
+CODESYS ghi rõ bản xuất gốc tồn tại và là XML. Nó không ghi rõ bên trong tệp có gì. Trình đọc ở đây theo những gì chính IDE viết ra (CODESYS 3.5 SP22, Visualization 4.10). Mỗi phần tử lưu cài đặt của nó dưới dạng danh sách các thành viên được đánh số. Số đó là CRC-32 của đường dẫn thành viên trong mô tả của phần tử, như `m_StaticPosition.iX`.
 
-## Bước tiếp theo
+Các cây phần tử của chính IDE liệt kê mọi đường dẫn cùng id của nó (`ITypeNode.CompletePath` và `CRCIdNumber`). Id của hai biến đến từ đó: 2880254039 cho biến ẩn (`m_pStateVariables..State.bInvisible`), và 1999528970 cho biến màu toggle (`m_pColorVariables..ToggleColor`). Cái đầu là id mà ví dụ Refrigerator của CODESYS lưu `NOT Glob_Var.DoorOpen` của nhóm nó.
 
-Mở màn hình, đối chiếu các ô hiển thị với nhà máy, và đặt các thẻ giá trị đặt và thẻ nút ở nơi người vận hành của bạn mong đợi. Một màn hình bạn dựng bằng tay và một màn hình bạn nhập là như nhau từ đây: nó xuất ra thành [tệp màn hình](/vi/iot/screen-file/), có phiên bản mới mỗi lần lưu, và chuyển sang bản cài đặt khác theo cùng cách.
+Trình đọc được kiểm tra với các giá trị đọc từ bản xuất của chính IDE. Ví dụ Refrigerator của CODESYS, Live_Visu của nó, nhập với 23 trên 27 phần tử được đặt. 4 cái nó báo là các đa giác mà nhóm của chúng bị biến cửa ẩn đi. Chúng ở lại trong ảnh nền, mỗi cái được nêu trong việc nhập kèm lý do. Cài đặt mang biến mà không được đọc sẽ được báo như trên, nên màn hình không bao giờ được nhập là đầy đủ khi nó không phải.
 
-## Hình hiển thị TwinCAT (.TcVIS)
+## Kiểm tra số đọc với nhà máy và đặt điều khiển nơi operator mong đợi
 
-Một tệp `.TcVIS` của TwinCAT là cùng hình hiển thị đó trong XML lưu trữ đối tượng của IDE, với cùng các loại phần tử và cùng id thành viên, nên nó đi qua cùng bộ chuyển đổi. Đã kiểm tra với ví dụ PackML thật của TwinCAT.
+Mở màn hình và kiểm tra số đọc với nhà máy. Đặt các thẻ setpoint và nút nơi operator của bạn mong đợi. Màn hình bạn dựng bằng tay và màn hình bạn nhập là cùng một thứ từ đây. Nó xuất ra dưới dạng [tệp màn hình](/vi/iot/screen-file/) và có phiên bản ở mỗi lần lưu. Nó sang bản cài khác theo cùng cách.
 
-- Nút: mỗi phép gán đơn giản trong hành động đầu vào của một nút (`X := 5`, `X := TRUE`, `X := E_PMLCommand.ePMLCommand_Start`) trở thành một thẻ nút ghi giá trị đó vào X, và chú thích được chuyển sang làm nhãn. Một đầu vào Toggle đã cấu hình trở thành cặp nút bật và tắt. Mã nhiều hơn một phép gán (một điều kiện, một lời gọi, phép tính) được báo cáo cùng văn bản của nó.
-- Kiểu liệt kê: các thành viên OMAC PackML (`E_PMLCommand`, `E_PMLUnitMode`) đã được biết, với các số từ cấu hình PackML_HMI_Example của Beckhoff và khai báo `E_PMLUnitMode` của SPT-Libraries. Mọi kiểu liệt kê khác đi vào `enums` của lần nhập (`{"E_Own.eOwn_Go": 7}`). Một thành viên không có số đã biết được ghi bằng tên của nó và báo cáo nói rõ điều đó.
-- Biểu thức: biến của một đèn và một biến ẩn có thể là phép so sánh một tag với một số, TRUE, FALSE hoặc một thành viên kiểu liệt kê (`=`, `<>`, `<`, `<=`, `>`, `>=`), NOT, AND và OR, có dấu ngoặc. Chúng trở thành một quy tắc của ký hiệu (xem DASHBOARDS.md: quy tắc `lit` của đèn, các quy tắc `show` và `colors` của ký hiệu, có thể kết hợp quy tắc bằng `all` và `any`). Phép so sánh hai tag, phép tính và các lời gọi không thể diễn đạt và được báo cáo cùng phần không làm được.
-- Khung: một khung hiển thị một hình hiển thị khác. Hãy gửi các tệp khác của dự án cùng với tệp đầu tiên (`codesysRelated` trong API; trong hộp thoại, chọn nhiều tệp và tệp đầu là màn hình). Hình hiển thị của khung được đặt vào trong khung, với mỗi đầu vào nó nhận được gắn với biến được trao cho khung (`HMI` của V_Module trở thành `MAIN.VFFSDemo.Sealer.PackMLBaseModule_HMI`). Một khung có hình hiển thị không nằm trong các tệp được báo cáo cùng tên của nó.
+## Đưa màn hình TwinCAT .TcVIS sang theo cùng cách
 
-Bộ PackML (V_Main cùng V_Module và V_MachineModule): 60 phần tử được ánh xạ, không có phần tử nào chưa ánh xạ.
+Tệp TwinCAT `.TcVIS` là cùng visualization đó trong XML kho đối tượng của IDE. Nó có cùng các loại phần tử và cùng id thành viên, nên đi qua cùng bộ chuyển đổi. Nó được kiểm tra với ví dụ TwinCAT PackML thật (Beckhoff-USA-Community/PackML_PLC_Example, MIT), với ba màn hình của nó.
+
+- Nút: mọi phép gán thuần trong hành động đầu vào của nút trở thành thẻ nút ghi giá trị đó vào X. Ví dụ là `X := 5`, `X := TRUE` và `X := E_PMLCommand.ePMLCommand_Start`. Chú thích chuyển sang làm nhãn. Đầu vào Toggle được cấu hình trở thành cặp nút, bật và tắt. Mã nhiều hơn một phép gán (điều kiện, lời gọi, số học) được báo cáo kèm văn bản của nó.
+- Enum: các thành viên OMAC PackML (`E_PMLCommand`, `E_PMLUnitMode`) đã được biết. Số của chúng lấy từ cấu hình PackML_HMI_Example của Beckhoff và khai báo `E_PMLUnitMode` của SPT-Libraries. Mọi enum khác đi vào `enums` của việc nhập (`{"E_Own.eOwn_Go": 7}`). Thành viên không có số đã biết được ghi bằng tên, và báo cáo nói vậy.
+- Biểu thức: biến của đèn báo và biến ẩn có thể so sánh một tag với một số, TRUE, FALSE hoặc một thành viên enum. Các toán tử là `=`, `<>`, `<`, `<=`, `>` và `>=`. Chúng cũng có thể dùng NOT, AND và OR, với dấu ngoặc. Chúng trở thành quy tắc ký hiệu. Xem DASHBOARDS.md cho quy tắc `lit` của đèn báo và các quy tắc `show` và `colors` của ký hiệu, có thể kết hợp quy tắc bằng `all` và `any`. So sánh hai tag, số học và lời gọi được báo cáo kèm phần mà quy tắc không nói được.
+- Frame: frame hiển thị một visualization khác, nên hãy gửi các tệp khác của dự án cùng tệp đầu. Trong API đó là `codesysRelated`, và trong hộp thoại bạn chọn nhiều tệp và tệp đầu là màn hình. Visualization của frame được đặt vào frame, và mỗi đầu vào nó nhận được gắn với biến đã đưa cho frame. Vì vậy `HMI` của V_Module trở thành `MAIN.VFFSDemo.Sealer.PackMLBaseModule_HMI`. Frame có visualization không nằm trong các tệp được báo cáo kèm tên.
+
+Bộ PackML (V_Main với V_Module và V_MachineModule) ánh xạ 60 phần tử, và không cái nào bị bỏ lại chưa ánh xạ.

@@ -1,23 +1,27 @@
 ---
 title: "Pilotes natifs d'une passerelle PLC"
-description: "Un gateway d'automates avec vingt pilotes natifs : gateway OPC UA, gateway Modbus TCP, MQTT Sparkplug B, gateway EtherNet/IP, S7comm, MTConnect et HTTP."
+description: "Une passerelle d'automate avec vingt et un pilotes natifs : passerelle OPC UA, Modbus TCP, MQTT Sparkplug B, EtherNet/IP, S7comm, MTConnect et HTTP."
 ---
 
-Ce document dit exactement ce que parle la passerelle, jusqu'où chaque pilote a été vérifié et que faire pour tout le reste. C'est la première chose à lire, et celle à laquelle se fier quand quelque chose la contredit.
+:::note[Couvre aussi ce qui arrive]
+Une partie de cette page est plus récente que HotLoop core 4.33.1 : les [notes de version](/fr/releases/) disent ce que contient votre installation.
+:::
 
-La liste des protocoles natifs est dérivée des pilotes compilés dans le binaire : `/api/protocols`, l'écran Protocoles et l'outil MCP `describe_protocol` lisent tous le même registre. Le catalogue ne peut pas annoncer un protocole que le binaire n'a pas.
+Connectez les équipements que vous exploitez déjà, et sachez avant de commencer exactement ce que le gateway parle et jusqu'où chaque driver a été vérifié. Cette page dit aussi quoi faire pour tout le reste. Lisez-la d'abord, et croyez-la quand quelque chose la contredit.
+
+La liste des protocoles natifs vient des drivers compilés dans le binaire. `/api/protocols`, l'écran Protocoles et l'outil MCP `describe_protocol` lisent tous le même registre : le catalogue ne peut donc pas annoncer un protocole que le binaire n'a pas.
 
 ## Logiciel de passerelle EtherNet/IP pour l'atelier
 
-Amenez les tags EtherNet/IP dans le même espace de noms que Modbus, OPC UA et MQTT. [Essayez HotLoop gratuitement](/fr/iot/install/).
+Amenez les tags EtherNet/IP dans le même espace de noms que Modbus, OPC UA et MQTT. [Lancez une démo gratuite](https://hotloop.io/free-demo/).
 
 ## HotLoop est-il une passerelle PLC pour plus que Modbus ?
 
-Oui. HotLoop fournit vingt pilotes natifs, dont OPC UA, Modbus TCP et RTU, MQTT et Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP et SNMP. Chaque pilote indique contre quoi il a été testé. En tant que gateway d'automates, c'est un gateway Modbus TCP, un gateway OPC UA, un gateway MQTT Sparkplug B et un gateway Siemens S7 en un seul programme.
+Oui. HotLoop livre vingt et un pilotes natifs, dont OPC UA, Modbus TCP et RTU, MQTT et Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP et SNMP. Chaque pilote liste ce contre quoi il a été testé. Comme passerelle d'automate, c'est une passerelle Modbus TCP, OPC UA, MQTT Sparkplug B et Siemens S7 dans un seul programme.
 
 ## Pilotes natifs
 
-HotLoop parle nativement vingt protocoles, tous compilés dans un seul binaire : OPC UA, Modbus TCP/RTU, MQTT et Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP et REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, IEC 61850, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, Box health et les protocoles texte et série (un pilote pour chaque protocole qu'une définition décrit, voir [Équipements série et texte](/fr/iot/serial-protocols/)). Aucun plugin à installer et aucun pack de pilotes à acheter. Huit protocoles de plus (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen et FANUC FOCAS) arrivent par le [mode gateway](#tout-le-reste-le-mode-passerelle).
+HotLoop parle vingt et un protocoles en natif, tous compilés dans le binaire unique. Ce sont OPC UA, Modbus TCP/RTU, EtherNet/IP, S7comm, MTConnect, BACnet/IP et IEC 61850. Il y a aussi MQTT et Sparkplug B, OPC UA PubSub, HTTP et REST, et SNMP. UniFi Network, UniFi Protect, UniFi Access, Shelly, Firmata, ONVIF et Bambu Lab en font partie. CODESYS, Box health et les protocoles texte et série aussi. Un seul pilote couvre tout protocole qu'une définition décrit (voir [Appareils à protocole texte et série](/fr/iot/serial-protocols/)). Vous n'installez aucun plugin et n'achetez aucun pack de pilotes. Huit autres protocoles (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen et FANUC FOCAS) arrivent par le [mode passerelle](#tout-le-reste-le-mode-passerelle).
 
 ## Ce contre quoi chaque driver a été exécuté
 
@@ -31,11 +35,11 @@ Les fabricants diffèrent sur leurs valeurs par défaut : quels certificats et 
 
 Préférez celui-ci quand un appareil offre le choix. Il explore, il est correctement sécurisé et il s'abonne.
 
-Le pilote **s'abonne au lieu d'interroger**. Le serveur envoie une valeur quand elle change, à un rythme qu'il peut tenir, au lieu qu'un client lui pose la même question à chaque cycle sans savoir si quelque chose a bougé. Si un serveur refuse un abonnement, le pilote bascule sur des lectures groupées plutôt que de mettre l'appareil en échec.
+Le pilote **s'abonne au lieu d'interroger**. Le serveur envoie une valeur quand elle change, à une cadence qu'il peut tenir. Un client ne pose plus la même question à chaque scrutation sans savoir si quelque chose a bougé. Si un serveur refuse un abonnement, le pilote se rabat sur des lectures groupées plutôt que de faire échouer l'appareil.
 
-Il bascule aussi quand un abonnement ne livre rien du tout. Un serveur envoie la valeur courante de chaque nœud dans sa première publication et ne la renvoie plus tant qu'elle ne change pas : une première publication perdue donne donc une consigne lue comme mauvaise pendant toute la session. Si dix intervalles de publication passent (cinq secondes au minimum) sans aucune valeur de l'abonnement, le pilote journalise un avertissement, supprime l'abonnement et lit les tags à chaque interrogation jusqu'à la prochaine reconnexion de l'appareil. La bibliothèque cliente OPC UA sur laquelle ce pilote est construit peut démarrer sa boucle de publication en pause sur un hôte chargé et ne jamais envoyer de requête de publication ; c'est le cas pour lequel ceci existe.
+Il se rabat aussi quand un abonnement ne livre rien du tout. Un serveur envoie la valeur courante de chaque nœud dans sa première publication, puis plus jamais jusqu'à ce qu'elle change. Une première publication perdue veut donc dire une consigne qui lit mauvais tant que la session dure. Si dix intervalles de publication passent (cinq secondes au moins) sans valeur de l'abonnement, le pilote consigne un avertissement et supprime l'abonnement. Il lit alors les tags à chaque interrogation jusqu'à la prochaine reconnexion de l'appareil. La bibliothèque cliente OPC UA sur laquelle ce pilote est bâti peut démarrer sa boucle de publication en pause sur un hôte chargé et n'envoyer aucune requête de publication : c'est le cas pour lequel cela existe.
 
-Il bascule aussi quand un abonnement s'arrête après que des valeurs sont arrivées. La bibliothèque garde ses keep-alive pour elle, si bien qu'une boucle de publication arrêtée ressemble exactement à une usine où rien ne change. Quand un abonnement est resté silencieux pendant dix intervalles de publication (trente secondes au minimum), le pilote lit chaque nœud une fois et le compare à ce que l'abonnement a livré en dernier. Si un nœud diffère en valeur ou en qualité, le serveur retient quelque chose qu'il aurait envoyé : le pilote journalise donc un avertissement, supprime l'abonnement et lit à chaque interrogation jusqu'à la reconnexion de l'appareil. Si tout concorde, il continue et revérifie après le même silence. Un abonnement sain et silencieux coûte une lecture groupée toutes les trente secondes.
+Il se rabat aussi quand un abonnement s'arrête après l'arrivée de valeurs. La bibliothèque garde ses keep-alives pour elle : une boucle de publication arrêtée ressemble donc exactement à une usine où rien ne change. Quand un abonnement est resté silencieux pendant dix intervalles de publication (trente secondes au moins), le pilote lit chaque nœud une fois et le compare à ce que l'abonnement a livré en dernier. Si un nœud diffère en valeur ou en qualité, le serveur détient quelque chose qu'il aurait envoyé. Le pilote consigne alors un avertissement, supprime l'abonnement et lit à chaque interrogation jusqu'à la reconnexion de l'appareil. S'ils concordent, il continue et revérifie après le même silence. Un abonnement sain et silencieux coûte une lecture groupée toutes les trente secondes.
 
 **Adressez les nœuds par URI d'espace de noms.** Cela compte plus qu'il n'y paraît :
 
@@ -50,13 +54,13 @@ Une chaîne brute est refusée comme adresse. Lue comme `ns=0;s=Temperature`, un
 
 **Découvrir les tags déclare chaque tag du type que le serveur dit que le nœud contient** : Boolean devient `bool`, les types entiers gardent leur largeur (`int16`, `uint16`, `int32`, `uint32`, `int64`, `uint64` ; SByte et Byte passent à la taille supérieure), Float et Double deviennent `float`, et String, DateTime, LocalizedText et les autres types que le pilote lit comme du texte deviennent `string`. Un type que le serveur ne donne pas, ou sans meilleur nom (une énumération, une structure), reste `float`. Jusqu'au travail avec Ignition décrit plus bas, chaque tag découvert était `float`. Le pilote lisait quand même le texte d'un nœud String, mais le tag disait float, et le serveur OPC UA du Gateway lui-même publie un tag au type avec lequel il est déclaré : un client de ce serveur recevait donc `Bad_TypeMismatch`. Ignition a montré `System_Status` d'Emberburn exactement ainsi. Les tags importés avant la correction gardent leur type : passez à la main un tag de texte en `string`.
 
-Configuration : les options de sécurité, d'identité et de certificat sont décrites dans [OPC UA : sécurité et identifiants](#opc-ua-sécurité-et-identifiants). Les autres sont `subscribe`, `publishIntervalMs`, `samplingIntervalMs`, `queueSize`, `sessionTimeoutMs`, `browseMaxNodes`, `browseRoot` et `browseServerNodes`. Un nom d'option que le pilote ne connaît pas est une erreur qui liste ceux qu'il connaît, pas un réglage ignoré en silence : une faute de frappe dans `securityMode` se connecterait sans aucune sécurité et ressemblerait exactement à un appareil qui fonctionne.
+Configuration : les options de sécurité, d'identité et de certificat sont décrites sous [OPC UA : sécurité et identifiants](#opc-ua-sécurité-et-identifiants). Les autres sont `subscribe`, `publishIntervalMs`, `samplingIntervalMs`, `queueSize`, `sessionTimeoutMs`, `browseMaxNodes`, `browseRoot` et `browseServerNodes`. Un nom d'option que le pilote ne connaît pas est une erreur qui liste celles qu'il connaît. Ce n'est jamais un réglage ignoré en silence, car une faute de frappe dans `securityMode` se connecterait sinon sans aucune sécurité et ressemblerait exactement à un appareil qui fonctionne.
 
 **Découvrir les tags laisse de côté l'objet `Server` du serveur lui-même** (`i=2253`: son état, ses capacités, ses diagnostics, son tableau d'espaces de noms et sa configuration). Tout serveur OPC UA en a un, et cela peut représenter des centaines de variables mêlées à celles de l'usine. Mettez `browseServerNodes` à `true` sur l'appareil pour les récupérer, ou mettez `browseRoot` à `i=2253` pour regarder dedans; une exploration qui part de là le parcourt quand même.
 
 ### OPC UA : sécurité et identifiants
 
-Jusqu'à la 4.15.0, le pilote ne savait faire qu'une connexion anonyme et non sécurisée, et pas vers n'importe quel serveur conforme à la spécification : il ne demandait jamais au serveur quelles politiques de jeton d'identité il proposait, et envoyait donc un identifiant de politique de jeton vide, qu'un serveur conforme refuse. Cela incluait le serveur OPC UA de HotLoop lui-même. Le pilote découvre maintenant les endpoints du serveur, en choisit un qui correspond à l'appareil et renvoie l'identifiant de politique que cet endpoint a listé.
+Jusqu'à la 4.15.0, le pilote ne faisait que des connexions anonymes et non sécurisées, et il échouait contre tout serveur conforme à la spécification. Il ne demandait jamais au serveur quelles politiques de jeton d'identité il offrait : il envoyait donc un id de politique de jeton vide, qu'un serveur conforme refuse. Cela incluait le serveur OPC UA de HotLoop lui-même. Le pilote découvre maintenant les endpoints du serveur, en choisit un qui correspond à l'appareil et renvoie l'id de politique que cet endpoint a listé.
 
 #### Options de l'appareil
 
@@ -76,7 +80,7 @@ Un appareil sans aucune de ces options est ce qu'il a toujours été : anonyme,
 
 #### Comment le pilote choisit un endpoint
 
-Le pilote demande au serveur ses endpoints sur un canal non sécurisé, ce que la spécification oblige les serveurs à autoriser pour la découverte et qui ne transporte rien de secret, puisque la liste des endpoints est publique par conception. Il garde les endpoints dont le mode et la politique de sécurité correspondent à l'appareil et, parmi eux, la politique de jeton de l'identité de l'appareil (anonyme, ou nom d'utilisateur quand un `username` est défini). Le jeton d'identité qu'il envoie ensuite porte l'identifiant de politique que cet endpoint a listé ; il n'en envoie jamais un vide.
+Le pilote demande ses endpoints au serveur sur un canal non sécurisé. La spécification exige que les serveurs l'autorisent pour la découverte, et cela ne porte rien de secret, puisque la liste des endpoints est publique par conception. Il garde les endpoints dont le mode et la politique de sécurité correspondent à l'appareil, et parmi eux la politique de jeton pour l'identité de l'appareil (anonyme, ou nom d'utilisateur quand un `username` est défini). Le jeton d'identité qu'il envoie ensuite porte l'id de politique que cet endpoint a listé : il n'en envoie jamais un vide.
 
 - **Il ne sélectionne jamais `Basic128Rsa15` ni `Basic256`.** Toutes deux sont dépréciées par l'OPC Foundation. Cela vaut quand l'une a le niveau de sécurité le plus élevé de la liste, ce qui est la façon dont les serveurs les classent, et quand l'une est la seule chose que le serveur propose, auquel cas la connexion échoue avec une erreur qui le dit. Un appareil ne peut pas être configuré pour en utiliser une, et une politique de jeton qui chiffrerait un mot de passe avec l'une d'elles est refusée aussi. Le serveur de HotLoop lui-même propose les deux à côté des politiques modernes et ne peut pas les désactiver ; c'est donc exercé contre un vrai serveur, et les tests vérifient que l'URI d'aucune des deux n'apparaît dans ce que le pilote envoie.
 - **Quand l'appareil ne nomme aucune politique, il préfère `Basic256Sha256`, puis `Aes128_Sha256_RsaOaep`, puis `Aes256_Sha256_RsaPss`**, quel que soit le niveau de sécurité que le serveur leur donne. L'ordre dépend de leur compatibilité, pas de leur robustesse. Certains serveurs ne peuvent pas ouvrir un canal avec `Aes256_Sha256_RsaPss` et ferment la connexion sans dire pourquoi : elle n'est donc utilisée que lorsqu'un appareil la nomme.
@@ -354,7 +358,7 @@ coil:5                      a single coil
 
 **L'adressage** est brut et base zéro. Si vos plans utilisent la numérotation traditionnelle de style 40001, mettez `oneBased: true` et écrivez les numéros des plans : `holding:40021` et `holding:400021` sont tous deux le registre 20, `input:30002` est le registre d'entrée 1, et un simple `holding:21` est aussi le registre 20. Se tromper d'un est le plus vieux bug de Modbus.
 
-Les lectures sont fusionnées en blocs : des registres adjacents et presque adjacents deviennent une seule requête. `maxGap` contrôle combien de registres inutilisés valent la peine d'être lus pour éviter un deuxième aller-retour (8 par défaut), `maxBlock` plafonne une requête (120 par défaut, plafond du protocole 125).
+Les lectures sont fusionnées en blocs : des registres adjacents et presque adjacents deviennent une seule requête. `maxGap` contrôle combien de registres inutilisés valent la peine d'être lus pour éviter un second aller-retour (8 par défaut), `maxBlock` plafonne une seule requête (120 par défaut, plafond du protocole 125). `maxBitBlock` fait de même pour les bobines et les entrées discrètes (par défaut la même valeur que `maxBlock`, plafond du protocole 2000). Quand un boîtier a un seul port qui porte plusieurs VLAN réutilisant le même sous-réseau, `networkInterface` lie le socket de l'appareil à l'un d'eux, comme `enp2s0.14`, si bien que chaque requête part sur le VLAN que vous avez nommé.
 
 Écrire un seul bit d'un registre de maintien est une lecture-modification-écriture, car Modbus n'a pas de mise à un atomique de bit à cet endroit. Les quinze autres bits sont préservés.
 
@@ -437,6 +441,7 @@ Le fourre-tout, pour les compteurs d'énergie, capteurs d'ambiance, contrôleurs
 power.kw                      nested fields
 readings[0].value             array indexing
 zones[name=Zone1].temp        select an array element by a field value
+result[metric.container=web].value[1]   select by a field inside the element (a Prometheus query answer)
 $.data.temperature            a leading $. is accepted
 ```
 
@@ -453,6 +458,36 @@ La machine sur laquelle tourne HotLoop, comme appareil en lecture seule : `cpu_u
 IED de sous-station, lus en MMS sur TCP 102. Ajoutez un équipement avec le protocole `iec61850` et l'adresse de l'IED (le port vaut 102 par défaut). L'adresse d'un tag est la référence d'objet de l'attribut de données avec sa contrainte fonctionnelle entre crochets : `IED1PROT/MMXU1.TotW.mag.f[MX]` est l'équipement logique `IED1PROT`, le nœud logique `MMXU1`, l'objet de données `TotW`, l'attribut `mag.f`, la contrainte `MX`. La forme MMS que l'IED liste (`IED1PROT/MMXU1$MX$TotW$mag$f`) fonctionne aussi. Parcourir liste chaque variable de chaque équipement logique, sous forme d'adresses qu'un tag peut utiliser, en laissant de côté les commandes (`CO`) et les réglages (`SP`).
 
 Un flottant se lit tel quel, un entier ou booléen comme un nombre, un point double comme la position d'un disjoncteur comme le nombre que forment ses deux bits (`01` ouvert vaut 1, `10` fermé vaut 2, les bits dans le texte), et un horodatage comme des secondes avec l'heure dans le texte. Une variable que l'IED refuse se lit en mauvaise qualité avec la raison de l'IED pendant que les autres de la même requête restent bonnes. Les écritures sont refusées : le service de commande Operate ne fait pas partie de ce pilote.
+
+### Imprimante Bambu Lab
+
+HotLoop parle à une Bambu Lab X1, P1, A1 ou H2 par le MQTT local de l'imprimante. Aucun cloud et aucun broker à nous entre les deux. Ajoutez un appareil avec le protocole `bambu`, l'adresse de l'imprimante et `{"serial":"<serial number>","accessCode":"<LAN access code from the printer's screen>"}`.
+
+Le pilote se connecte au port 8883 sous le nom `bblp`. Il vérifie le certificat de l'imprimante contre la CA de Bambu, avec le numéro de série comme nom de serveur. Il demande l'état complet une fois et garde une copie fusionnée de chaque rapport. Ainsi, les rapports partiels d'une P1 et les rapports complets d'une X1 se lisent pareil.
+
+Les tags s'ajoutent d'eux-mêmes :
+
+- State : 0 au repos, 1 en préparation ou en impression, 2 en pause, 3 en échec, 4 terminé. Le mot propre de l'imprimante est à côté.
+- Tool0Temp et Tool0Target, BedTemp et BedTarget, ChamberTemp.
+- Progress, Layer, LayerTotal, PrintTimeLeft (minutes), File et SpeedLevel.
+- Les trois ventilateurs, WifiSignal, ErrorCode, HmsList et AmsActiveTray.
+- DeveloperMode, tiré du champ `fun` de l'imprimante.
+- Notice : les messages HMS de l'imprimante en mots simples.
+- Job : le nom du travail, ou « No job ».
+- Filament dit en mots ce qu'un emplacement AMS contient, par exemple « PLA, red » ou « Empty ». Vous en avez un pour chaque emplacement que l'imprimante déclare.
+- Type, Color et Remain pour chaque emplacement, et l'humidité et la température de chaque unité AMS.
+
+Les noms d'état correspondent au collecteur d'imprimantes du tableau de bord EmberNET, si bien qu'une seule carte Glass convient aux deux.
+
+L'avis d'autorisation de Bambu dit que les envois d'état n'exigent aucune autorisation. Démarrer une impression, les mouvements, les températures, les ventilateurs et les réglages AMS en exigent une. L'exception est une imprimante en mode LAN Only avec le Developer Mode activé. Les tags de commande sont :
+
+- JobControl : pause, reprise ou arrêt.
+- NozzleSet : 0 à 300.
+- BedSet : 0 à 120.
+- SpeedSet : 1 à 4.
+- LightSet : la lumière de la chambre.
+
+Ils sont en lecture seule jusqu'à ce qu'une personne les arme. Ils passent par la porte d'écriture comme tout tag, et chacun attend la réponse de l'imprimante. Le G-code d'une température est construit à partir d'un nombre vérifié : aucun tag ne prend de G-code d'une personne. Quand l'imprimante se connecte, le pilote envoie une seule requête, pour l'état complet (`pushall`). Il n'envoie rien qui demande la vérification de commande de Bambu. Une imprimante dont le Developer Mode est désactivé y répond par HMS 0500-0500-0001-0007 sur son écran. Quand ce message est listé, Notice le dit en mots simples. Il dit d'activer LAN Only et le Developer Mode. Quand le Developer Mode est déjà activé, il dit de redémarrer l'imprimante pour effacer le message. Lancer une impression (un envoi FTPS et `project_file`) est l'étape suivante et n'est pas encore dans ce pilote.
 
 ### Shelly
 
@@ -482,7 +517,7 @@ Le réseau de l'usine comme appareil : un site sur une console UniFi, ses switc
 
 ### UniFi Protect
 
-Les caméras, capteurs, lumières et sirènes d'un NVR Protect, par la Protect Integration API avec une clé d'API de la page Integrations de la console (la clé va dans `{"apiKey":"..."}`, scellée comme un mot de passe de console, et le certificat est épinglé avec `certFingerprint` comme pour UniFi Network). Ajoutez un appareil avec le protocole `unifi-protect` et l'adresse de la console. Les tags s'ajoutent d'eux-mêmes, en lecture seule jusqu'à ce qu'ils soient armés : `cam.<id>.online`, `.motion`, et `.smart_person`, `.smart_vehicle`, `.smart_package`, `.smart_licensePlate`, `.smart_face` et `.smart_animal` pour les types qu'une caméra prend en charge ; `sen.<id>.online`, `.open`, `.motion`, `.leak`, `.tamper`, `.temp_c`, `.humidity_pct`, `.light_lux` ; `light.<id>.online`, `.on`, `.motion` ; `siren.<id>.online`. Le mouvement et les détections intelligentes d'une caméra viennent du websocket d'événements de la console, puisque l'enregistrement REST n'en a aucun, donc ils se lisent comme mauvais, jamais comme "pas de mouvement", tant qu'il est coupé. Chaque événement est dans le journal de bord sous l'appareil. Le `.play` d'une sirène est armé pour l'écriture (`true` joue, `false` arrête), de même que `alarm.<trigger>.fire`, qui envoie le webhook du gestionnaire d'alarmes pour l'id de déclencheur que la personne a créé dans Protect, si bien qu'une alarme HotLoop qui l'écrit fait enregistrer les caméras. L'instantané d'une caméra est `GET /api/unifi-protect/<device>/cameras/<camera>/snapshot`, un JPEG récupéré quand on le demande. Construit à partir du document OpenAPI d'Ubiquiti pour Protect 7.4.102 ; pas encore exécuté contre une console. Voir [UniFi Network](/fr/iot/unifi/#unifi-protect).
+Les caméras, capteurs, lumières et sirènes d'un NVR Protect, par l'Integration API de Protect avec une clé d'API prise dans la page Integrations de la console (la clé va dans `{"apiKey":"..."}`, scellée comme un mot de passe de console, et le certificat est épinglé avec `certFingerprint` comme pour UniFi Network). Ajoutez un appareil avec le protocole `unifi-protect` et l'adresse de la console. Les tags s'ajoutent d'eux-mêmes, en lecture seule jusqu'à leur armement : `cam.<id>.online`, `.motion`, et `.smart_person`, `.smart_vehicle`, `.smart_package`, `.smart_licensePlate`, `.smart_face` et `.smart_animal` pour les types qu'une caméra gère ; `sen.<id>.online`, `.open`, `.motion`, `.leak`, `.tamper`, `.temp_c`, `.humidity_pct`, `.light_lux` ; `light.<id>.online`, `.on`, `.motion` ; `siren.<id>.online`. Le mouvement et les détections intelligentes d'une caméra viennent du websocket d'événements de la console, puisque l'enregistrement REST n'en a pas : ils lisent donc mauvais, jamais « pas de mouvement », tant qu'il est coupé. Chaque événement figure dans le journal sous l'appareil. Le `.play` d'une sirène est armé pour l'écriture (`true` joue, `false` arrête), comme `alarm.<trigger>.fire`, qui envoie le webhook du gestionnaire d'alarmes pour l'id de déclencheur que la personne a créé dans Protect : une alarme HotLoop qui l'écrit fait enregistrer les caméras. L'instantané d'une caméra est `GET /api/unifi-protect/<device>/cameras/<camera>/snapshot`, un JPEG récupéré sur demande. Une alarme levée sur le tag d'une caméra (`cam.<id>.motion` et les autres) part par e-mail avec l'instantané courant de cette caméra en JPEG joint ; une caméra qui ne répond pas en deux secondes laisse l'e-mail tel quel. Les listes du simulateur et les appels du driver sont tenus par un test au document OpenAPI d'Ubiquiti pour Protect 7.4.119 ; le driver a d'abord été écrit pour 7.4.102 et ses chemins sont les mêmes dans les deux. Pas encore exécuté contre une console. Voir [UniFi Network](/fr/iot/unifi/#unifi-protect).
 
 ### UniFi Access
 
@@ -618,7 +653,7 @@ Toute autre option dont le nom ressemble à un identifiant (elle contient `passw
 
 1. **Appareils → Ajouter un appareil.** Choisissez le protocole, donnez-lui une adresse.
 2. **Découvrir les tags** là où le protocole le permet : OPC UA, EtherNet/IP, MTConnect, MQTT (après une naissance Sparkplug), HTTP, SNMP, BACnet/IP, CODESYS. Modbus et S7comm ne peuvent pas énumérer leurs propres points : déclarez-les d'après la documentation de l'appareil.
-3. Les tags importés sont créés **en lecture seule**. Un point que l'appareil expose n'est pas un point dont quelqu'un a décidé qu'il pouvait être commandé. Marquez les tags comme modifiables un par un, délibérément.
+3. Les tags importés sont créés en **lecture seule**. Un point que l'appareil expose n'est pas un point dont quelqu'un a décidé qu'il peut être commandé. Rendez les tags inscriptibles un par un, délibérément.
 4. Définissez `scale` et `offset` pour les valeurs brutes : `engineering = raw × scale + offset`. Si l'instrument envoie un code quand une voie est morte ou hors plage, listez-le sous [Valeurs sans données](#valeurs-sans-données) pour qu'il soit lu mauvais plutôt que comme un nombre.
 5. Définissez un `deadband` sur tout ce qui est bruité. Il supprime les écritures dans l'historien pour les changements trop petits pour compter, et sans lui un capteur 12 bits qui oscille sur son dernier bit écrit une ligne à chaque cycle pour toujours.
 

@@ -3,11 +3,11 @@ title: "Công thức điểm đặt"
 description: "Các giá trị đặt của một loại sản phẩm được áp dụng trong một lượt: kiểm tra toàn bộ, từ chối toàn bộ, ghi theo thứ tự và đọc lại từ thiết bị."
 ---
 
-Công thức là một tập giá trị cùng được gửi xuống nhà máy. Nhiệt độ các vùng, tốc độ dây chuyền và khe hở khuôn của loại A. Việc chuyển sang chai 500 ml. Việc hạ giá trị đặt ban đêm. Nhà máy nào cũng có những thứ này, nhà máy nào cũng có một tờ giấy ép plastic ở đâu đó ghi các con số và một vận hành viên gõ vào từng số một, và nhà máy nào cũng có câu chuyện về cái đêm một trong số đó bị gõ sai.
+Nhà máy nào cũng có đâu đó một tờ giấy ép plastic với các con số cho loại A: nhiệt độ các vùng, tốc độ dây chuyền và khe khuôn. Operator gõ chúng vào từng cái một. Nhà máy nào cũng có câu chuyện về đêm một trong số đó bị nhập sai. Chuyển sang chai 500 ml và hạ chế độ ban đêm cũng vậy.
 
-Vì vậy các con số nằm ở đây, và chúng được gửi đi trong một lượt: trước hết được kiểm tra toàn bộ, gửi theo thứ tự, sau đó đọc lại từ thiết bị, mỗi con số đều được ghi lại. Mỗi công thức cũng là một thực thể, `scene.<id>`. Nó được xây dựng cho thiết bị có thể làm người bị thương, và đó là lý do phần lớn trang này nói về điều xảy ra khi có gì đó trục trặc.
+Công thức giữ các con số đó trong HotLoop và gửi chúng đi cùng nhau. Chúng được kiểm tra trọn vẹn trước và gửi theo thứ tự. Từng giá trị sau đó được đọc lại từ thiết bị, và mỗi cái đều nằm trong bản ghi. Mỗi công thức cũng là một thực thể, `scene.<id>`. Nó được xây cho thiết bị có thể làm hại người. Đó là lý do phần lớn trang này nói về chuyện gì xảy ra khi có gì đó hỏng.
 
-## Một công thức trông thế nào
+## Công thức là một tập giá trị, theo thứ tự, với một kiểm tra cho mỗi giá trị
 
 ```json
 {
@@ -31,16 +31,16 @@ Vì vậy các con số nằm ở đây, và chúng được gửi đi trong m�
 }
 ```
 
-- **`id`** gồm chữ thường, chữ số và dấu gạch dưới, bắt đầu bằng một chữ cái. Đó là id đối tượng của thực thể của nó, `scene.grade_a`, và không bao giờ thay đổi.
-- **`equipment_id`** là nút trong cây thiết bị mà công thức thuộc về, để dễ tìm. Màn hình Công thức nhóm theo nó. Bỏ trống đối với công thức của cả nhà máy.
-- **`params`** là những gì một lần áp dụng nhận vào: các trường có kiểu giống như của script (`model.Field`: `number` với `min`, `max`, `step` và `unit`, `text`, `boolean`, `select`, `entity`, `duration`, `alarm`, `tag`). Một đích đọc một trường dưới dạng `vars.<name>` trong một mục `data_expressions`.
-- **`precondition`** là một biểu thức trong ngôn ngữ tự động hóa phải đúng thì công thức mới bắt đầu. Bỏ qua thì không có điều kiện nào.
-- **`targets`** là các giá trị, **theo thứ tự chúng được gửi đi**. Mỗi đích là một thực thể, dịch vụ đặt nó và dữ liệu của dịch vụ đó, dưới dạng một giá trị (`data`) hoặc được tính từ các tham số (`data_expressions`). Tối đa 200.
-- **`verify_sec`** là khoảng thời gian dành cho mỗi giá trị đã ghi để xuất hiện trong số đọc từ thiết bị. Từ 1 đến 600, mặc định 10.
+* **`id`** là chữ thường, chữ số và dấu gạch dưới, bắt đầu bằng một chữ cái. Nó là object id của thực thể, `scene.grade_a`, và không bao giờ đổi.
+* **`equipment_id`** là nút của cây thiết bị mà công thức thuộc về, để tìm nó. Màn hình Recipes nhóm theo nó. Bỏ trống cho công thức của cả nhà máy.
+* **`params`** là những gì một lần áp dụng nhận. Chúng là cùng các trường có kiểu mà script có. Các kiểu là `number` với `min`, `max`, `step` và `unit`, rồi `text`, `boolean`, `select`, `entity`, `duration`, `alarm` và `tag`. Một target đọc một trường dưới dạng `vars.<name>` trong một mục `data_expressions`.
+* **`precondition`** là một biểu thức trong ngôn ngữ tự động hóa phải đúng thì công thức mới bắt đầu. Bỏ trống thì không có.
+* **`targets`** là các giá trị, **theo thứ tự chúng đi ra**. Mỗi cái là một thực thể, service đặt nó, và dữ liệu của service đó. Dữ liệu là một giá trị (`data`) hoặc được tính từ các tham số (`data_expressions`). Bạn có thể có tối đa 200.
+* **`verify_sec`** là thời gian mỗi giá trị đã ghi có để xuất hiện trong một lần đọc từ thiết bị. Nó chạy từ 1 đến 600, và mặc định là 10.
 
-### Một đích có thể là gì
+### Target đặt một giá trị, không bao giờ là một hành động
 
-Công thức **đặt các giá trị**. Các dịch vụ nó nhận là những dịch vụ khiến thiết bị giữ một giá trị:
+Công thức **đặt giá trị**. Nó nhận các service để thiết bị lại giữ một giá trị:
 
 | Miền | Dịch vụ |
 |---|---|
@@ -52,35 +52,58 @@ Công thức **đặt các giá trị**. Các dịch vụ nó nhận là những
 | `motor` | `set_speed` |
 | `loop` | `set_setpoint`, `set_mode` |
 
-Nhấn một nút, khởi động một động cơ, đặt lại một bộ đếm, dừng một van: bị từ chối khi lưu. Đó là các hành động, không phải giá trị, và chúng thuộc về một [script](/vi/iot/scripts/). "Áp dụng loại A" mà nhấn nút đặt lại mỗi khi có người áp dụng không phải là điều ai cũng hiểu là công thức, và ngày điều đó xảy ra giữa một đợt sản xuất là ngày bạn biết. Toggle cũng bị từ chối: một công thức lật một công tắc sẽ làm điều ngược lại cứ mỗi lần thứ hai.
+Nhấn nút, khởi động động cơ, đặt lại bộ đếm và dừng van bị từ chối khi bạn lưu. Đó là hành động, không phải giá trị, và chúng thuộc về một [script](/vi/iot/scripts/). "Apply grade A" sẽ nhấn nút đặt lại mỗi lần ai đó áp dụng nó. Không ai có ý đó với một công thức, và ngày nó xảy ra giữa một đợt sản xuất là ngày bạn biết. Toggle cũng bị từ chối, vì công thức gạt công tắc sẽ làm điều ngược lại cứ mỗi lần thứ hai.
 
-Thực thể của một đích phải tồn tại khi bạn lưu, các biểu thức của nó phải biên dịch được, và cùng một thực thể không thể được đặt hai lần bởi cùng một dịch vụ (hai giá trị cho một cài đặt, và giá trị nào thắng sẽ phụ thuộc vào một thứ tự không ai đọc). Chế độ và giá trị đặt của một vòng điều khiển là hai cài đặt và cả hai đều có thể được đặt; hãy đặt chế độ trước, vì giá trị đặt cho chế độ tự động chẳng có nghĩa gì với một vòng điều khiển đang ở chế độ thủ công.
+HotLoop kiểm tra thêm ba điều khi bạn lưu:
 
-## Áp dụng một công thức
+* Thực thể của target phải tồn tại.
+* Các biểu thức của nó phải biên dịch được.
+* Cùng một thực thể không thể được đặt hai lần bởi cùng một service. Hai giá trị cho một cài đặt sẽ để người thắng cho một thứ tự mà không ai đọc.
 
-Từ màn hình Công thức, ô của công thức trên màn hình Thực thể, một bước `apply_recipe` của một quy tắc hoặc một script, `apply_recipe` của MCP, hoặc `POST /api/services/scene/turn_on`. Mỗi cách đều làm đúng như sau:
+Chế độ của vòng điều khiển và setpoint của nó là hai cài đặt, và cả hai đều đặt được. Hãy đặt chế độ trước, vì setpoint cho auto vô nghĩa với vòng điều khiển đang để ở manual.
+
+## Áp dụng công thức từ màn hình, một ô, một quy tắc, một script hoặc một agent
+
+Bạn áp dụng nó từ bất kỳ nơi nào trong số này, và mỗi nơi đều làm đúng như sau:
+
+* Màn hình Recipes.
+* Ô của công thức trên màn hình Entities.
+* Bước `apply_recipe` của quy tắc hoặc script.
+* `apply_recipe` của MCP.
+* `POST /api/services/scene/turn_on`.
 
 ### 1. Kiểm tra toàn bộ, từ chối toàn bộ
 
-Trước khi một giá trị nào được đi đến đâu:
+Trước khi bất kỳ giá trị nào đi đâu, HotLoop kiểm tra tất cả những điều này:
 
-- Các tham số được kiểm tra đối chiếu với các trường của chúng. **Một giá trị không bao giờ bị chỉnh cho vừa.** 450 ở một trường có giá trị tối đa 400 bị từ chối, không bị cắt xuống
-  400. `"250"` cho một số bị từ chối, không được tự phân tích. 255 ở bước nhảy 10 bị từ chối, không được làm tròn. Con số đi xuống nhà máy đúng là con số ai đó đã nhập, nếu không thì không có gì được gửi.
-- Quyền riêng của công thức, khi nó nêu một quyền (bên dưới), và các công tắc ghi của MCP, đối với một tác nhân.
-- Điều kiện tiên quyết được đánh giá đối chiếu với nhà máy như hiện tại.
-- Mọi biểu thức dữ liệu đều được đánh giá. Một biểu thức thất bại sẽ làm công thức bị từ chối; một đích không bao giờ được gửi mà thiếu giá trị mà nó đáng ra phải có.
-- Không có gì khác trong tiến trình này được phép đang ghi vào một trong các thực thể của nó (bên dưới).
-- **Mỗi đích được đưa qua các kiểm tra riêng của Safe writes**, chính những kiểm tra mà lần ghi của nó sẽ gặp: ghi đang bật, tag ghi được, giá trị nằm trong dải của tag, thực thể được bật và chấp nhận giá trị (bước, các tùy chọn, một vòng điều khiển ở chế độ thủ công cho đầu ra), thiết bị đã kết nối. `Services.Check`, với tag là `runtime.Manager.CheckWrite`. Không ghi gì và không kiểm toán gì.
+* Các tham số được kiểm tra với trường của chúng. **Giá trị không bao giờ bị dời đi cho vừa.** Con số đi tới nhà máy chính là con số ai đó đã nhập, hoặc không có gì đi. Ví dụ, 450 ở trường có tối đa 400 bị từ chối, không bị cắt còn 400. `"250"` cho một số bị từ chối, không được phân tích. 255 ở bước 10 bị từ chối, không được làm tròn.
+* Quyền riêng của công thức, khi nó nêu một quyền (bên dưới), và các công tắc ghi MCP, cho một agent.
+* Điều kiện tiên quyết, được đánh giá với nhà máy như hiện tại.
+* Mọi biểu thức dữ liệu. Biểu thức nào thất bại sẽ làm công thức bị từ chối, vì target không bao giờ được gửi mà thiếu giá trị nó lẽ ra phải có.
+* Không gì khác trong tiến trình này đang ghi vào một trong các thực thể của nó (xem Chồng lấn bên dưới).
+* **Mọi target, với cùng các kiểm tra của Safe writes mà lệnh ghi của nó sẽ gặp, mà không ghi hay kiểm toán gì.** Các kiểm tra là:
 
-**Nếu có bất cứ điều gì thất bại, cả công thức bị từ chối và không có gì được ghi.** Không phải mười đích đầu rồi mới bị từ chối. Không có gì cả. Và bạn nhận được mọi lý do, không chỉ lý do đầu tiên: một vận hành viên được báo từng vấn đề sẽ sửa nó rồi lại được báo vấn đề tiếp theo, mà một công thức có bốn mươi đích cần được sửa trong một lượt. Mỗi đích cho biết nó thuộc loại nào: `would_write`, `refused` kèm lời của cổng, hoặc `not_sent`.
+* Ghi đang bật.
+* Tag ghi được.
+* Giá trị nằm trong khoảng của tag.
+* Thực thể được bật và nhận giá trị. Điều đó gồm bước, các lựa chọn của nó và vòng điều khiển ở manual cho đầu ra của nó.
+* Thiết bị đã kết nối.
 
-### 2. Ghi theo thứ tự, một id lệnh gọi, không bao giờ hoàn tác
+**Nếu bất cứ gì thất bại, cả công thức bị từ chối và không gì được ghi.** Bạn không bao giờ nhận mười target đầu rồi mới bị từ chối. Bạn nhận mọi lý do, không chỉ lý do đầu tiên, để operator sửa một công thức bốn mươi target trong một lần. Mỗi target nói nó là gì: `would_write`, `refused` với lời của cổng, hoặc `not_sent`.
 
-Sau đó các đích đi ra theo thứ tự, mỗi đích qua `Services.Call` và do đó qua `runtime.Manager.Write`, tức là qua Safe writes. Không có cửa hông. Mỗi lần ghi mang **call id** của lần áp dụng, nên toàn bộ lần áp dụng là `GET /api/writes?call=<id>`, trong dấu vết kiểm toán, bên cạnh mọi lần ghi khác mà nhà máy từng thực hiện.
+### 2. Ghi theo thứ tự, dưới một call id, và không bao giờ hoàn tác
 
-Một lần kiểm tra có thể qua mà lệnh ghi vẫn thất bại ngay sau đó. PLC trả lời một lệnh ghi bằng một ngoại lệ. Có người đá bung một sợi cáp. Có người tắt kích hoạt một tag giữa lần kiểm tra và lệnh ghi. **Đích đầu tiên không qua được sẽ dừng lần áp dụng.** Các đích sau nó không được gửi và ghi `skipped`.
+Sau đó các target đi ra theo thứ tự, mỗi cái qua Safe writes, và không có cửa hông. Mỗi lệnh ghi mang **call id** của lần áp dụng. Bạn tìm cả lần áp dụng bằng `GET /api/writes?call=<id>`, trong dấu vết kiểm toán cạnh mọi lệnh ghi khác.
 
-**Không có gì đã ghi bị hoàn tác.** Đây là chủ ý, và là quy tắc mà mọi lệnh ghi của HotLoop tuân theo. Hoàn tác tự nó là một lệnh ghi: được thực hiện mà không ai yêu cầu, lên thiết bị vốn đã chuyển động, dựa trên điều chúng tôi cho là giá trị trước đó, vào đúng lúc có thứ vừa chứng minh rằng nhà máy không hành xử như chúng tôi mong đợi. Đó là cách một công thức áp dụng dở dang trở thành một dây chuyền hoàn toàn rối loạn. Quyết định làm gì với một công thức áp dụng dở dang là việc của vận hành viên, và họ nhận đúng thông tin để làm việc đó:
+Một kiểm tra có thể qua mà lệnh ghi vẫn thất bại ngay sau đó. PLC có thể trả lời lệnh ghi bằng ngoại lệ. Cáp có thể bị đá ra, hoặc ai đó có thể gỡ kích hoạt tag giữa lúc kiểm tra và lệnh ghi. **Target đầu tiên không đi qua sẽ dừng lần áp dụng.** Những cái sau nó không được gửi, và ghi `skipped`.
+
+**Không gì đã ghi bị hoàn tác.** Điều này là có chủ ý và theo quy tắc mà mọi lệnh ghi của HotLoop tuân theo, vì hoàn tác chính nó là một lệnh ghi:
+
+* Nó được thực hiện mà không ai yêu cầu.
+* Nó rơi lên thiết bị đã di chuyển.
+* Nó rơi vào lúc có gì đó vừa chứng minh nhà máy không hành xử như mong đợi.
+
+Đó là cách một công thức áp dụng dở dang biến thành một dây chuyền hoàn toàn rối. Quyết định làm gì là việc của operator. Operator nhận đúng thông tin để làm điều đó:
 
 ```text
 PARTIAL v3: 2 of 5 written before one failed, nothing undone
@@ -91,106 +114,143 @@ PARTIAL v3: 2 of 5 written before one failed, nothing undone
   5. select_option input_select.product: skipped
 ```
 
-Một đích là `written`, `failed` (nó đã được gửi đi và thiết bị nói không, hoặc không nói gì, nên không biết đã được nhận hay chưa), `not_sent` (cổng đã từ chối vào phút cuối) hoặc `skipped`. Lần áp dụng là `applied` (mọi đích đã ghi), `partial` (một số đã ghi) hoặc `failed` (đích đầu tiên chưa ghi).
+Mỗi target kết thúc ở một trong bốn trạng thái:
 
-Khi đó màn hình Công thức đưa ra **Áp dụng các đích còn lại**. Đó là một lần áp dụng mới, cho các đích chưa được ghi, với cùng phiên bản và tham số, lại được kiểm tra toàn bộ trước, được kiểm toán dưới một id lệnh gọi riêng, với `application:<id>` làm cha để hai lần áp dụng được tìm thấy cùng nhau. Nó không bao giờ tự động. Có người xem chuyện gì đã xảy ra, sửa cái đã làm nó dừng và nhấn nút.
+* `written`.
+* `failed`: nó đã đi ra và thiết bị nói không, hoặc không nói gì, nên không biết nó có tác dụng không.
+* `not_sent`: cổng từ chối nó vào phút chót.
+* `skipped`.
 
-### 3. Đọc lại
+Lần áp dụng là `applied` khi mọi target đã được ghi. Nó là `partial` khi một số được ghi, và `failed` khi cái đầu tiên không được ghi.
 
-Đã ghi không giống với đã được nhận. PLC có thể chấp nhận một lệnh ghi rồi logic của chính nó ghi đè lên ở chu kỳ quét tiếp theo. Một thanh ghi có tỷ lệ có thể nhận 12,34 và giữ 12,3. Vì vậy sau lệnh ghi cuối cùng, mỗi giá trị đã ghi được đọc lại:
+Màn hình Recipes khi đó đưa ra **Apply the remaining targets**. Đó là một lần áp dụng mới cho các target chưa được ghi, với cùng phiên bản và tham số. Nó lại được kiểm tra trọn vẹn trước và được kiểm toán dưới call id riêng. Cha của nó là `application:<id>`, nên hai cái được tìm cùng nhau. Nó không bao giờ tự động. Ai đó xem chuyện gì đã xảy ra, sửa thứ đã làm nó dừng, và nhấn nút.
 
-- với một đích trên thiết bị, chỉ từ một số đọc **được lấy sau lệnh ghi của nó**, để bộ nhớ đệm nhớ điều thiết bị đã nói trước đó không thể xác nhận được gì;
-- từ trạng thái của thực thể, hoặc với một van, một động cơ và một vòng điều khiển thì từ thuộc tính mà dịch vụ đặt (`current_position`, `speed`, `setpoint`, `mode`);
-- một số trong phạm vi một phần triệu của chính nó (thanh ghi dấu phẩy động trả 0,1 thành 0,10000000149, vẫn là cùng một giá trị đặt), mọi thứ khác phải chính xác.
+### 3. Đọc lại, vì đã ghi không có nghĩa là đã nhận
 
-Mỗi đích đã ghi là **`verified`** khi đọc lại được, hoặc **`unconfirmed`** nếu chưa được trong `verify_sec`, kèm điều đã đọc được thay vào đó:
+PLC có thể nhận một lệnh ghi và logic của chính nó ghi đè ở lần quét tiếp theo. Thanh ghi có tỷ lệ có thể nhận 12,34 và giữ 12,3. Vì vậy sau lệnh ghi cuối cùng, HotLoop đọc lại từng giá trị đã ghi:
+
+* Với target trên thiết bị, nó chỉ chấp nhận số đọc **được lấy sau lệnh ghi**. Bộ đệm nhớ những gì thiết bị nói trước đó không xác nhận được gì.
+* Nó đọc từ trạng thái của thực thể. Với van, động cơ và vòng điều khiển nó đọc thuộc tính mà service đặt, tức là một trong các thuộc tính này:
+
+* `current_position`, `speed`, `setpoint` hoặc `mode`.
+
+* Một số khớp trong phạm vi một phần triệu của chính nó. Thanh ghi float trả lại 0,1 thành 0,10000000149, đó là cùng một setpoint. Mọi thứ khác phải khớp đúng.
+
+Mỗi target đã ghi là **`verified`** khi đọc lại được. Nó là **`unconfirmed`** nếu chưa được trong `verify_sec`, và dòng nói thay vào đó đã đọc được gì:
 
 ```text
   3. set_value number.line_02_speed: written, unconfirmed (not confirmed within 10s: read back 240, not 250)
 ```
 
-Mục chưa xác nhận được hiển thị màu **hổ phách**, không bao giờ màu xanh, trên màn hình Công thức, và là một cảnh báo trong nhật ký sự kiện và nhật ký hệ thống. Đó không phải một thất bại: giá trị đã được gửi đi và thiết bị đã chấp nhận, và lần áp dụng vẫn là `applied`. Đó là một cờ nói hãy đi xem, vì có thể nó chưa được nhận. Một trình trợ giúp giữ giá trị của chính nó, nên đích của trình trợ giúp được xác minh thẳng từ nó.
+Unconfirmed hiện màu **hổ phách**, không bao giờ màu xanh, trên màn hình Recipes. Đó là cảnh báo trong logbook và nhật ký hệ thống. Nó không phải thất bại, vì giá trị đã đi ra, thiết bị đã nhận, và lần áp dụng vẫn là `applied`. Đó là một cờ bảo hãy đi xem, vì thiết bị chưa hiện giá trị. Helper giữ giá trị riêng của nó, nên target helper được xác minh thẳng từ nó.
 
-Câu trả lời quay lại khi việc đọc lại xong, nên áp dụng một công thức mất tối đa `verify_sec`.
+Câu trả lời trở về khi đọc lại xong, nên áp dụng một công thức mất tối đa `verify_sec`.
 
-## Chồng chéo
+## Hai công thức không bao giờ ghi vào cùng một setpoint cùng lúc
 
-Hai công thức đan xen các lệnh ghi vào cùng một giá trị đặt sẽ để nó ở giá trị của công thức đến sau cùng, và đó không phải công thức của ai. Vì vậy trong lúc một lần áp dụng đang ghi và đọc lại, nó giữ mọi thực thể mà nó nhắm tới, và một lần áp dụng khác nhắm tới bất kỳ thực thể nào trong số đó bị từ chối, `409`, kèm công thức nào đang cản đường. Hãy chờ nó, rồi áp dụng.
+Hai công thức xen kẽ các lệnh ghi vào cùng một setpoint để nó ở bất cứ giá trị nào đến sau, mà không phải công thức của ai. Vì vậy trong lúc một lần áp dụng đang ghi và đọc lại, nó giữ mọi thực thể nó nhắm tới. Lần áp dụng khác nhắm tới bất kỳ thực thể nào trong đó bị từ chối với `409`. Lời từ chối nói công thức nào đang cản, nên hãy chờ nó, rồi áp dụng.
 
-Việc giữ này nằm trong tiến trình: một lần áp dụng từ Gateway và một lần từ tiến trình `--mcp-stdio` bên cạnh không giữ chặn nhau. Hãy chạy một bên ghi, hoặc để các công thức của tác nhân và của vận hành viên trên các thiết bị khác nhau.
+Việc giữ nằm trong tiến trình. Lần áp dụng từ Gateway và một lần từ tiến trình `--mcp-stdio` cạnh nó không chặn nhau. Hãy chạy một bên ghi, hoặc giữ công thức của agent và của operator trên các thiết bị khác nhau.
 
-## Phiên bản
+## Mỗi thay đổi với những gì công thức ghi là một phiên bản mới, và phiên bản không bao giờ đổi
 
-Tên, mô tả, nút thiết bị và quyền của một công thức thuộc về công thức và thay đổi tại chỗ. **Điều nó ghi là một phiên bản, và một phiên bản không bao giờ bị thay đổi.** Lưu các đích khác, các tham số khác, một điều kiện tiên quyết khác hoặc `verify_sec` khác sẽ lưu phiên bản tiếp theo và biến nó thành phiên bản hiện tại. Phiên bản 3 đúng là như ngày nó được lưu, mãi mãi, và mỗi lần áp dụng ghi lại phiên bản và các tham số nó đã chạy với. Cái đã được gửi xuống nhà máy hôm thứ Ba tuần trước luôn có câu trả lời.
+Tên, mô tả, nút thiết bị và quyền của công thức là của công thức, và đổi tại chỗ. **Những gì nó ghi là một phiên bản, và phiên bản không bao giờ bị đổi.** Lưu target, tham số, điều kiện tiên quyết hay `verify_sec` khác sẽ lưu phiên bản kế tiếp và biến nó thành phiên bản hiện tại. Phiên bản 3 mãi mãi đúng như ngày nó được lưu. Mỗi lần áp dụng ghi lại phiên bản và các tham số nó đã chạy. Những gì đã đi ra nhà máy thứ Ba tuần trước luôn có câu trả lời.
 
-- Chỉ đổi tên, hoặc chỉ đổi ghi chú, không tạo phiên bản.
-- Một lần lưu lên phiên bản mà người khác đã thay thế kể từ đó bị từ chối, `409`, thay vì lặng lẽ vứt bỏ thay đổi của họ. Trình soạn thảo gửi phiên bản nó đang chỉnh sửa.
-- Có thể áp dụng một phiên bản cũ hơn: chọn nó trong ngăn áp dụng, hoặc `"version": 2`. Lần áp dụng cho biết đó là phiên bản 2.
-- Ngăn Phiên bản hiển thị mọi phiên bản cùng người đã lưu, ghi chú của họ và những gì đã đổi so với phiên bản trước, theo từng đích.
+* Chỉ đổi tên, hoặc chỉ đổi ghi chú, không tạo phiên bản.
+* Lần lưu vào phiên bản mà người khác đã thay thế bị từ chối với `409`. Thay đổi của họ không bao giờ bị lặng lẽ vứt đi. Trình soạn thảo gửi phiên bản nó đang sửa.
+* Bạn có thể áp dụng phiên bản cũ hơn bằng cách chọn nó trong ngăn áp dụng hoặc gửi `"version": 2`. Lần áp dụng nói đó là phiên bản 2.
+* Ngăn Versions cho thấy mọi phiên bản với người lưu và ghi chú của họ. Nó cũng cho thấy cái gì đổi so với phiên bản trước, từng target một.
 
-Xóa một công thức xóa các phiên bản của nó. Các lần áp dụng của nó được giữ lại: chúng là những gì đã được gửi xuống nhà máy, và lịch sử đó tồn tại lâu hơn công thức.
+Xóa công thức xóa các phiên bản của nó. Các lần áp dụng của nó được giữ, vì chúng là những gì đã gửi tới nhà máy và lịch sử đó tồn tại lâu hơn công thức.
 
-## Ghi lại một công thức
+## Chụp một dây chuyền đang chạy thay vì gõ bốn mươi target
 
-Không ai viết tay một công thức bốn mươi đích khi dây chuyền đang chạy loại A. **Ghi lại** lấy các thực thể bạn chọn và soạn một công thức nháp đặt từng cái về đúng giá trị nó đang giữ ngay lúc này, theo thứ tự bạn đã chọn: giá trị của một số, bật hay tắt của một công tắc, lựa chọn của một bộ chọn, vị trí của một van, tốc độ của một động cơ, chế độ của một vòng điều khiển rồi đến giá trị đặt của nó. Bạn đặt tên, tỉa bớt, biến những con số thay đổi theo từng đơn hàng thành tham số, rồi lưu.
+Không ai viết tay công thức bốn mươi target khi dây chuyền đã đang chạy loại A. **Capture** lấy các thực thể bạn chọn và soạn thảo một công thức. Bản nháp đặt từng cái về đúng giá trị nó đang giữ ngay bây giờ, theo thứ tự bạn đã chọn:
 
-Một thực thể có giá trị không biết, hoặc không đáng tin, bị **từ chối, không được ghi lại**: một số đọc có chất lượng khác tốt, `unknown`, `unavailable`, một thực thể bị tắt. Một công thức dựng từ một số đọc xấu sẽ ghi số đọc xấu đó trở lại nhà máy, mỗi khi có người áp dụng nó.
+* Giá trị của một số.
+* Bật hoặc tắt của một công tắc.
+* Lựa chọn của một select.
+* Vị trí của một van.
+* Tốc độ của một động cơ.
+* Chế độ của một vòng điều khiển, rồi setpoint của nó.
 
-## Ai được áp dụng một công thức
+Bạn đặt tên cho bản nháp, tỉa bớt, biến các số đổi theo từng đơn hàng thành tham số, và lưu.
 
-Vận hành viên áp dụng công thức (`recipes.apply`); quản trị viên viết chúng (`recipes.write`); mọi người đều đọc chúng (`recipes.read`). Nạp loại A là việc vận hành viên có mặt để làm. Quyết định loại A là gì là quyết định của kỹ sư.
+Thực thể có giá trị không rõ, hoặc không đáng tin, bị **từ chối, không được chụp**. Điều đó gồm số đọc có chất lượng khác good, `unknown`, `unavailable` và thực thể bị vô hiệu hóa. Công thức dựng từ số đọc xấu ghi số đọc xấu trở lại nhà máy mỗi lần ai đó áp dụng nó.
 
-Một công thức có thể nêu một quyền riêng hẹp hơn: `"apply_permission": "recipes.apply.night_setback"`. Khi đó việc áp dụng nó cũng cần quyền đó, mà vai trò vận hành viên không có. Hãy cấp nó cho những người được áp dụng công thức đó thông qua danh sách quyền của chính họ:
+## Operator áp dụng công thức, kỹ sư viết chúng
+
+Operator áp dụng công thức (`recipes.apply`), admin viết chúng (`recipes.write`), và mọi người đọc chúng (`recipes.read`). Nạp loại A là việc operator có mặt để làm. Quyết định loại A là gì là quyết định của kỹ sư.
+
+Công thức có thể nêu một quyền hẹp hơn của riêng nó, như `"apply_permission": "recipes.apply.night_setback"`. Khi đó việc áp dụng cũng cần quyền đó, và vai trò operator không có nó. Hãy thêm nó vào danh sách quyền của từng người được phép áp dụng công thức đó:
 
 ```json
 ["recipes.read", "recipes.apply", "recipes.apply.night_setback"]
 ```
 
-`recipes.apply.*` cấp quyền của mọi công thức, và quản trị viên giữ tất cả. Người dùng không có quyền bị từ chối, và **việc từ chối được ghi lại**: một lần áp dụng bị từ chối trong lịch sử của công thức, kèm tên họ, như mọi lần áp dụng khác. Điều này cũng đúng khi đi qua thực thể scene.
+`recipes.apply.*` cấp quyền của mọi công thức, và admin giữ mọi thứ.
 
-Một tác nhân không giữ quyền của người dùng nào, nên **tác nhân không bao giờ áp dụng công thức nêu quyền riêng**. Nó có thể đọc công thức và hỏi liệu có áp dụng được không; câu trả lời nói rõ vì sao không.
+Người dùng không có quyền bị từ chối, và **lời từ chối nằm trong bản ghi**. Nó nằm trong lịch sử của công thức kèm tên họ, như mọi lần áp dụng khác. Thực thể scene hoạt động theo cùng cách.
 
-## Điều kiện tiên quyết
+Agent không giữ quyền của người dùng nào, nên **agent không bao giờ áp dụng công thức nêu quyền riêng**. Nó có thể đọc công thức và hỏi liệu nó có áp dụng được không, và câu trả lời nói vì sao không.
+
+## Điều kiện tiên quyết chặn những con số đúng vào khoảnh khắc sai
 
 ```json
 "precondition": "states['input_boolean.line_ready'] == 'on' and float(states['sensor.line_02_die_temp']) < 250"
 ```
 
-Ngôn ngữ tự động hóa, được đánh giá đối chiếu với nhà máy như khi có người nhấn Áp dụng, với các tham số là `vars`. Sai thì từ chối công thức, và nói rõ như vậy. Đó là một biện pháp chống lại việc áp dụng đúng con số vào sai thời điểm, không phải một khóa liên động: khóa liên động nằm trong PLC, nơi nó vẫn hoạt động khi mạng không hoạt động.
+Điều kiện tiên quyết nằm trong ngôn ngữ tự động hóa. Khi ai đó nhấn Apply, HotLoop đánh giá nó:
 
-## Từ một quy tắc, một script hoặc một tác nhân
+* Với nhà máy như vào đúng lúc đó.
+* Với các tham số là `vars`.
 
-Một quy tắc hoặc một script áp dụng một công thức bằng bước `apply_recipe` (xem [Tự động hóa](/vi/iot/automations/)):
+Sai thì công thức bị từ chối và nói vậy. Điều kiện tiên quyết bảo vệ khỏi việc áp dụng con số đúng vào lúc sai, và nó không phải interlock. Interlock nằm trong PLC, nơi nó vẫn hoạt động khi mạng không hoạt động.
+
+## Áp dụng công thức từ một quy tắc, một script hoặc một agent
+
+Quy tắc hoặc script áp dụng một công thức bằng bước `apply_recipe` (xem [Tự động hóa](/vi/iot/automations/)):
 
 ```json
 {"type": "apply_recipe", "params": {"recipeId": "grade_a", "params": {"speed": 250}}}
 ```
 
-Nó áp dụng với tư cách quy tắc, `automation:<id>`, hoặc script, `script:<id>`, kèm nguồn của lần chạy đó trên mọi lệnh ghi, và cha của lần áp dụng là lần chạy. Bước này thất bại trừ khi mọi đích đã được ghi; một giá trị chưa xác nhận không làm nó thất bại, và dấu vết ghi `NOT confirmed by read-back`. Lần chạy thử của một script cũng kiểm tra công thức.
+Nó áp dụng công thức với tư cách quy tắc, `automation:<id>`, hoặc script, `script:<id>`, với nguồn của lần chạy đó trên mọi lệnh ghi. Cha của lần áp dụng là lần chạy. Bước này thất bại trừ khi mọi target đã được ghi. Giá trị unconfirmed không làm nó thất bại, và vết ghi `NOT confirmed by read-back`. Lần chạy thử của script cũng kiểm tra công thức.
 
-Qua MCP, `list_recipes` hiển thị mọi công thức cùng các đích và tham số của chúng, `validate_recipe` hỏi liệu một công thức có áp dụng được ngay bây giờ không, và `apply_recipe` áp dụng nó, với một lý do **bắt buộc**. Các lệnh ghi của một tác nhân mang nguồn `mcp`, nên cổng áp dụng cho từng lệnh, và khi ghi bị tắt (`HOTLOOP_ALLOW_WRITES`) thì `apply_recipe` bị từ chối trước khi kiểm tra bất cứ điều gì. Xem [Truy cập cho tác tử](/vi/iot/mcp/#công-thức).
+Qua MCP, ba công cụ đảm nhận việc này:
 
-## Thực thể của công thức
+* `list_recipes` cho thấy mọi công thức với target và tham số của nó.
+* `validate_recipe` hỏi liệu một công thức có áp dụng được ngay bây giờ không.
+* `apply_recipe` áp dụng nó, với lý do **bắt buộc**.
 
-Mỗi công thức là một thực thể `scene`, `scene.<id>`. Trạng thái của nó là lần áp dụng gần nhất (một lần áp dụng đã ghi gì đó), dưới dạng dấu thời gian, và `unknown` cho đến khi từng được áp dụng. Các thuộc tính của nó cho biết lần áp dụng mới nhất diễn ra thế nào: `last_result`, `last_version`, `last_applied_by`, `last_application`, và `unconfirmed` khi có chừng ấy giá trị của một lần áp dụng đã thực hiện không được đọc lại. Ô của nó có nút Áp dụng. `scene.turn_on` áp dụng nó, với `params` và `version` trong dữ liệu. Một quy tắc có thể kích hoạt theo trạng thái của nó, trạng thái này thay đổi một lần cho mỗi lần áp dụng đã ghi gì đó.
+Lệnh ghi của agent mang nguồn `mcp`, nên cổng áp dụng cho mọi lệnh. Khi ghi bị tắt (`HOTLOOP_ALLOW_WRITES`), `apply_recipe` bị từ chối trước khi kiểm tra bất cứ gì. Xem [Truy cập của agent](/vi/iot/mcp/#công-thức).
 
-Xóa một công thức khiến thực thể của nó thành mồ côi, giống như xóa một script.
+## Mỗi công thức là một thực thể bạn có thể xem, áp dụng và dùng làm trigger
 
-## Bản ghi
+Mỗi công thức là một thực thể `scene`. Trạng thái của nó là thời điểm lần áp dụng gần nhất đã ghi gì đó, hoặc `unknown` trước lần đầu. Thuộc tính của nó nói lần áp dụng mới nhất diễn ra thế nào:
 
-Mỗi lần áp dụng, kể cả những lần bị từ chối, là một hàng của `recipe_applications`: công thức, phiên bản, các tham số, ai, từ đâu, vì sao, id lệnh gọi, điều đã xảy ra với từng đích và liệu nó có được đọc lại hay không. Nó được mở trước lệnh ghi đầu tiên và hoàn tất sau khi đọc lại, nên một lần mà tiến trình chết giữa chừng vẫn nói rằng nó đã bắt đầu. Lần khởi động tiếp theo của Gateway đánh dấu nó `failed`, `interrupted by restart`, trỏ đến id lệnh gọi của nó trong nhật ký kiểm toán ghi. Không gì tiếp tục nó.
+* `last_result`, `last_version`, `last_applied_by` và `last_application`.
+* `unconfirmed`, khi chừng đó giá trị của một lần áp dụng không đọc lại được.
 
-Mỗi lần áp dụng là một dòng trong nhật ký hệ thống dưới scene, và một mục trong [nhật ký sự kiện](/vi/iot/logbook/), loại `recipe`, bên cạnh các lệnh ghi nó đã thực hiện. Lịch sử của một công thức giữ 5000 lần áp dụng mới nhất.
+Ô của nó có nút Apply, và `scene.turn_on` áp dụng nó, với `params` và `version` trong dữ liệu. Quy tắc có thể có trigger trên trạng thái của nó, chuyển một lần cho mỗi lần áp dụng có ghi gì đó. Xóa công thức làm thực thể của nó thành mồ côi, như xóa script.
 
-## Nhiều hơn một tiến trình
+## Bản ghi giữ mọi lần áp dụng, cả những lần bị từ chối
 
-Mỗi thay đổi của một công thức và mỗi lần áp dụng đều được thông báo cho mọi tiến trình trên cơ sở dữ liệu, nên một công thức lưu trên một pod là công thức mà pod kia áp dụng, và một lần áp dụng do tiến trình `--mcp-stdio` thực hiện sẽ làm thực thể scene của Gateway thay đổi.
+Mỗi lần áp dụng, kể cả bị từ chối, là một hàng của `recipe_applications`. Hàng đó giữ công thức, phiên bản và các tham số. Nó giữ ai áp dụng, từ đâu và vì sao. Nó cũng giữ call id, mỗi target ra sao và liệu có đọc lại không.
 
-## Sao lưu
+Hàng được mở trước lệnh ghi đầu tiên và khép sau khi đọc lại. Lần áp dụng mà tiến trình chết giữa chừng vì thế vẫn nói rằng nó đã bắt đầu. Lần khởi động kế tiếp của Gateway đánh dấu nó là `failed`, `interrupted by restart`, trỏ tới call id của nó trong nhật ký kiểm toán lệnh ghi. Không gì chạy tiếp nó.
 
-Các công thức, mọi phiên bản và mọi lần áp dụng đều nằm trong bản sao lưu và trở lại đúng như trước. Một lần áp dụng mà bản sao lưu bắt được giữa chừng trở lại ở trạng thái `applying` và được đánh dấu `failed` ở lần khởi động đầu tiên, như một sự cố. Xem [Sao lưu và khôi phục](/vi/iot/backup/).
+Mỗi lần áp dụng là một dòng trong nhật ký hệ thống dưới scene. Nó cũng là một mục trong [logbook](/vi/iot/logbook/), loại `recipe`, cạnh các lệnh ghi nó đã thực hiện. Lịch sử của công thức giữ 5000 lần áp dụng mới nhất.
 
-## API
+## Mọi tiến trình đều thấy mọi thay đổi
+
+Mọi thay đổi của công thức và mọi lần áp dụng được thông báo tới mọi tiến trình trên cơ sở dữ liệu. Công thức được lưu trên một pod là công thức mà pod kia áp dụng. Lần áp dụng do một tiến trình `--mcp-stdio` thực hiện làm đổi thực thể scene của Gateway.
+
+## Công thức, phiên bản và lần áp dụng quay lại cùng mọi bản sao lưu
+
+Công thức, mọi phiên bản và mọi lần áp dụng nằm trong bản sao lưu, và quay lại đúng như cũ. Lần áp dụng mà bản sao lưu bắt gặp giữa chừng quay lại là `applying`. Nó được đánh dấu `failed` ở lần khởi động đầu, như sự cố. Xem [Sao lưu và khôi phục](/vi/iot/backup/).
+
+## Mọi route công thức trong một bảng
 
 [API HTTP](/vi/iot/api/#công-thức) có mọi tuyến. Tóm tắt:
 

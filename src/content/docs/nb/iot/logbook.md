@@ -3,11 +3,30 @@ title: "Loggbok"
 description: "Tilstandsendringer, skriving, alarmer, regelkjøringer og konfigurasjonsendringer på én tidslinje, for anlegget, ett område eller én entitet."
 ---
 
-Én tidslinje over det som har skjedd på anlegget, nyeste først: pumpa gikk på, noen skrev 180 til settpunktet i sone 1, alarmen for høy temperatur ble utløst og kvittert, nedkjølingsautomatiseringen kjørte, en enhet ble omkonfigurert. For hele anlegget, ett sted i utstyrstreet og alt under, eller én entitet. Det er fanen Loggbok, en seksjon i skuffen til hver entitet, `GET /api/logbook` (se [HTTP-API-et](/nb/iot/api/#loggbok)) og MCP-verktøyet `get_logbook` (se [Agenttilgang](/nb/iot/mcp/)).
+Når noe går galt, er det første spørsmålet «hva skjedde rett før?» Svaret lå tidligere på fem steder:
 
-Det første spørsmålet når noe går galt er «hva skjedde rett før?», og til nå lå svaret på fem steder: skrivegranskingen, alarmhistorikken, automatiseringskjøringene, systemloggen og ingens hukommelse om hva utstyret selv gjorde. Loggboken er de fem i én liste.
+* Skriverevisjonen.
+* Alarmhistorikken.
+* Automatiseringskjøringene.
+* Systemloggen.
+* Ingens hukommelse om hva utstyret gjorde.
 
-## Hva som står i den
+Loggboken samler de fem i én liste, så du leser én tidslinje over anlegget, nyeste først:
+
+* Pumpen gikk på.
+* Noen skrev 180 til settpunktet for sone 1.
+* Høytemperaturalarmen ble utløst og kvittert.
+* Nedkjølingsautomatiseringen kjørte.
+* En enhet ble omkonfigurert.
+
+Les den for hele anlegget, ett sted på utstyrstreet med alt under, eller én entity. Du får den på fire måter:
+
+* Loggbok-fanen.
+* En del av hver entitys skuff.
+* `GET /api/logbook` (se [HTTP API-et](/nb/iot/api/#loggbok)).
+* MCP-verktøyet `get_logbook` (se [Agent access](/nb/iot/mcp/)).
+
+## Én liste erstatter de fem stedene du pleide å sjekke
 
 | Type | Fra | Hva en linje sier |
 |---|---|---|
@@ -19,55 +38,68 @@ Det første spørsmålet når noe går galt er «hva skjedde rett før?», og ti
 | `script` | `script_runs` | et [skript](/nb/iot/scripts/) kjørte, hvordan det endte, hvem som startet det og hva som kalte det |
 | `recipe` | `recipe_applications` | en [oppskrift](/nb/iot/recipes/) ble brukt eller avvist: hvilken versjon, av hvem, hvor mange mål som fikk verdien og ble lest tilbake |
 
-Bare `state` er nytt. De andre leses der de allerede ligger, når spørringen kjøres, og slås sammen. Ingenting skrives to ganger, så ingenting kan motsi sporet det kom fra, og hvert spor beholder sin egen lagringstid (under).
+Bare `state` er ny. De andre typene leses der de allerede ligger, ved spørring, og slås sammen. Ingenting skrives to ganger, så ingenting kan være uenig med sporet det kom fra. Hvert spor beholder sin egen oppbevaringstid (nedenfor).
 
-Fra systemloggen tar loggboken kategorien `config` og kategoriens `write` egne linjer: oppsummeringen av et tjenestekall, et alarmtjenestekall, grunnen som er oppgitt for en skriving. Linjene «wrote ...» og «write of ... refused» fra Safe writes utelates, fordi de sier nøyaktig det skriverevisjonen allerede har, og hver skriving ellers ville vist seg to ganger.
+Loggboken tar to ting fra systemloggen:
 
-### Hva som med vilje ikke står i den
+* Kategorien `config`.
+* Kategorien `write` sine egne linjer. Det er sammendraget av et tjenestekall, et alarmtjenestekall og begrunnelsen som ble oppgitt for en skriving.
 
-**Numeriske målinger.** En sensor, et tall, en sløyfe eller en PLS-teller endrer seg ved hver avlesning, og hver måling ligger allerede i historikeren. Å logge dem på nytt ville begravd hver linje noen vil lese under en million om dagen ingen vil lese. Lag trend av dem i stedet.
+Den utelater linjene som sier at en trygg skriving ble skrevet eller avvist. Skriverevisjonen har dem allerede, så hver skriving ville ellers vist seg to ganger.
 
-**Knapper.** Tilstanden til en knapp er tidspunktet for siste trykk, og hvert trykk er allerede en skriving i granskingen. Den går også tilbake til ukjent ved hver omstart, og det ville vært en linje per knapp per omstart som ikke sier noe.
+### Det som holdes utenfor, så linjene du vil ha, er lette å finne
 
-**Tilstandene til alarmentiteter.** Alarmens egen historikk ligger i loggboken som `alarm`-linjer, med mer i seg (verdien, notatet, hvem som kvitterte).
+**Numeriske avlesninger.** En sensor, et tall, en sløyfe eller en PLS-teller endrer seg ved hver polling, og historian har allerede hver avlesning. Å logge dem igjen ville begravd linjene noen vil ha under en million om dagen, så bruk trend i stedet.
 
-Alt annet registreres: binære sensorer, brytere, tekst, valg, motorer, ventiler, hjelpere og skript etter hvert som de kommer.
+**Knapper.** En knapps tilstand er tidspunktet for siste trykk, og hvert trykk er allerede en skriving i revisjonen. En knapp nullstilles også til ukjent ved hver omstart, og det ville vært en linje per knapp per omstart som ikke sier noe.
 
-**Hjelpere logges av den som endret dem.** Endringen av en hjelper skrives til loggboken i samme transaksjon som verdien, av prosessen som gjorde endringen, med hvem som gjorde det, hvor fra og under hvilken kall-id, og aldri hastighetsbegrenset. Opptakeren lar hjelpere være: den kjører bare i Gateway, så en agents endring gjennom `--mcp-stdio` ville gått den forbi, og hver prosess som holder hjelperen ser endringen, så den ville blitt logget én gang per prosess. Tidsplanen er unntaket, fordi ingen setter den og klokka flytter den: opptakeren logger den som enhver annen entitet.
+**Alarm-entities' tilstander.** Alarmens egen historikk står i loggboken som `alarm`-linjer. De bærer mer: verdien, notatet og hvem som kvitterte.
 
-## Prelling
+Alt annet registreres: binærsensorer, brytere, tekst, valg, motorer, ventiler, helpers og skript etter hvert som de kommer.
 
-En kontakt som preller med 10 Hz er ett faktum («den prellet så mange ganger»), ikke trettiseks tusen linjer i timen. Hver entitet får ti endringer rett gjennom, deretter én hvert annet sekund. En endring utover det logges ikke, og telles i stedet på entitetens neste linje:
+**Helpers loggføres av den som endret dem.** En helpers endring skrives til loggboken i samme transaksjon som verdien. Prosessen som gjorde endringen, skriver den, med hvem som gjorde det, hvorfra og under hvilken kall-id. Den har aldri hastighetsbegrensning. Opptakeren lar helpers være i fred av to grunner:
+
+* Den kjører bare i Gateway, så en agents endring gjennom `--mcp-stdio` ville gått glipp av.
+* Hver prosess som holder helperen, ser endringen, så hver ville loggført den.
+
+Tidsplanen er unntaket, fordi ingen setter den og klokka flytter den. Opptakeren logger den som enhver annen entity.
+
+## En sprettende kontakt blir én linje, ikke trettiseks tusen i timen
+
+En kontakt som spretter med 10 Hz, er ett faktum: den skranglet, så mange ganger. Det er ikke trettiseks tusen linjer i timen. Hver entity får ti endringer rett gjennom, så én hvert andre sekund. En endring utover det loggføres ikke, og telles på entityens neste linje i stedet:
 
 ```
 changed to closed (was open); 14 changes before this not logged, it was changing faster than the logbook records
 ```
 
-Tellingen er nøyaktig: linjene pluss tellingene deres er hver endring entiteten har gjort. Når prellingen stopper, logges entitetens sluttilstand alltid, innen to sekunder, så loggboken ender aldri på en tilstand utstyret har forlatt. Antallet undertrykt siden start er `suppressed` i `/api/diagnostics` under `logbook`.
+Tellingen er nøyaktig, fordi linjene pluss tellingene deres er hver endring entityen gjorde. Når skranglingen stopper, loggføres entityens endelige tilstand alltid innen to sekunder. Loggboken ender aldri på en tilstand utstyret har forlatt. `/api/diagnostics` viser antallet undertrykt siden start som `suppressed` under `logbook`.
 
-## last_changed overlever en omstart
+## En omstart beholder `last_changed`, så ingenting ser ut som det nettopp endret seg
 
-Tilstanden til en entitet beregnes fra de levende taggene og lagres aldri, så før loggboken fikk hver omstart hver entitet til å se ut som om den nettopp hadde endret seg. Loggboken beholder den nyeste tilstanden til hver sporet entitet og når den sist endret seg (`entity_last_state`), og entitetsmotoren leser den når den starter. En entitet som får samme tilstand tilbake, beholder sin `last_changed`.
+En entitys tilstand beregnes fra de levende taggene og lagres aldri. Før loggboken fikk hver omstart hver entity til å se ut som den nettopp hadde endret seg. Loggboken beholder nå hver sporet entitys nyeste tilstand og når den sist endret seg (`entity_last_state`). Entity-motoren leser den når den starter. En entity der tilstanden kommer tilbake lik, beholder sin `last_changed`.
 
-En omstart ser slik ut innenfra: en enhet er ikke tilkoblet ennå, så entitetene dens blir utilgjengelige, deretter ukjente, og viser så målingen sin. Disse trinnene er denne prosessen som tar igjen det tapte, ikke anlegget som endrer seg, så man venter dem ut. En tilstand som virkelig endret seg mens Gateway var nede, får en ny `last_changed` og en linje som sier hva den var før. Av samme grunn holder loggboken tilbake en endring til utilgjengelig eller ukjent det første minuttet etter en start: en enhet som fortsatt er nede etter det, logges da, med tidspunktet den først ble sett nede.
+En omstart ser slik ut innenfra. En enhet er ikke koblet til ennå, så entities går til unavailable, så unknown, og så viser de avlesningen. Disse stegene er denne prosessen som tar seg inn, ikke anlegget som endrer seg, så loggboken venter gjennom dem. En tilstand som faktisk endret seg mens Gateway var nede, får en ny `last_changed`. Den får også en linje som sier hva den var før.
 
-## Filtre
+Av samme grunn holder loggboken tilbake en endring til unavailable eller unknown. Den holder den tilbake det første minuttet etter en oppstart. En enhet som fortsatt er nede etter det, loggføres da, på tidspunktet den først ble sett nede.
 
-- **Hvor:** en node i utstyrstreet og alt under. Et sted gjøres om til alle navnene sporene kjenner det under: entitetene der (etter sin egen plassering, ellers enhetens, samme regel som skjermen Entiteter bruker), enhetene der og hver tag på dem, alarmene på disse taggene, automatiseringene med en utløser på noe av det, og selve noden for konfigurasjonsendringene sine. En automatiseringskjøring hører også til et sted hvis den skrev der mens den kjørte, uansett hva som utløste den. En UniFi-konsolls hendelser finnes via nettverket, ikke via noe et menneske har plassert i treet: svitsjen en koblet enhet henger på, og hver svitsj mellom den og gatewayen, så en svitsj som faller ut, vises under hver linje den mater. En konsoll plassert i treet finner hendelsene om alt den har tatt i bruk. Se [UniFi Network](/nb/iot/unifi/#hendelser).
-- **Entitet:** det samme, for én entitet: tilstandsendringene, skriving til den og taggene dens, alarmene, reglene den utløser eller som har skrevet til den, og konfigurasjonsendringer på den eller taggene dens. En entitet som senere er slettet, finnes fortsatt under navnet den hadde.
-- **Hvem:** en del av aktøren, uten hensyn til store og små bokstaver: `alice`, `automation:cooldown` (kjøringene til regelen og hver skriving den gjorde), `mcp:` (alt noen agent gjorde). En tilstandsendring utstyret gjorde av seg selv, har ingen aktør.
-- **Typer:** hvilke som helst av de fem.
-- **Når:** `from` og `to`.
+## Avgrens listen etter sted, entity, person, type eller tid
 
-Paginering skjer med en peker, tidspunktet, typen og id-en til den siste linja, så en side forskyves aldri av linjer som er lagt til siden den forrige.
+* **Hvor:** en node på utstyrstreet og alt under den. HotLoop gjør et sted om til alle navn sporene kjenner det under: entities der (etter sin egen plassering, ellers enhetens, samme regel som Entities-skjermen bruker), enhetene der og hver tag på dem, alarmene på de taggene, automatiseringene med en trigger på noe av det, og selve noden for konfigurasjonsendringene. En automatiseringskjøring hører også til et sted hvis den skrev der mens den kjørte, uansett hva som utløste den.
+* **UniFi-hendelser:** en UniFi-konsolls hendelser finnes via nettverket, ikke via noe en person plasserte på treet. De tilhører svitsjen en koblet enhet henger på, og hver svitsj mellom den og gatewayen. En svitsj som faller ut, vises derfor under hver linje den mater. En konsoll plassert på treet finner hendelsene om alt den adopterte. Se [UniFi Network](/nb/iot/unifi/#hendelser).
+* **Entity:** det samme, for én entity: tilstandsendringene, skrivinger til den og taggene, alarmene, reglene den trigger eller som skrev til den, og konfigurasjonsendringer på den eller taggene. En entity som siden er slettet, finnes fortsatt under navnet den hadde.
+* **Hvem:** en del av aktøren, uten hensyn til store og små bokstaver: `alice`, `automation:cooldown` (regelens kjøringer og hver skriving den gjorde), `mcp:` (alt en hvilken som helst agent gjorde). En tilstandsendring utstyret gjorde på egen hånd, har ingen aktør.
+* **Typer:** hvilke som helst av typene i tabellen ovenfor.
+* **Når:** `from` og `to`.
 
-Skjermen oppdateres live. Livestrømmen ser på sporene én gang i sekundet mens noen følger med, og sender en `logbook`-hendelse som nevner typene som har noe nytt; skjermen ber da om siden sin på nytt. Den følger tabellene, ikke denne prosessen, så en skriving en agent gjør gjennom `--mcp-stdio`, som er en annen prosess, dukker opp likevel.
+Sideinndeling bruker en markør: tidspunkt, type og id for siste linje. En side forskyves aldri av linjer lagt til siden den forrige.
 
-## Hvor lenge den beholder
+Skjermen oppdateres live. Mens noen ser på, sjekker den levende strømmen sporene én gang i sekundet. Den sender en `logbook`-hendelse som nevner typene som har noe nytt. Skjermen ber da om siden sin på nytt. Strømmen følger tabellene og ikke denne prosessen. En skriving en agent gjør gjennom `--mcp-stdio`, dukker derfor opp likevel, fra en annen prosess.
 
-`entity_state_log` er partisjonert per måned, i begge historikkmodusene (det er en vanlig partisjonert PostgreSQL-tabell enten `tag_history` er en hypertabell eller ikke), og en måned slettes helt når hver linje i den er eldre enn `HOTLOOP_LOGBOOK_RETENTION_DAYS`. Standard **90**. Å slette en måned går momentant; å slette radene én etter én gjør ikke det, og derfor er den partisjonert. En linje beholdes altså mellom 90 dager og 90 dager pluss en måned. `0` beholder alt, og Gateway sier det ved oppstart, fordi tabellen da vokser til volumet er fullt.
+## Sett hvor lenge loggboken beholder linjer: 90 dager som standard
 
-Loggbokens egen vedlikeholdsjobb gjør dette, én gang ved start og daglig etterpå. Den lager forrige måneds partisjon og de neste tre månedenes på forhånd, så en linje alltid har noe å lande i; en linje for en måned uten partisjon havner i standardpartisjonen, og vedlikeholdet flytter dem til sin måned når det lager den (det som skjer etter en gjenoppretting, se [Sikkerhetskopi og gjenoppretting](/nb/iot/backup/)) eller sletter dem når de er forbi lagringstiden.
+`entity_state_log` er partisjonert per måned, i begge historikkmodusene. Det er en vanlig PostgreSQL-partisjonert tabell enten `tag_history` er en hypertabell eller ikke. En måned slettes hel når hver linje i den er eldre enn `HOTLOOP_LOGBOOK_RETENTION_DAYS`. Standarden er **90**. Å slippe en måned går øyeblikkelig, mens å slette radene én og én ikke gjør det. Det er derfor tabellen er partisjonert. Så en linje beholdes mellom 90 dager og 90 dager pluss en måned. `0` beholder alt, og Gateway sier det ved oppstart, fordi tabellen da vokser til volumet er fullt.
+
+Loggbokens eget vedlikehold gjør dette, én gang ved start og daglig etter det. Det lager forrige måneds partisjon og de neste tre månedenes på forhånd. En linje har derfor alltid et sted å havne. En linje for en måned uten partisjon havner i standardpartisjonen. Vedlikeholdet flytter de linjene inn i måneden sin når det lager den partisjonen. Det skjer etter en gjenoppretting (se [Backups and restore](/nb/iot/backup/)). Det sletter dem når de er forbi oppbevaringstiden.
 
 De andre sporene beholder det de alltid har beholdt:
 
@@ -78,20 +110,31 @@ De andre sporene beholder det de alltid har beholdt:
 | `automation_runs` | de 500 nyeste kjøringene av hver automatisering |
 | `events` | de 100 000 nyeste linjene |
 
-På et travelt anlegg kan altså loggbokens skrivinger og alarmer gå lenger tilbake enn tilstandsendringene, og automatiseringskjøringene og konfigurasjonsendringene mindre langt. Loggboken viser det sporene har.
+På et travelt anlegg går skrivinger og alarmer lenger tilbake enn tilstandsendringer. Automatiseringskjøringer og konfigurasjonsendringer går ikke så langt tilbake. Loggboken viser det sporene har.
 
-## Én prosess registrerer
+## Én prosess registrerer, så ingen endring loggføres to ganger
 
-Gateway registrerer. En andre prosess startet med `--mcp-stdio` (en agents hjelper ved siden av Gateway) leser loggboken og baselinjen, så det den sier om `last_changed` stemmer med Gateways, men den skriver ingenting og vedlikeholder ingenting: to opptakere ville logget hver endring to ganger.
+Gateway registrerer. En agents helper kan kjøre ved siden av som en andre prosess startet med `--mcp-stdio`. Den prosessen leser loggboken og baselinen, så det den sier om `last_changed`, stemmer med Gateways. Den skriver ingenting og vedlikeholder ingenting, fordi to opptakere ville loggført hver endring to ganger.
 
-Opptakeren er en krok på entitetsmotoren som bare setter i kø. Én gang i sekundet gjør en goroutine det som er i kø om til linjer, bruker hastighetsgrensen og skriver dem med én `COPY` og én upsert av de nyeste tilstandene, i én transaksjon. Køen rommer 50 000 endringer; utover det forkastes de eldste og telles. En database som er nede, holder linjene i kø, opp til samme grense, og de går inn når den er tilbake. `/api/diagnostics` viser alt under `logbook`:
+Opptakeren er en hook på entity-motoren som bare setter i kø. Én gang i sekundet tar en arbeider det som står i køen:
+
+* Den gjør køen om til linjer og bruker hastighetsbegrensningen.
+* Den skriver dem med én `COPY` og én upsert av de nyeste tilstandene, i én transaksjon.
+
+Køen rommer 50,000 endringer, og utover det droppes de eldste og telles. En database som er nede, beholder linjene i kø opp til samme grense. De går inn når den kommer tilbake.
+
+`/api/diagnostics` viser alt under `logbook`:
 
 ```json
 {"recording":true,"retentionDays":90,"queued":0,"dropped":0,"written":212,"suppressed":36,"writeErrors":0}
 ```
 
-`dropped` over null betyr at endringer mangler i loggboken; `queued` som stadig vokser, betyr at databasen ikke henger med; `lastError` sier hvorfor den siste skrivingen mislyktes.
+Les tallene slik:
 
-## Sikkerhetskopier
+* `dropped` over null betyr at endringer mangler i loggboken.
+* En `queued` som stadig vokser, betyr at databasen ikke henger med.
+* `lastError` sier hvorfor den siste skrivingen feilet.
 
-Begge tabellene er i hver sikkerhetskopi: `entity_last_state` etter entitetstabellene, `entity_state_log` like før `tag_history`. Se [Sikkerhetskopi og gjenoppretting](/nb/iot/backup/).
+## Begge loggboktabellene havner i hver sikkerhetskopi
+
+`entity_last_state` kommer etter entity-tabellene, og `entity_state_log` kommer rett før `tag_history`. Se [Backups and restore](/nb/iot/backup/).

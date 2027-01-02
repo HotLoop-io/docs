@@ -3,15 +3,19 @@ title: "Accesso per gli agenti"
 description: "Un agente legge tutto l'impianto e tocca solo ciò che avete armato, attraverso il cancello di scrittura, con il motivo di ogni scrittura registrato."
 ---
 
-Il gateway parla MCP in entrambe le direzioni: gli agenti possono leggere e pilotare l'impianto, e una regola di automazione può chiamare uno strumento altrove.
+:::note[Comprende anche ciò che sta arrivando]
+Una parte di questa pagina è più recente di HotLoop core 4.33.1, quindi le [note di rilascio](/it/releases/) dicono cosa contiene la tua installazione.
+:::
 
-La regola di progetto è che **un agente è un chiamante come ogni altro**. Gli strumenti leggono attraverso la stessa cache che legge la UI e scrivono attraverso lo stesso cancello attraverso cui scrive la UI. Non c'è alcun percorso privilegiato, nessun bypass, nessuna politica separata. Una scrittura che sarebbe rifiutata a un operatore è rifiutata; una scrittura che riesce finisce nella stessa tabella di audit con `mcp:` davanti all'attore.
+I tuoi agenti possono leggere e guidare l'impianto attraverso un'unica porta controllata. Il Gateway parla MCP in entrambe le direzioni: un agente chiama HotLoop, e una regola di automazione chiama uno strumento altrove.
+
+La regola di progetto è che **un agente è un chiamante come un altro**. Gli strumenti leggono attraverso la stessa cache che legge l'interfaccia e scrivono attraverso lo stesso gate attraverso cui scrive l'interfaccia. Non c'è un percorso privilegiato, né un aggiramento, né una politica separata. A un agente viene rifiutata ogni scrittura che verrebbe rifiutata a un operatore, e una scrittura che riesce finisce nella stessa tabella di audit con `mcp:` davanti all'attore.
 
 ## Esposizione
 
 ### Via HTTP
 
-Abilitato per impostazione predefinita su `/mcp` sulla porta dell'applicazione, protetto da un token bearer che il chart genera nel Secret della release.
+È attivo per impostazione predefinita su `/mcp`, sulla porta dell'applicazione. Lo protegge un bearer token, e il chart genera quel token nel Secret della release.
 
 ```bash
 kubectl -n hotloop get secret <release> \
@@ -26,7 +30,7 @@ http://<release>.<namespace>.svc.cluster.local:8080/mcp
 
 Il controllo del token sta davanti al gestore, quindi un chiamante non autenticato non può nemmeno enumerare ciò che esiste. Lasciare `mcp.token` vuoto fa generare un token al chart, il deployment predefinito non è per caso quello aperto. Combinatelo con la NetworkPolicy; un token è una seconda linea di difesa, non l'unica.
 
-L'endpoint non è mai aperto. Eseguite il binario senza `HOTLOOP_MCP_TOKEN` (un'unità Quadlet, un `hotloop` nudo) e crea un token al primo avvio e lo conserva nel proprio database, così lo stesso ritorna dopo un riavvio, su ogni replica e dopo un ripristino. `hotloop mcp-token` lo stampa (il log dice che ne ha creato uno, e mai quale). Impostate `HOTLOOP_MCP_TOKEN` per sceglierne uno vostro; con `HOTLOOP_MCP_OIDC_*` impostato l'endpoint accetta un login e non conserva alcun token proprio. Un client che prima si connetteva a un binario nudo senza nulla ora riceve un `401` finché non invia `Authorization: Bearer <that token>`.
+L'endpoint non è mai aperto. Avvia il binario senza `HOTLOOP_MCP_TOKEN` (un'unità Quadlet, un `hotloop` nudo) e crea un token al primo avvio. Lo conserva nel suo database, quindi lo stesso torna dopo un riavvio, su ogni replica e dopo un ripristino. `hotloop mcp-token` lo stampa (il log dice che ne ha creato uno, mai quale). Imposta `HOTLOOP_MCP_TOKEN` per scegliere il tuo; con `HOTLOOP_MCP_OIDC_*` impostati l'endpoint accetta un login e non tiene alcun token proprio. Un client che un tempo si collegava a un binario nudo senza nulla riceve ora un `401` finché non invia `Authorization: Bearer <that token>`.
 
 ### Con un login Vord o un'asserzione dell'hub
 
@@ -40,7 +44,7 @@ Il token statico dice quale client ha chiamato; non può dire quale persona. Con
 | `HOTLOOP_MCP_OIDC_REQUIRED_ROLE` | `mcp.oidc.requiredRole` | un ruolo del realm che il chiamante deve avere |
 | `HOTLOOP_MCP_OIDC_WRITE_ROLE` | `mcp.oidc.writeRole` | limita le scritture per chiamante, vedi sotto |
 
-Un token di accesso Vord viene controllato rispetto al JWKS dell'emittente (trovato tramite il suo documento di discovery, in cache dieci minuti, richiesto di nuovo su un `kid` sconosciuto): solo RS256 o ES256, `iss` uguale all'emittente, `aud` che contenga l'audience, `exp` e `nbf` con 30 s di tolleranza, e un claim `email` (o `preferred_username`). Vord mette per impostazione predefinita solo `account` in `aud`; date allo scope del client un mapper di audience per l'audience che impostate.
+Un token di accesso Vord viene controllato contro il JWKS dell'emittente, trovato tramite il suo documento di discovery, tenuto in cache dieci minuti e ricaricato su un `kid` sconosciuto. Passano solo RS256 o ES256. Il token richiede `iss` uguale all'emittente, `aud` contenente l'audience, `exp` e `nbf` con 30 s di tolleranza, e un claim `email` (o `preferred_username`). Vord mette per impostazione predefinita solo `account` in `aud`: dai allo scope del client un mapper di audience per l'audience che imposti.
 
 Un'asserzione dell'hub è `typ` `fb-assert+jwt`, EdDSA, `iss` `fireball-hub`, `aud` l'audience configurata (il modulo Hub invia `hotloop`), non scaduta, firmata da una chiave nel JWKS dell'Hub. Non c'è una cache anti-replay per `jti`: una chiamata a uno strumento sono più richieste HTTP (initialize, poi la chiamata) che portano la stessa asserzione, che vive 60 s. Quando l'Hub dice che la chiamata agisce per conto di qualcun altro (`acting_as`), l'attore si legge `mcp:<email> for <acting_as email>`.
 
@@ -105,7 +109,7 @@ Sono centottantasette: ventisette che leggono l'impianto e lo comandano, settant
 
 Un'entità è ciò che le persone chiamano una cosa dell'impianto, `sensor.zone_1_temperature` o `switch.conveyor_run`, che racchiude uno o più tag. Vedi [Entità](/it/iot/entities/). Per un agente di solito sono la presa migliore: il nome significa qualcosa, e l'entità sa cosa si può fare con essa.
 
-`list_entities` filtra per `domain`, per `equipment` (un nodo dell'albero degli equipaggiamenti per id, nome o percorso di nomi come `Plant A/Packing`, che corrisponde a tutto ciò che è in esso o sotto, e il posto proprio di un'entità vince su quello del suo dispositivo), per `label` (label_id o nome; un'entità corrisponde se porta l'etichetta o se la porta il suo dispositivo) e per `query`, una sottostringa dell'entity_id o del nome. Ogni risultato porta il suo stato attuale e la qualità e i servizi che accetta, come `domain.service`. Un'entità senza servizi è in sola lettura. I servizi vengono dal livello delle entità, quindi un dominio che ne acquisisce uno là compare qui senza alcuna modifica.
+`list_entities` filtra per `domain`, per `equipment`, per `label` e per `query`, una sottostringa dell'entity_id o del nome. Un `equipment` è un nodo dell'albero dell'impianto, indicato per id, nome o percorso di nomi come `Plant A/Packing`. Corrisponde a tutto ciò che è a quel nodo o sotto di esso, e il posto proprio di un'entità vince su quello del suo dispositivo. Un `label` è un label_id o un nome, e un'entità corrisponde se porta l'etichetta o se la porta il suo dispositivo. Ogni risultato porta il suo stato e la sua qualità attuali e i servizi che accetta, come `domain.service`. Un'entità senza servizi è di sola lettura. I servizi vengono dallo strato delle entità: un dominio che ne acquisisce uno compare quindi qui senza alcun cambiamento.
 
 `get_states` prende `entity_ids` e risponde per ognuna con il suo stato, la qualità, gli attributi e `last_changed`. Mantiene la stessa linea di `read_tag`: uno stato `unknown` o `unavailable` riceve una nota che dice che non è un valore, un'entità disabilitata dice di essere disabilitata anziché mancante, e la cattiva qualità è esplicitata.
 
@@ -123,15 +127,15 @@ Passa da `entity.Services`, lo stesso esecutore che usa `POST /api/services/...`
 
 `find_network_client` risponde alla prima domanda su un PLC che è diventato muto: è il PLC, o la sua porta dello switch? Dategli `deviceId` e segue il link confermato di quel dispositivo fino al suo client UniFi; dategli `query` (un MAC, un IP o parte di un nome) e cerca in ogni console che HotLoop legge. Legge l'ultima lettura del driver UniFi, mai la console, quindi un agente che interroga in loop non costa nulla alla console. Ciò significa anche che un helper `--mcp-stdio` risponde che nel suo processo non viene letta alcuna console: non accede mai a nessuna, perché il Gateway accanto tiene già la sessione. Interrogate l'endpoint del Gateway. Vedi [UniFi Network](/it/iot/unifi/).
 
-`get_network_topology` è la mappa: ogni switch, access point e gateway sotto quello a cui è collegato, con la porta a entrambe le estremità, il link, quanti client ci sono su di esso e i dispositivi HotLoop collegati a un client sotto di esso. Quest'ultima parte è il raggio d'azione: nomina i PLC che perdono la rete se quello switch cade. Uno switch che la console elenca come collegato a nulla lo dice e non viene appeso al gateway. `get_network_events` sono gli eventi più recenti della console, dal più nuovo, con la sua stessa frase, un flag di avviso dove la console lo giudica negativo, e se il websocket degli eventi è attivo. Entrambi prendono il `deviceId` della console, che si può omettere quando HotLoop ne legge una sola, ed entrambi leggono l'ultima lettura del driver come `find_network_client`, quindi non costano nulla alla console e dicono la stessa cosa in un helper `--mcp-stdio`: in quel processo non viene letta alcuna console. Gli eventi più vecchi sono in `get_logbook`, archiviati sotto lo switch o l'access point a cui si riferivano.
+`get_network_topology` è la mappa: ogni switch, access point e gateway sotto quello a cui è collegato, con la porta a entrambe le estremità, il collegamento, quanti client ci sono sopra e i dispositivi HotLoop collegati a un client più in basso. Quest'ultima parte è il raggio d'impatto, perché nomina i PLC che perdono la rete se quello switch cade. Uno switch che la console elenca come collegato a nulla lo dice e non viene appeso al gateway. `get_network_events` dà gli eventi più recenti della console, dal più recente, con la sua frase, un flag di avviso dove la console lo giudica negativo, e se il websocket degli eventi è attivo. Entrambi accettano il `deviceId` della console, che si può omettere quando HotLoop ne legge una sola. Entrambi leggono l'ultima lettura del driver come `find_network_client`, quindi non costano nulla alla console. In un helper `--mcp-stdio` dicono la stessa cosa: in quel processo non viene letta alcuna console. Gli eventi più vecchi sono in `get_logbook`, archiviati sotto lo switch o l'access point di cui parlavano.
 
 ### Il registro eventi
 
-`get_logbook` è la cronologia che `GET /api/logbook` serve (vedi [Logbook](/it/iot/logbook/)): cambi di stato, scritture, transizioni di allarme, esecuzioni di automazioni e modifiche di configurazione, dal più recente. Si restringe per `entity`, per `equipment` (id, nome o percorso, e tutto ciò che sta sotto; un nome che corrisponde a due nodi è un errore che li elenca entrambi), per `actor` (anche una parte: `mcp:` trova tutto ciò che ha fatto un agente) , per `kinds` e per `minutes` all'indietro (predefinito un giorno). Una pagina con altro dopo di sé finisce dicendo che cosa passare come `before` per la successiva. Per «che cosa è successo prima che andasse storto» è meglio di `recent_events`: i cambi di stato dell'apparecchiatura stessa ci sono, e le righe di Safe writes non ci sono due volte.
+`get_logbook` è la linea del tempo che serve `GET /api/logbook` (vedi [Registro](/it/iot/logbook/)): cambi di stato, scritture, transizioni di allarme, esecuzioni di automazioni e cambi di configurazione, dal più recente. Si restringe per `entity`, per `equipment`, per `actor`, per `kinds`, e per `minutes` indietro (un giorno per impostazione predefinita). Un `equipment` è un id, un nome o un percorso, e tutto ciò che c'è sotto, e un nome che corrisponde a due nodi è un errore che li elenca entrambi. Un `actor` è una parte del nome: `mcp:` trova quindi tutto ciò che ha fatto qualsiasi agente. Una pagina seguita da altre termina dicendo cosa passare come `before` per la successiva. Per «cosa è successo prima che andasse storto», è il miglior `recent_events`: i cambi di stato propri dell'apparecchiatura ci sono, e le righe di Safe writes non ci sono due volte.
 
 ### Script
 
-Uno script è una sequenza di passi con un nome che qualcuno ha scritto una volta, il ciclo CIP o la spurgo di linea, così un agente esegue la procedura propria dell'impianto invece di inventarne una. Vedi [Script](/it/iot/scripts/). `list_scripts` dice cosa richiede ciascuno. `run_script` prende `scriptId`, `fields`, un `reason` **obbligatorio**, e due interruttori:
+Uno script è una sequenza nominata di passi che qualcuno ha scritto una volta, come il ciclo CIP o lo spurgo di linea. Un agente esegue allora la procedura propria dello stabilimento invece di inventarne una (vedi [Script](/it/iot/scripts/)). `list_scripts` dice cosa accetta ognuno. `run_script` accetta `scriptId`, `fields`, un `reason` **obbligatorio** e due interruttori:
 
 - `dryRun: true` percorre lo script contro l'impianto così com'è e dice, passo per passo, cosa verrebbe scritto e la prima cosa che il cancello rifiuterebbe, con le parole del cancello. Nulla viene scritto né registrato. Chiedete prima questo.
 - `wait: true` risponde quando l'esecuzione è terminata, con il suo esito e la traccia. Senza di esso la risposta è l'id dell'esecuzione, e `list_scripts` o `get_logbook` con `kinds: ["script"]` dice come è finita.
@@ -152,7 +156,7 @@ Un blueprint è una regola scritta una volta con spazi tipizzati: quale motore, 
 
 ## Modificare la configurazione
 
-Tutto ciò che un agente può leggere, può cambiarlo. Gli strumenti qui sopra che leggono l'impianto hanno controparti che lo cambiano, settanta, e nessuno è una seconda implementazione: ciascuno è una route dell'API REST, e una chiamata passa dal gestore di quella route. La validazione, il controllo dei permessi, il ricaricamento del runtime e la riga di audit sono della route, con l'agente come autore (`mcp:<client>`, o `mcp:<email>` con un accesso Vord), quindi un dispositivo senza driver, una regola che non compila, un input di blueprint fuori intervallo o un tag per cui il dispositivo scoperto non è stato accettato vengono rifiutati con le parole che mostra la schermata, e nulla è cambiato.
+Tutto ciò che un agente può leggere, può cambiarlo. Gli strumenti qui sopra che leggono l'impianto hanno controparti che lo modificano, settanta in tutto. Nessuno è una seconda implementazione: ognuno è una route dell'API REST, e una chiamata passa dal gestore proprio di quella route. La convalida, il controllo dei permessi, il ricaricamento del runtime e la riga di audit sono quelli della route, con l'agente come attore (`mcp:<client>`, o `mcp:<email>` con un login Vord). Un dispositivo senza driver viene rifiutato con le parole che mostra la schermata, come una regola che non compila, un input di blueprint fuori intervallo e un tag il cui dispositivo scoperto non è stato accettato. Nulla viene cambiato.
 
 Ognuno prende i valori di percorso della route per nome (`id`, `device`, `name`...), `body`, lo stesso JSON che prende l'API ([L'API HTTP](/it/iot/api/) ha ogni body), e un `reason` **obbligatorio**. Il motivo è registrato come riga `config` nel log di sistema accanto a quella della route, a carico di ciò che è stato modificato.
 
@@ -297,7 +301,7 @@ Gli strumenti esistono anche in `--mcp-stdio`: il processo costruisce lo stesso 
 | `screen_import` | `POST /api/dashboards/import` | `dashboards.write` |
 | `perspective_import` | `POST /api/dashboards/import/perspective` | `dashboards.write` |
 
-`import_codesys_alarms` prende il file che Export Alarms dell'IDE CODESYS ha scritto, come `contentBase64` (i byte così come sono su disco, che l'IDE scrive in UTF-16) o come `content` (il testo, se lo avete come testo), con il `deviceId` a cui appartengono gli allarmi e, se li volete, `application` e `defaultPriority`. Lasciato così fa solo un'anteprima: dice quali allarmi passerebbero e quali no, non salva nulla e non richiede un motivo. Con `apply` true li salva come definizioni di allarme, e allora richiede un motivo e l'interruttore di scrittura MCP come ogni strumento che modifica la configurazione.
+`import_codesys_alarms` prende il file che l'Export Alarms dell'IDE CODESYS ha scritto, come `contentBase64` o come `content`, con il `deviceId` a cui appartengono gli allarmi e, se vuoi, `application` e `defaultPriority`. `contentBase64` corrisponde ai byte così come sono sul disco, che l'IDE scrive in UTF-16. `content` è il testo, se lo hai come testo. Lasciato così com'è, fa solo un'anteprima: dice quali allarmi passerebbero e quali no, non salva nulla e non richiede motivo. Con `apply` vero li salva come definizioni di allarme, e richiede allora un motivo e l'interruttore di scrittura MCP come ogni strumento che cambia la configurazione.
 
 `screen_export` risponde una schermata Glass come file di schermata HotLoop ([File di schermata](/it/iot/screen-file/)), e `screen_import` ne accetta uno, su questa installazione o su un'altra. Chiede prima: `dryRun` è true a meno che diciate false, e una simulazione non salva nulla e risponde con il rapporto con ogni problema elencato e i riferimenti per `remap`. Un vero import richiede `dryRun` false, un motivo e l'interruttore di scrittura MCP, e un id che esiste viene rifiutato a meno che `replace` sia true. La schermata sono dati del cliente, quindi il file è il modo in cui si sposta tra installazioni, mai codice.
 
@@ -305,7 +309,7 @@ Gli strumenti esistono anche in `--mcp-stdio`: il processo costruisce lo stesso 
 
 ### Letture e simulazioni
 
-Un agente che può modificare una schermata Glass, un broker o un nodo dell'albero degli equipaggiamenti deve poter leggere prima ciò che c'è, quindi ogni oggetto che uno strumento sopra modifica ha qui una lettura, e anche le simulazioni degli editor sono strumenti. Ciascuna è una route eseguita dal suo gestore con il permesso di lettura che quella route chiede. Una lettura risponde senza motivo e senza l'interruttore di scrittura, e un chiamante che il ruolo di scrittura esclude può comunque farle, perché portano un permesso di lettura e nient'altro. Le tre simulazioni (`validate_automation`, `validate_script` e `browse_device`) non cambiano nulla; le due che controllano un corpo portano il permesso di scrittura che chiede la loro route, quindi restano dietro il ruolo di scrittura.
+Un agente che può cambiare una schermata Glass, un broker o un nodo dell'albero dell'impianto deve prima leggere ciò che c'è. Ogni oggetto che uno strumento qui sopra modifica ha quindi qui una lettura, e anche le prove a secco degli editor sono strumenti. Ognuno è una route eseguita dal suo gestore con il permesso di lettura che quella route richiede. Una lettura risponde senza motivo e senza l'interruttore di scrittura, e un chiamante che il ruolo di scrittura esclude può comunque farle, perché portano solo un permesso di lettura. Le tre prove a secco (`validate_automation`, `validate_script` e `browse_device`) non cambiano nulla; le due che controllano un corpo portano il permesso di scrittura che la loro route richiede, e restano quindi dietro il ruolo di scrittura.
 
 | Strumento | Route | Permesso |
 |---|---|---|
@@ -464,7 +468,7 @@ MCP legge e scrive: comanda apparecchiature, e modifica la configurazione ([sopr
 
 Un **motivo è richiesto** e viene registrato accanto alla scrittura. Una riga di audit che nessuno sa interpretare sei mesi dopo è appena meglio di nessuna.
 
-`call_service` riceve esattamente le stesse tre, perché non è altro che scritture attraverso lo stesso cancello, e poi i controlli propri dell'entità in aggiunta (il passo e l'intervallo più stretto di un numero, il pattern di un testo, l'entità non disabilitata). Un rifiuto in uno qualsiasi di essi viene registrato a carico dell'entità oltre che del tag: sorgente `mcp`, il client per nome, l'entity_id, il servizio e l'id di chiamata, la stessa riga che lascia un `write_tag` rifiutato più l'entità. Una chiamata senza motivo viene rifiutata prima che si tenti qualcosa, come `write_tag`.
+`call_service` riceve esattamente gli stessi tre, perché non è altro che scritture attraverso lo stesso gate, poi i controlli propri dell'entità sopra (il passo e l'intervallo più stretto di un numero, il pattern di un testo, l'entità non disabilitata). Un rifiuto a uno qualsiasi di essi viene registrato contro l'entità oltre che contro il tag. La riga ha la sorgente `mcp`, il client per nome, l'entity_id, il servizio e l'id di chiamata. È la stessa riga che lascia un `write_tag` rifiutato, più l'entità. Una chiamata senza motivo viene rifiutata prima che venga tentato qualsiasi cosa, come `write_tag`.
 
 `trigger_automation` è soggetto allo stesso cancello, perché le azioni di una regola possono comandare apparecchiature; altrimenti sarebbe un modo per aggirare i controlli che incontra `write_tag`.
 
@@ -511,7 +515,7 @@ La schermata Siti poi chiama `get_plant_status` su ciascuno in parallelo e conso
 
 Due comportamenti sono deliberati e ci si può fare affidamento:
 
-- Un sito che non risponde è mostrato come **irraggiungibile, con il motivo**, ed è lasciato fuori dal consolidamento. Contare un impianto che non si riesce a raggiungere come zero allarmi sarebbe la cosa peggiore che una schermata come questa potrebbe fare.
+- Un sito che non risponde viene mostrato come **irraggiungibile, con il motivo**, e lasciato fuori dal riepilogo. Contare come zero allarmi uno stabilimento che non si può raggiungere è il peggior errore che una schermata come questa possa fare.
 - I numeri che un sito ha riportato per ultimi non vengono mai mostrati. Sembrano attuali e non lo sono.
 
 Ogni sito ha una propria breve scadenza, così un impianto su un link morto non può trattenere quelli attivi.

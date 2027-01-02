@@ -13,7 +13,7 @@ Un espace de noms unifié est un lieu unique, généralement un broker MQTT, où
 | Hub | [Le broker intégré](/fr/iot/broker/), ou le vôtre | Porte l'espace de noms. |
 | Hôte primaire | [Gateway](/fr/gateway/overview/) | Suit les naissances et les morts, garde l'historique, déclenche les alarmes et écrit les lectures dans votre base de données. |
 
-## Un logiciel d'espace de noms unifié, alimenté par 20 pilotes natifs
+## Un logiciel d'espace de noms unifié, alimenté par 21 pilotes natifs
 
 Cessez de laisser vos données dans des flux séparés : HotLoop les écrit dans un seul espace de noms qui vous appartient. [Configurez une démo gratuite](https://hotloop.io/free-demo/).
 

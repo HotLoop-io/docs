@@ -3,9 +3,11 @@ title: "Dispositivi seriali e a testo"
 description: "Porta online ricevitori AV, proiettori, display, matrici, illuminazione e piscine con un solo driver. Scrivi, prova e condividi tu le definizioni."
 ---
 
-Molte apparecchiature parlano a righe di testo o con frame semplici su un socket o una porta seriale. Questo include ricevitori AV, proiettori, display, matrici di commutazione, processori di illuminazione e controller per piscine e allarmi. HotLoop ha un solo driver per tutte, `serialdef`, e il protocollo non è nel driver. È una **definizione** scritta dentro HotLoop. Ha un piccolo file YAML per l'inquadramento. Ha uno script Lua facoltativo in sandbox per ciò che un modello non può dire. Ha vettori di prova che devono passare prima del salvataggio. Ne sono incluse circa venticinque famiglie. Chiunque può scriverne una, aggiungerla e condividerla.
+Ogni ricevitore AV, proiettore e controller di piscina parla il proprio protocollo di testo, quindi un driver per marca non finirebbe mai. HotLoop ha un solo driver per tutti, `serialdef`, e il protocollo vive fuori dal driver. È una **definizione** scritta dentro HotLoop. Un piccolo file YAML contiene l'inquadramento, e uno script Lua facoltativo in sandbox contiene ciò che un template non può dire. I vettori di test devono passare prima che la definizione venga salvata. Ne arrivano circa venticinque famiglie, e chiunque può scriverne una, aggiungerla e condividerla.
 
-## Aggiungere un dispositivo
+Il driver copre le apparecchiature che parlano righe di testo o semplici frame su un socket o una porta seriale: ricevitori AV, proiettori, display, matrici di commutazione, processori di illuminazione, controller di piscina e di allarme.
+
+## Porta online un dispositivo a protocollo di testo in quattro passi
 
 1. Aggiungi un dispositivo con il protocollo `serialdef`.
 2. L'indirizzo dice dove e come, come mostra questa tabella:
@@ -17,14 +19,21 @@ Molte apparecchiature parlano a righe di testo o con frame semplici su un socket
 | `rfc2217://host:4001` | una porta seriale su un adattatore di rete che parla RFC 2217. Velocità, bit di dati, parità e bit di stop vengono inviati all'adattatore, così le impostazioni della definizione raggiungono la linea |
 | `serial:/dev/ttyUSB0`, `/dev/ttyUSB0`, `COM3` | una porta seriale di questa macchina, come un adattatore USB |
 
-3. Le opzioni: `{"definition":"denon-avr-telnet"}`. Seguono tutte. `definition` è l'id. `version` fissa una versione, e vuoto è la più recente. `transport` (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`) sostituisce le impostazioni di linea della definizione. `username`, `password` e `setId` vanno allo script della definizione. Questo li legge come `opts.username`, `opts.password` e `opts.id`. `staleSeconds` fa leggere come cattivo uno stato più vecchio di così.
-4. Tag. L'indirizzo di un tag è uno **stato** che la definizione legge (`power`, `volume`). Oppure è un'**azione** che la definizione può inviare. Esempi sono `action:power_on` e `action:output_set?id=3` con parametri fissi. Uno stato è in sola lettura a meno che un'azione della definizione dica che lo `sets`. Allora scrivere il tag invia quell'azione con il valore scritto. Browse elenca ogni stato e azione della definizione.
+3. Scegli le opzioni, per esempio `{"definition":"denon-avr-telnet"}`. Ecco tutte le opzioni del passo 3.
 
-La stessa definizione funziona invariata su un socket, un adattatore seriale di rete e una porta seriale USB. Cambiano solo l'indirizzo (e le impostazioni di linea). Una linea attiva con un dispositivo diventato silenzioso viene data per caduta. Succede quando il dispositivo non ha detto nulla per tre volte la sua interrogazione più lenta. Il runtime si riconnette allora, come fa per ogni driver.
+* `definition` è l'id.
+* `version` fissa una versione, e vuoto significa la più recente.
+* `transport` (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`) sostituisce le impostazioni di linea proprie della definizione.
+* `username`, `password` e `setId` vanno allo script della definizione, che li legge come `opts.username`, `opts.password` e `opts.id`.
+* `staleSeconds` fa leggere non valido uno stato più vecchio di quel tempo.
 
-Modbus non è un protocollo testuale. Il driver Modbus di HotLoop parla già Modbus TCP, RTU e RTU incapsulato in TCP. Quindi un adattatore nella sua modalità Modbus (un USR-W610, un gateway Waveshare, un Elfin EW11) è un dispositivo Modbus. Il driver testuale serve per le modalità raw e RFC 2217 dell'adattatore.
+4. Aggiungi i tag. L'indirizzo di un tag è uno **stato** che la definizione legge (`power`, `volume`). Può anche essere un'**azione** che la definizione invia, per esempio `action:power_on` e `action:output_set?id=3` con parametri fissi. Uno stato è di sola lettura, a meno che un'azione della definizione dica che lo `sets`. Scrivere il tag invia allora quell'azione con il valore scritto. Sfoglia elenca ogni stato e ogni azione della definizione.
 
-## Una definizione
+La stessa definizione gira invariata su un socket, su un adattatore seriale di rete e su una porta seriale USB: cambiano solo l'indirizzo e le impostazioni di linea. Un dispositivo può tacere mentre la sua linea resta su. HotLoop dichiara la linea caduta quando il dispositivo non ha detto nulla per tre volte la sua lettura più lenta, e il runtime si riconnette allora, come per ogni driver.
+
+Modbus non è un protocollo di testo. Il driver Modbus di HotLoop parla già Modbus TCP, RTU e RTU incapsulato su TCP: un adattatore nella sua modalità Modbus (un USR-W610, un gateway Waveshare, un Elfin EW11) è quindi un dispositivo Modbus. Usa il driver di testo per le modalità raw e RFC 2217 dell'adattatore.
+
+## Una definizione è un file YAML con la sua prova
 
 ```yaml
 id: denon-avr-telnet            # lower case; the name a device's options use
@@ -56,26 +65,36 @@ tests:
 
 Tutto ciò che una definizione può dire:
 
-* **transport**: `type`, `port`, `baud`, `data_bits`, `parity` (`none`, `even`, `odd`), `stop_bits`.
-* **framing**: `encoding`, `terminator`, `send_terminator`, `fixed_length`, `idle_timeout_ms`, `max_frame`, `gap_ms` e `reply_timeout_ms`. `max_frame` vale 4096 per impostazione predefinita, e una riga che non finisce mai viene tagliata lì. `reply_timeout_ms` vale 2000 per impostazione predefinita. Uno script `frame()` può inquadrare ciò che questi non possono.
-* **checksum**: un nome, oppure `{type, encode: raw|hex, lower}`. Viene aggiunto a ciò che si invia (prima del terminatore), e su ciò che si riceve viene controllato e rimosso. Un frame con un controllo sbagliato viene scartato e contato, e i suoi stati non vengono letti. `verify: false` mantiene la rimozione ed elimina il controllo.
-* **connect**: comandi inviati ogni volta che la sessione si apre. **chat**: coppie `{match, send}` che rispondono a un prompt che il dispositivo lascia senza terminare la riga (`login:`), una volta per sessione. **keepalive**: un'interrogazione inviata solo su una linea silenziosa.
+* **transport**: `type`, `port`, `baud`, `data_bits`, `parity` (`none`, `even`, `odd`) e `stop_bits`.
+* **framing**: `encoding`, `terminator`, `send_terminator`, `fixed_length`, `idle_timeout_ms`, `max_frame`, `gap_ms` e `reply_timeout_ms`. `max_frame` vale 4096 per impostazione predefinita, e una riga che non finisce mai viene tagliata lì. `reply_timeout_ms` vale 2000 per impostazione predefinita, e un `frame()` di script inquadra ciò che queste chiavi non possono.
+* **checksum**: un nome, oppure `{type, encode: raw|hex, lower}`. Il checksum viene aggiunto a ciò che si invia, prima del terminatore. Su ciò che si riceve viene controllato e rimosso. Un frame con un controllo sbagliato viene scartato e contato, e i suoi stati non vengono letti. `verify: false` mantiene la rimozione e toglie il controllo.
+* **connect**: comandi inviati ogni volta che la sessione si apre.
+* **chat**: coppie `{match, send}` che rispondono a un prompt che il dispositivo lascia senza terminare la riga (`login:`), una volta per sessione.
+* **keepalive**: una lettura inviata solo su una linea silenziosa.
 * **polling**: `command` (testo letterale, con controllo e terminatore aggiunti) oppure `action` (un'azione della mappa), `every_s` e `reply`. `reply` è un'espressione a cui la risposta deve corrispondere.
-* **map**: regole `action` (`format`, `param`, `sets`, `reply`) e regole `state` (`match`, `value`, `lookup`). Un nome di stato può contenere ciò che la corrispondenza ha trovato: `state: "zone${1}_volume"`. Ogni regola di stato che corrisponde a un frame imposta il suo stato, quindi un frame può impostarne diversi.
+* **map**: regole `action` (`format`, `param`, `sets`, `reply`) e regole `state` (`match`, `value`, `lookup`). Un nome di stato porta ciò che la corrispondenza ha trovato, come in `state: "zone${1}_volume"`. Ogni regola di stato che corrisponde a un frame imposta il proprio stato, quindi un frame ne imposta diversi.
 * **ref** (in una voce di polling o in una regola di mappa): dove il documento del produttore mostra il comando, come `p.<page>: <text>`. È documentazione, e il costruttore con IA la compila.
-* **discovery**: ciò che si sa per trovare il dispositivo (`method`, `name`); descrive, e l'indirizzo connette.
+* **discovery**: ciò che si sa per trovare il dispositivo (`method`, `name`). Descrive il dispositivo, e l'indirizzo connette.
 * **tests**: vettori di prova. Il vettore `{in, state}` fornisce byte (`in_hex` per il binario) e controlla gli stati che danno. Il vettore `{in, ignored: true}` dice che non ne danno nessuno. Il vettore `{in, dropped: true}` dice che il frame è rifiutato (un controllo sbagliato). Il vettore `{action, params, out}` controlla i byte che un'azione invia.
 * **script**: Lua, più sotto.
 
-Una chiave che una definizione usa e che HotLoop non conosce è un errore. Lo è anche ogni espressione regolare che non compila. Lo è anche un formato con un campo che non può riempire. Lo è anche un controllo che non ha. Lo è anche una definizione senza vettori di prova. Si segnalano tutti i problemi, non solo il primo.
+HotLoop segnala ogni problema in una volta, non solo il primo. Questi sono errori:
 
-## La metà Lua
+* Una chiave sconosciuta.
+* Un'espressione regolare che non compila.
+* Un formato con un campo che non può riempire.
+* Un checksum che HotLoop non ha.
+* Una definizione senza vettori di test.
 
-Per ciò che YAML non può dire: un'intestazione con prefisso di lunghezza, un controllo su una parte di un frame, una risposta binaria, JSON. Lo script è Lua 5.3, eseguito da un Lua scritto in Go, senza cgo e senza libreria C. Lua 5.3 ha ciò che serve a un protocollo: interi a 64 bit e operatori sui bit. Ha `string.pack` e `string.unpack`. Ogni chiamata in uno script riceve un budget di cicli CPU, memoria e tempo reale. La VM la ferma nell'istante in cui uno si esaurisce, ovunque sia. Questo include un `while true do end` e una ricerca di pattern che non finisce mai. Include una stringa raddoppiata finché la macchina resta senza memoria. L'errore dice quale. Il frame è perso, e il driver e tutte le altre connessioni restano attivi.
+## Aggiungi uno script Lua per ciò che lo YAML non può dire
 
-Uno script vede `base`, `string`, `table`, `math` e `utf8`, e nient'altro. Non ha `io`, `os`, `package`, `debug` né `coroutine`. Non ha `load`, `dofile`, `loadfile`, `require` né `print`. Non c'è file, processo, rete né modo di caricare altro codice. La sua unica via d'uscita è `hl`. Offre `hl.sum8`, `hl.neg8` e `hl.xor8`. Offre `hl.crc16_modbus`, `hl.crc16_xmodem` e `hl.crc32`. Ciascuna restituisce i byte di controllo grezzi. Offre anche `hl.md5`, `hl.sha256`, `hl.hex`, `hl.unhex`, `hl.json_decode`, `hl.json_encode` e `hl.log`. Gli viene detto del dispositivo come `opts` (`opts.username`, `opts.password`, `opts.id`).
+Un'intestazione con prefisso di lunghezza, un checksum su parte di un frame, una risposta binaria e JSON richiedono tutti uno script. Lo script è Lua 5.3, eseguito da un Lua scritto in Go, senza cgo né libreria C. Il Lua 5.3 ha ciò che serve a un protocollo: interi a 64 bit e operatori sui bit. Ha anche `string.pack` e `string.unpack`.
 
-Gli hook, tutti facoltativi, tutte funzioni globali:
+Ogni chiamata in uno script riceve un budget di tick di CPU, memoria e tempo reale. La VM ferma lo script nell'istante in cui uno si esaurisce, ovunque sia. Questo ferma un `while true do end`, una ricerca di pattern infinita e una stringa raddoppiata finché il box esaurisce la memoria. L'errore dice quale. Il frame va perso, e il driver e ogni altra connessione restano su.
+
+Uno script vede `base`, `string`, `table`, `math` e `utf8`, e nient'altro. Non ha `io`, `os`, `package`, `debug` né `coroutine`. Non ha `load`, `dofile`, `loadfile`, `require` né `print`. Non ha file, processi né rete, e non può caricare altro codice. La sua unica via d'uscita è `hl`, che offre `hl.sum8`, `hl.neg8` e `hl.xor8`. Offre `hl.crc16_modbus`, `hl.crc16_xmodem` e `hl.crc32`, e ognuno restituisce i byte di controllo grezzi. Offre anche `hl.md5`, `hl.sha256`, `hl.hex`, `hl.unhex`, `hl.json_decode`, `hl.json_encode` e `hl.log`. Il dispositivo raggiunge lo script come `opts` (`opts.username`, `opts.password`, `opts.id`).
+
+Gli hook sono tutti facoltativi, e tutti sono funzioni globali:
 
 | Hook | Chiamato | Restituisce |
 |---|---|---|
@@ -87,39 +106,61 @@ Gli hook, tutti facoltativi, tutte funzioni globali:
 
 Limiti per chiamata: 5.000.000 di cicli, 16 MiB e 250 ms.
 
-## L'editor e la console dal vivo
+## Scrivi la definizione e guardala girare contro il dispositivo reale
 
-**Build, Serial protocols** è la libreria. Mostra ciò che è incluso, ciò che questo impianto ha scritto o installato, con ciò che ciascuna parla, e chi la usa. Aprine una per modificarla. La definizione viene controllata mentre la scrivi. Ogni problema compare, e ogni vettore di prova viene eseguito come verrebbe eseguito nel driver. **Una definizione non si può salvare finché i suoi vettori di prova non passano**. Salvare crea sempre una nuova versione, e la versione nel file deve essere superiore alla più recente. Quelle incluse sono in sola lettura; copiane una per cambiarla.
+**Build, Protocolli seriali** è la libreria. Mostra ciò che arriva con il prodotto, ciò che questo stabilimento ha scritto o installato, cosa parla ognuno e chi lo usa. Aprine una per modificarla. La definizione viene controllata mentre scrivi: ogni problema compare, e ogni vettore di test gira come girerebbe nel driver. **Una definizione non può essere salvata finché i suoi vettori di test non passano**. Salvare crea sempre una nuova versione, e la versione nel file deve essere superiore alla più recente. Quelle fornite sono di sola lettura: copiane una per modificarla.
 
-La console è a destra dell'editor. Dalle un indirizzo e si connette con la bozza. Mostra ogni byte inviato e ricevuto (testo ed esadecimale), ogni stato dato dai frame e ogni errore. Invia testo (terminatore e controllo vengono aggiunti; ci sono anche "esattamente come digitato" ed esadecimale). Invia un'azione con i suoi parametri. Attende una risposta che corrisponda a un'espressione che indichi tu. Oppure collegati a un dispositivo che esegue già la definizione, per osservare e inviare tramite la sua sessione. Una porta seriale, o un dispositivo che ammette un solo client, non può essere aperta due volte. La console invia byte alle apparecchiature, quindi è `protocols.console`, da amministratore.
+La console è a destra dell'editor. Dalle un indirizzo e si connette con la bozza. Mostra ogni byte inviato e ricevuto (testo ed esadecimale), ogni stato che i frame hanno dato e ogni errore. Invia testo, con terminatore e checksum aggiunti, oppure esattamente come digitato, oppure in esadecimale. Invia un'azione con i suoi parametri. Aspetta una risposta che corrisponda a un'espressione che dai. Puoi anche agganciarti a un dispositivo che esegue già la definizione, per guardare e inviare attraverso la sua sessione. Una porta seriale, o un dispositivo che ammette un solo client, non può essere aperto due volte. La console invia byte all'apparecchiatura, quindi è `protocols.console`, admin.
 
-## Condivisione
+## Condividi una definizione come bundle firmato
 
-Una definizione viaggia come **bundle**. `GET /api/protocols/defs/{id}/bundle` crea il file. `POST /api/protocols/defs/import` ne installa uno. Un bundle porta la firma di un firmatario. I firmatari di cui un nodo si fida sono nel file che `HOTLOOP_PROTOCOL_SIGNERS` nomina. Contiene un `name base64-ed25519-public-key` per riga. Un bundle la cui firma è verificata viene installato come **signed** e gira con la fiducia di quelli inclusi. Uno senza firma viene installato come **community**. Gira comunque, ma nella sandbox con metà del budget e senza credenziali (`opts` contiene solo `id`). Porta il badge finché un revisore non lo firma. Una firma presente e sbagliata viene rifiutata. Un utente può sempre tenere privata una definizione: una definizione salvata qui è dell'impianto stesso.
+Una definizione viaggia come **bundle**, e un bundle porta la firma di un firmatario. `GET /api/protocols/defs/{id}/bundle` crea il file, e `POST /api/protocols/defs/import` ne installa uno. I firmatari di cui un nodo si fida sono nel file che `HOTLOOP_PROTOCOL_SIGNERS` nomina. Contiene una riga `name base64-ed25519-public-key` per ciascuno.
 
-### La libreria dell'App Store
+Un bundle la cui firma è valida viene installato come **signed**, e gira con la fiducia di quelli che arrivano con il prodotto. Un bundle senza firma viene installato come **community**: gira comunque, nella sandbox, con metà del budget e senza credenziali (`opts` contiene solo `id`). Porta quel badge finché un revisore non lo firma. Una firma presente e sbagliata viene rifiutata. Un utente può sempre tenere privata una definizione, perché una definizione salvata qui è dello stabilimento.
 
-L'App Store EmberNET pubblica un **catalogo** di definizioni. È `https://hotloop.io/protocols/index.json` e un bundle per definizione sotto `bundles/`. Lo store firma ciascuno con **ML-DSA-87** (FIPS 204). La chiave pubblica dello store è integrata in ogni HotLoop, quindi ciò che ha firmato è fidato senza configurare nulla. Un firmatario Ed25519 classico in `HOTLOOP_PROTOCOL_SIGNERS` funziona ancora come ripiego. Il tipo di una firma si riconosce dalla lunghezza. **Build, Serial protocols, App Store library** lo elenca. Dice per ogni voce se è inclusa, installata, ha un aggiornamento o è disponibile. Un amministratore ne installa una con un clic. Il nodo controlla il checksum del bundle rispetto all'indice, e la sua firma, prima di salvare qualsiasi cosa. Esegue gli stessi vettori di test del salvataggio. `HOTLOOP_PROTOCOL_CATALOGUE` punta un nodo a un mirror.
+### Installa una definizione rivista dalla libreria dell'App Store
 
-Il catalogo contiene ogni definizione che arriva con il prodotto, così un nodo indietro può vedere cosa ha lo store. Contiene anche quelle che vivono solo nel catalogo (`protocols/` nel repository, come `atlona-matrix`). Un id distribuito è di sola lettura, quindi un aggiornamento arriva con la release successiva. Una definizione solo da catalogo si aggiorna da sola. `protopublish publish` scrive il catalogo. Esegue ogni vettore di test di ogni definizione e rifiuta una che fallisce. Firma e controlla la firma appena fatta. Scrive i file, che vengono pubblicati con il sito dello store.
+L'App Store EmberNET pubblica un **catalogo** di definizioni. L'indice è `https://hotloop.io/protocols/index.json`, e ogni definizione ha un bundle sotto `bundles/`. Lo store firma ciascuno con **ML-DSA-87** (FIPS 204). La chiave pubblica dello store è integrata in ogni HotLoop: ciò che ha firmato è quindi affidabile senza alcuna configurazione. Un firmatario Ed25519 classico in `HOTLOOP_PROTOCOL_SIGNERS` funziona ancora come ripiego. Il tipo di firma si riconosce dalla lunghezza.
 
-Condividere nell'altro senso: **Bundle** su qualsiasi definizione scrive il file. La revisione dello store è la firma. Una definizione rivista arriva nel catalogo come le altre.
+**Build, Protocolli seriali, Libreria App Store** elenca il catalogo. Dice per ogni voce se è inclusa, installata, ha un aggiornamento o è disponibile. Un admin ne installa una con un clic. Il nodo controlla il checksum del bundle contro l'indice, e la sua firma, prima che venga memorizzato qualsiasi cosa. Esegue gli stessi vettori di test del salvataggio. `HOTLOOP_PROTOCOL_CATALOGUE` punta un nodo a un mirror.
 
-### Il costruttore di definizioni con IA
+Il catalogo porta ogni definizione fornita, quindi un nodo indietro può vedere cosa ha lo store. Porta anche quelle che vivono solo nel catalogo (`protocols/` nel repository, come `atlona-matrix`). Un id fornito è di sola lettura, quindi un suo aggiornamento arriva con il rilascio successivo. Una definizione solo di catalogo si aggiorna da sola.
 
-**Build, Serial protocols, Draft with AI**: scegli il documento di protocollo del produttore e di' a che cosa serve. Può essere un PDF o un file di testo. Il nodo legge le pagine che somigliano di più a un riferimento di comandi. Chiede a un modello una definizione e dei vettori di test. Fa passare la bozza dagli stessi controlli di quella di una persona. La bozza si analizza, regge e ogni vettore passa. Il documento vince. Ogni comando, query e voce di polling della bozza cita la pagina da cui viene, come `ref: "p.8: MV80"`. Qualsiasi definizione può portare quella chiave, e non cambia nulla di ciò che fa il driver. Una bozza viene controllata rispetto al testo dato al modello. Un comando senza citazione torna al modello con il comando indicato. Lo stesso vale per un comando che cita una pagina non mostrata al modello. Lo stesso vale per un testo citato che non è su quella pagina. Lo stesso vale per un comando il cui testo non è sulla pagina. Torna indietro anche un terminatore che il documento contraddice. Un esempio sono comandi che finiscono con CR, nessun a capo da nessuna parte e un terminatore CR LF. Una bozza che fallisce un controllo torna al modello con ciò che è fallito, fino a tre volte. Ciò che si apre nell'editor è l'ultima bozza, con i suoi problemi se ne ha ancora. È un punto di partenza che appartiene alla persona. Provala sul dispositivo nella console dal vivo prima di salvarla. Il modello viene da tre impostazioni. Sono `HOTLOOP_AI_KEY` (o `HOTLOOP_AI_KEY_FILE`), `HOTLOOP_AI_BASE_URL` e `HOTLOOP_AI_MODEL`. L'URL di base è qualsiasi API compatibile con OpenAI, quella di DeepInfra di default. Il documento viene inviato a quel servizio, e solo quando qualcuno chiede una bozza.
+`protopublish publish` scrive il catalogo. Esegue ogni vettore di test di ogni definizione e ne rifiuta una che fallisce. Firma, controlla la firma che ha appena fatto e scrive i file, che vengono pubblicati con il sito dello store.
 
-## Che cosa è incluso
+La condivisione funziona anche nell'altro senso: **Bundle** su qualsiasi definizione scrive il file. La revisione dello store è il passo di firma, quindi una definizione rivista arriva nel catalogo come le altre.
+
+### Redigi una definizione dal documento di protocollo del produttore
+
+In **Build, Protocolli seriali**, scegli **Redigi con l'IA** e di' a cosa serve la definizione. Scegli il documento di protocollo del produttore, un PDF o un file di testo. Il nodo legge le pagine che somigliano di più a un riferimento di comandi. Chiede a un modello una definizione e dei vettori di test, poi fa passare la bozza dagli stessi controlli di una bozza umana: la bozza si analizza, sta insieme, e ogni vettore passa.
+
+Il documento vince. Ogni voce di comando, interrogazione e lettura della bozza cita la pagina da cui viene, come `ref: "p.8: MV80"`. Qualsiasi definizione può portare quella chiave, e non cambia nulla di ciò che fa il driver. Una bozza viene controllata contro il testo dato al modello. Torna al modello con il comando nominato quando si verifica una di queste cose:
+
+* Un comando non ha citazione.
+* Un comando cita una pagina che il modello non ha visto.
+* Un testo citato non è su quella pagina.
+* Il testo proprio di un comando non è sulla pagina.
+* Un terminatore contraddice il documento: per esempio comandi terminati da CR senza alcun avanzamento riga da nessuna parte e un terminatore CR LF.
+
+Una bozza che fallisce un controllo torna al modello con ciò che è fallito, fino a tre volte. Ciò che si apre nell'editor è l'ultima bozza, con i suoi problemi se ne ha ancora. È un punto di partenza di cui la persona è proprietaria: provala contro il dispositivo nella console dal vivo prima di salvarla.
+
+Tre impostazioni scelgono il modello:
+
+* `HOTLOOP_AI_KEY` (o `HOTLOOP_AI_KEY_FILE`) è la chiave.
+* `HOTLOOP_AI_BASE_URL` è una qualsiasi API compatibile OpenAI, quella di DeepInfra per impostazione predefinita.
+* `HOTLOOP_AI_MODEL` è il modello. Il documento viene inviato a quel servizio, e solo quando qualcuno chiede una bozza.
+
+## Parti da una delle circa venticinque famiglie fornite con vettori di test
 
 Ogni definizione è inclusa con vettori di prova che devono passare. Circa venticinque famiglie sono nella confezione:
 
 | Famiglia | Come parla |
 |---|---|
-| Denon AVR (`denon-avr-telnet`) | ASCII, CR, TCP 23 |
+| Denon AVR (`denon-avr-telnet`) | ASCII, CR, TCP 23, con `PW`, `MV` e il suo mezzo passo, `MU`, `SI`, `ZM` e `MS` |
 | Marantz AVR (`marantz-avr-telnet`) | lo stesso set di comandi di Denon |
 | Onkyo, Integra, Pioneer (`onkyo-eiscp`) | eISCP, TCP 60128, un'intestazione di 16 byte, un breve script |
 | Yamaha YNCA (`yamaha-ynca`) | `@SUBUNIT:FUNCTION=VALUE`, CRLF, TCP 50000 |
-| PJLink (`pjlink`) | ASCII, TCP 4352, con l'handshake della password md5 |
+| PJLink (`pjlink`) | ASCII, TCP 4352, con l'handshake della password md5, `POWR`, `AVMT` e la risposta di errore `ERRA` |
 | Epson ESC/VP21 (`epson-escvp21`) | ASCII, CR, RS-232 |
 | Sony ADCP (`sony-adcp-projector`) | ASCII, TCP 53595 |
 | BenQ (`benq-projector-rs232`) | `\r*pow=on#\r` |
@@ -145,6 +186,22 @@ Qualsiasi altra cosa che parli testo o frame semplici è una definizione che scr
 
 ## Trovare un adattatore e condividere la sua linea
 
-**Trovarlo.** Con il sondaggio attivo su una rete (vedi [Scoperta di rete](/it/iot/network-discovery/)), HotLoop invia la ricerca propria dei server seriali. L'impostazione è `HOTLOOP_NETDISC_PROBE_NETWORKS`. La ricerca va via UDP all'indirizzo di broadcast di quella rete sulla porta 48899. Ciò che risponde è un ritrovamento nella schermata Discovered. Uno è un USR IoT USR-W610 (parola chiave `www.usr.cn`, dal suo manuale). Un altro è un modulo Hi-Flying, di cui è fatta la linea Elfin (`HF-A11ASSISTHREAD`). HotLoop non scansiona mai, e non interroga mai una rete a cui non è stato detto. Un ritrovamento è una proposta. HotLoop non può sapere che cosa c'è sulla linea seriale dell'adattatore, quindi accettarlo non crea alcun dispositivo. La scheda dice di aggiungerne uno con il protocollo `serialdef`, l'indirizzo dell'adattatore e la definizione dell'apparecchiatura. Nulla apre una porta su un router. Il nodo chiama l'adattatore dall'interno della LAN, e il traffico dell'adattatore resta lì.
+**Trovarlo.** Attiva il sondaggio attivo per una rete e HotLoop invia la ricerca propria dei server seriali. L'impostazione è `HOTLOOP_NETDISC_PROBE_NETWORKS`, e [Scoperta di rete](/it/iot/network-discovery/) la spiega. La ricerca parte via UDP verso l'indirizzo di broadcast di quella rete, sulla porta 48899. Ciò che risponde è un rilevamento nella schermata Discovered: per esempio un USR IoT USR-W610 (parola chiave `www.usr.cn`, dal suo manuale), o un modulo Hi-Flying, con cui è fatta la linea Elfin (`HF-A11ASSISTHREAD`). HotLoop non scansiona mai e non interroga mai una rete a cui non gli è stato detto.
 
-**Condividere la linea.** La porta TCP di un server seriale e una porta seriale accettano un programma alla volta. HotLoop è quel programma. Imposta `"virtualTty": "/run/hotloop/tty/avr"` nelle opzioni del dispositivo. HotLoop crea un dispositivo seriale a quel percorso. È un link a uno pseudo-terminale, solo Linux. Gli altri programmi del nodo lo aprono come `/dev/ttyUSB0`. Ciò che il dispositivo dice sulla linea arriva a loro oltre che a HotLoop. Ciò che scrivono esce dalla stessa linea. La linea è condivisa e non posseduta. Un programma che vi scrive parla con il dispositivo nel mezzo del polling di HotLoop. Sente anche le risposte di HotLoop. Il dispositivo viene ricreato, allo stesso percorso, a ogni riconnessione di HotLoop, e rimosso quando il dispositivo viene chiuso. Un percorso che non è un link di questo tipo non viene mai sostituito. In un container, dai all'altro programma la stessa directory.
+Un rilevamento è una proposta. HotLoop non può sapere cosa c'è sulla linea seriale dell'adattatore: accettare un rilevamento non crea quindi alcun dispositivo. La scheda dice di aggiungerne uno con il protocollo `serialdef`, l'indirizzo dell'adattatore e la definizione dell'apparecchiatura. Nulla apre una porta su un router: il nodo chiama l'adattatore dall'interno della LAN, così il traffico dell'adattatore resta lì.
+
+**Condividere la linea.** La porta TCP di un server seriale e una porta seriale accettano un programma alla volta, e quel programma è HotLoop. Imposta `"virtualTty": "/run/hotloop/tty/avr"` nelle opzioni del dispositivo e HotLoop crea un dispositivo seriale a quel percorso:
+
+* È un link a uno pseudo-terminale, solo su Linux.
+* Altri programmi sul nodo lo aprono come `/dev/ttyUSB0`.
+* Ciò che il dispositivo dice sulla linea arriva a loro oltre che a HotLoop.
+* Ciò che scrivono esce dalla stessa linea.
+
+La linea è condivisa e non posseduta:
+
+* Un programma che vi scrive parla al dispositivo nel bel mezzo della lettura di HotLoop.
+* Sente anche le risposte di HotLoop.
+* Il dispositivo viene ricreato, allo stesso percorso, ogni volta che HotLoop si riconnette.
+* Viene rimosso quando il dispositivo viene chiuso.
+* Un percorso che non è un link di questo tipo non viene mai sostituito.
+* Sotto un container, dai all'altro programma la stessa directory.

@@ -7,7 +7,7 @@ sidebar:
 
 機械では OPC UA サーバーが動いていて、プラントのほかの部分はその値を MQTT で受け取りたがっています。HotLoop はサーバーを購読し、すべての値を Sparkplug B として再発行し、OPC UA としても再び提供します。
 
-20 個のネイティブドライバーが、OPC UA、Modbus、Sparkplug B を、あなたが所有する 1 つのネームスペースにまとめます。無料で、ライセンスキーも不要です。自分の OPC UA サーバーで[無料デモを設定する](https://hotloop.io/free-demo/)。
+21 のネイティブドライバーが、OPC UA、Modbus、Sparkplug B を、あなたのものである 1 つの名前空間に集めます。無料で、ライセンスキーは要りません。お使いの OPC UA サーバーで、[無料デモを設定する](https://hotloop.io/free-demo/)。
 
 ## OPC UA PubSub もプラントのほかのデータと同じ流れに載せる
 

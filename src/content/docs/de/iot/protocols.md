@@ -1,23 +1,27 @@
 ---
 title: "Native Treiber für ein SPS-Gateway"
-description: "Ein SPS-Gateway mit zwanzig nativen Treibern: OPC-UA-Gateway, Modbus-TCP-Gateway, MQTT Sparkplug B, EtherNet/IP-Gateway, S7comm, MTConnect und HTTP."
+description: "Ein SPS-Gateway mit einundzwanzig nativen Treibern: OPC-UA-Gateway, Modbus-TCP-Gateway, MQTT Sparkplug B, EtherNet/IP-Gateway, S7comm, MTConnect und HTTP."
 ---
 
-Dieses Dokument sagt genau, was das Gateway spricht, wie weit jeder Treiber verifiziert wurde und was bei allem anderen zu tun ist. Es ist das Erste, was Sie lesen sollten, und das, auf das Sie sich verlassen, wenn etwas davon abweicht.
+:::note[Enthält auch, was noch kommt]
+Ein Teil dieser Seite ist neuer als HotLoop core 4.33.1, die [Versionshinweise](/de/releases/) sagen daher, was Ihre Installation enthält.
+:::
 
-Die Liste der nativen Protokolle wird aus den in die Binärdatei einkompilierten Treibern abgeleitet: `/api/protocols`, die Protokolle-Ansicht und das MCP-Werkzeug `describe_protocol` lesen alle dieselbe Registry. Der Katalog kann kein Protokoll bewerben, das die Binärdatei nicht hat.
+Schließen Sie die Geräte an, die Sie schon betreiben, und wissen Sie vor dem Start genau, was das Gateway spricht und wie weit jeder Treiber verifiziert ist. Diese Seite sagt auch, was bei allem anderen zu tun ist. Lesen Sie sie zuerst, und vertrauen Sie ihr, wenn etwas ihr widerspricht.
+
+Die Liste der nativen Protokolle stammt aus den Treibern, die in die Binärdatei kompiliert sind. `/api/protocols`, der Protokollbildschirm und das MCP-Tool `describe_protocol` lesen alle dieselbe Registry, sodass der Katalog nie ein Protokoll anbieten kann, das die Binärdatei nicht hat.
 
 ## EtherNet/IP-Gateway-Software für die Fertigung
 
-Bringen Sie EtherNet/IP-Tags in denselben Namensraum wie Modbus, OPC UA und MQTT. [HotLoop kostenlos testen](/de/iot/install/).
+Bringen Sie EtherNet/IP-Tags in denselben Namensraum wie Modbus, OPC UA und MQTT. [Richten Sie eine kostenlose Demo ein](https://hotloop.io/free-demo/).
 
 ## Ist HotLoop ein SPS-Gateway für mehr als Modbus?
 
-Ja. HotLoop bringt zwanzig native Treiber mit, darunter OPC UA, Modbus TCP und RTU, MQTT und Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP und SNMP. Jeder Treiber nennt, wogegen er getestet wurde. Als SPS-Gateway ist es ein Modbus-TCP-Gateway, ein OPC-UA-Gateway, ein MQTT-Sparkplug-B-Gateway und ein Siemens-S7-Gateway in einem Programm.
+Ja. HotLoop bringt einundzwanzig native Treiber mit. Dazu gehören OPC UA, Modbus TCP und RTU, MQTT und Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP und SNMP. Jeder Treiber nennt, wogegen er getestet wurde. Als SPS-Gateway ist es ein Modbus-TCP-Gateway, ein OPC-UA-Gateway, ein MQTT-Sparkplug-B-Gateway und ein Siemens-S7-Gateway in einem Programm.
 
 ## Native Treiber
 
-HotLoop spricht zwanzig Protokolle nativ, alle in ein einziges Binary kompiliert: OPC UA, Modbus TCP/RTU, MQTT und Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP und REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, IEC 61850, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, Box health und die Text- und seriellen Protokolle (ein Treiber für jedes Protokoll, das eine Definition beschreibt, siehe [Serielle und Textprotokoll-Geräte](/de/iot/serial-protocols/)). Kein Plugin zu installieren und kein Treiberpaket zu kaufen. Acht weitere Protokolle (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen und FANUC FOCAS) kommen über den [Gateway-Modus](#alles-andere-gateway-modus) herein.
+HotLoop spricht einundzwanzig Protokolle nativ, alle in eine Binärdatei kompiliert. Das sind OPC UA, Modbus TCP/RTU, EtherNet/IP, S7comm, MTConnect, BACnet/IP und IEC 61850. Dazu kommen MQTT und Sparkplug B, OPC UA PubSub, HTTP und REST sowie SNMP. UniFi Network, UniFi Protect, UniFi Access, Shelly, Firmata, ONVIF und Bambu Lab gehören ebenfalls dazu. Ebenso CODESYS, Box health und die Text- und seriellen Protokolle. Ein Treiber deckt jedes Protokoll ab, das eine Definition beschreibt (siehe [Serielle und Textprotokoll-Geräte](/de/iot/serial-protocols/)). Sie installieren kein Plugin und kaufen kein Treiberpaket. Acht weitere Protokolle (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen und FANUC FOCAS) kommen über den [Gateway-Modus](#alles-andere-gateway-modus) herein.
 
 ## Wogegen jeder Treiber gelaufen ist
 
@@ -31,11 +35,11 @@ Hersteller unterscheiden sich bei ihren Standardwerten: welche Zertifikate und T
 
 Bevorzugen Sie dieses, wenn ein Gerät die Wahl lässt. Es browst, ist ordentlich abgesichert und abonniert.
 
-Der Treiber **abonniert, statt abzufragen**. Der Server sendet einen Wert, wenn er sich ändert, in einem Takt, den er leisten kann, statt in jedem Zyklus dieselbe Frage von einem Client gestellt zu bekommen, der nicht weiß, ob sich etwas bewegt hat. Lehnt ein Server ein Abonnement ab, fällt der Treiber auf gebündelte Lesevorgänge zurück, statt das Gerät scheitern zu lassen.
+Der Treiber **abonniert, statt abzufragen**. Der Server sendet einen Wert, wenn er sich ändert, in einer Rate, die er durchhält. Ein Client stellt nicht mehr bei jedem Scan dieselbe Frage, ohne zu wissen, ob sich etwas bewegt hat. Lehnt ein Server ein Abonnement ab, fällt der Treiber auf gebündelte Lesezugriffe zurück, statt das Gerät ausfallen zu lassen.
 
-Er fällt auch zurück, wenn ein Abonnement gar nichts liefert. Ein Server sendet den aktuellen Wert jedes Knotens in seiner ersten Veröffentlichung und danach erst wieder, wenn er sich ändert; eine verlorene erste Veröffentlichung bedeutet also einen Sollwert, der so lange als schlecht gelesen wird, wie die Sitzung dauert. Vergehen zehn Veröffentlichungsintervalle (mindestens fünf Sekunden) ohne einen Wert aus dem Abonnement, protokolliert der Treiber eine Warnung, löscht das Abonnement und liest die Tags bei jeder Abfrage, bis sich das Gerät erneut verbindet. Die OPC-UA-Clientbibliothek, auf der dieser Treiber aufbaut, kann ihre Veröffentlichungsschleife auf einem ausgelasteten Host pausiert starten und nie eine Veröffentlichungsanfrage senden; für diesen Fall gibt es das.
+Er fällt auch zurück, wenn ein Abonnement gar nichts liefert. Ein Server sendet den aktuellen Wert jedes Knotens bei seiner ersten Veröffentlichung und danach erst wieder, wenn er sich ändert. Eine verlorene erste Veröffentlichung bedeutet also einen Sollwert, der so lange schlecht liest, wie die Sitzung dauert. Vergehen zehn Veröffentlichungsintervalle (mindestens fünf Sekunden) ohne Wert aus dem Abonnement, schreibt der Treiber eine Warnung ins Protokoll und löscht das Abonnement. Danach liest er die Tags bei jeder Abfrage, bis sich das Gerät das nächste Mal neu verbindet. Die OPC-UA-Clientbibliothek, auf der dieser Treiber aufbaut, kann ihre Veröffentlichungsschleife auf einem ausgelasteten Host pausiert starten und nie eine Veröffentlichungsanfrage senden; für diesen Fall gibt es das.
 
-Er fällt auch zurück, wenn ein Abonnement stoppt, nachdem Werte angekommen sind. Die Bibliothek behält ihre Keep-Alives für sich, sodass eine angehaltene Veröffentlichungsschleife genauso aussieht wie eine Anlage, in der sich nichts ändert. Ist ein Abonnement zehn Veröffentlichungsintervalle lang still gewesen (mindestens dreißig Sekunden), liest der Treiber jeden Knoten einmal und vergleicht ihn mit dem, was das Abonnement zuletzt geliefert hat. Weicht ein Knoten in Wert oder Qualität ab, hält der Server etwas zurück, das er gesendet hätte, also protokolliert der Treiber eine Warnung, löscht das Abonnement und liest bei jeder Abfrage, bis sich das Gerät erneut verbindet. Stimmen sie überein, macht er weiter und prüft nach derselben Stille erneut. Ein gesundes stilles Abonnement kostet alle dreißig Sekunden einen gebündelten Lesevorgang.
+Er fällt auch zurück, wenn ein Abonnement stoppt, nachdem Werte angekommen sind. Die Bibliothek behält ihre Keep-alives für sich, eine gestoppte Veröffentlichungsschleife sieht also genauso aus wie eine Anlage, in der sich nichts ändert. War ein Abonnement zehn Veröffentlichungsintervalle lang still (mindestens dreißig Sekunden), liest der Treiber jeden Knoten einmal und vergleicht ihn mit dem, was das Abonnement zuletzt geliefert hat. Weicht ein Knoten in Wert oder Qualität ab, hält der Server etwas zurück, das er gesendet hätte. Der Treiber schreibt dann eine Warnung, löscht das Abonnement und liest bei jeder Abfrage, bis sich das Gerät neu verbindet. Stimmen sie überein, macht er weiter und prüft nach derselben Stille erneut. Ein gesundes stilles Abonnement kostet alle dreißig Sekunden einen gebündelten Lesezugriff.
 
 **Adressieren Sie die Knoten über den Namespace-URI.** Das ist wichtiger, als es aussieht:
 
@@ -50,13 +54,13 @@ Eine einfache Zeichenkette wird als Adresse abgelehnt. Als `ns=0;s=Temperature` 
 
 **Tags entdecken deklariert jeden Tag mit dem Typ, den der Server für den Knoten angibt**: Boolean ist `bool`, die Ganzzahltypen behalten ihre Breite (`int16`, `uint16`, `int32`, `uint32`, `int64`, `uint64`; SByte und Byte nehmen die nächstgrößere Größe), Float und Double sind `float`, und String, DateTime, LocalizedText und die anderen Typen, die der Treiber als Text liest, sind `string`. Ein Typ, den der Server nicht nennt, oder einer ohne besseren Namen (eine Aufzählung, eine Struktur), bleibt `float`. Bis zur unten beschriebenen Ignition-Arbeit war jeder entdeckte Tag `float`. Der Treiber las den Text eines String-Knotens trotzdem, aber der Tag sagte float, und der OPC-UA-Server des Gateways selbst veröffentlicht einen Tag mit dem Typ, mit dem er deklariert ist; ein Client dieses Servers bekam also `Bad_TypeMismatch`. Ignition zeigte Emberburns `System_Status` genau so. Vor der Korrektur importierte Tags behalten ihren Typ: Stellen Sie einen Text-Tag von Hand auf `string` um.
 
-Konfiguration: Die Sicherheits-, Identitäts- und Zertifikatsoptionen sind unter [OPC UA: Sicherheit und Zugangsdaten](#opc-ua-sicherheit-und-zugangsdaten) beschrieben. Die übrigen sind `subscribe`, `publishIntervalMs`, `samplingIntervalMs`, `queueSize`, `sessionTimeoutMs`, `browseMaxNodes`, `browseRoot` und `browseServerNodes`. Ein Optionsname, den der Treiber nicht kennt, ist ein Fehler, der die bekannten auflistet, keine still ignorierte Einstellung: Ein Tippfehler in `securityMode` würde sonst völlig ohne Sicherheit verbinden und genau wie ein funktionierendes Gerät aussehen.
+Konfiguration: Die Optionen für Sicherheit, Identität und Zertifikate stehen unter [OPC UA: Sicherheit und Zugangsdaten](#opc-ua-sicherheit-und-zugangsdaten). Die übrigen sind `subscribe`, `publishIntervalMs`, `samplingIntervalMs`, `queueSize`, `sessionTimeoutMs`, `browseMaxNodes`, `browseRoot` und `browseServerNodes`. Ein Optionsname, den der Treiber nicht kennt, ist ein Fehler, der die bekannten auflistet. Er ist nie eine Einstellung, die stillschweigend ignoriert wird, denn ein Tippfehler in `securityMode` würde sonst ganz ohne Sicherheit verbinden und genau wie ein funktionierendes Gerät aussehen.
 
 **Tags entdecken lässt das eigene `Server`-Objekt des Servers weg** (`i=2253`: sein Status, seine Fähigkeiten, Diagnose, das Namespace-Array und die Konfiguration). Jeder OPC-UA-Server hat eines, und es können Hunderte von Variablen sein, die sich mit denen der Anlage mischen. Setzen Sie `browseServerNodes` am Gerät auf `true`, um sie zurückzubekommen, oder setzen Sie `browseRoot` auf `i=2253`, um hineinzuschauen; ein Browse, der dort beginnt, durchläuft ihn trotzdem.
 
 ### OPC UA: Sicherheit und Zugangsdaten
 
-Bis 4.15.0 konnte der Treiber nur eine anonyme, ungesicherte Verbindung herstellen, und nicht zu jedem Server, der der Spezifikation folgt: Er fragte den Server nie, welche Identity-Token-Richtlinien er anbot, und schickte daher eine leere Token-Richtlinien-ID, die ein konformer Server ablehnt. Das schloss den OPC-UA-Server von HotLoop selbst ein. Der Treiber ermittelt jetzt die Endpoints des Servers, wählt einen passenden zum Gerät und gibt die Richtlinien-ID zurück, die dieser Endpoint aufgeführt hat.
+Bis 4.15.0 machte der Treiber nur anonyme, ungesicherte Verbindungen und scheiterte an jedem Server, der der Spezifikation folgt. Er fragte den Server nie, welche Identity-Token-Richtlinien er anbot, und sendete daher eine leere Richtlinien-ID, die ein konformer Server ablehnt. Dazu gehörte auch der eigene OPC-UA-Server von HotLoop. Der Treiber ermittelt jetzt die Endpunkte des Servers, wählt einen, der zum Gerät passt, und gibt die Richtlinien-ID zurück, die dieser Endpunkt aufgeführt hat.
 
 #### Geräteoptionen
 
@@ -76,7 +80,7 @@ Ein Gerät ohne eine dieser Optionen ist, was es immer war: anonym, über einen 
 
 #### Wie der Treiber einen Endpoint wählt
 
-Der Treiber fragt den Server über einen ungesicherten Kanal nach seinen Endpoints, was die Spezifikation von Servern für die Erkennung zu erlauben verlangt und nichts Geheimes transportiert, da die Endpoint-Liste von Natur aus öffentlich ist. Er behält die Endpoints, deren Sicherheitsmodus und Richtlinie zum Gerät passen, und unter diesen die Token-Richtlinie für die Identität des Geräts (anonym oder Benutzername, wenn ein `username` gesetzt ist). Das Identity-Token, das er danach sendet, trägt die Richtlinien-ID, die dieser Endpoint aufgeführt hat; er sendet nie eine leere.
+Der Treiber fragt den Server über einen ungesicherten Kanal nach seinen Endpunkten. Die Spezifikation verlangt, dass Server das für die Erkennung erlauben, und es enthält nichts Geheimes, denn die Endpunktliste ist von Haus aus öffentlich. Er behält die Endpunkte, deren Sicherheitsmodus und Richtlinie zum Gerät passen, und unter diesen die Token-Richtlinie für die Identität des Geräts (anonym oder Benutzername, wenn ein `username` gesetzt ist). Das Identity-Token, das er dann sendet, trägt die Richtlinien-ID, die dieser Endpunkt aufgeführt hat; eine leere sendet er nie.
 
 - **Er wählt nie `Basic128Rsa15` oder `Basic256`.** Beide sind von der OPC Foundation als veraltet eingestuft. Das gilt auch, wenn eine davon die höchste Sicherheitsstufe der Liste hat, so ordnen Server sie ein, und wenn eine das Einzige ist, was der Server anbietet; dann scheitert die Verbindung mit einem Fehler, der das sagt. Ein Gerät lässt sich nicht so konfigurieren, dass es eine davon nutzt, und eine Token-Richtlinie, die ein Passwort mit einer davon verschlüsseln würde, wird ebenfalls abgelehnt. Der eigene Server von HotLoop bietet beide neben den modernen Richtlinien an und kann sie nicht abschalten; das wird also gegen einen echten Server geprüft, und die Tests stellen sicher, dass der URI keiner der beiden Richtlinien in dem auftaucht, was der Treiber sendet.
 - **Nennt das Gerät keine Richtlinie, bevorzugt er `Basic256Sha256`, dann `Aes128_Sha256_RsaOaep`, dann `Aes256_Sha256_RsaPss`**, welche Sicherheitsstufe der Server ihnen auch gibt. Die Reihenfolge richtet sich danach, wie weit jede verbreitet ist, nicht nach ihrer Stärke. Manche Server können mit `Aes256_Sha256_RsaPss` keinen Kanal öffnen und schließen die Verbindung, ohne zu sagen, warum; sie wird deshalb nur verwendet, wenn ein Gerät sie nennt.
@@ -354,7 +358,7 @@ coil:5                      a single coil
 
 **Die Adressierung** ist roh und nullbasiert. Wenn Ihre Pläne die traditionelle Nummerierung im Stil von 40001 verwenden, setzen Sie `oneBased: true` und schreiben Sie die Nummern aus den Plänen: `holding:40021` und `holding:400021` sind beide Register 20, `input:30002` ist Eingangsregister 1, und ein schlichtes `holding:21` ist ebenfalls Register 20. Sich um eins zu irren, ist der älteste Modbus-Fehler überhaupt.
 
-Lesevorgänge werden zu Blöcken zusammengefasst: benachbarte und fast benachbarte Register werden zu einer Anfrage. `maxGap` steuert, wie viele ungenutzte Register sich zu lesen lohnen, um einen zweiten Round Trip zu vermeiden (Standard 8), `maxBlock` begrenzt eine einzelne Anfrage (Standard 120, Protokollgrenze 125).
+Lesezugriffe werden zu Blöcken zusammengefasst: Benachbarte und fast benachbarte Register werden zu einer Anfrage. `maxGap` steuert, wie viele ungenutzte Register es wert sind, gelesen zu werden, um eine zweite Runde zu sparen (Standard 8), `maxBlock` begrenzt eine einzelne Anfrage (Standard 120, Protokollgrenze 125). `maxBitBlock` tut dasselbe für Coils und Discrete Inputs (Standard wie `maxBlock`, Protokollgrenze 2000). Hat eine Box einen Port, der mehrere VLANs mit demselben Subnetz führt, bindet `networkInterface` den Socket des Geräts an eines davon, etwa `enp2s0.14`, sodass jede Anfrage auf dem VLAN hinausgeht, das Sie genannt haben.
 
 Das Schreiben eines einzelnen Bits eines Holding-Registers ist ein Read-Modify-Write, weil Modbus dort kein atomares Bit-Setzen kennt. Die anderen fünfzehn Bits bleiben erhalten.
 
@@ -437,6 +441,7 @@ Der Auffangbehälter, für Energiezähler, Umgebungssensoren, OEM-Controller und
 power.kw                      nested fields
 readings[0].value             array indexing
 zones[name=Zone1].temp        select an array element by a field value
+result[metric.container=web].value[1]   select by a field inside the element (a Prometheus query answer)
 $.data.temperature            a leading $. is accepted
 ```
 
@@ -453,6 +458,36 @@ Die Maschine, auf der HotLoop läuft, als schreibgeschütztes Gerät: `cpu_util_
 Schaltanlagen-IEDs, gelesen über MMS auf TCP 102. Fügen Sie ein Gerät mit dem Protokoll `iec61850` und der Adresse des IED hinzu (der Port ist standardmäßig 102). Die Adresse eines Tags ist die Objektreferenz des Datenattributs mit seiner funktionalen Einschränkung in eckigen Klammern: `IED1PROT/MMXU1.TotW.mag.f[MX]` ist das logische Gerät `IED1PROT`, der logische Knoten `MMXU1`, das Datenobjekt `TotW`, das Attribut `mag.f` und die Einschränkung `MX`. Die MMS-Form, die das IED listet (`IED1PROT/MMXU1$MX$TotW$mag$f`), funktioniert ebenfalls. Durchsuchen listet jede Variable jedes logischen Geräts als Adressen, die ein Tag verwenden kann, und lässt Steuerungen (`CO`) und Einstellungen (`SP`) aus.
 
 Ein Float wird als er selbst gelesen, ein Integer oder Bool als Zahl, ein Doppelpunkt wie die Stellung eines Leistungsschalters als die Zahl, die seine zwei Bits ergeben (`01` aus ist 1, `10` an ist 2, die Bits im Text), und ein Zeitstempel als Sekunden mit der Uhrzeit im Text. Eine Variable, die das IED verweigert, liest sich mit schlechter Qualität und dem Grund des IED, während die anderen in derselben Anfrage gut bleiben. Schreibzugriffe werden abgelehnt: Der Steuerdienst Operate ist nicht Teil dieses Treibers.
+
+### Bambu-Lab-Drucker
+
+HotLoop spricht mit einem Bambu Lab X1, P1, A1 oder H2 über das eigene lokale MQTT des Druckers. Dazwischen liegen keine Cloud und kein Broker von uns. Fügen Sie ein Gerät mit dem Protokoll `bambu`, der Adresse des Druckers und `{"serial":"<serial number>","accessCode":"<LAN access code from the printer's screen>"}` hinzu.
+
+Der Treiber verbindet sich auf Port 8883 als `bblp`. Er prüft das Zertifikat des Druckers gegen die CA von Bambu, mit der Seriennummer als Servernamen. Er fragt einmal den ganzen Zustand ab und hält eine zusammengeführte Kopie jedes Berichts. So lesen sich die Teilberichte eines P1 und die vollständigen eines X1 gleich.
+
+Tags fügen sich selbst hinzu:
+
+- State: 0 untätig, 1 Vorbereiten oder Drucken, 2 pausiert, 3 fehlgeschlagen, 4 fertig. Das eigene Wort des Druckers steht daneben.
+- Tool0Temp und Tool0Target, BedTemp und BedTarget, ChamberTemp.
+- Progress, Layer, LayerTotal, PrintTimeLeft (Minuten), File und SpeedLevel.
+- Die drei Lüfter, WifiSignal, ErrorCode, HmsList und AmsActiveTray.
+- DeveloperMode, aus dem eigenen Feld `fun` des Druckers.
+- Notice: die HMS-Meldungen des Druckers in einfachen Worten.
+- Job: der Name des Auftrags oder „No job“.
+- Filament sagt in Worten, was in einem AMS-Slot ist, etwa „PLA, red“ oder „Empty“. Sie bekommen eines für jeden Slot, den der Drucker meldet.
+- Type, Color und Remain für jeden Slot sowie Luftfeuchtigkeit und Temperatur für jede AMS-Einheit.
+
+Die Zustandsnamen entsprechen dem Drucker-Collector des EmberNET-Dashboards, sodass eine Glass-Karte zu beiden passt.
+
+Die Autorisierungshinweise von Bambu sagen, dass Status-Pushes keine Autorisierung brauchen. Das Starten eines Drucks, Bewegung, Temperaturen, Lüfter und AMS-Einstellungen brauchen sie. Die Ausnahme ist ein Drucker im Modus LAN Only mit eingeschaltetem Developer Mode. Die Steuer-Tags sind:
+
+- JobControl: pause, resume oder stop.
+- NozzleSet: 0 bis 300.
+- BedSet: 0 bis 120.
+- SpeedSet: 1 bis 4.
+- LightSet: das Kammerlicht.
+
+Sie sind schreibgeschützt, bis eine Person sie scharf schaltet. Sie gehen wie jedes Tag durch das Schreib-Gate, und jedes wartet auf die Antwort des Druckers. Der G-Code für eine Temperatur wird aus einer geprüften Zahl gebaut: Kein Tag nimmt G-Code von einer Person. Wenn sich der Drucker verbindet, sendet der Treiber eine Anfrage, für den ganzen Zustand (`pushall`). Er sendet nichts, was die Befehlsverifizierung von Bambu braucht. Ein Drucker mit ausgeschaltetem Developer Mode beantwortet eine solche mit HMS 0500-0500-0001-0007 auf seinem Bildschirm. Ist diese Meldung gelistet, sagt Notice das in einfachen Worten. Sie sagt, LAN Only und Developer Mode einzuschalten. Ist Developer Mode schon an, sagt sie, den Drucker neu zu starten, um die Meldung zu löschen. Einen Druck zu starten (ein FTPS-Upload und `project_file`) ist der nächste Schritt und noch nicht in diesem Treiber.
 
 ### Shelly
 
@@ -482,7 +517,7 @@ Das Anlagennetzwerk als Gerät: ein Standort auf einer UniFi-Konsole, seine Swit
 
 ### UniFi Protect
 
-Kameras, Sensoren, Lichter und Sirenen eines Protect-NVR, über die Protect Integration API mit einem API-Schlüssel von der Seite Integrations der Konsole (der Schlüssel kommt in `{"apiKey":"..."}`, versiegelt wie ein Konsolenpasswort, und das Zertifikat wird mit `certFingerprint` angeheftet wie bei UniFi Network). Fügen Sie ein Gerät mit dem Protokoll `unifi-protect` und der Adresse der Konsole hinzu. Tags fügen sich selbst hinzu, schreibgeschützt, bis sie scharf gemacht werden: `cam.<id>.online`, `.motion` und `.smart_person`, `.smart_vehicle`, `.smart_package`, `.smart_licensePlate`, `.smart_face` und `.smart_animal` für die Arten, die eine Kamera unterstützt; `sen.<id>.online`, `.open`, `.motion`, `.leak`, `.tamper`, `.temp_c`, `.humidity_pct`, `.light_lux`; `light.<id>.online`, `.on`, `.motion`; `siren.<id>.online`. Bewegung und intelligente Erkennungen einer Kamera kommen vom Events-Websocket der Konsole, da der REST-Datensatz keine hat, also lesen sie sich als schlecht, nie als "keine Bewegung", solange er unten ist. Jedes Ereignis steht im Logbuch unter dem Gerät. Das `.play` einer Sirene ist zum Schreiben scharf gemacht (`true` spielt, `false` stoppt), ebenso `alarm.<trigger>.fire`, das den Webhook des Alarm Managers für die Trigger-ID sendet, die die Person in Protect angelegt hat, sodass ein HotLoop-Alarm, der es schreibt, die Kameras aufzeichnen lässt. Der Snapshot einer Kamera ist `GET /api/unifi-protect/<device>/cameras/<camera>/snapshot`, ein bei Anforderung geholtes JPEG. Gebaut nach dem OpenAPI-Dokument von Ubiquiti für Protect 7.4.102; noch nicht gegen eine Konsole ausgeführt. Siehe [UniFi Network](/de/iot/unifi/#unifi-protect).
+Die Kameras, Sensoren, Lichter und Sirenen eines Protect-NVR, über die Protect Integration API mit einem API-Schlüssel von der Integrations-Seite der Konsole (der Schlüssel steht in `{"apiKey":"..."}`, versiegelt wie ein Konsolenpasswort, und das Zertifikat wird mit `certFingerprint` angeheftet wie bei UniFi Network). Fügen Sie ein Gerät mit dem Protokoll `unifi-protect` und der Adresse der Konsole hinzu. Tags legen sich selbst an, schreibgeschützt bis zum Scharfschalten: `cam.<id>.online`, `.motion` und `.smart_person`, `.smart_vehicle`, `.smart_package`, `.smart_licensePlate`, `.smart_face` und `.smart_animal` für die Arten, die eine Kamera unterstützt; `sen.<id>.online`, `.open`, `.motion`, `.leak`, `.tamper`, `.temp_c`, `.humidity_pct`, `.light_lux`; `light.<id>.online`, `.on`, `.motion`; `siren.<id>.online`. Bewegung und smarte Erkennungen einer Kamera kommen aus dem Events-Websocket der Konsole, da der REST-Datensatz keine hat, daher lesen sie schlecht, nie "keine Bewegung", solange er down ist. Jedes Ereignis steht im Logbuch unter dem Gerät. Das `.play` einer Sirene ist zum Schreiben scharf geschaltet (`true` spielt, `false` stoppt), ebenso `alarm.<trigger>.fire`, das den Webhook des Alarm-Managers für die Trigger-ID sendet, die die Person in Protect angelegt hat, sodass ein HotLoop-Alarm, der es schreibt, die Kameras aufnehmen lässt. Der Schnappschuss einer Kamera ist `GET /api/unifi-protect/<device>/cameras/<camera>/snapshot`, ein JPEG, das auf Anfrage abgeholt wird. Ein Alarm auf dem Tag einer Kamera (`cam.<id>.motion` und die übrigen) geht per E-Mail hinaus, mit dem aktuellen Schnappschuss dieser Kamera als JPEG im Anhang; antwortet eine Kamera nicht innerhalb von zwei Sekunden, geht die E-Mail unverändert hinaus. Die Listen der Attrappe und die Aufrufe des Treibers werden von einem Test an das OpenAPI-Dokument von Ubiquiti für Protect 7.4.119 gebunden; der Treiber wurde zuerst für 7.4.102 geschrieben, und seine Pfade sind in beiden gleich. Noch nicht gegen eine Konsole gelaufen. Siehe [UniFi-Netzwerk](/de/iot/unifi/#unifi-protect).
 
 ### UniFi Access
 
@@ -618,7 +653,7 @@ Jede andere Option, deren Name nach einer Zugangsdate aussieht (er enthält `pas
 
 1. **Geräte → Gerät hinzufügen.** Wählen Sie das Protokoll, geben Sie ihm eine Adresse.
 2. **Tags entdecken**, wo das Protokoll es unterstützt: OPC UA, EtherNet/IP, MTConnect, MQTT (nach einer Sparkplug-Geburt), HTTP, SNMP, BACnet/IP, CODESYS. Modbus und S7comm können ihre eigenen Punkte nicht aufzählen, deklarieren Sie diese also anhand der Gerätedokumentation.
-3. Importierte Tags werden **nur lesend** angelegt. Ein Punkt, den das Gerät zufällig bereitstellt, ist kein Punkt, von dem jemand entschieden hat, dass er angesteuert werden darf. Markieren Sie Tags einzeln und bewusst als beschreibbar.
+3. Importierte Tags werden **schreibgeschützt** angelegt. Ein Punkt, den das Gerät zufällig anbietet, ist kein Punkt, von dem jemand entschieden hat, dass er angesteuert werden darf. Markieren Sie Tags einzeln und mit Absicht als beschreibbar.
 4. Setzen Sie `scale` und `offset` für Rohwerte: `engineering = raw × scale + offset`. Sendet das Messgerät einen Code, wenn ein Kanal tot oder außerhalb des Bereichs ist, tragen Sie ihn unter [Werte ohne Daten](#werte-ohne-daten) ein, damit er als schlecht gelesen wird statt als Zahl.
 5. Setzen Sie ein `deadband` auf alles, was rauscht. Es unterdrückt Historian-Schreibvorgänge bei Änderungen, die zu klein sind, um zu zählen, und ohne es schreibt ein 12-Bit-Sensor, der in seinem letzten Bit zittert, für immer in jedem Zyklus eine Zeile.
 

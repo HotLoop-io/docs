@@ -9,7 +9,7 @@ Node-RED で作って、うまく動いています。同じ flows.json を HotL
 
 ## 本番に出せる Node-RED の代替
 
-Node-RED が広がりすぎて、コストになっています。HotLoop は、同じ接続をあなたが所有するシステムに移し、20 個のネイティブドライバーと HotLoop Glass の画面を提供します。[無料デモを設定する](https://hotloop.io/free-demo/)。
+Node-RED の乱立は、コストになっています。HotLoop は、同じ接続を、あなたのものであるシステムに取り込みます。21 のネイティブドライバーと HotLoop Glass の画面があります。[無料デモを設定する](https://hotloop.io/free-demo/)。
 
 ## 本番に出せる Node-RED の HMI
 

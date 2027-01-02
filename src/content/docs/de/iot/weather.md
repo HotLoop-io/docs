@@ -3,13 +3,13 @@ title: "Wetter"
 description: "Eine Dachwetterstation als eine Entität, mit Taupunkt, Hitzeindex und Windchill auf der Box berechnet und ohne Cloud-Dienst."
 ---
 
-Eine Wetterstation auf dem Dach der Anlage, als eine einzige Sache auf dem Bildschirm. HotLoop ruft niemanden an, um zu erfahren, dass es regnet. Das sagt die Station: eine Ecowitt oder eine Tempest über MQTT, eine Davis oder eine Vaisala über Modbus, jede beliebige über OPC UA. Ein Messwert von einer davon ist schon ein Tag, und eine Wetter-Entität sind die Tags einer Station, jedes in seiner Rolle: die Temperatur, die Luftfeuchtigkeit, der Luftdruck, der Wind, der Regen und das Sonnenlicht.
+Eine Wetterstation auf dem Dach des Werks erscheint auf dem Bildschirm als ein einziges Ding. HotLoop ruft niemanden an, um zu erfahren, dass es regnet, denn die Station sagt es. Eine Ecowitt oder eine Tempest meldet sich über MQTT. Eine Davis oder eine Vaisala meldet sich über Modbus, und alles andere meldet sich über OPC UA. Ein Messwert von jeder davon ist schon ein Tag. Eine Wetter-Entität sind die Tags einer Station, jedes in seiner Rolle. Die Rollen sind Temperatur, Luftfeuchtigkeit, Luftdruck, Wind, Regen und Sonnenlicht.
 
-Kein Wetterdienst, kein API-Schlüssel, kein Internet. Ein Standort, dessen Uplink vor drei Wochen ausgefallen ist, zeigt trotzdem die Temperatur auf seinem eigenen Dach. (Wo die Sonne steht, steht unter [Die Sonne](/de/iot/sun/); das wird aus Breiten- und Längengrad des Standorts berechnet und braucht gar keine Station.)
+Kein Wetterdienst, kein API-Schlüssel, kein Internet. Ein Standort, dessen Uplink vor drei Wochen ausgefallen ist, zeigt trotzdem die Temperatur auf seinem eigenen Dach. Wo die Sonne steht, steht unter [die Sonne](/de/iot/sun/). HotLoop berechnet das aus Breiten- und Längengrad des Standorts und braucht dafür gar keine Station.
 
-## Anlegen
+## Eine Station aufbauen, indem Sie ihre Tags benennen
 
-Eine Wetter-Entität wird so angelegt wie ein Motor (siehe [Entitäten](/de/iot/entities/#zusammengesetzte-anlagen)): Ein Administrator benennt die Tags. Auf dem Bildschirm Entitäten, Neue Anlage, Wetter. Oder über die API:
+Ein Administrator baut eine Wetter-Entität so, wie ein Motor gebaut wird (siehe [Entitäten](/de/iot/entities/#zusammengesetzte-anlagen)): indem er die Tags benennt. Wählen Sie auf dem Bildschirm Entitäten Neue Anlage, dann Wetter. Oder nutzen Sie die API:
 
 ```json
 POST /api/entities
@@ -25,7 +25,7 @@ POST /api/entities
 }
 ```
 
-Nur `temperature` ist Pflicht. Eine Station ohne Regenmesser hat kein `rain_rate` und zeigt keine Regenzeile. Jede Rolle nimmt ein Zahlen-Tag, und keines wird beschrieben: Eine Station wird gelesen, nie befehligt, also muss kein Tag scharf geschaltet werden, und die Entität nimmt keinen Service an.
+Nur `temperature` ist erforderlich. Eine Station ohne Regenmesser hat kein `rain_rate` und zeigt keine Regenzeile. Jede Rolle nimmt ein Zahlen-Tag, und keine davon wird geschrieben. Eine Station wird gelesen und nie befehligt, also muss kein Tag scharf geschaltet werden, und die Entität nimmt keinen Dienst an.
 
 | Rolle | <span class="sr-only">Details</span> | Attribut, das entsteht |
 |---|---|---|
@@ -40,11 +40,11 @@ Nur `temperature` ist Pflicht. Eine Station ohne Regenmesser hat kein `rain_rate
 | `solar_radiation` | Sonnenlicht am Sensor, meist in W/m² | `solar_radiation` |
 | `uv_index` | der UV-Index | `uv_index` |
 
-Jedes Attribut trägt außerdem `<name>_unit` mit der Einheit seines Tags, damit ein Bildschirm nie raten muss, ob der Druck in hPa oder inHg angegeben ist.
+Jedes Attribut trägt außerdem `<name>_unit` mit der Einheit seines Tags. Ein Bildschirm muss nie raten, ob der Luftdruck in hPa oder inHg ist.
 
-## Was auf der Box berechnet wird
+## Taupunkt, Hitzeindex und Windchill werden auf der Box berechnet
 
-Drei Werte, die eine Station selten sendet, aus ihren eigenen Messwerten berechnet:
+Eine Station sendet selten drei Werte, also berechnet HotLoop sie aus ihren eigenen Messwerten:
 
 | Attribut | Aus | Wie |
 |---|---|---|
@@ -52,28 +52,48 @@ Drei Werte, die eine Station selten sendet, aus ihren eigenen Messwerten berechn
 | `heat_index` | Temperatur, Luftfeuchtigkeit | Die Rothfusz-Regression des National Weather Service mit ihren zwei veröffentlichten Anpassungen. Es gibt ihn erst ab 80 °F (26,7 °C), denn ab da verwendet ihn der NWS |
 | `wind_chill` | Temperatur, Windgeschwindigkeit | Der NWS-Index von 2001. Es gibt ihn nur bei 50 °F (10 °C) oder darunter mit Wind über 3 mph, dem Bereich, für den er angepasst wurde |
 
-Sie kommen in der eigenen Einheit der Temperatur zurück, eine Station in Grad Fahrenheit bekommt also einen Taupunkt in Grad Fahrenheit. Die Temperatureinheiten, die HotLoop umrechnet, sind °C, °F und K, die Windeinheiten m/s, km/h, mph, Knoten und ft/s, gelesen aus der Einheit des Tags. Ein Temperatur-Tag ohne Einheit wird nicht durch Raten umgerechnet: Das `unit_of_measurement` der Entität selbst kann sagen, was es ist, und ohne eines von beiden wird daraus nichts berechnet.
+Sie kommen in der eigenen Einheit der Temperatur zurück. Eine Station in Grad Fahrenheit bekommt einen Taupunkt in Grad Fahrenheit. HotLoop rechnet diese Einheiten um und liest sie aus der Einheit des Tags:
 
-Dass Hitzeindex und Windchill fehlen, ist kein Fehler. Unter 80 °F gibt es keinen Hitzeindex, und bei ruhiger oder warmer Luft keinen Windchill, die Karte hat also keine Zeile dafür.
+* Temperatur: °C, °F und K.
+* Wind: m/s, km/h, mph, Knoten und ft/s.
 
-## Ein fehlender Messwert ist nicht null
+Ein Temperatur-Tag ohne Einheit wird nicht durch Raten umgerechnet. Die eigene `unit_of_measurement` der Entität kann sagen, was es ist, und ohne beides wird nichts daraus berechnet.
 
-Eine Wetter-Entität ist nie optimistisch und füllt nie eine Lücke mit einer Zahl.
+Ein fehlender Hitzeindex oder Windchill ist kein Fehler:
+
+* Unter 80 °F gibt es keinen Hitzeindex.
+* In ruhiger oder warmer Luft gibt es keinen Windchill.
+
+Die Karte hat für keinen von beiden eine Zeile.
+
+## Ein fehlender Messwert wird nie als null angezeigt
+
+Eine Wetter-Entität ist nie optimistisch und füllt nie eine Lücke mit einer Zahl:
 
 * Ein Sensor, der nicht gebunden ist, ist keine Zeile.
-* Ein Sensor, der gebunden ist und gerade nicht gelesen werden kann (sein Tag ist schlecht, sein Gerät ist ausgefallen, noch ist nichts angekommen), wird aus den Attributen ausgelassen und in `unavailable` genannt. Die Karte zeigt **Nicht verfügbar**, wo seine Zahl stünde.
-* Ein Messwert, der keine Messung sein kann, wird genauso behandelt: eine Luftfeuchtigkeit über 105 Prozent, eine Richtung außerhalb von 0 bis 360 Grad, ein negativer Regen oder eine negative Windgeschwindigkeit. Eine Luftfeuchtigkeit von 101 oder 102, die ein Sensor im Nebel liest, wird angezeigt als
-  100. Der kleine negative Messwert eines Pyranometers in der Nacht wird als 0 angezeigt.
-* Ein Wert, der aus einem nicht verfügbaren Messwert berechnet wird, ist ebenfalls nicht verfügbar und wird genannt: ohne Luftfeuchtigkeit kein `dew_point` und kein `heat_index`.
-* Lässt sich die Temperatur nicht lesen, ist der Zustand `unknown` (oder `unavailable`, wenn das Gerät ausgefallen ist), mit der üblichen Qualität, und der Rest der Karte zeigt weiter, was die anderen Sensoren sagen.
+* Ein gebundener Sensor, der gerade nicht gelesen werden kann, wird in `unavailable` genannt und aus den Attributen weggelassen. Sein Tag kann schlecht sein, sein Gerät kann ausgefallen sein, oder es ist noch nichts angekommen. Die Karte sagt **Nicht verfügbar**, wo seine Zahl stünde.
+* Ein Messwert, der keine Messung sein kann, wird genauso behandelt. Eine Luftfeuchtigkeit über 105 Prozent ist einer. Ebenso eine Richtung außerhalb von 0 bis 360 Grad und ein negativer Niederschlag oder eine negative Windgeschwindigkeit.
+* Eine Luftfeuchtigkeit von 101 oder 102, die ein Sensor im Nebel liest, wird als 100 angezeigt. Ein kleiner negativer Messwert eines Pyranometers in der Nacht wird als 0 angezeigt.
+* Ein Wert, der aus einem nicht verfügbaren Messwert berechnet wird, ist ebenfalls nicht verfügbar und wird genannt. Keine Luftfeuchtigkeit bedeutet kein `dew_point` und kein `heat_index`.
+* Lässt sich die Temperatur nicht lesen, ist der Zustand `unknown`. Er ist `unavailable`, wenn das Gerät ausgefallen ist. Der Rest der Karte zeigt weiterhin, was die anderen Sensoren sagen.
 
-## Auf dem Bildschirm
+## Eine Kachel zeigt jeden Messwert, den die Station liefert
 
-Auf dem Bildschirm Entitäten ist eine Wetterstation eine Kachel: die Temperatur in großer Schrift, darunter eine Zeile für jeden Messwert, den die Station liefert, in fester Reihenfolge (Luftfeuchtigkeit, Luftdruck, Wind, Windrichtung, Böen, Regenrate, Regen heute, Sonnenlicht, UV-Index, Taupunkt, Hitzeindex, Windchill). Die Temperatur hat die übliche Trendlinie. Die Karte ist in jeder Sprache der Oberfläche lesbar und wird im Arabischen von rechts nach links gesetzt.
+Eine Wetterstation ist eine Kachel auf dem Bildschirm Entitäten. Sie zeigt die Temperatur in großer Schrift, dann eine Zeile für jeden Messwert in fester Reihenfolge:
 
-## MCP
+* Luftfeuchtigkeit.
+* Luftdruck.
+* Wind und Windrichtung.
+* Böen.
+* Regenrate und Regen heute.
+* Sonnenlicht und UV-Index.
+* Taupunkt, Hitzeindex und Windchill.
 
-Agenten lesen und bauen eine Station mit den Werkzeugen, die jede Entität hat, und einem, das ihnen sagt, was eine Station annimmt:
+Die Temperatur hat die übliche Trendlinie. Die Karte liest sich in jeder Sprache der Oberfläche und ist im Arabischen von rechts nach links aufgebaut.
+
+## Agenten lesen und bauen eine Station über fünf MCP-Werkzeuge
+
+Agenten nutzen die Werkzeuge, die jede Entität hat, plus eines, das auflistet, was eine Station annimmt:
 
 | Werkzeug | Tut |
 |---|---|
@@ -83,10 +103,10 @@ Agenten lesen und bauen eine Station mit den Werkzeugen, die jede Entität hat, 
 | `list_entities` | Findet Stationen mit `domain: weather` |
 | `delete_entity` | Entfernt eine |
 
-`call_service` auf einer Wetter-Entität wird abgelehnt: Sie nimmt keinen Service an.
+`call_service` auf einer Wetter-Entität wird abgelehnt, denn sie nimmt keinen Dienst an.
 
-## Was Sie bekommen
+## Was Sie von einer Wetterstation bekommen
 
 * **Die Messwerte Ihrer eigenen Station.** Wetter ist, was Ihre Station misst, ohne Vorhersagedienst dazwischen.
-* **Der Verlauf ist der des Tags.** Die Trendlinie der Kachel ist die des Temperatur-Tags, und jedes andere Tag liegt wie jedes andere im Historian.
+* **Der Verlauf ist der des Tags.** Die Trendlinie auf der Kachel ist die des Temperatur-Tags. Jedes andere Tag ist wie jedes andere im Historian.
 * **Die Station kommt zuerst als Tags.** Fügen Sie ihr Gerät hinzu (MQTT, Modbus oder OPC UA) und binden Sie dann die Tags.

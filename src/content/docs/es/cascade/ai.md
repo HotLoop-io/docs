@@ -3,6 +3,10 @@ title: "Pasos de IA"
 description: "Pregunte a un modelo propio o con su clave, o deje que un agente use sus otros workflows como herramientas, sin enviar nada a donde la credencial no diga."
 ---
 
+:::note[Incluye lo que está por llegar]
+Una parte de esta página es más nueva que HotLoop Cascade 1.9.7, así que las [notas de versión](/es/releases/) dicen qué contiene su instalación.
+:::
+
 Dos pasos consultan a un modelo de lenguaje. **AI: ask a model** (`ai.chat`) obtiene una respuesta, mientras que **AI: run an agent** (`ai.agent`) trabaja hacia un objetivo. Las herramientas de un agente son sus otros workflows y las herramientas de servidores MCP externos.
 
 El modelo es suyo. Una credencial de tipo **AI model** dice dónde se ejecuta y cuál usar. Nada en Cascade envía un prompt a otro sitio. No hay servicio alojado, ni cuenta con nosotros, ni nada que activar. Usted ejecuta un modelo en un equipo suyo, o usa un servicio alojado con su propia clave. Cada llamada pasa por la política de salida como cualquier otra llamada saliente. Un modelo de su red de planta se permite, por nombre de host o CIDR, en `HOTLOOP_CASCADE_EGRESS_ALLOW`.
@@ -252,7 +256,7 @@ Guarde un conjunto de datos con `PUT /api/v1/workflows/{workflow}/eval-dataset` 
 
 ### Ejecútelo
 
-**Evals: test a workflow** (`eval.run`) ejecuta otro workflow del proyecto, una vez por caso. Ese workflow empieza con **When another workflow runs this one**. Los casos se ejecutan como subworkflows, `parallel` a la vez (4 por defecto, hasta 32). Esperan en la base de datos como las herramientas de un agente. Así una evaluación larga no retiene ningún worker y un reinicio no pierde nada. Toma un elemento. Su respuesta lleva la puntuación de la ejecución, `score`, `passed`, `failed` y `pass`, más las comprobaciones de cada caso. `pass` significa que la puntuación alcanzó `minScore` (0,8 por defecto). `failBelow` detiene el paso cuando la puntuación se queda corta. El paso toma el conjunto de datos del propio workflow, o `cases` propios.
+**Evals: pruebe un flujo de trabajo** (`eval.run`) ejecuta otro flujo de trabajo del proyecto, una vez por caso. Ese flujo de trabajo empieza con **When another workflow runs this one**. Los casos se ejecutan como subflujos, `parallel` a la vez (4 por defecto, hasta 32). Esperan en la base de datos como las herramientas de un agente. Por eso una eval larga no retiene ningún trabajador, y un reinicio no pierde nada. Toma un elemento, y su respuesta lleva `score`, `passed`, `failed` y `pass` de la ejecución, además de las comprobaciones de cada caso. `pass` significa que la puntuación alcanzó `minScore` (0,8 por defecto). `failBelow` detiene el paso cuando la puntuación se queda corta. El paso toma el conjunto de datos propio del flujo de trabajo, o sus propios `cases`.
 
 Una comprobación `judge` necesita una credencial de modelo de IA en la ranura **judge** del paso. Sus llamadas se miden y se presupuestan como cualquier otra llamada a un modelo.
 

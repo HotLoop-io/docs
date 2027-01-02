@@ -1,17 +1,23 @@
 ---
-title: "Entités"
-description: "Le registre d'entités sur lequel reposent automatisations, assistants, scripts et écrans : des ids fixes, des domaines, des services et l'API qui les lit."
+title: "Entités : des ids qui ne changent pas"
+description: "Le registre d'entités sur lequel reposent toutes vos automatisations, helpers, scripts et écrans : ids stables, domaines, services et l'API qui les lit."
+sidebar:
+  label: "Entités"
 ---
 
-Le registre d'entités et le moteur qui calcule leur état sont le socle sur lequel reposent toutes les automatisations, tous les assistants, scripts et écrans de HotLoop.
+:::note[Couvre aussi ce qui arrive]
+Une partie de cette page est plus récente que HotLoop core 4.33.1 : les [notes de version](/fr/releases/) disent ce que contient votre installation.
+:::
+
+Votre équipe parle de la température de la zone 1 et de l'interrupteur de marche du convoyeur, alors qu'un driver parle de registres. Le registre d'entités donne à chaque point et à chaque machine un nom qui ne change jamais. Le moteur qui le soutient calcule l'état que lit chaque automatisation, helper, script et écran de HotLoop.
 
 ## Pourquoi des entités, alors que nous avons déjà des tags
 
-Un tag, c'est ce dont parle un driver : un registre de maintien, un NodeId, un décalage de DB S7. Il est identifié par l'appareil et le nom du tag, il ne peut pas être renommé, et il désigne exactement un point sur un fil.
+Un tag est ce dont parle un driver : un registre de maintien, un NodeId, un décalage DB S7. Il est identifié par l'appareil et le nom du tag, il ne peut pas être renommé, et il désigne un point sur un fil.
 
-Une entité, c'est ce dont parlent les personnes et les règles : « la température de la zone 1 », « l'interrupteur de marche du convoyeur ». Elle a son propre nom stable (`sensor.zone_1_temperature`), un type qui dit comment l'afficher et ce qu'on peut en faire, et un ensemble de liaisons vers les tags dont elle est faite.
+Une entité est ce dont parlent les personnes et les règles : « la température de la zone 1 », « l'interrupteur de marche du convoyeur ». Elle a son propre nom stable (`sensor.zone_1_temperature`). Son type dit comment l'afficher et ce qu'on peut lui faire. Elle a aussi un ensemble de liens vers les tags dont elle est faite.
 
-Les entités enveloppent les tags. Elles ne les remplacent pas, et rien n'a changé dans les tags pour leur faire de la place. Il n'y a pas de second pipeline de valeurs ni de second historien : l'état d'une entité est calculé à partir du même cache en direct que lisent déjà `/api/values`, le moteur d'alarmes et le serveur OPC UA. Tous les endpoints de tags existants, le tableau, `/api/write`, les outils MCP et les règles d'automatisation qui existaient avant les entités se comportent exactement comme avant ; les entités s'ajoutent à côté, pas à leur place.
+Les entités enveloppent les tags. Elles ne les remplacent pas, et rien n'a changé dans les tags pour leur faire de la place. Il n'y a ni second pipeline de valeurs ni second historien. L'état d'une entité vient du même cache en direct que lisent `/api/values`, le moteur d'alarmes et le serveur OPC UA. Chaque endpoint de tag, le tableau de bord, `/api/write`, les outils MCP et les anciennes règles d'automatisation se comportent exactement comme avant. Les entités se placent à côté d'eux, pas à leur place.
 
 ## Ce que vous obtenez sans rien faire
 
@@ -30,19 +36,19 @@ La première fois qu'un tag devient inscriptible, il reçoit aussi une **entité
 | familles int et float | `number` |
 | `string`, `text`, `char` | `text` |
 
-Une entité de commande n'est jamais supprimée parce que son tag a été désarmé. Safe writes refuse les écritures sur un tag désarmé comme il l'a toujours fait, et l'attribut `armed` de l'entité passe à `false` pour qu'un écran puisse griser la commande. Garder l'entité est le but : une automatisation ou un écran Glass qui nomme `switch.press_01_pump` ne doit pas casser parce que quelqu'un a désarmé la pompe pour un poste.
+Une entité de commande n'est jamais supprimée parce que son tag a été désarmé. Safe writes refuse les écritures sur un tag désarmé, comme il l'a toujours fait. L'attribut `armed` de l'entité passe à `false`, si bien qu'un écran peut griser la commande. Garder l'entité signifie qu'une automatisation ou un écran Glass qui nomme `switch.press_01_pump` continue de fonctionner pendant que la pompe est désarmée.
 
-Les tags existants reçoivent leurs entités dans la mise à jour elle-même : la migration `0005_entities.sql` crée une entité de lecture pour chaque tag et une entité de commande pour chaque tag déjà inscriptible, dans la même transaction que celle qui crée les tables. Soit chaque tag a son entité quand la nouvelle version traite sa première requête, soit rien n'a changé.
+Les tags existants reçoivent leurs entités dans la mise à niveau elle-même. La migration `0005_entities.sql` crée une entité de lecture pour chaque tag et une entité de commande pour chaque tag inscriptible. Elle s'exécute dans la même transaction que la création des tables : soit chaque tag a son entité quand la nouvelle version sert sa première requête, soit rien n'a changé.
 
 Chaque définition d'alarme reçoit elle aussi une **entité d'alarme**, de la même façon : voir [Entités d'alarme](#entités-dalarme).
 
-Commander une entité de commande (allumer un interrupteur, régler un nombre) est un appel de service, et un appel de service, ce sont des écritures de tags par `runtime.Manager.Write` et Safe writes comme toute autre écriture. Il n'y a pas d'autre porte. Voir [Services](#services).
+Commander une entité de commande (allumer un interrupteur, régler un nombre) est un appel de service. Un appel de service est un ensemble d'écritures de tags par `runtime.Manager.Write` et Safe writes, comme toute autre écriture. Il n'y a pas d'autre porte. Voir [Services](#appeler-des-services-pour-changer-une-entité).
 
-Un équipement qui est plus d'un tag (une pompe avec une commande de marche, un contact de marche et un défaut; une vanne avec ses fins de course; une boucle PID) est un **composite** que vous construisez à partir des tags dont il est fait. Voir [Équipements composites](#équipements-composites).
+Un équipement fait de plus d'un tag est un **composite** que vous construisez à partir de ces tags. Une pompe a une commande de marche, un contact de marche et un défaut, et une vanne a des fins de course. Construisez les deux comme décrit dans [Équipement composite](#équipements-composites).
 
-## ID d'entité
+## Les ids d'entité ne changent jamais
 
-Un `entity_id` s'écrit `<domain>.<object_id>` : lettres minuscules, chiffres et tirets bas, 255 caractères au plus. L'ID automatique d'un tag est `<domain>.<device>_<tag>`, où les deux moitiés sont mises en minuscules et où chaque suite de caractères qui ne sont pas une lettre ou un chiffre ASCII devient un seul tiret bas :
+Un `entity_id` s'écrit `<domain>.<object_id>` : lettres minuscules, chiffres et tirets bas, 255 caractères au plus. L'id automatique d'un tag est `<domain>.<device>_<tag>`. Les deux moitiés passent en minuscules, et chaque suite de caractères qui ne sont pas des lettres ou des chiffres ASCII devient un seul tiret bas :
 
 | Appareil | Tag | Entité de lecture |
 |---|---|---|
@@ -52,7 +58,7 @@ Un `entity_id` s'écrit `<domain>.<object_id>` : lettres minuscules, chiffres et
 
 Deux tags qui donnent le même résultat reçoivent `_2`, `_3` et ainsi de suite, dans l'ordre où ils ont été enregistrés. Un nom trop long pour 255 caractères est coupé avant le suffixe, jamais à travers lui.
 
-**Un `entity_id` est généré une fois, stocké, et jamais régénéré.** Changer la description d'un tag, son type de données, le déplacer vers un autre registre : rien de tout cela ne touche l'entity_id. La seule chose qui le change est un renommage explicite via `PUT /api/entities/{entity_id}`, qui est une action d'administrateur et figure dans le journal système (catégorie `config`, sujet le nouvel id, l'ancien id dans le message et dans le détail).
+**Un `entity_id` est généré une fois, stocké, et jamais régénéré.** Renommer la description d'un tag, changer son type de données, le déplacer vers un autre registre : rien de cela ne touche l'entity_id. Seul un renommage explicite par `PUT /api/entities/{entity_id}` le change. C'est une action d'administrateur. Elle entre dans le journal système sous la catégorie `config`, avec le nouvel id comme sujet.
 
 Un renommage conserve le domaine. L'identité d'une entité, c'est son `id` en base et son `unique_id`, et aucun des deux ne bouge jamais :
 
@@ -63,33 +69,33 @@ Un renommage conserve le domaine. L'identité d'une entité, c'est son `id` en b
 | une entité d'alarme | `alarm:<definition id>` |
 | un composite | `composite:<32 random hex digits>` |
 
-Les trois premiers sont dérivés de ce que l'entité enveloppe, ce qui permet à un tag ou à une définition d'alarme supprimé puis revenu de récupérer son entité. Un composite n'a rien de tel dont dériver : deux pompes identiques sur un même automate sont liées à des tags différents, et les mêmes tags peuvent exprès servir à deux composites. Son `unique_id` est donc aléatoire, créé une seule fois à sa création. Il ne peut jamais coïncider avec celui d'une autre entité, y compris celui d'un composite supprimé puis reconstruit, qui est une nouvelle entité, et c'est normal.
+Les trois premiers viennent de ce que l'entité enveloppe : un tag ou une définition d'alarme supprimés qui reviennent réadoptent donc leur entité. Un composite n'a rien dont dériver un identifiant. Deux pompes identiques sur un même automate utilisent des tags différents, et les mêmes tags peuvent soutenir deux composites. Son `unique_id` est donc aléatoire, créé une fois, et n'entre jamais en collision avec celui d'un autre. Un composite supprimé puis reconstruit est une nouvelle entité, comme il se doit.
 
 ## Tags supprimés, orphelines et réadoption
 
-Si vous supprimez un tag, ses entités deviennent **orphelines**, elles ne sont pas supprimées : `orphaned_at` est renseigné et l'état passe à `unavailable`. Si le même tag revient, par l'éditeur de tags ou par une réimportation de l'explorateur, le registre retrouve l'orpheline par `unique_id` et la réadopte. Son entity_id, son nom, sa classe d'appareil, son icône et toutes les autres personnalisations reviennent avec elle.
+Supprimez un tag et ses entités sont **orphelines**, pas supprimées : `orphaned_at` est renseigné et l'état passe à `unavailable`. Ramenez le même tag par l'éditeur de tags ou une réimportation par exploration, et le registre retrouve l'orpheline par `unique_id` et la réadopte. Son entity_id, son nom, sa classe d'appareil, son icône et toutes ses autres personnalisations reviennent avec elle.
 
-Dans une usine, un tag est supprimé et réimporté bien plus souvent que quelqu'un ne veut dire « oublie tout de ce point », et une automatisation qui nomme `sensor.oven_temperature` doit continuer à fonctionner malgré cela.
+C'est voulu. Une usine supprime et réimporte des tags bien plus souvent que quelqu'un ne veut dire « oublie tout de ce point ». Une automatisation qui nomme `sensor.oven_temperature` continue donc de fonctionner à travers tout cela.
 
 Supprimer un appareil entier est différent : ses entités partent avec lui, comme ses tags. Cela inclut un composite dont tous les tags sont sur cet appareil. Un composite qui s'étend sur plusieurs appareils n'appartient à aucun, et ne perd que son état quand l'un d'eux disparaît.
 
-Les entités d'alarme suivent leurs définitions d'alarme selon les mêmes règles : supprimez la définition et son entité devient orpheline, enregistrez une définition avec le même id et elle est réadoptée.
+Les entités d'alarme suivent leurs définitions d'alarme selon les mêmes règles. Supprimez la définition et son entité est orpheline ; enregistrez une définition avec le même id pour la réadopter.
 
-Un composite n'est jamais orphelin. Il a été construit il reste donc jusqu'à ce que quelqu'un le supprime; tant que l'un de ses tags manque, il est `unavailable`.
+Un composite n'est jamais orphelin, parce que vous l'avez construit. Il reste jusqu'à ce que quelqu'un le supprime, et il est `unavailable` tant que l'un de ses tags manque.
 
-`DELETE /api/entities/{entity_id}` supprime un composite ou une orpheline. Il refuse (409) l'entité d'un tag ou d'une définition d'alarme qui a encore ce qu'elle enveloppe, et dit comment elle disparaît : supprimez le tag ou la définition, puis l'orpheline. Supprimer une entité vivante ferait seulement que la synchronisation suivante la remettrait sous un nouvel id, et casserait entre-temps tout ce qui la nomme. Pour la retirer des écrans, masquez-la ou désactivez-la.
+`DELETE /api/entities/{entity_id}` supprime un composite ou une orpheline. Il refuse (409) l'entité d'un tag ou d'une définition d'alarme tant que ce qu'elle enveloppe existe encore, et dit comment la retirer : supprimez le tag ou la définition, puis l'orpheline. Supprimer une entité vivante ne fait que faire restaurer la suivante par la synchronisation sous un nouvel id, ce qui casse tout ce qui la nomme. Pour en retirer une des écrans, masquez-la ou désactivez-la.
 
 ## Comment le registre se tient à jour
 
-Le registre ne s'accroche pas à chaque endroit où un tag peut changer. Il réconcilie : il lit chaque tag et chaque entité, crée ce qui manque, met en orpheline ce qui a perdu son tag, réadopte ce qui l'a retrouvé. Une réconciliation ne peut pas manquer un chemin que quelqu'un ajoutera l'an prochain, et la lancer deux fois revient à la lancer une fois. Elle s'exécute :
+Le registre ne s'accroche pas à chaque endroit où un tag peut changer : il réconcilie. Il lit chaque tag et chaque entité, crée ce qui manque, orpheline ce qui a perdu son tag et réadopte ce qui est revenu. Une réconciliation ne peut pas rater un chemin que quelqu'un ajoutera l'an prochain, et l'exécuter deux fois revient à l'exécuter une fois. Elle s'exécute :
 
 - au démarrage, ce qui couvre une mise à jour et une restauration depuis une sauvegarde ;
 - après chaque rechargement du runtime, que déclenche déjà chaque changement de tag ou d'appareil ;
-- de façon synchrone dans les gestionnaires d'API qui modifient les tags (`POST /api/tags`, `DELETE /api/tags/...`, `POST /api/devices/{id}/import`, `DELETE /api/devices/{id}`) et les définitions d'alarme (`POST /api/alarms`, `DELETE /api/alarms/{id}`), de sorte qu'un client qui crée un tag ou une définition et demande aussitôt son entité la trouve.
+- de façon synchrone dans les gestionnaires d'API des tags (`POST /api/tags`, `DELETE /api/tags/...`, `POST /api/devices/{id}/import`, `DELETE /api/devices/{id}`) et des définitions d'alarme (`POST /api/alarms`, `DELETE /api/alarms/{id}`). Un client qui crée un tag ou une définition et demande aussitôt son entité la trouve.
 
-L'enregistrement est sérialisé entre les réplicas par un verrou consultatif de la base de données, si bien que deux réplicas qui importent le même appareil ne peuvent pas distribuer le même `_2`. Chaque réconciliation qui change quelque chose écrit une seule ligne dans le journal système, pas une par entité : l'import de cinq mille points est un seul événement.
+Un verrou consultatif de base de données sérialise l'enregistrement entre les réplicas : deux réplicas qui importent un même appareil n'attribuent donc jamais le même `_2`. Chaque réconciliation qui change quelque chose écrit une seule ligne dans le journal système, pas une par entité. Un import de cinq mille points est un seul événement.
 
-## État
+## Lire l'état d'une entité
 
 `GET /api/states/{entity_id}` :
 
@@ -110,9 +116,9 @@ L'enregistrement est sérialisé entre les réplicas par un verrou consultatif d
 }
 ```
 
-`state` est la valeur affichée sans son unité : un nombre tel que l'affiche `/api/values`, `on` ou `off` pour `binary_sensor` et `switch`, le texte lui-même pour une chaîne. L'unité est un attribut. Un état qui vaut tantôt `212.5` et tantôt `212.5 F` est un état que rien ne peut comparer.
+`state` est la valeur rendue sans son unité. Un nombre se lit comme `/api/values` l'affiche. Un `binary_sensor` ou un `switch` lit `on` ou `off`, et une chaîne se lit comme son propre texte. L'unité est un attribut : un état qui vaut tantôt `212.5` et tantôt `212.5 F` est un état que rien ne peut comparer.
 
-Les règles, dans l'ordre où elles s'appliquent. Ce sont les mêmes que celles du serveur OPC UA pour ses codes d'état, pour la même raison : **un état n'est jamais meilleur que les éléments qui le fondent.**
+Les règles s'appliquent dans cet ordre. Le serveur OPC UA applique les mêmes règles à ses codes d'état, parce qu'**un état n'est jamais meilleur que ses preuves.**
 
 | Condition | `state` | `quality` |
 |---|---|---|
@@ -123,13 +129,13 @@ Les règles, dans l'ordre où elles s'appliquent. Ce sont les mêmes que celles 
 | Bonne lecture, mais d'autres points de l'appareil échouent (dégradé) | la valeur | `uncertain` |
 | Bonne lecture | la valeur | `good` |
 
-La règle de la mauvaise lecture compte plus qu'il n'y paraît. Un driver signale un point qu'il n'a pas pu lire comme une mauvaise lecture de zéro, et afficher ce zéro comme état transforme « le transmetteur de niveau ne répond plus » en « le réservoir est vide ». L'entité continue d'afficher la dernière valeur à laquelle on pouvait se fier et dit, dans `quality`, qu'elle ne peut plus en répondre.
+La règle de la mauvaise lecture compte plus qu'il n'y paraît. Un driver rapporte un point qu'il n'a pas pu lire comme une mauvaise lecture valant zéro. Afficher ce zéro comme l'état transformerait « le transmetteur de niveau ne répond plus » en « le réservoir est vide ». L'entité continue donc d'afficher la dernière valeur à laquelle on pouvait se fier, et `quality` dit qu'elle ne peut plus s'en porter garante.
 
-Notez la différence entre un point qui échoue et un appareil qui échoue. Un appareil Modbus dont tous les blocs échouent abandonne sa session et se reconnecte, ses entités passent donc à `unavailable`. Un appareil qui répond pour certains points et pas pour d'autres reste connecté (dégradé), et seules les entités des points en échec affichent `bad`.
+Notez la différence entre un point qui échoue et un appareil qui échoue. Un appareil Modbus dont tous les blocs échouent abandonne sa session et se reconnecte : ses entités passent donc à `unavailable`. Un appareil qui répond pour certains points et pas pour d'autres reste connecté (dégradé). Seules les entités des points en échec affichent `bad`.
 
-**En combien de temps un appareil Modbus mort apparaît.** Un appareil qui refuse ou ferme la connexion est `unavailable` dès son interrogation suivante. Un appareil qui cesse simplement de répondre (un câble débranché, un automate bloqué, un switch qui a redémarré) garde sa socket ouverte et est jugé sur son délai d'attente d'interrogation : ses entités sont `unavailable` en un intervalle d'interrogation plus deux fois le délai d'attente de l'appareil, plus au plus une seconde pour le recalcul de secours du moteur. En général, c'est un délai d'attente ; deux, c'est quand l'appareil meurt en pleine interrogation, car la requête déjà sur le fil reçoit son délai d'attente complet. Jusque-là rien de nouveau n'a été lu, l'entité affiche donc encore sa dernière lecture telle qu'elle était. Un appareil bloqué qui accepte encore les connexions est reconnecté immédiatement, ses entités alternent donc ensuite entre `unavailable` et `unknown` (connecté, rien de lu) jusqu'à ce qu'il réponde de nouveau ; aucun des deux n'est jamais pris pour une valeur. Le délai d'attente est le réglage : un appareil avec un délai de 20 secondes peut sembler normal pendant 20 à 40 secondes après sa panne, ne le réglez donc pas plus long que ce dont l'appareil a besoin pour répondre.
+**La vitesse à laquelle un appareil Modbus mort apparaît.** Un appareil qui refuse ou ferme la connexion est `unavailable` dès son interrogation suivante. Un appareil qui cesse simplement de répondre garde son socket ouvert : c'est donc le délai d'attente de son interrogation qui en juge. Un câble arraché, un automate bloqué et un switch redémarré font tous cela. Ses entités sont `unavailable` en un intervalle d'interrogation plus deux fois le délai d'attente de l'appareil. Le recalcul de secours du moteur ajoute une seconde au plus. En général, c'est un délai d'attente ; c'est le double quand l'appareil meurt en pleine interrogation, parce que la requête déjà sur le fil reçoit son délai complet. D'ici là, rien de nouveau n'a été lu : l'entité montre donc encore sa dernière lecture telle quelle. Un appareil bloqué qui accepte encore les connexions est reconnecté tout de suite ; ses entités alternent alors entre `unavailable` et `unknown` (connecté, rien de lu) jusqu'à ce qu'il réponde. Aucun des deux n'est jamais pris pour une valeur. Le délai d'attente est le bouton à tourner : un appareil réglé sur 20 secondes peut sembler sain pendant 20 à 40 secondes après sa mort. Réglez-le pas plus long que le temps dont l'appareil a besoin pour répondre.
 
-Ce tableau vaut pour les entités d'un seul tag. Un composite est plus strict (une mauvaise lecture ne garde jamais sa dernière valeur, voir [Comment l'état d'un composite est décidé](#comment-létat-dun-composite-est-décidé)), et l'état d'une entité d'alarme est celui du moteur d'alarmes (voir [Entités d'alarme](#entités-dalarme)).
+Ce tableau concerne les entités d'un seul tag. Un composite est plus strict, parce qu'une mauvaise lecture ne garde jamais sa dernière valeur (voir [Comment l'état d'un composite est décidé](#comment-létat-dun-composite-est-décidé)). L'état d'une entité d'alarme est celui du moteur d'alarmes (voir [Entités d'alarme](#entités-dalarme)).
 
 ### Horodatages
 
@@ -137,7 +143,7 @@ Ce tableau vaut pour les entités d'un seul tag. Un composite est plus strict (u
 - `last_updated` bouge lorsque `state`, `quality` ou un attribut change.
 - `last_reported` est l'horodatage de la lecture dont vient l'état. Il est absent tant qu'il n'y en a pas.
 
-L'état est calculé, pas stocké, mais le journal d'activité garde l'état le plus récent de chaque entité et le moment de son dernier changement (`entity_last_state`, voir [Journal d'activité](/fr/iot/logbook/)). Après un redémarrage, une entité dont l'état revient identique **garde son `last_changed`** : une pompe en marche depuis mardi dit toujours mardi. Les états unavailable et unknown que traverse l'entité d'un tag pendant que son appareil se reconnecte ne comptent pas comme un changement. Un état qui a bien changé pendant que le Gateway était arrêté reçoit un `last_changed` neuf, et une ligne dans le journal d'activité. Les entités numériques (capteurs, nombres, boucles, compteurs) et les boutons ne sont pas suivis, de sorte que les leurs, comme le `last_updated` de toutes les entités, repartent du redémarrage.
+L'état est calculé, pas stocké. Le journal garde le dernier état de chaque entité et le moment de son dernier changement (`entity_last_state`, voir [Journal](/fr/iot/logbook/)). Après un redémarrage, une entité dont l'état revient identique **garde son `last_changed`** : une pompe qui tourne depuis mardi dit toujours mardi. Les états unavailable et unknown que traverse l'entité d'un tag pendant que son appareil se reconnecte ne comptent pas comme un changement. Un état qui a changé pendant que le Gateway était arrêté reçoit un nouveau `last_changed` et une ligne dans le journal. Les entités numériques (capteurs, nombres, boucles, compteurs) et les boutons ne sont pas suivis : leur `last_changed` repart au redémarrage, comme le `last_updated` de toutes les entités.
 
 ### Attributs
 
@@ -155,13 +161,13 @@ Chaque entité porte `friendly_name` et `source` (les clés de tag auxquelles el
 
 ### Désactivées et masquées
 
-Une entité **désactivée** n'a aucun état : elle est absente de `/api/states`, et la demander par son id répond qu'elle est désactivée plutôt qu'introuvable. Une entité **masquée** a son état comme d'habitude ; l'indicateur sert aux écrans pour la laisser hors des vues par défaut.
+Une entité **désactivée** n'a aucun état. Elle est absente de `/api/states`, et la demander par son id répond qu'elle est désactivée, pas qu'elle manque. Une entité **masquée** a son état comme d'habitude ; le drapeau sert aux écrans pour la laisser hors des vues par défaut.
 
 ### Comment le moteur fonctionne
 
-Le moteur s'abonne au bus de tags sous le nom `entities` avec une file de 256 lots, le même contrat avec pertes que les moteurs d'alarmes et d'automatisation : un consommateur lent perd des lots, il ne bloque jamais une interrogation. Un lot perdu ici coûte une seconde au plus, car le moteur recalcule aussi toutes les entités depuis le cache une fois par seconde. Ce cycle attrape aussi les changements que rien n'annonce, comme l'arrivée de la première interrogation d'un appareil.
+Le moteur s'abonne au bus de tags sous le nom `entities`, avec une file de 256 lots. C'est le même contrat avec pertes que celui des moteurs d'alarmes et d'automatisations : un consommateur lent perd des lots et ne bloque jamais une interrogation. Un lot perdu coûte une seconde au plus, parce que le moteur recalcule chaque entité depuis le cache chaque seconde. Ce tic rattrape aussi les changements que rien n'annonce, comme l'arrivée de la première interrogation d'un appareil.
 
-Les abonnés dans le processus s'enregistrent avec `Engine.OnStateChanged`. Ils sont appelés sur la goroutine propre du moteur, dans l'ordre où les changements se sont produits, ce dont a besoin une règle qui s'intéresse à « de X à Y ». Ils doivent être rapides. Le moteur ne les attend jamais ; s'ils prennent plus de 10 000 changements de retard, les plus anciens sont abandonnés et comptés.
+Les abonnés à l'intérieur du processus s'enregistrent avec `Engine.OnStateChanged`. Ils s'exécutent sur la goroutine du moteur, dans l'ordre où les changements se sont produits, ce qu'exige une règle du type « de X à Y ». Ils doivent être rapides : le moteur ne les attend jamais, et s'ils prennent plus de 10 000 changements de retard, les plus anciens sont abandonnés et comptés.
 
 `GET /api/diagnostics` le rapporte sous `entities` :
 
@@ -173,10 +179,10 @@ Les abonnés dans le processus s'enregistrent avec `Engine.OnStateChanged`. Ils 
 
 ## Classes d'appareil et unités
 
-Une classe d'appareil dit ce qu'est une valeur (`temperature`, `pressure`, `volume_flow_rate`, `running`, `problem`) pour qu'un écran puisse choisir une icône et qu'un consommateur de statistiques sache quoi en faire. Chaque classe a les unités dans lesquelles elle vient d'ordinaire. Le tableau complet est `model.DeviceClasses`.
+Une classe d'appareil dit ce qu'est une valeur (`temperature`, `pressure`, `volume_flow_rate`, `running`, `problem`). Un écran peut alors choisir une icône, et un consommateur de statistiques sait quoi en faire. Chaque classe a les unités dans lesquelles elle vient d'ordinaire. Le tableau complet est `model.DeviceClasses`.
 
 - Une classe d'appareil inconnue pour le domaine est refusée.
-- Une unité que la classe n'a pas d'ordinaire est **enregistrée, avec un avertissement** dans la réponse. Les usines libellent les choses comme les usines libellent les choses, et `degF` sur une température ne vaut pas qu'on bloque un enregistrement. `F` et `C` seuls sont acceptés pour la température sans avertissement, car c'est ce que portent réellement la plupart des bases de tags d'automates.
+- Une unité que la classe n'a pas d'ordinaire est **enregistrée, avec un avertissement** dans la réponse. Les usines étiquettent les choses à leur façon, et `degF` sur une température ne vaut pas de bloquer un enregistrement. `F` et `C` simples sont acceptés pour la température sans avertissement, parce que c'est exactement ce que portent la plupart des bases de tags d'automates.
 - `state_class` (`measurement`, `total`, `total_increasing`) ne concerne que les capteurs.
 - **Il n'y a pas de conversion d'unités.** L'unité est un libellé.
 
@@ -194,10 +200,10 @@ Les endpoints d'entités utilisent des noms de champs en snake_case (`entity_id`
 | `DELETE /api/entities/{entity_id}` | `entities.write` | Supprime un composite ou une orpheline. Tout le reste donne 409 |
 | `GET /api/states` | `entities.read` | L'état de chaque entité activée, trié par entity_id. Filtre : `?domain=` |
 | `GET /api/states/{entity_id}` | `entities.read` | Un état |
-| `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` pour `alarm`) | Appelle un service sur une entité. Voir [Services](#services). `?dry_run=true` demande ce qu'il ferait au lieu de le faire ; voir [Demander d'abord](#demander-dabord--la-simulation) |
+| `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` pour `alarm`) | Appelle un service sur une entité. Voir [Services](#appeler-des-services-pour-changer-une-entité). `?dry_run=true` demande ce qu'il ferait à la place ; voir [Demander d'abord](#demander-dabord--la-simulation) |
 | `GET /api/writes?entity={entity_id}` | `values.read` | Toutes les écritures que des appels de service ont faites ou vu refuser sur une entité, la plus récente d'abord |
 
-Tous les rôles détiennent `entities.read` : l'état d'une entité est la valeur d'un tag sous un autre nom, qu'un lecteur peut déjà lire. Seul l'administrateur détient `entities.write` : l'entity_id est le nom par lequel chaque automatisation, écran Glass et agent désigne l'entité, et le changer relève de la configuration, pas de l'exploitation.
+Chaque rôle détient `entities.read` : l'état d'une entité est la valeur d'un tag sous un autre nom, qu'un lecteur peut déjà lire. Seul l'administrateur détient `entities.write`. L'entity_id est le nom qu'utilisent chaque automatisation, écran Glass et agent : le changer relève de la configuration, pas de l'exploitation.
 
 Un corps `PUT` ne modifie que les champs qu'il nomme. Les champs inconnus sont refusés, ainsi que les champs d'identité (`unique_id`, `domain`, `platform`, l'appareil et les liaisons) :
 
@@ -216,13 +222,13 @@ Un corps `PUT` ne modifie que les champs qu'il nomme. Les champs inconnus sont r
 }
 ```
 
-`options` accepte `min`, `max` et `step` sur un `number` (ils réduisent ce qu'un écran propose ; Safe writes vérifie malgré tout la plage propre du tag) et `max_length` et `pattern` sur un `text`. Les options d'un composite lui sont propres (voir chaque domaine plus bas), et un `PUT` qui les change est vérifié contre ses tags exactement comme la création. `sensor`, `binary_sensor`, `switch` et `alarm` n'en acceptent aucune.
+`options` accepte `min`, `max` et `step` sur un `number`. Ils restreignent ce qu'un écran propose, et Safe writes vérifie toujours la plage propre au tag. Il accepte `max_length` et `pattern` sur un `text`. Les options d'un composite lui sont propres (voir chaque domaine plus bas). Un `PUT` qui les change est vérifié contre ses tags comme l'était la création. Les domaines `sensor`, `binary_sensor`, `switch` et `alarm` n'en prennent aucune.
 
-Une entité a aussi une place dans l'arbre des équipements et un ensemble de libellés : `equipment_id` (null pour suivre son appareil), le `area_id` en lecture seule selon lequel les clients regroupent, et `labels`. `PUT` accepte `equipment_id` et `labels` comme n'importe quel autre champ. Voir [Arbre de l'usine](/fr/iot/equipment/).
+Une entité a aussi une place dans l'arbre de l'usine et un ensemble d'étiquettes : `equipment_id` (null pour suivre son appareil), le `area_id` en lecture seule selon lequel les clients regroupent, et `labels`. `PUT` accepte `equipment_id` et `labels` comme n'importe quel autre champ. Voir [Arbre de l'usine](/fr/iot/equipment/).
 
-## Services
+## Appeler des services pour changer une entité
 
-Un service est ce qu'on peut faire à une entité : `switch.turn_on`, `number.set_value`. Il nomme ce que vous voulez qu'on fasse à l'entité, et dessous il n'y a rien d'autre que des écritures de tags.
+Un service est ce que vous pouvez faire à une entité, comme `switch.turn_on` ou `number.set_value`. Il nomme l'action voulue, et dessous il n'y a rien d'autre que des écritures de tags.
 
 ```
 POST /api/services/switch/turn_on
@@ -328,9 +334,9 @@ Les écritures d'un appel partent dans l'ordre, la première qui ne réussit pas
 
 Il y a une exception, c'est la commande momentanée : l'appui d'un bouton, le reset d'un moteur, l'arrêt d'une vanne, le reset d'un compteur sur un bit. Ce sont deux écritures, l'appui et, pulse_ms plus tard, le relâchement, et le relâchement ne se saute pas à la légère, car le sauter laisse un bouton-poussoir enfoncé. Donc :
 
-- Le relâchement est quand même envoyé lorsque l'appui est parti et a signalé une erreur (`failed`) : il a peut-être pris effet. Il n'est sauté que lorsque l'appui était `not_sent`, car alors rien n'est maintenu.
+- Le relâchement est tout de même envoyé quand l'appui est parti et a signalé une erreur (`failed`) : on ne sait pas s'il a pris effet. Il n'est sauté que lorsque l'appui était `not_sent`, parce qu'alors rien n'est maintenu.
 - Le relâchement est envoyé même si l'appelant raccroche pendant l'impulsion. L'appel continue sans lui.
-- Si l'appui a été écrit et que le relâchement a été refusé ou a échoué, l'appel échoue avec un 500 et le dit : le tag **peut encore tenir la valeur d'appui**, vérifiez-le et relâchez-le à la main. Le refus ou l'échec du relâchement figure dans la piste d'audit sous le même id d'appel, et l'appel est consigné sous l'entité avec la gravité erreur, pas avertissement.
+- Si l'appui a été écrit et que le relâchement a été refusé ou a échoué, l'appel échoue avec un 500 et le dit : le tag **peut encore tenir la valeur d'appui**, vérifiez-le donc et relâchez-le à la main. Le refus ou l'échec du relâchement figure dans la piste d'audit sous le même identifiant d'appel, et l'appel est consigné sous l'entité au niveau erreur, pas avertissement.
 
 Une impulsion dure `pulse_ms`, 500 par défaut, 10 000 au plus. L'appel répond quand le relâchement est fait, l'appelant attend donc l'impulsion.
 
@@ -362,7 +368,7 @@ L'invite de commande de l'écran Entités et du panneau de l'entité l'utilise :
 
 ## Équipements composites
 
-Un tag correspond à une entité. Une pompe ne correspond pas à un tag : elle a une commande de marche, un contact de marche, un défaut, un reset et peut-être une vitesse, et l'opérateur la voit comme une seule chose. Un composite est cette seule chose, liée à chacun de ses tags par un **rôle** nommé.
+Un tag correspond à une entité, mais une pompe ne correspond pas à un seul tag. Elle a une commande de marche, un contact de marche, un défaut, un reset et peut-être une vitesse, et l'opérateur la pense comme une seule machine. Un composite est cette machine unique, liée à chacun de ses tags par un **rôle** nommé.
 
 Un administrateur en construit un avec `POST /api/entities` :
 
@@ -510,7 +516,7 @@ Un bouton n'a pas de retour d'état. Son état est l'heure de son dernier appui 
 
 ## Lumières, volets et événements
 
-Créés par la [découverte MQTT](/fr/iot/mqtt-discovery/) pour un appareil qui s'est annoncé, liés aux tags que la découverte a créés pour lui. Personne ne construit cela à partir de tags d'automate, donc `POST /api/entities` ne les accepte pas. Mêmes règles que tout composite : l'état est ce que dit le retour d'état, jamais ce que HotLoop a envoyé en dernier, et chaque service est une série d'écritures à travers la porte, chaque tag armé d'abord par une personne.
+[La découverte MQTT](/fr/iot/mqtt-discovery/) les crée pour un appareil qui en a annoncé un, liés aux tags que la découverte a créés pour lui. Personne ne les construit à partir de tags d'automate : `POST /api/entities` ne les accepte donc pas. Les règles sont celles de tout composite : l'état est ce que dit le retour d'information, jamais ce que HotLoop a envoyé en dernier, et chaque service est une écriture passant par la porte, chaque tag étant d'abord armé par une personne.
 
 | Domaine | Rôle | Type de tag | <span class="sr-only">Détails</span> |
 |---|---|---|---|
@@ -573,7 +579,7 @@ L'état d'un événement est **le moment** où il s'est déclenché pour la dern
 
 ## Entités d'alarme
 
-Chaque définition d'alarme est une entité : `alarm.<definition id>` (au même format de slug que celui d'un tag, donc `oven-temp-hi` donne `alarm.oven_temp_hi`), plateforme `alarm`, `unique_id` `alarm:<definition id>`, nommée d'après la définition. Elle n'a ni liaisons ni appareil : son état est celui du moteur d'alarmes, pas celui d'un tag, et une définition n'appartient pas à son appareil comme un tag (supprimer un appareil laisse ses définitions d'alarme). Le tag qu'elle surveille est son attribut `source`.
+Chaque définition d'alarme est une entité : `alarm.<definition id>`, formée comme celle d'un tag, si bien que `oven-temp-hi` donne `alarm.oven_temp_hi`. Sa plateforme est `alarm`, son `unique_id` est `alarm:<definition id>`, et elle porte le nom de la définition. Elle n'a ni liens ni appareil, parce que son état est celui du moteur d'alarmes, pas celui d'un tag. Une définition n'appartient pas à son appareil comme le fait un tag : supprimer un appareil laisse donc ses définitions d'alarme. Le tag qu'elle surveille est son attribut `source`.
 
 L'état est l'état ISA-18.2 que détient le moteur d'alarmes, écrit comme s'écrit un état d'entité :
 
@@ -633,7 +639,7 @@ Les deux suivent le crochet `OnStateChanged` du moteur, et c'est pourquoi les r�
 
 ## Écrans
 
-**Entités** liste toutes les entités sous leur place dans l'arbre des équipements (la leur, sinon celle de leur appareil), avec l'arbre sur le côté, et filtre par lieu, domaine, libellé, texte et qualité. Dans un lieu, les équipements viennent d'abord (alarmes, moteurs, vannes, boucles, selects, boutons, compteurs), puis ce qui peut être commandé, puis les lectures brutes.
+**Entités** liste chaque entité sous sa place dans l'arbre de l'usine, la sienne ou sinon celle de son appareil, avec l'arbre sur le côté. Vous filtrez par place, domaine, étiquette, texte et qualité. Dans une place, les équipements viennent d'abord (alarmes, moteurs, vannes, boucles, sélections, boutons, compteurs), puis ce qui peut être commandé, puis les lectures brutes.
 
 Par défaut, l'écran montre chaque signal une seule fois. Le modèle d'entités donne plusieurs entités à un même point, et chacune garde son id, mais dessinées en tuiles cela fait le même signal deux ou trois fois: un tag armé est un capteur et un interrupteur, et un tag lié à un moteur reste son propre capteur. Sur une vraie ligne, cela doublait à peu près les tuiles et noyait les équipements. L'écran regroupe donc:
 
@@ -666,7 +672,7 @@ Le panneau contient l'état et ses horodatages, les commandes, une heure, six he
 
 ## Sauvegarde et restauration
 
-`entities` et `entity_bindings` sont dans la sauvegarde, entity_id, personnalisations et tout. Cela inclut les composites, avec chaque rôle et chaque option, ce qui compte plus pour eux que pour tout le reste : l'entité d'un tag pourrait être reconstruite à partir de son tag, mais rien ne peut reconstruire un composite, sauf la sauvegarde. Les entités d'alarme reviennent avec leurs définitions, et une définition restaurée sans entité en reçoit une à la première synchronisation. Une sauvegarde faite avant cette version n'a aucune des deux tables ; restaurez-la, démarrez le Gateway, et la première synchronisation du registre donne à chaque tag restauré son entité. `entity_labels` est aussi dans la sauvegarde, et la restauration d'une sauvegarde antérieure à l'arbre des équipements est traitée dans [Arbre de l'usine](/fr/iot/equipment/).
+`entities` et `entity_bindings` figurent dans la sauvegarde, avec entity_id, personnalisations et tout le reste. Cela inclut les composites, chaque rôle et chaque option. C'est surtout important pour les composites, car l'entité d'un tag peut se reconstruire à partir de son tag, alors que seule la sauvegarde peut reconstruire un composite. Les entités d'alarme reviennent avec leurs définitions, et une définition restaurée sans entité en reçoit une à la première synchronisation. Une sauvegarde faite avant cette version n'a aucune des deux tables : restaurez-la, démarrez le Gateway, et la première synchronisation du registre donne à chaque tag restauré son entité. `entity_labels` figure aussi dans la sauvegarde, et la restauration d'une sauvegarde antérieure à l'arbre de l'usine est traitée dans [Arbre de l'usine](/fr/iot/equipment/).
 
 La migration 0007 ajoute trois colonnes à `write_audit`. Une sauvegarde faite avant elle se restaure toujours : la restauration charge un fichier qui a moins de colonnes que la table d'aujourd'hui dans les premières colonnes et laisse les nouvelles prendre leurs valeurs par défaut, car une migration qui ajoute une colonne l'ajoute toujours à la fin. Une sauvegarde d'une version plus récente est toujours refusée. Voir [Sauvegardes et restauration](/fr/iot/backup/).
 

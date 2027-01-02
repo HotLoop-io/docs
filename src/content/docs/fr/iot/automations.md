@@ -1,17 +1,21 @@
 ---
-title: "Automatisations"
-description: "Des règles à dix types de déclencheurs, avec conditions et séquences, compilées à l'enregistrement, chaque écriture passant par la porte d'écriture."
+title: "Automatisations : règles à dix déclencheurs"
+description: "Écrivez des règles à dix types de déclencheurs, avec conditions et séquences compilées à l'enregistrement, chaque écriture passant par la porte d'écriture."
+sidebar:
+  label: "Automatisations"
 ---
 
-Une règle, c'est trois choses : quelque chose se produit, une condition est remplie, des actions s'exécutent.
+:::note[Couvre aussi ce qui arrive]
+Une partie de cette page est plus récente que HotLoop core 4.33.1 : les [notes de version](/fr/releases/) disent ce que contient votre installation.
+:::
 
-Les règles peuvent commander des équipements, donc deux propriétés ne se négocient pas.
+Une règle exécute la logique de votre usine de la même façon à chaque fois : quelque chose arrive, une condition est vraie, et des actions s'exécutent. Les règles peuvent commander des équipements, donc deux propriétés ne se négocient pas.
 
-**Les conditions sont compilées à l'enregistrement de la règle, pas quand elle se déclenche.** Une erreur de syntaxe, l'auteur la voit alors qu'il a encore l'éditeur sous les yeux, au lieu d'une règle qui ne s'exécute jamais en silence ou, pire, qui plante à 3 h du matin au milieu d'une séquence déjà à moitié exécutée. L'éditeur valide pendant la saisie ; une règle qui ne compile pas est refusée à l'enregistrement.
+**Les conditions sont compilées à l'enregistrement de la règle, pas quand elle se déclenche.** L'auteur voit une erreur de syntaxe alors qu'il regarde encore l'éditeur. Aucune règle ne cesse de tourner en silence, et aucune ne plante à 3 h du matin au milieu d'une séquence déjà à moitié exécutée. L'éditeur valide pendant la frappe, et une règle qui ne compile pas est refusée à l'enregistrement.
 
-**Les conditions sont évaluées dans un bac à sable.** [expr-lang](https://expr-lang.org) n'a aucune E/S, ne peut atteindre ni le système de fichiers ni le réseau, vérifie les types à la compilation et est garanti de se terminer. Cette dernière propriété compte le plus : une condition est évaluée sur le chemin qui mène à une écriture, et un langage d'expressions qui peut boucler sans fin est un langage qui peut bloquer le moteur qui tient le verrou d'écriture.
+**Les conditions sont évaluées dans un bac à sable.** [expr-lang](https://expr-lang.org) n'a aucune entrée-sortie, ne peut atteindre ni le système de fichiers ni le réseau, et vérifie les types à la compilation. Il est garanti de se terminer, ce qui compte le plus ici : une condition est évaluée sur le chemin qui mène à une écriture, et un langage d'expressions capable de boucler sans fin pourrait bloquer le moteur qui détient le verrou d'écriture.
 
-## Déclencheurs
+## Dix types de déclencheurs lancent une règle
 
 Il suffit qu'un seul déclencheur se produise pour que la règle s'exécute.
 
@@ -31,9 +35,9 @@ Il suffit qu'un seul déclencheur se produise pour que la règle s'exécute.
 
 ### Les seuils se déclenchent au franchissement
 
-`threshold` se déclenche quand une valeur *franchit* la limite, pas tant qu'elle reste au-dessus. Se déclencher sur « la valeur est au-dessus de 200 » veut dire que la règle se déclenche à chaque cycle où la valeur reste haute, ce qui, pour une règle qui commande quelque chose, est une tempête de commandes.
+`threshold` se déclenche quand une valeur *franchit* la limite, pas tant qu'elle reste au-dessus. Se déclencher sur « la valeur est au-dessus de 200 » ferait tourner la règle à chaque scrutation où la valeur reste haute. Pour une règle qui commande quelque chose, c'est une tempête de commandes.
 
-`hysteresis` empêche une valeur qui hésite autour de la limite de réarmer la règle à chaque oscillation : une fois au-dessus, la valeur doit retomber sous `threshold - hysteresis` avant que le déclencheur puisse se redéclencher.
+`hysteresis` empêche une valeur qui flotte autour de la limite de réarmer le déclencheur à chaque oscillation. Une fois au-dessus, la valeur doit redescendre sous `threshold - hysteresis` avant que le déclencheur puisse se déclencher de nouveau.
 
 ```json
 {
@@ -43,11 +47,11 @@ Il suffit qu'un seul déclencheur se produise pour que la règle s'exécute.
 }
 ```
 
-`direction` vaut `rising`, `falling` ou `either`. La première lecture après le démarrage établit une référence et ne déclenche pas, sinon chaque règle de seuil se déclencherait une fois au démarrage, quelle que soit la valeur.
+`direction` vaut `rising`, `falling` ou `either`. La première lecture après le démarrage établit une base de référence et ne déclenche pas. Sinon, chaque règle à seuil se déclencherait une fois au démarrage, quelle que soit la valeur.
 
 ### Les déclencheurs d'état suivent les entités
 
-`state` se déclenche quand la chaîne d'état d'une entité change : de `off` à `on`, de `212.5` à `213`, de `on` à `unavailable`. `from` et `to` le restreignent. Si vous omettez les deux, il se déclenche à chaque changement, y compris vers et depuis `unavailable`, ce qui est généralement ce qu'on veut pour « prévenir quelqu'un » et jamais ce qu'on veut pour « commander quelque chose ». Dites `to`.
+`state` se déclenche quand la chaîne d'état d'une entité change : de `off` à `on`, de `212.5` à `213`, de `on` à `unavailable`. `from` et `to` le restreignent. Sans les deux, il se déclenche à chaque changement, y compris vers et depuis `unavailable`. C'est en général ce qu'on veut pour « prévenir quelqu'un », et jamais pour « commander quelque chose » : dites donc `to`.
 
 ```json
 {
@@ -59,15 +63,15 @@ Il suffit qu'un seul déclencheur se produise pour que la règle s'exécute.
 
 Il se déclenche sur l'état et rien d'autre. Un attribut qui change, ou une qualité qui devient mauvaise alors que l'état garde sa dernière bonne valeur, n'est pas un changement d'état.
 
-Voici exactement quand il se déclenche, parce qu'une règle qui commande des équipements mérite de le savoir. Le déclencheur suit le propre registre du moteur d'entités de ce qui a changé, pas le bus de tags. Le moteur calcule l'état d'une entité à mesure que les lectures arrivent, et une fois par seconde recalcule tout par sécurité pour un lot qu'il n'a pas pu absorber à temps. Chaque changement qu'il calcule est signalé une fois, dans l'ordre, et le déclencheur les voit tous. Donc :
+Voici exactement quand il se déclenche, parce qu'une règle qui commande un équipement mérite de le savoir. Le déclencheur suit le relevé propre du moteur d'entités de ce qui a changé, pas le bus de tags. Le moteur calcule l'état d'une entité à mesure que les lectures arrivent. Une fois par seconde, il recalcule tout comme filet pour un lot qu'il a été trop lent à prendre. Chaque changement qu'il calcule est signalé une seule fois, dans l'ordre, et le déclencheur les voit tous. Donc :
 
-- **Il se déclenche une fois par changement.** Le recalcul à la seconde ne signale que ce qui a bougé depuis le dernier passage du moteur, il ne peut donc pas signaler un changement deux fois, et le rechargement d'une règle ne réinitialise rien dont dépend un déclencheur d'état.
+- **Il se déclenche une fois par changement.** Le recalcul à la seconde ne signale que ce qui a bougé depuis le dernier regard du moteur : il ne peut donc pas signaler un changement deux fois. Un rechargement de règle ne réinitialise rien dont dépende un déclencheur d'état.
 - **Il ne rate pas un changement que le moteur a vu.** Un bus lent coûte une seconde de latence, pas le changement.
 - **Il ne peut pas voir un changement que personne n'a vu.** Une bobine qui passe à off, on, off entre deux interrogations n'a jamais changé pour l'usine. Un déclencheur d'état vaut le balayage qui est derrière lui, pas plus. Si vous avez besoin de chaque front d'un signal rapide, verrouillez-le dans l'automate.
 - **Un appareil MQTT n'est pas interrogé.** Ce qu'un appareil publie est lu à l'instant où son message arrive, et non à la prochaine interrogation. Cela vaut pour un capteur de mouvement découvert, un nœud Sparkplug et un tag de topic. Un capteur actif pendant une seconde déclenche une règle à chaque fois. Deux messages dans le plancher, `HOTLOOP_MIN_POLL_INTERVAL` (100 ms), se lisent comme le plus récent des deux.
 - **Le démarrage est une référence.** Toute entité qui apparaît au démarrage de la Gateway, ou quand on en active une, n'est pas un changement et ne déclenche pas.
 
-Si les règles accusent un jour 10 000 changements de retard (la base de données trop lente pour enregistrer les exécutions qu'ils lancent), les plus anciens sont abandonnés, comptés et journalisés, et `GET /api/diagnostics` montre `stateChangesPending` et `stateChangesDropped` sous `automations`.
+Si les règles prennent 10 000 changements de retard parce que la base est trop lente pour enregistrer les exécutions qu'elles lancent, les changements les plus anciens sont abandonnés, comptés et consignés. `GET /api/diagnostics` montre `stateChangesPending` et `stateChangesDropped` sous `automations`.
 
 Renommez une entité et toute règle qui nomme son ancien `entity_id` cesse de se déclencher. C'est le prix de noms qui ont un sens ; renommez en connaissance de cause, et cherchez d'abord dans les règles.
 
@@ -85,11 +89,11 @@ Renommez une entité et toute règle qui nomme son ancien `entity_id` cesse de s
 ```
 
 - **Tout changement d'état l'annule.** De on à off puis de nouveau à on dans les cinq minutes, ce sont deux changements : le premier met fin à l'attente, le second en démarre une nouvelle à zéro. Le temps ne s'additionne pas. Un passage à `unavailable` est aussi un changement d'état, donc un appareil qui se tait en pleine attente l'annule.
-- **Seul l'état compte.** Un attribut qui change ne l'annule pas. Une qualité qui devient mauvaise alors que l'état tient non plus. Ils ne déclenchent pas non plus un simple déclencheur d'état. Un déclencheur avec `attribute`, plus bas, est celui qui suit les attributs. Si une attente ne doit pas survivre à une mauvaise lecture, protégez la condition de la règle avec `qualities`.
+- **Seul l'état compte.** Un attribut qui change ne l'annule pas. La qualité qui se dégrade alors que l'état tient non plus. Ni l'un ni l'autre ne déclenche un simple déclencheur d'état, de la même façon. Un déclencheur avec un `attribute`, plus bas, est celui qui suit les attributs. Si une attente ne doit pas survivre à une mauvaise lecture, protégez la condition de la règle avec `qualities`.
 - **Il se déclenche une fois par attente.** Tenir une heure déclenche une règle de cinq minutes une seule fois, à cinq minutes, pas toutes les cinq minutes.
 - **Chaque règle a son propre minuteur**, un par déclencheur. Deux règles sur la même entité avec des `forSec` différents se déclenchent chacune à son heure.
 - **La trace le dit.** Une exécution déclenchée par une attente indique `binary_sensor.press_01_run changed from off to on and held for 300s`, et `fromState`, `toState` et `entity` sont ceux du changement qui a lancé l'attente.
-- **Une attente ne survit pas à un redémarrage.** Elle est gardée en mémoire et rien ne la réarme : les minutes qu'une presse avait tenues avant le redémarrage ne comptent plus après. Ce que le processus voit en revenant, c'est chaque entité qui apparaît (une référence, pas un changement), généralement en `unknown`, puis la première lecture de l'appareil qui la fait passer à ce qu'il lit. Avec `"from": "off"`, ça ne correspond pas : une presse qui tournait avant le redémarrage ne lance aucune attente, et la règle se déclenche la prochaine fois que la presse passe de off à on et tourne cinq minutes. Sans `from`, cela dépend d'une course que vous ne maîtrisez pas. Si la première lecture arrive après que les règles écoutent, c'est un changement, de `unknown` à `on`, et il lance une attente à zéro : la règle se déclenche cinq minutes plus tard, et sa trace dit `changed from unknown to on`. Si l'appareil répond avant que la Gateway soit en ligne, la presse est simplement `on` dès le départ, rien n'a changé, et rien ne se déclenche avant qu'elle ne change. Précisez `from` quand un redémarrage ne doit pas compter comme un démarrage, et n'écrivez pas une règle qui a besoin qu'il compte. Modifier, désarmer ou supprimer la règle abandonne aussi ses attentes ; enregistrer une autre règle, non.
+- **Une attente ne survit pas à un redémarrage.** Elle est gardée en mémoire et rien ne la réarme : les minutes qu'un poste de presse avait tenues avant le redémarrage ne comptent donc pour rien après. Le processus voit chaque entité réapparaître à son retour (une base de référence, pas un changement), en général comme `unknown`. Puis la première lecture de l'appareil la fait passer à ce qu'il lit. Avec `"from": "off"`, ce n'est pas une correspondance : une presse qui tournait avant le redémarrage ne lance aucune attente, et la règle se déclenche la prochaine fois que la presse passe de off à on et tourne cinq minutes. Sans `from`, cela dépend d'une course que vous ne maîtrisez pas. Si la première lecture arrive après que les règles sont à l'écoute, c'est un changement, de `unknown` à `on`, et il lance une attente à partir de zéro : la règle se déclenche cinq minutes plus tard, et sa trace dit `changed from unknown to on`. Si l'appareil répond plus vite que le Gateway ne démarre, la presse est simplement `on` dès le début : rien n'a changé et rien ne se déclenche avant qu'elle change de nouveau. Dites `from` quand un redémarrage ne doit pas compter comme un démarrage, et n'écrivez pas une règle qui en a besoin. Modifier, désarmer ou supprimer la règle abandonne aussi ses attentes ; enregistrer une autre règle ne le fait pas.
 - **Une entité qui disparaît pendant l'attente** (désactivée, ou supprimée avec son appareil) ne la déclenche jamais.
 
 `forSec` vaut au plus un jour (86400), et seul un déclencheur `state` l'accepte. Il est vérifié à l'enregistrement comme tout le reste.
@@ -111,7 +115,7 @@ Un attribut que l'entité n'a pas se lit `""`. Un déclencheur sur un attribut q
 
 ### Déclencheurs solaires
 
-Éclairage de cour, traçage chauffant, un parking, tout ce qui se soucie de savoir s'il fait nuit dehors. `sun` se déclenche à `dawn`, `sunrise`, `noon`, `sunset` ou `dusk` sur ce site, décalé par `offsetSec` : négatif veut dire avant, donc ceci est une demi-heure avant le coucher du soleil.
+Éclairage de cour, traçage chauffant, parking, tout ce qui dépend de la nuit : `sun` se déclenche à `dawn`, `sunrise`, `noon`, `sunset` ou `dusk` sur ce site. `offsetSec` le décale, et une valeur négative veut dire avant : cet exemple se déclenche une demi-heure avant le coucher du soleil.
 
 ```json
 {"type": "sun", "event": "sunset", "offsetSec": -1800}
@@ -126,7 +130,7 @@ Un attribut que l'entité n'a pas se lit `""`. Un déclencheur sur un attribut q
 
 La trace dit ce qui l'a déclenché et quand : `30m before sunset at 2026-10-01T22:38:00Z`, et `trigger` vaut `sun` dans la condition.
 
-## Conditions
+## Les conditions décident si une règle continue
 
 Une expression qui renvoie un booléen. Vide veut dire sans condition.
 
@@ -171,7 +175,7 @@ attrs['switch.press_01_pump']['armed'] == true
 
 Une condition doit renvoyer un booléen. Une condition qui renvoie un nombre ou une chaîne est rejetée à l'enregistrement plutôt que convertie en une valeur de vérité que personne n'avait voulue.
 
-## Actions
+## Les actions disent ce que fait la règle
 
 Les actions s'exécutent dans l'ordre. Une étape en échec arrête la règle sauf si elle pose `continueOnError` : une étape censée fermer une vanne et qui ne l'a pas fait ne doit pas être suivie d'étapes qui supposent la vanne fermée.
 
@@ -203,7 +207,7 @@ Ou calculé :
 
 ### call_service
 
-Commande une entité par son service, comme le font `POST /api/services/...` et l'outil MCP `call_service`. Voir [Entités](/fr/iot/entities/#services) pour ce que prend chaque domaine.
+Commande une entité par son service, comme le font `POST /api/services/...` et l'outil MCP `call_service`, et [Entités](/fr/iot/entities/#ce-que-prend-chaque-domaine) liste ce que prend chaque domaine.
 
 ```json
 {
@@ -228,9 +232,9 @@ Avec des données, littérales ou calculées :
 }
 ```
 
-`service` est `domain.service` et son domaine doit être celui de l'entité, donc une règle qui nomme un nombre avec le service d'un interrupteur est refusée à l'enregistrement. Un service que le domaine n'accepte pas l'est aussi, et la liste de ce que prend chaque domaine vient de la couche d'entités elle-même : quand un domaine y gagne un service, les règles peuvent l'utiliser sans aucun changement ici. `data` est la donnée littérale du service ; `dataExpressions` sont évaluées à l'exécution et fusionnées par-dessus.
+`service` s'écrit `domain.service`, et son domaine doit être celui de l'entité : une règle qui nomme un nombre avec le service d'un interrupteur est donc refusée à l'enregistrement, de même qu'un service que le domaine ne prend pas. La couche d'entités fournit la liste de ce que prend chaque domaine : quand un domaine gagne un service là-bas, les règles peuvent l'utiliser sans rien changer ici. `data` est la donnée littérale du service, et `dataExpressions` sont évaluées à l'exécution et fusionnées par-dessus.
 
-C'est `write_tag` avec un nom dessus. L'appel devient des écritures de tags par la même porte, auditées comme `automation:<rule-id>` avec l'entité, le service et l'id d'appel sur chaque ligne. Un refus (écritures désactivées, tag désarmé, une valeur hors du pas de l'entité) fait échouer l'étape et l'exécution, avec le refus dans la trace, exactement comme un `write_tag` refusé, et chaque écriture que l'appel a faite ou qu'on lui a refusée figure dans la sortie de l'étape. Un appel n'est jamais annulé : un composite qui a réussi deux écritures sur trois s'arrête là et le dit.
+C'est `write_tag` avec un nom dessus. L'appel devient des écritures de tags passant par la même porte, auditées comme `automation:<rule-id>` avec l'entité, le service et l'identifiant d'appel sur chaque ligne. Un refus (écritures désactivées, tag désarmé, valeur hors du pas de l'entité) fait échouer l'étape et l'exécution, exactement comme le fait un `write_tag` refusé. Le refus figure dans la trace, et chaque écriture que l'appel a faite ou vu refuser figure dans la sortie de l'étape. Un appel n'est jamais annulé : un composite qui a reçu deux écritures sur trois s'arrête là et le dit.
 
 ### condition
 
@@ -368,7 +372,7 @@ La recette fait ce qu'elle fait depuis l'écran Recettes, avec cette règle comm
 }
 ```
 
-## Modes d'exécution
+## Choisir ce que fait une règle quand elle se déclenche de nouveau
 
 Ce qui se passe quand une règle est déclenchée alors qu'une exécution précédente est encore en cours.
 
@@ -400,11 +404,11 @@ Une exécution est annulée là où elle est, attente ou délai compris, et enre
 
 - **sa règle est désarmée ou supprimée** : `the rule was disarmed or deleted`. Son exécution en file et ses attentes `forSec` sont abandonnées aussi.
 - **sa règle est modifiée** : `the rule was edited`. Une exécution qui attend une condition que l'auteur vient de changer ne continue pas comme si de rien n'était ; la règle modifiée repart à neuf. Enregistrer une *autre* règle ne touche à rien : les exécutions, attentes, exécutions en file, créneau d'exécution et minuteurs d'intervalle de chaque règle inchangée continuent comme avant.
-- **le processus s'arrête** : `the process is stopping`. L'arrêt n'attend pas la fin d'une attente. Rien ne reprend l'exécution au démarrage suivant ; une exécution que le processus n'a pas pu enregistrer comme annulée (un plantage, une coupure de courant) est marquée annulée au démarrage suivant.
+- **le processus s'arrête** : `the process is stopping`. L'arrêt n'attend pas la fin d'une attente. Rien ne reprend l'exécution au démarrage suivant ; le démarrage suivant marque comme annulée toute exécution que le processus n'a pas pu enregistrer comme annulée (un plantage, une coupure de courant).
 
 Une étape annulée ou à court de budget arrête l'exécution même avec `continueOnError` : cet indicateur vaut pour une étape qui a échoué, pas pour une exécution que quelqu'un a arrêtée. Tout ce que l'étape avait déjà fait reste fait : une écriture partie avant l'annulation n'est pas défaite, et elle est dans la trace.
 
-## Historique des exécutions
+## Lire ce que chaque règle a fait dans son historique d'exécution
 
 Chaque exécution est enregistrée avec une trace par étape : les entrées **résolues**, les sorties, les durées et les erreurs. Pas les modèles : quand une règle déraille à 3 h du matin, `wrote 212.5 to press-01/Setpoint` est ce qui vaut la peine d'être su, et `wrote {{expression}}` non.
 
@@ -440,7 +444,7 @@ Lancer le refroidissement quand une zone chauffe pendant une équipe, au plus un
 
 Lisez les garde-fous dans l'ordre : elle se déclenche au franchissement et non en continu ; l'hystérésis l'empêche de se réarmer sur une oscillation ; la condition refuse d'agir sur une lecture à laquelle elle ne peut pas se fier et ne s'exécute que pendant l'équipe ; et la limite de débit fait que, même si tout le reste est faux, elle ne peut pas commander l'usine plus d'une fois toutes les dix minutes.
 
-La même idée avec des entités : démarrer le ventilateur d'extraction quand la presse se met à tourner, mais seulement si personne n'a désarmé le ventilateur.
+Même idée avec des entités : démarrer le ventilateur d'extraction quand la presse se met à tourner, mais seulement si personne n'a désarmé le ventilateur.
 
 ```json
 {
@@ -499,13 +503,13 @@ Et une qui utilise les étapes de séquence : une fois que la presse tourne depu
 
 Lisez-la de haut en bas : l'attente fait qu'une presse qui déclenche après deux minutes n'ouvre jamais la vanne, et `from` fait qu'un redémarrage de la Gateway n'est pas un démarrage de presse ; la première condition fait d'une vanne déjà ouverte une exécution réussie qui ne commande rien ; l'attente se réveille à l'instant où l'entité de la vanne change ; et quand elle ne s'ouvre jamais, la seconde condition laisse l'exécution aller jusqu'à un stop qui la fait échouer, avec l'état réel de la vanne dans la raison et un avertissement dans le journal système. Quand la vanne s'ouvre, cette même condition est fausse et l'exécution s'arrête là, réussie.
 
-## Webhooks
+## Démarrer une règle depuis un webhook
 
 Un déclencheur `webhook` enregistre `POST /api/webhook/<path>`. Le corps est disponible comme `vars.body`. Un chemin que nulle règle ne réclame renvoie 404 au lieu d'accepter en silence : un webhook qui publie dans le vide ressemble exactement à un webhook qui fonctionne.
 
 Deux règles ne peuvent pas réclamer le même chemin ; la seconde est refusée au chargement avec une ligne de journal qui nomme les deux.
 
-## Quand une règle ne s'arme pas
+## Réparer une règle qui ne s'arme pas
 
 Une règle activée mais qui n'a pas compilé apparaît comme **NOT ARMED** sur l'écran Automatisations, avec un point rouge et une explication, et une erreur dans le journal système. C'est l'état qu'il faut signaler le plus fort : l'auteur croit qu'elle tourne.
 

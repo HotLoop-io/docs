@@ -3,23 +3,42 @@ title: "Språk i nettgrensesnittet"
 description: "Nettgrensesnittet på engelsk og tretten språk til, med arabisk satt fra høyre mot venstre, valgt i toppfeltet eller på innloggingskortet."
 ---
 
-Nettgrensesnittet til HotLoop IoT, Edge og Gateway (og HotLoop for CODESYS, som kjører Edge-grensesnittet) finnes på engelsk og 13 språk til: spansk (es), fransk (fr), italiensk (it), tysk (de), norsk bokmål (nb), bulgarsk (bg), gresk (el), koreansk (ko), japansk (ja), vietnamesisk (vi), hindi (hi), forenklet kinesisk (zh-Hans) og arabisk (ar, satt fra høyre mot venstre).
+En operatør som leser skjermen på sitt eget språk, gjør færre feil ved panelet. Nettgrensesnittet til HotLoop IoT, Edge og Gateway kommer på engelsk og 13 språk til. HotLoop for CODESYS kjører Edge-grensesnittet, så det gjør det også. Språkene er:
+
+* Spansk (es), fransk (fr), italiensk (it) og tysk (de).
+* Norsk bokmål (nb), bulgarsk (bg), gresk (el) og koreansk (ko).
+* Japansk (ja), vietnamesisk (vi), hindi (hi) og forenklet kinesisk (zh-Hans).
+* Arabisk (ar), lagt ut fra høyre mot venstre.
 
 Velg ett i språkboksen i toppfeltet, eller på innloggingskortet. Valget huskes i denne nettleseren. Er ikke noe valgt, bruker siden det første av nettleserens språk som HotLoop har, og engelsk hvis ingen passer. Et språk står i valglisten bare når filen er komplett.
 
-Det som følger språket: hvert ord på hver skjerm, rekkefølgen og tegnene i tall (desimalkomma på tysk, fransk og spansk), datoer og klokkeslett (24-timersklokke), flertallsformer (arabisk har seks) og retningen på siden. Produkt- og protokollnavn (HotLoop, Modbus, OPC UA, MQTT, Sparkplug, CODESYS, UniFi) står som de er skrevet. Verdier fra anlegget, som tagnavn, enhetsnavn, alarmmeldinger noen har skrevet og feiltekst sendt tilbake av serveren, vises som de er.
+Språket setter mer enn ordene:
 
-## Bygget for dem som bruker det
+* Hvert ord på hver skjerm.
+* Rekkefølgen og tegnene i tall, som desimalkomma på tysk, fransk og spansk.
+* Datoer og klokkeslett, på 24-timersklokke.
+* Flertallsformer. Arabisk har seks.
+* Sidens retning.
 
-* Hver skjerm tegnes fra én melding per setning, så et språk aldri er en halv side med egne ord og en halv side engelsk. Et språk vises i velgeren bare når hver skjerm er komplett.
-* Flertall følger Unicode CLDR-reglene for hvert språk, så "1 enhet", "2 enheter" og arabisk sine seks former leses slik en morsmålsbruker forventer.
-* Tall og datoer kommer fra nettleserens egen formatering for språket du valgte, så en tysk leser ser 1.234,5 og en amerikansk leser ser 1,234.5.
-* Å bytte språk tegner alle skjermer om på én gang, uten å laste på nytt. Engelsk er en del av siden og lastes med den; hvert annet språk hentes bare når noen velger det, så et anlegg som kjører på ett språk aldri laster ned de tolv andre.
-* Oppsettet snur seg av seg selv for arabisk: marger, justering og avstand snur med språket.
+Produkt- og protokollnavn (HotLoop, Modbus, OPC UA, MQTT, Sparkplug, CODESYS, UniFi) står som de er skrevet. Verdier fra anlegget vises som de er. Det gjelder tagnavn, enhetsnavn, alarmmeldinger noen har skrevet og feiltekst sendt tilbake av serveren.
 
-En nettlesertest i hele suiten beviser det på den virkelige siden. Den åpner HotLoop på hvert språk i skrivebords- og telefonbredde og går gjennom hver skjerm. Retningen er riktig, ingenting ruller sideveis, ingen melding vises som plassholder, tall leses slik språket vil ha dem, og valget overlever en omlasting.
+## Hver skjerm er komplett på hvert språk i velgeren
 
-## Det som ikke oversettes
+* Hver skjerm tegnes fra én melding per setning. Et språk er aldri en halv side med egne ord og en halv på engelsk. Det vises i velgeren bare når hver skjerm er komplett.
+* Flertall følger Unicode CLDR-reglene for hvert språk. «1 enhet», «2 enheter» og arabisks seks former leses alle slik en morsmålsbruker forventer.
+* Tall og datoer kommer fra nettleserens egen formatering for språket du valgte. En tysk leser ser 1.234,5 og en amerikansk leser ser 1,234.5.
+* Å bytte språk tegner hver skjerm på nytt på én gang, uten omlasting, mens engelsk lastes med siden. Hvert annet språk hentes bare når noen velger det. Et anlegg som kjører på ett språk, laster aldri ned de tolv andre.
+* Oppsettet snur seg selv for arabisk. Marger, justering og avstand snur alle med språket.
+
+En nettlesertest i den fulle testpakken beviser det på den ekte siden. Den åpner HotLoop på hvert språk i skrivebordsbredde og telefonbredde og går gjennom hver skjerm. Den sjekker disse tingene:
+
+* Retningen er riktig.
+* Ingenting ruller sideveis.
+* Ingen melding vises som en plassholder.
+* Tall leses språkets måte.
+* Valget overlever en omlasting.
+
+## Servertekst, dokumentasjon og chart-verdier beholder sine egne ord
 
 * Tekst serveren sender: feilmeldinger fra API-et, varslings- og alarmmeldinger, og CLI-en. Grensesnittet viser dem slik de kommer.
 * Dokumentasjonen, navnene til OPC UA-serveren, MQTT-brokeren og Helm-chartets verdier.

@@ -3,9 +3,13 @@ title: "HTTP-APIet"
 description: "Hvert kall HotLoop svarer på over HTTP, hva det trenger, hva det tar imot og hva det gir tilbake. Nettgrensesnittet bruker ingenting annet."
 ---
 
-Hvert kall Gateway svarer på over HTTP, hva det trenger, hva det tar imot og hva det gir tilbake. Nettgrensesnittet bruker ikke noe annet: det finnes ikke noe privat API bak skjermbildene, så alt grensesnittet kan gjøre, kan et skript gjøre med de samme kallene og de samme tillatelsene.
+:::note[Dekker også det som kommer]
+Deler av denne siden er nyere enn HotLoop core 4.33.1, så [utgivelsesnotatene](/nb/releases/) sier hva din installasjon har.
+:::
 
-Denne siden kontrolleres mot koden. Listen over ruter og hvem som kan kalle dem er derfor ikke en beskrivelse av API-et slik det en gang var. Formene på forespørslene og svarene nedenfor er hentet fra en Gateway som kjørte; testene sjekker dem ikke, så hvis du endrer en handler, endre seksjonen dens her også.
+Alt webgrensesnittet kan gjøre, kan skriptet ditt gjøre med de samme kallene og de samme tillatelsene. Denne siden lister hvert kall Gateway svarer på over HTTP, hva det trenger, hva det tar imot og hva det gir tilbake. Webgrensesnittet bruker ingenting annet, fordi det ikke finnes noe privat API bak skjermbildene.
+
+Hvert bygg sjekker denne filen mot koden. Det feiler hvis en rute mangler i [endepunktindeksen](#endepunktindeks). Det feiler også hvis indeksen lister en rute som ikke finnes, eller hvis en tillatelse skrevet her ikke er den koden sjekker. [Tillatelsestabellen](#tillatelser) får den samme sjekken. Så listen over ruter og hvem som kan kalle dem, stemmer med API-et slik det kjører i dag. Forespørsels- og svarformene nedenfor er tatt fra en kjørende Gateway, og sjekkene hopper over dem. Så en endring i en handler endrer også seksjonen her.
 
 Bakgrunnen for hver funksjon ligger på funksjonens egen side: [Autentisering og brukere](/nb/iot/authentication/), [Entiteter](/nb/iot/entities/), [Anleggstre](/nb/iot/equipment/), [Automasjoner](/nb/iot/automations/), [Planlagte rapporter](/nb/gateway/reports/), [Flåtestyring](/nb/gateway/fleet/), [Alarmvarsler](/nb/iot/notifications/), [Sikkerhetskopier og gjenoppretting](/nb/iot/backup/) og [Agenttilgang](/nb/iot/mcp/). Denne siden er listen, de andre gir begrunnelsene.
 
@@ -13,11 +17,11 @@ Bakgrunnen for hver funksjon ligger på funksjonens egen side: [Autentisering og
 
 ### Hvor det ligger
 
-Alt ligger på appens ene HTTP-port (`HOTLOOP_LISTEN_ADDR`, `:8080` som standard). Bak en proxy som serverer appen under en sti, sett `HOTLOOP_BASE_PATH`, så fjerner Gateway den, slik at `/hotloop/api/devices` og `/api/devices` er det samme kallet. Stiene nedenfor er skrevet uten den.
+Alt ligger på appens ene HTTP-port (`HOTLOOP_LISTEN_ADDR`, `:8080` som standard). Bak en proxy som serverer appen under en sti, sett `HOTLOOP_BASE_PATH`, så fjerner Gateway den. Da er `/hotloop/api/devices` og `/api/devices` samme kall. Stiene nedenfor er skrevet uten den.
 
 ### Logge inn: en cookie eller et bearer-token
 
-Hver `/api/`-rute trenger en økt, bortsett fra innlogging (med passord, eller med PIN eller adgangskort på et kioskpanel), innkommende webhooks og lenker for å kvittere alarmer, som hver bærer sitt eget bevis i forespørselen. `POST /api/auth/login` svarer med et token og setter det også som cookien `iiot_session` (HttpOnly, SameSite=Lax, Secure når forespørselen kom over TLS eller med `X-Forwarded-Proto: https`). En nettleser bruker cookien og ser aldri tokenet. Et skript sender tokenet i stedet:
+Hver `/api/`-rute trenger en økt, unntatt innlogging (med passord, eller med PIN eller adgangskort ved et kioskpanel), innkommende webhooks og alarmkvitteringslenker. Hver av dem bærer sitt eget bevis i forespørselen. `POST /api/auth/login` svarer med et token og setter det også som `iiot_session`-cookien (HttpOnly, SameSite=Lax, Secure når forespørselen kom inn over TLS eller med `X-Forwarded-Proto: https`). En nettleser bruker cookien og ser aldri tokenet. Et skript sender tokenet i stedet:
 
 ```
 Authorization: Bearer 3f9c...e1
@@ -34,7 +38,7 @@ WWW-Authenticate: Bearer realm="hotloop"
 
 eller `"the session is invalid or has expired"` for et token som er trukket tilbake eller utløpt, eller `"this account no longer has access"` for en konto som er deaktivert.
 
-Med `HOTLOOP_AUTH_INSECURE=true` finnes det ingen innlogging i det hele tatt: ingenting sjekkes, alle tillatelsene nedenfor gis til alle, og navnet som registreres på en skriving kommer fra proxyens header `X-EmberNET-User`, `X-Forwarded-User`, `X-Auth-Request-User`, `X-Remote-User` eller `X-Forwarded-Email`, eller er `operator` hvis ingen er satt. Det er bare forsvarlig bak en NetworkPolicy som ikke slipper noe til poden unntatt dashbord-proxyen. Se [Autentisering og brukere](/nb/iot/authentication/#kjøre-uten-innlogging).
+Med `HOTLOOP_AUTH_INSECURE=true` finnes det ingen innlogging i det hele tatt. Ingenting sjekkes, hver tillatelse nedenfor gis til alle, og navnet som registreres mot en skriving, kommer fra proxyens `X-EmberNET-User`-, `X-Forwarded-User`-, `X-Auth-Request-User`-, `X-Remote-User`- eller `X-Forwarded-Email`-header, eller `operator` hvis ingen er satt. Det er bare forsvarlig bak en NetworkPolicy som ikke slipper noe annet enn dashbordproxyen til poden. Se [Authentication and users](/nb/iot/authentication/#kjøre-uten-innlogging).
 
 MCP er skilt ut: det har sitt eget bearer-token (`HOTLOOP_MCP_TOKEN`) og ser aldri på en økt. Se [MCP](#mcp).
 
@@ -74,7 +78,7 @@ Hver feil API-et selv lager, er JSON i én form:
 
 Alt API-et ikke kan plassere, er en 500, aldri en 400. Et databaseavbrudd som besvares med 400 forteller operatøren at hen har skrevet noe feil, og hen går og leter etter en skrivefeil som ikke finnes.
 
-To feil kommer ikke fra API-et og er ren tekst, ikke JSON: en sti som ikke treffer noen rute svarer `404 page not found`, og en kjent sti kalt med feil metode svarer `405 method not allowed`.
+To feil kommer ikke fra API-et og er ren tekst, ikke JSON. En sti som ikke matcher noen rute, svarer `404 page not found`, og en kjent sti kalt med feil metode svarer `405 method not allowed`.
 
 En avvist skriving er aldri en 500. Et anleggsskjermbilde som viser en policy-avvisning som en serverfeil, lærer operatørene å ignorere feil.
 
@@ -98,7 +102,7 @@ Påloggingsinformasjon lagret i en enhet (et broker-passord, en HTTP-header, et 
 "config": {"clientId": "docs-api-tankfarm", "password": "[redacted]", "username": "tank"}
 ```
 
-Når du lagrer enheten, send plassholderen (eller utelat nøkkelen) for å beholde den lagrede verdien, send en ny verdi for å erstatte den, og send `""` eller `null` for å fjerne den. En ny enhet kan ikke lagres med plassholderen, og en lagring som flytter enheten til en annen vert med en beholdt påloggingsinformasjon avvises, slik at et lagret passord ikke kan bæres bort til en annens lytter. De fullstendige reglene står i [Autentisering og brukere](/nb/iot/authentication/#enhetslegitimasjon-er-skrivebeskyttet). Det samme gjelder all annen påloggingsinformasjon Gateway holder: innstillingene viser `set` eller `not set`, diagnostikken fjerner påloggingsinformasjon fra utgående MCP-mål, og ingenting i dette API-et returnerer en passord-hash eller et øktstoken, bortsett fra det ene innloggingen gir deg.
+Når du lagrer enheten, send plassholderen (eller utelat nøkkelen) for å beholde den lagrede verdien. Send en ny verdi for å erstatte den, og send `""` eller `null` for å fjerne den. En ny enhet kan ikke lagres med plassholderen. En lagring som flytter enheten til en annen vert med en beholdt legitimasjon, avvises, så et lagret passord ikke kan føres bort til en annens lytter. De fullstendige reglene står i [Authentication and users](/nb/iot/authentication/#enhetslegitimasjon-er-skrivebeskyttet). Det samme gjelder hver annen legitimasjon Gateway holder: innstillinger viser `set` eller `not set`, diagnostikk fjerner legitimasjon fra utgående MCP-mål, og ingenting i dette API-et returnerer en passordhash eller et øktstoken bortsett fra det innloggingen gir deg.
 
 ### camelCase, unntatt der det er snake_case
 
@@ -427,6 +431,8 @@ Produktkolonnen viser den minste HotLoop som har ruten: `all` er IoT, Edge og Ga
 | `GET` | `/api/dashboards/{id}/export` | `dashboards.read` | all |
 | `POST` | `/api/dashboards/import` | `dashboards.write` | all |
 | `POST` | `/api/dashboards/import/perspective` | `dashboards.write` | all |
+| `GET` | `/api/screen-templates` | `dashboards.write` | all |
+| `GET` | `/api/screen-templates/{id}` | `dashboards.write` | all |
 | `GET` | `/api/panels` | `dashboards.read` | all |
 | `GET` | `/api/panels/compile` | `dashboards.read` | all |
 | `GET` | `/api/scripts` | `scripts.read` | all |
@@ -665,7 +671,7 @@ Tilbakekaller et sertifikat. Det kan ikke lenger logge inn, en økt åpnet med d
 
 ### `DELETE /api/users/{username}/certificates/{thumbprint}`
 
-Glemmer et sertifikat. Å knytte det til igjen får det til å virke igjen. `404` når det ikke tilhører denne brukeren. Å slette brukeren sletter sertifikatene.
+Glemmer et sertifikat, og å feste det på nytt får det til å virke igjen. `404` når det ikke er denne brukerens, og å slette brukeren sletter sertifikatene.
 
 ## Status og diagnostikk
 
@@ -689,7 +695,7 @@ Toppraden: kjøretidstellere, alarmoppsummeringen, anleggets navn og hvilket pro
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.33.1"
+  "version": "4.34.6"
 }
 ```
 
@@ -843,7 +849,7 @@ Enheten, tagsene og etikettene.
 
 ### `DELETE /api/devices/{id}`
 
-Sletter enheten, tagsene og entitetene deres. **Historikken beholdes.** `{"deleted":"tank-farm"}`, eller `404`.
+Sletter enheten, taggene og entitiene deres, og **historikken beholdes**. `{"deleted":"tank-farm"}`, eller `404`.
 
 ### `POST /api/devices/{id}/enabled`
 
@@ -1346,7 +1352,7 @@ Punktene sjekkes mot enheten slik den er nå, ikke mot det en klient sier den fa
 
 ## MQTT-brokere
 
-Andre brokere enn HotLoops egen som oppdagelsen lytter til: et anleggs Mosquitto, brokeren en Zigbee2MQTT-boks hadde med seg. Se [MQTT-oppdagelse](/nb/iot/mqtt-discovery/#andre-meglere). Passordene deres er forseglet med enhetspåloggingsnøkkelen (`HOTLOOP_SECRET_KEY_FILE`) og returneres aldri; `passwordSet` sier om ett er lagret, og `passwordProblem` hvorfor et lagret ikke lar seg åpne. Hver endring havner i loggen og får virkning med en gang: lytteren og enhetene fra den brokeren kobler til på nytt.
+Andre meglere enn HotLoops egen som discovery lytter til: et anleggs Mosquitto, megleren en Zigbee2MQTT-boks hadde med seg. Se [MQTT discovery](/nb/iot/mqtt-discovery/#bruk-en-annen-megler-enn-hotloops-egen). Passordene deres forsegles med enhetslegitimasjonsnøkkelen (`HOTLOOP_SECRET_KEY_FILE`) og besvares aldri med; `passwordSet` sier om ett er lagret, og `passwordProblem` hvorfor et lagret ikke kan åpnes. Hver endring havner i loggen og trer i kraft med en gang: lytteren og enhetene fra den megleren kobler til på nytt.
 
 ### `GET /api/mqtt/brokers`
 
@@ -1415,7 +1421,7 @@ Oppretter taggen hvis `deviceId` og `name` er nye, og erstatter den ellers.
 
 Svarer med den lagrede taggen. Å lagre en med `writable: true` logges som sådan: å armere en tag er en sikkerhetsbeslutning og får et navn ved siden av. Taggens entiteter opprettes eller oppdateres før svaret, så en klient kan be om dem med en gang.
 
-En tag på en oppdaget enhet ingen har godtatt, kan ikke armeres: `400`, «accept the device first». Se [MQTT-oppdagelse](/nb/iot/mqtt-discovery/#kommandoer).
+En tag på en oppdaget enhet ingen har godtatt, kan ikke armeres: `400`, "accept the device first". Se [MQTT discovery](/nb/iot/mqtt-discovery/#armer-en-kommando-punkt-for-punkt).
 
 ### `DELETE /api/tags/{device}/{name}`
 
@@ -2388,6 +2394,14 @@ Svaret er en rapport enten noe ble lagret eller ikke:
 ```
 
 Hver manglende referanse listes, ikke bare den første. En `kind` er `file` (ikke en skjermfil, feil format, en nyere formatversjon enn denne bygget leser, eller et felt den ikke kjenner), `screen` (Glass-skjermbildets egne regler: et dårlig kort, en rolle som ikke finnes, for stort), `tag`, `entity`, `script`, `recipe`, `device`, `equipment`, `writable` (en knapp eller et settpunkt på en tag som ikke er skrivbar), `assignment` (et skjermnavn eller en rollestartside som et annet Glass-skjermbilde har) eller `exists` (id-en er tatt). En import med et eneste problem lagrer ingenting: `400`, eller `409` når det eneste problemet er `exists` eller `assignment`, med samme rapport. Suksess er `201`, eller `200` når den erstattet et, med rapporten og det lagrede `dashboard`. Det logges som en `config`-hendelse på subjektet `dashboard:<id>`.
+
+### `GET /api/screen-templates`
+
+Glass-skjermbildene som følger med HotLoop som skjermbildefiler, etter id: et operatørskjermbilde for en linje, et vedlikeholdsskjermbilde for en maskin og et skjermbilde for containerbruk som leser Prometheus-appen i EmberNET App Store. Hver oppføring har `id`, `name`, `description`, `cards`, `tags` (det den leser) og `writes` (hvor mange av disse taggene en knapp eller et settpunkt skriver til). Den trenger `dashboards.write`. Ingenting legges ut på anlegget: se SCREEN-TEMPLATES.md.
+
+### `GET /api/screen-templates/{id}`
+
+Én mal som skjermbildefil, et vedlegg med navnet `<id>.hotloop-screen.json`, klart for [`POST /api/dashboards/import`](#post-apidashboardsimport), som leser det det trenger, lar deg koble hver tag til en av dine egne og lagrer det gjennom alle sjekkene et bygd skjermbilde møter. En id som ikke er en mal, gir `404`.
 
 ### `POST /api/dashboards/import/perspective`
 

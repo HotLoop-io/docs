@@ -31,7 +31,7 @@ HotLoop은 Modbus TCP와 RTU 장치를 읽어 일반 토픽이나 Sparkplug B로
 
 ## 플랜트 전체를 위한 PLC 게이트웨이
 
-Modbus는 1979년부터 플랜트 데이터를 책임져 온 주력 프로토콜입니다. HotLoop은 네이티브 드라이버 스무 개를 갖춘 PLC 게이트웨이입니다. 같은 장비가 Modbus 곁에서 OPC UA, EtherNet/IP, S7comm, MTConnect 등을 함께 읽습니다. Modbus 드라이버는 베어메탈에서 TCP로 실제 Modbus 서버를 상대로 검증했으며, 테스트일은 2026-11-17입니다. 모든 드라이버에는 무엇을 대상으로 테스트했는지 적혀 있습니다. HotLoop Gateway에서 이력과 알람까지 더하면 도구 하나로 사이트 전체를 다룰 수 있습니다.
+Modbus는 1979년부터 이어 온 플랜트 데이터의 주력입니다. HotLoop은 21개의 네이티브 드라이버를 갖춘 PLC 게이트웨이입니다. 같은 박스가 Modbus 곁에서 OPC UA, EtherNet/IP, S7comm, MTConnect 등도 읽습니다. Modbus 드라이버는 실제 장비(베어메탈)의 진짜 Modbus 서버를 상대로 TCP로 검증했습니다(2026-11-17 테스트). 각 드라이버에는 무엇에 대해 테스트했는지가 적혀 있습니다. HotLoop Gateway에서 이력과 알람을 더하면 도구 하나로 현장 전체를 다룹니다.
 
 [HotLoop Gateway 살펴보기.](https://hotloop.io/gateway/)
 
@@ -112,4 +112,4 @@ HotLoop은 Modbus TCP와 RTU 장치를 폴링해 일반 토픽이나 Sparkplug B
 
 ### HotLoop은 Modbus 외에도 쓰는 PLC 게이트웨이인가요?
 
-네. HotLoop은 네이티브 드라이버 스무 개를 제공합니다. OPC UA, Modbus TCP와 RTU, MQTT와 Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP, SNMP 등이 포함됩니다. 모든 드라이버에는 무엇을 대상으로 테스트했는지 적혀 있습니다.
+예. HotLoop은 21개의 네이티브 드라이버를 갖추고 있습니다. OPC UA, Modbus TCP와 RTU, MQTT와 Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP, SNMP 등이 포함됩니다. 각 드라이버에는 무엇에 대해 테스트했는지가 적혀 있습니다.

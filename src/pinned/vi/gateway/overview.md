@@ -1,6 +1,6 @@
 ---
 title: "Gateway PLC, historian PLC và historian MQTT"
-description: "Giữ mọi số đo với historian PLC và MQTT trong một thiết bị, cùng quản lý báo động ISA-18.2 và cổng PLC với hai mươi trình điều khiển gốc."
+description: "Giữ mọi số đo với historian PLC và MQTT trong một thiết bị, cùng quản lý báo động ISA-18.2 và cổng PLC với hai mươi mốt trình điều khiển gốc."
 sidebar:
   label: "Tổng quan"
 ---
@@ -32,7 +32,7 @@ Các trang này đúng với {{hotloop}} và với mọi bản phát hành lùi 
 - [Cài đặt](/vi/gateway/install/) bao gồm Helm từ chart đã công bố hoặc Podman Quadlet trên một thiết bị. Nó cũng bao gồm khóa cần sao lưu và vài giá trị cần đặt trước khi một nhà máy thật nhìn thấy nó.
 - [Nâng cấp](/vi/gateway/upgrading/) là quy trình giữ nguyên dữ liệu từ 4.17.0, 4.16.0 hoặc 4.3.1. Nó liệt kê mọi thay đổi API mà một script sẽ vấp phải.
 - [Cổng ghi](/vi/gateway/write-gate/) liệt kê mọi bước kiểm tra giữa một yêu cầu và một cỗ máy, theo thứ tự mã chạy chúng, và mỗi lần từ chối trả lời gì.
-- [Trình điều khiển gốc](/vi/iot/protocols/) liệt kê cả hai mươi trình điều khiển, và tám giao thức nữa đi vào qua chế độ cổng.
+- [Trình điều khiển gốc](/vi/iot/protocols/) liệt kê cả hai mươi mốt trình điều khiển, và tám giao thức nữa đi vào qua chế độ gateway.
 - [Tự động hóa](/vi/iot/automations/) bao gồm trình kích hoạt, điều kiện và hành động. Nó cũng giải thích vì sao một quy tắc được biên dịch khi bạn lưu chứ không phải khi nó kích hoạt lúc 3 giờ sáng.
 - [Truy cập cho tác tử](/vi/iot/mcp/) là Gateway làm máy chủ và máy khách MCP, và cách một Gateway đọc mọi địa điểm.
 

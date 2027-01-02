@@ -31,7 +31,7 @@ HotLoop lit les appareils Modbus TCP et RTU et les publie sur votre broker MQTT,
 
 ## Une passerelle d'automates pour toute l'usine
 
-Modbus est le cheval de bataille des données d'usine depuis 1979. HotLoop est une passerelle d'automates avec vingt pilotes natifs. Le même boîtier lit OPC UA, EtherNet/IP, S7comm, MTConnect et d'autres à côté de Modbus. Le pilote Modbus a été vérifié contre de vrais serveurs Modbus sur TCP, sur matériel réel, testé le 2026-11-17. Chaque pilote indique contre quoi il a été testé. Ajoutez l'historique et les alarmes dans HotLoop Gateway et un seul outil couvre le site.
+Modbus, c'est le cheval de trait des données d'usine depuis 1979. HotLoop est une passerelle d'automate avec vingt et un pilotes natifs. Le même boîtier lit OPC UA, EtherNet/IP, S7comm, MTConnect et plus encore à côté de Modbus. Le pilote Modbus a été vérifié contre de vrais serveurs Modbus en TCP sur du bare metal, testé le 2026-11-17. Chaque pilote liste ce contre quoi il a été testé. Ajoutez l'historique et les alarmes dans HotLoop Gateway et un seul outil couvre le site.
 
 [Découvrez HotLoop Gateway.](https://hotloop.io/gateway/)
 
@@ -112,4 +112,4 @@ HotLoop interroge les appareils Modbus TCP et RTU et les publie sur un broker MQ
 
 ### HotLoop est-il une passerelle d'automates pour plus que Modbus ?
 
-Oui. HotLoop livre vingt pilotes natifs. Parmi eux figurent OPC UA, Modbus TCP et RTU, MQTT et Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP et SNMP. Chaque pilote indique contre quoi il a été testé.
+Oui. HotLoop livre vingt et un pilotes natifs. Ils comprennent OPC UA, Modbus TCP et RTU, MQTT et Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP et SNMP. Chaque pilote liste ce contre quoi il a été testé.

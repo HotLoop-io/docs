@@ -3,6 +3,10 @@ title: "AI 步骤"
 description: "向您自己运行或持有密钥的模型提问，或让智能体把您的其他工作流当作工具，凭据未指定的地方不会发送任何内容。"
 ---
 
+:::note[包含即将推出的内容]
+本页有一部分比 HotLoop Cascade 1.9.7 更新，所以您安装的版本里有什么，请看[发布说明](/zh-hans/releases/)。
+:::
+
 两个步骤会询问语言模型。**AI: ask a model**（`ai.chat`）得到一个回答，而 **AI: run an agent**（`ai.agent`）朝目标工作。智能体的工具是您的其他工作流和外部 MCP 服务器的工具。
 
 模型是您的。**AI model** 类型的凭据说明它在哪里运行以及使用哪一个。Cascade 中没有任何东西会把提示发送到别处。没有托管服务，没有我们这边的账户，也没有需要开启的东西。您在自己拥有的设备上运行模型，或用自己的密钥使用托管服务。每次调用都像其他任何出站调用一样经过出站策略。您工厂网络上的模型，在 `HOTLOOP_CASCADE_EGRESS_ALLOW` 中按主机名或 CIDR 允许。
@@ -252,7 +256,7 @@ CREATE INDEX ON chunks USING gin (to_tsvector('simple', content));  -- for hybri
 
 ### 运行它
 
-**Evals: test a workflow**（`eval.run`）对项目中的另一个工作流为每个用例运行一次。该工作流以 **When another workflow runs this one** 开头。用例作为子工作流运行，一次 `parallel` 个（默认 4，最多 32）。它们像智能体的工具一样在数据库中等待。所以很长的评测不占用工作进程，重启也不会丢失任何东西。它接收一个条目。它的回答带有运行的得分，`score`、`passed`、`failed` 和 `pass`，以及每个用例的检查。`pass` 表示得分达到了 `minScore`（默认 0.8）。`failBelow` 在得分不足时使步骤停止。该步骤使用工作流自己的数据集，或它自己的 `cases`。
+**Evals: test a workflow**（`eval.run`）会对项目里的另一个工作流，按每个用例各运行一次。那个工作流以 **When another workflow runs this one** 开头。用例作为子工作流运行，每次 `parallel` 个（默认 4，最多 32）。它们像代理的工具一样在数据库里等待，所以一次很长的 eval 不会占用工作进程，重启也不会丢失任何东西。它接收一个条目，它的回答带有这次运行的 `score`、`passed`、`failed` 和 `pass`，以及每个用例的检查结果。`pass` 表示得分达到了 `minScore`（默认 0.8）。得分不足时，`failBelow` 会停止该步骤。该步骤使用工作流自己的数据集，或它自己的 `cases`。
 
 `judge` 检查需要在步骤的 **judge** 槽位中放一个 AI 模型凭据。它的调用与其他模型调用一样计量并纳入预算。
 

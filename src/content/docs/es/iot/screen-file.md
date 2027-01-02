@@ -3,19 +3,23 @@ title: "Archivos de pantalla"
 description: "Exporte una pantalla Glass a un archivo e impórtela en otra instalación, con cada tag, dispositivo y script listado y un mapeo para nombres distintos."
 ---
 
-Una pantalla es del cliente, y viaja como un archivo. Exporte una pantalla Glass de una instalación, impórtelo en otra, y nada de él vive en el código de HotLoop: ni la maquetación, ni los nombres de los tags, ni el texto. El mismo archivo funciona en HotLoop IoT, Edge y Gateway, porque ejecutan un solo conjunto de pantallas Glass ([HotLoop Glass](/es/iot/dashboards/)).
+Una pantalla es del cliente, y viaja como un archivo. Exporte una pantalla Glass de una instalación e impórtela en otra. Nada de ella vive en el código de HotLoop: ni la disposición, ni los nombres de los tags, ni el texto. El mismo archivo funciona en HotLoop IoT, Edge y Gateway, porque ejecutan un mismo conjunto de pantallas Glass ([HotLoop Glass](/es/iot/dashboards/)).
 
-Relay no tiene interfaz ni pantallas. Las pantallas Glass de Flow forman parte de sus flujos, que tienen su propio Importar y Exportar. En HotLoop for CODESYS las pantallas son las de Edge.
+El Relay no tiene interfaz ni pantallas. Las pantallas Glass de Flow forman parte de sus flujos, que tienen su propio Importar y Exportar. En HotLoop for CODESYS las pantallas son las de Edge.
 
-## Cómo usarlo
+## Exporte desde la pantalla Glass, importe en la barra
 
-En la pantalla Glass, **Exportar** (junto a Editar, para la pantalla Glass que se muestra) guarda `<id>.hotloop-screen.json`. **Importar** (en la barra junto a Nueva pantalla Glass) lee un archivo, le dice qué necesita y qué falta aquí, le deja asignar cada tag, dispositivo, entidad, script o receta que falta a uno que exista, vuelve a comprobar y lo guarda. Importar requiere `dashboards.write`, así que es cosa de un administrador. Exportar requiere `dashboards.read` y la pantalla Glass tiene que ser una de las que se le ofrecen.
+En la pantalla Glass, **Exportar** (junto a Editar) guarda `<id>.hotloop-screen.json`. **Importar**, en la barra junto a Nueva pantalla Glass, lee un archivo. Le dice qué necesita el archivo y qué falta aquí. Usted asigna cada tag, dispositivo, entidad, script o receta que falta a uno que exista. Después vuelve a comprobar y guarda.
 
-Por la API, [`GET /api/dashboards/{id}/export`](/es/iot/api/#get-apidashboardsidexport) y [`POST /api/dashboards/import`](/es/iot/api/#post-apidashboardsimport), que es lo que llama la pantalla. Una importación nunca guarda algo que la construcción de la misma pantalla Glass rechazaría.
+Importar necesita `dashboards.write`, así que es de un administrador. Exportar necesita `dashboards.read`, y la pantalla Glass tiene que ser una de las que se le ofrecen.
 
-## El archivo
+Por la API, use [`GET /api/dashboards/{id}/export`](/es/iot/api/#get-apidashboardsidexport) y [`POST /api/dashboards/import`](/es/iot/api/#post-apidashboardsimport). Es lo que llama la pantalla. Una importación nunca guarda algo que construir la misma pantalla Glass rechazaría.
 
-JSON en UTF-8, de hasta 4 MiB.
+Las pantallas que vienen con HotLoop también son archivos de pantalla: consulte SCREEN-TEMPLATES.md.
+
+## El archivo es JSON corriente, de hasta 4 MiB, con todo lo que la pantalla necesita
+
+El archivo es JSON en UTF-8, de hasta 4 MiB.
 
 ```json
 {
@@ -41,46 +45,58 @@ JSON en UTF-8, de hasta 4 MiB.
 }
 ```
 
-**`format` y `formatVersion`.** `format` es siempre `hotloop-screen`. `formatVersion` es un número entero desde 1. Un HotLoop lee su propia versión y las anteriores, y rechaza una más nueva diciendo qué versión es el archivo y cuál lee. Un campo añadido al archivo es una versión nueva, porque un lector rechaza un campo que no conoce: un campo descartado sin decir nada es peor que un rechazo. Esta es la versión 1.
+**`format` y `formatVersion`.** `format` es siempre `hotloop-screen`, y `formatVersion` es un número entero desde 1. Un HotLoop lee su propia versión y las anteriores. Rechaza una más nueva y dice qué versión es el archivo y cuál lee. Un campo añadido al archivo es una versión nueva, porque un lector rechaza un campo que no conoce y un campo eliminado sin avisar es peor que un rechazo. Esta es la versión 1.
 
-**`exported`.** Qué producto y versión lo escribió, y cuándo. Para la persona que lee el archivo. No se decide nada a partir de él: los tipos de tarjeta deciden si un HotLoop puede mostrar la pantalla, y un tipo de tarjeta desconocido se rechaza por su nombre.
+**`exported`.** Dice qué producto y qué versión escribió el archivo, y cuándo. Es para la persona que lee el archivo. No se decide nada a partir de él. Los tipos de tarjeta deciden si un HotLoop puede mostrar la pantalla, y un tipo de tarjeta desconocido se rechaza por su nombre.
 
-**`screen`.** La pantalla Glass tal como la guarda la API de pantallas Glass, sin la contabilidad propia de la instalación (`version`, `updatedBy`, `createdAt`, `updatedAt`). `description` se omite cuando está vacía. Las tarjetas van en orden de lectura, cada una con su tamaño (`w` de 12 columnas, `h` en filas) y su `config`, exactamente como [HotLoop Glass](/es/iot/dashboards/#las-tarjetas) describe cada tipo. La disposición es eso: un flujo de tarjetas, nunca coordenadas en píxeles. Una tarjeta symbols coloca sus símbolos por píxel en su propia página, dentro de su config, y sus tuberías (qué une qué punto de conexión de qué símbolo, en qué medio, y el tag con el que fluye) van en el config a su lado. Una ruta nunca está en el archivo: la página la calcula de nuevo dondequiera que se abre la pantalla, así que un P&ID vuelve dibujado como se fue.
+**`screen`.** Es la pantalla Glass tal como la guarda la API de pantallas Glass, sin la contabilidad propia de la instalación. Esa contabilidad es `version`, `updatedBy`, `createdAt` y `updatedAt`. `description` se omite cuando está vacía.
 
-**Los recursos van dentro.** Un plano en una tarjeta de mapa y el fondo de una tarjeta de símbolos son URL de datos PNG en base64 dentro del `config` de la tarjeta, así que un solo archivo es la pantalla entera, y enviarlo es enviar también la imagen. Los límites son los de la pantalla Glass: 700 KB por imagen y 2 MiB por pantalla.
+Las tarjetas van en orden de lectura. Cada una tiene su tamaño (`w` de 12 columnas, `h` en filas) y su `config`, exactamente como [HotLoop Glass](/es/iot/dashboards/#las-tarjetas) describe cada tipo.
 
-**Enlaces entre pantallas.** La propiedad `screen` de una tarjeta `machine` y un enlace markdown con la forma `[text](screen:dryer-5)` nombran otra pantalla de Glass por su id. No están en `requires` y una importación no los comprueba, porque las pantallas de una planta se importan en cualquier orden; donde la pantalla no existe, o no se ofrece a la persona, el mosaico y el enlace se leen como texto sin formato. Un archivo de pantalla conserva los ids tal como están escritos, así que importe las pantallas que abre un mosaico con los mismos ids.
+La disposición es un flujo de tarjetas, nunca coordenadas en píxeles. Una tarjeta de símbolos coloca sus símbolos por píxel en su propia página, dentro de su config. Sus tuberías están en el config junto a ellos. Una tubería registra qué une qué punto de conexión de qué símbolo, en qué medio, y el tag con el que fluye. Una ruta nunca está en el archivo. La página la calcula de nuevo donde se abra la pantalla, así que un P&ID vuelve dibujado como salió.
 
-**`requires`.** Lo que la pantalla necesita de la instalación donde aterriza, calculado a partir de las tarjetas: cada tag que lee (con el tipo y la unidad que tenía donde se exportó, y si un botón o una consigna escribe en él) y los ids de entidades, scripts, recetas, dispositivos y equipos que nombran las tarjetas. Es para personas y para herramientas que quieran mirar antes de importar. La importación lo vuelve a calcular a partir de las tarjetas y nunca se fía de este bloque. Cuando el tipo de un tag en el archivo difiere del tag en el que aterriza, es una advertencia.
+**Los recursos van dentro.** Un plano sobre una tarjeta de mapa y el fondo de una tarjeta de símbolos son URL de datos PNG en base64. Están en el `config` de la tarjeta. Un archivo es toda la pantalla, así que enviarlo es enviar también la imagen. Los límites son los de la pantalla Glass: 700 KB por imagen y 2 MiB por pantalla.
 
-**El tablero mural no se exporta.** Es el conjunto de indicadores fijados de una instalación, no una maquetación. Exportarlo da un `400`, y se rechaza un archivo cuyo `kind` sea `wall`.
+**Enlaces entre pantallas.** Una tarjeta `machine`, por su `screen`, y un enlace markdown con la forma `[text](screen:dryer-5)` nombran otra pantalla Glass por id. No están en `requires`, y una importación no los comprueba. Las pantallas de una planta se importan en cualquier orden. Donde falta la pantalla o no se le ofrece a la persona, la ficha y el enlace se leen como texto plano. Un archivo de pantalla conserva los ids tal como están escritos. Importe las pantallas que abre una ficha con los mismos ids.
 
-**Asignaciones.** `roles`, `homeFor`, `screens` y `position` van en el archivo para que una pantalla vuelva como se fue. También son la parte más ligada a una instalación: el nombre de un panel pertenece a una sola pantalla Glass en una instalación, y un rol tiene un solo inicio. Una importación las aplica, y lo dice (`assignment`) cuando esta instalación ya da ese nombre de pantalla o el inicio de ese rol a otra pantalla Glass. **Omitir las asignaciones** deja fuera `screens` y `homeFor` y conserva `roles`.
+**`requires`.** Lista lo que la pantalla necesita de la instalación en la que cae, calculado a partir de las tarjetas:
 
-## Importar
+* Cada tag que lee la pantalla. Cada uno viene con el tipo y la unidad que tenía donde se exportó. También dice si un botón o una consigna escribe en él.
+* Los ids de las entidades, scripts, recetas, dispositivos y equipos que nombran las tarjetas.
 
-Las comprobaciones se ejecutan en este orden, y no se guarda nada hasta que pasan todas:
+Es para las personas y para las herramientas que quieren mirar antes de importar. La importación lo calcula de nuevo a partir de las tarjetas y nunca se fía de este bloque. Cuando el tipo de un tag en el archivo difiere del tag en el que cae, es una advertencia.
 
-1. **El archivo.** JSON, el `format` correcto, una versión que esta compilación lee, ningún campo que no conozca, tipo `cards`.
-2. **Sus cambios al archivo.** Un id o nombre nuevo, sin asignaciones, y el **mapa**: `tags` (clave completa a clave completa, tal como el archivo nombra el tag o como se lee una vez movido el dispositivo), `devices` (id a id; también mueve la parte de dispositivo de todo tag que el mapa `tags` no nombre, de modo que pasar una pantalla de un PLC a otro es una sola entrada), `entities`, `scripts`, `recipes` y `equipment` (los ids son números que significan algo solo donde se crearon, así que se asignan uno por uno). El texto de la leyenda de una tendencia se mueve con su tag. Una entrada del mapa que ninguna tarjeta usó es una advertencia, porque una asignación que no hizo nada es como una pantalla acaba apuntando a lo viejo.
-3. **Las reglas propias de la pantalla Glass.** Id, nombre, el config de cada tarjeta, tamaños, el límite de bytes, en la forma en que se guarda.
-4. **Todo lo que nombran las tarjetas, sin excepción.** Cada tag, entidad, script, receta, dispositivo e id de equipo que falta se enumera, no solo el primero, de modo que una pasada dice qué asignar. Un botón o una consigna sobre un tag que no es escribible es `writable`. Un valor de botón o un límite de consigna fuera del rango del tag y un rol que no existe son `screen`.
-5. **El id y las asignaciones.** Un id que está en uso es `exists`, a menos que pidiera **reemplazarlo**, lo que guarda sobre esa pantalla Glass en la versión que tiene ahora (así que un guardado hecho mientras miraba es un `409`, no una sobrescritura).
+**El tablero mural no se exporta.** Son los indicadores fijados de una instalación, no una disposición. Exportarlo es un `400`, y un archivo cuyo `kind` sea `wall` se rechaza.
 
-Una prueba en seco hace todo esto y no guarda nada. La importación se registra como un evento `config` en la pantalla Glass: quién, desde qué producto y versión, cuántas tarjetas.
+**Asignaciones.** `roles`, `homeFor`, `screens` y `position` están en el archivo, así que una pantalla vuelve como salió. También son la parte más ligada a una instalación. El nombre de un panel pertenece a una pantalla Glass de una instalación, y un rol tiene un solo inicio. Una importación las aplica. Lo dice (`assignment`) cuando esta instalación ya da ese nombre de pantalla o el inicio de ese rol a otra pantalla Glass. **Omitir las asignaciones** deja fuera `screens` y `homeFor` y conserva `roles`.
 
-## Mover una pantalla
+## Una importación pasa cinco comprobaciones antes de guardar nada
 
-Exporte en la primera instalación. En la segunda, asegúrese de que existen los dispositivos y tags que lee la pantalla (llevan direcciones que pertenecen a la planta, así que un archivo de pantalla no los lleva). Importe. Si los nombres de los tags difieren, asígnelos en el cuadro de diálogo, o asigne el dispositivo si solo difiere eso. La pantalla se abre en la segunda instalación tal como estaba en la primera.
+No se guarda nada hasta que pasan todas las comprobaciones:
 
-## Un proyecto de Perspective
+1. **El archivo.** Es JSON, con el `format` correcto y una versión que esta compilación lee. No tiene ningún campo que esta compilación no conozca, y su tipo es `cards`.
+2. **Sus cambios sobre él.** Puede darle un id o nombre nuevos, omitir las asignaciones y definir el **mapa**. El mapa tiene `tags` (clave entera a clave entera, tal como el archivo nombra el tag o como se lee una vez que el dispositivo se ha movido) y `devices` (id a id, que también mueve la parte de dispositivo de todo tag que el mapa `tags` no nombra, así que mover una pantalla de un PLC a otro es una sola entrada). También tiene `entities`, `scripts`, `recipes` y `equipment`, que asignan ids uno a uno porque los ids son números que solo significan algo donde se crearon. El texto de la leyenda de una tendencia se mueve con su tag. Una entrada de mapa que ninguna tarjeta usó es una advertencia, porque una asignación que no hizo nada es como una pantalla acaba apuntando a lo antiguo.
+3. **Las reglas propias de la pantalla Glass.** Abarcan el id, el nombre, el config de cada tarjeta, los tamaños y el límite de bytes. Se comprueban en la forma en que se guarda.
+4. **Todo lo que nombran las tarjetas, todo.** Cada tag, entidad, script, receta, dispositivo e id de equipo que falta se lista, no solo el primero. Una pasada dice qué asignar. Un botón o una consigna sobre un tag que no admite escritura es `writable`. El valor de un botón o el límite de una consigna fuera del rango del tag es `screen`. Un rol que no existe también es `screen`.
+5. **El id y las asignaciones.** Un id que está en uso es `exists`, a menos que pidiera **reemplazar** la pantalla. Reemplazar guarda sobre esa pantalla Glass en la versión que tiene ahora. Un guardado hecho mientras usted miraba es, por tanto, un `409`, no una sobrescritura.
 
-Un proyecto completo de Ignition Perspective entra como paneles, muchas pantallas a la vez, mediante [su propia importación](/es/iot/perspective-import/) y no mediante un archivo de pantalla. Un panel se exporta e importa como archivo de pantalla igual que cualquier otra tarjeta.
+Una ejecución en seco hace todo esto y no guarda nada. La importación se registra como un evento `config` en la pantalla Glass. El evento dice quién importó, desde qué producto y versión, y cuántas tarjetas.
 
-## Una visualización de CODESYS
+## Mueva una pantalla de una instalación a otra en cuatro pasos
 
-La misma importación lee una visualización de CODESYS (la exportación nativa del IDE) y construye la pantalla a partir de ella, diciendo qué dejó fuera: [Importación de pantallas CODESYS](/es/iot/codesys-screen-import/).
+1. Exporte en la primera instalación.
+2. En la segunda, asegúrese de que existen los dispositivos y tags que lee la pantalla. Llevan direcciones que pertenecen a la planta, así que un archivo de pantalla no los lleva.
+3. Importe. Si los nombres de los tags difieren, asígnelos en el diálogo, o asigne el dispositivo si solo difiere eso.
+4. La pantalla se abre en la segunda instalación como estaba en la primera.
 
-## Lo que no está en la versión 1
+## Un proyecto Perspective llega como paneles
 
-Los dispositivos y tags que lee una pantalla (sus direcciones son de la planta, no de la pantalla), el tablero mural, varias pantallas en un archivo y una firma en el archivo. Un archivo es JSON sin más: léalo antes de importar uno que le hayan enviado.
+Un proyecto completo de Ignition Perspective llega como paneles, muchas pantallas a la vez. Usa [su propia importación](/es/iot/perspective-import/) y no un archivo de pantalla. Un panel se exporta e importa como un archivo de pantalla como cualquier otra tarjeta.
+
+## Una visualización CODESYS llega de la misma manera
+
+La misma importación lee una visualización CODESYS, la exportación nativa del IDE, y crea la pantalla a partir de ella. Dice lo que dejó fuera: [Importación de pantallas CODESYS](/es/iot/codesys-screen-import/).
+
+## La versión 1 deja fuera dispositivos, tags, el tablero mural y firmas
+
+La versión 1 deja fuera los dispositivos y tags que lee una pantalla. Sus direcciones son de la planta y no de la pantalla. También deja fuera el tablero mural, varias pantallas en un archivo y una firma en el archivo. Un archivo es JSON corriente, así que léalo antes de importar uno que le hayan enviado.

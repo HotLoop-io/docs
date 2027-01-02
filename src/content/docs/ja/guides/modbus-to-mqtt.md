@@ -31,7 +31,7 @@ HotLoop は Modbus TCP と RTU のデバイスを読み、通常のトピック�
 
 ## プラント全体のための PLC ゲートウェイ
 
-Modbus は 1979 年から、プラントデータを支え続けてきた主力のプロトコルです。HotLoop は、ネイティブドライバー 20 個を備えた PLC ゲートウェイです。同じ機器が、Modbus のほかに OPC UA、EtherNet/IP、S7comm、MTConnect なども読みます。Modbus ドライバーは、ベアメタル上で TCP 経由の実際の Modbus サーバーを相手に検証しました（テスト日は 2026-11-17）。どのドライバーにも、何を相手にテストしたかが書かれています。HotLoop Gateway で履歴とアラームを加えれば、1 つのツールでサイト全体をカバーできます。
+Modbus は、1979 年から続くプラントデータの主力です。HotLoop は、21 のネイティブドライバーを備えた PLC ゲートウェイです。同じボックスが、Modbus のほかに OPC UA、EtherNet/IP、S7comm、MTConnect なども読みます。Modbus ドライバーは、実機(ベアメタル)上の本物の Modbus サーバーに対して TCP で確認しました(2026-11-17 にテスト)。各ドライバーには、何に対してテストしたかが記されています。HotLoop Gateway に履歴とアラームを加えれば、1 つのツールでサイト全体をカバーできます。
 
 [HotLoop Gateway を見る。](https://hotloop.io/gateway/)
 
@@ -112,4 +112,4 @@ HotLoop は Modbus TCP と RTU のデバイスをポーリングし、通常の�
 
 ### HotLoop は Modbus 以外にも対応する PLC ゲートウェイですか。
 
-はい。HotLoop には、ネイティブドライバーが 20 個あります。OPC UA、Modbus TCP と RTU、MQTT と Sparkplug B、EtherNet/IP、S7comm、MTConnect、BACnet/IP、SNMP などを含みます。どのドライバーにも、何を相手にテストしたかが書かれています。
+はい。HotLoop は 21 のネイティブドライバーを備えています。OPC UA、Modbus TCP と RTU、MQTT と Sparkplug B、EtherNet/IP、S7comm、MTConnect、BACnet/IP、SNMP などです。各ドライバーには、何に対してテストしたかが記されています。

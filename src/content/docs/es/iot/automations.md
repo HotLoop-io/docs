@@ -1,17 +1,21 @@
 ---
-title: "Automatizaciones"
-description: "Reglas con diez tipos de disparador, condiciones y secuencias, compiladas al guardar, con cada escritura pasando por la puerta de escritura."
+title: "Automatizaciones: diez tipos de disparador"
+description: "Escriba reglas con diez tipos de disparador, condiciones y secuencias, compiladas al guardar, con cada escritura pasando por la puerta de escritura."
+sidebar:
+  label: "Automatizaciones"
 ---
 
-Una regla son tres cosas: algo ocurre, una condición se cumple, se ejecutan acciones.
+:::note[Incluye lo que está por llegar]
+Una parte de esta página es más nueva que HotLoop core 4.33.1, así que las [notas de versión](/es/releases/) dicen qué contiene su instalación.
+:::
 
-Las reglas pueden mandar sobre los equipos, así que dos propiedades no se negocian.
+Una regla ejecuta la lógica de su planta de la misma manera cada vez: pasa algo, se cumple una condición y se ejecutan acciones. Las reglas pueden comandar equipos, así que dos propiedades no son negociables.
 
-**Las condiciones se compilan al guardar la regla, no cuando se dispara.** Un error de sintaxis lo ve el autor mientras sigue mirando el editor, en lugar de una regla que nunca se ejecuta en silencio o, peor, una que falla a las 3 de la mañana a mitad de una secuencia ya ejecutada a medias. El editor valida mientras escribes; una regla que no compila se rechaza al guardar.
+**Las condiciones se compilan cuando se guarda una regla, no cuando se dispara.** El autor ve un error de sintaxis mientras aún mira el editor. Ninguna regla deja de ejecutarse en silencio, y ninguna falla a las 3 de la madrugada a mitad de una secuencia que ya se ha ejecutado a medias. El editor valida mientras escribe, y una regla que no compila se rechaza al guardar.
 
-**Las condiciones se evalúan en un entorno aislado.** [expr-lang](https://expr-lang.org) no tiene E/S, no puede llegar al sistema de archivos ni a la red, comprueba los tipos al compilar y tiene garantizado que termina. Esa última propiedad es la que más importa: una condición se evalúa en el camino que lleva a una escritura, y un lenguaje de expresiones que puede girar para siempre es uno que puede bloquear el motor que tiene el bloqueo de escritura.
+**Las condiciones se evalúan en un sandbox.** [expr-lang](https://expr-lang.org) no tiene E/S y no puede llegar al sistema de archivos ni a la red, y comprueba los tipos al compilar. Está garantizado que termina, lo que aquí importa más. Una condición se evalúa en el camino que lleva a una escritura, y un lenguaje de expresiones que puede entrar en un bucle infinito podría atascar el motor que sostiene el bloqueo de escritura.
 
-## Disparadores
+## Diez tipos de disparador inician una regla
 
 Basta con que se dispare uno para que la regla se ejecute.
 
@@ -31,9 +35,9 @@ Basta con que se dispare uno para que la regla se ejecute.
 
 ### Los umbrales se disparan al cruzar
 
-`threshold` se dispara cuando un valor *cruza* el límite, no mientras se queda por encima. Disparar con "el valor está por encima de 200" significa que la regla se dispara en cada ciclo en que el valor sigue alto, lo que para una regla que manda sobre algo es una tormenta de órdenes.
+`threshold` se dispara cuando un valor *cruza* el límite, no mientras se queda por encima. Dispararse con "el valor está por encima de 200" significa que la regla se dispara en cada escaneo en que el valor sigue alto. Para una regla que comanda algo, eso es una tormenta de comandos.
 
-`hysteresis` evita que un valor que oscila sobre el límite rearme la regla con cada vaivén: una vez por encima, el valor debe bajar de `threshold - hysteresis` antes de que el disparador pueda volver a dispararse.
+`hysteresis` evita que un valor que oscila sobre el límite se rearme en cada vaivén. Una vez por encima, el valor debe caer por debajo de `threshold - hysteresis` antes de que el disparador pueda volver a dispararse.
 
 ```json
 {
@@ -43,11 +47,11 @@ Basta con que se dispare uno para que la regla se ejecute.
 }
 ```
 
-`direction` es `rising`, `falling` o `either`. La primera lectura tras el arranque fija una referencia y no dispara; de lo contrario cada regla de umbral se dispararía una vez al arrancar, sea cual sea el valor.
+`direction` es `rising`, `falling` o `either`. La primera lectura tras el arranque establece una base y no dispara. Si no, cada regla de umbral se dispararía una vez al arrancar, sea cual sea el valor.
 
 ### Los disparadores de estado siguen a las entidades
 
-`state` se dispara cuando cambia la cadena de estado de una entidad: de `off` a `on`, de `212.5` a `213`, de `on` a `unavailable`. `from` y `to` lo acotan. Si omites ambos se dispara en cada cambio, incluidos los de y hacia `unavailable`, que suele ser lo que quieres para "avisar a alguien" y nunca lo que quieres para "mandar algo". Indica `to`.
+`state` se dispara cuando cambia la cadena de estado de una entidad: `off` a `on`, `212.5` a `213`, `on` a `unavailable`. `from` y `to` lo acotan. Si omite ambos, se dispara en cada cambio, incluidos los de y hacia `unavailable`. Eso suele ser lo que quiere para "avisar a alguien" y nunca lo que quiere para "comandar algo", así que indique `to`.
 
 ```json
 {
@@ -59,15 +63,15 @@ Basta con que se dispare uno para que la regla se ejecute.
 
 Se dispara por el estado y por nada más. Que cambie un atributo, o que la calidad se vuelva mala mientras el estado conserva su último valor bueno, no es un cambio de estado.
 
-Esto es exactamente cuándo se dispara, porque una regla que manda sobre equipos merece saberlo. El disparador sigue el registro propio del motor de entidades de lo que cambió, no el bus de tags. El motor calcula el estado de una entidad a medida que llegan las lecturas y, una vez por segundo, recalcula todo como respaldo para un lote que no pudo atender a tiempo. Cada cambio que calcula lo notifica una vez, en orden, y el disparador los ve todos. Por tanto:
+Aquí está exactamente cuándo se dispara, porque una regla que comanda equipos merece saberlo. El disparador sigue el propio registro del motor de entidades de lo que cambió, no el bus de tags. El motor calcula el estado de una entidad a medida que llegan lecturas. Una vez por segundo lo recalcula todo como respaldo de un lote que fue demasiado lento para tomar. Cada cambio que calcula lo informa una vez, en orden, y el disparador ve todos ellos. Así:
 
-- **Se dispara una vez por cambio.** El recálculo de cada segundo solo notifica lo que se movió desde la última vez que el motor miró, así que no puede notificar un cambio dos veces, y recargar una regla no reinicia nada de lo que depende un disparador de estado.
+- **Se dispara una vez por cambio.** El recálculo de una vez por segundo solo informa de lo que se movió desde que el motor miró por última vez, así que no puede informar un cambio dos veces. Una recarga de reglas no reinicia nada de lo que depende un disparador de estado.
 - **No se pierde un cambio que el motor vio.** Un bus lento cuesta un segundo de latencia, no el cambio.
 - **No puede ver un cambio que nadie vio.** Una bobina que pasa a off, on, off entre dos sondeos nunca cambió en lo que respecta a la planta. Un disparador de estado es tan bueno como el ciclo de lectura que tiene detrás y no más. Si necesitas cada flanco de una señal rápida, engánchala en el PLC.
 - **Un dispositivo MQTT no se sondea.** Lo que publica un dispositivo se lee en el instante en que llega su mensaje, no en la siguiente consulta. Eso incluye un sensor de movimiento descubierto, un nodo Sparkplug y un tag de tópico. Un sensor que está activo un segundo dispara una regla cada vez. Dos mensajes dentro del mínimo, `HOTLOOP_MIN_POLL_INTERVAL` (100 ms), se leen como el más reciente de ellos.
 - **El arranque es una referencia.** Toda entidad que aparece cuando arranca el Gateway, o cuando se habilita una, no es un cambio y no dispara.
 
-Si las reglas llegan a quedar 10.000 cambios atrasadas (la base de datos demasiado lenta para registrar las ejecuciones que inician), se descartan las más antiguas, se cuentan y se registran, y `GET /api/diagnostics` muestra `stateChangesPending` y `stateChangesDropped` bajo `automations`.
+Si las reglas se retrasan 10 000 cambios porque la base de datos es demasiado lenta para registrar las ejecuciones que inician, los cambios más antiguos se descartan, se cuentan y se registran. `GET /api/diagnostics` muestra `stateChangesPending` y `stateChangesDropped` bajo `automations`.
 
 Si cambias el nombre de una entidad, toda regla que nombre su `entity_id` anterior deja de dispararse. Ese es el precio de los nombres con significado; renombra con intención y busca antes en las reglas.
 
@@ -85,11 +89,11 @@ Si cambias el nombre de una entidad, toda regla que nombre su `entity_id` anteri
 ```
 
 - **Cualquier cambio de estado lo cancela.** De on a off y de nuevo a on dentro de los cinco minutos son dos cambios: el primero termina la espera, el segundo inicia una nueva desde cero. No suma tiempo. Pasar a `unavailable` también es un cambio de estado, así que un dispositivo que se queda mudo a mitad de la espera la cancela.
-- **Solo cuenta el estado.** Que cambie un atributo no la cancela. Que la calidad se vuelva mala mientras el estado se mantiene tampoco. Tampoco disparan un disparador de estado simple. El disparador con `attribute`, más abajo, es el que sigue los atributos. Si una espera no debe sobrevivir a una lectura mala, protege la condición de la regla con `qualities`.
+- **Solo cuenta el estado.** Que cambie un atributo no lo cancela. Tampoco que la calidad pase a mala mientras el estado se mantiene. Tampoco disparan un disparador de estado simple. Un disparador con `attribute`, más abajo, es el que sigue atributos. Si una retención no debe sobrevivir a una lectura mala, proteja la condición de la regla con `qualities`.
 - **Se dispara una vez por espera.** Mantener el estado una hora dispara una vez una regla de cinco minutos, a los cinco minutos, no cada cinco minutos.
 - **Cada regla tiene su propio temporizador**, uno por disparador. Dos reglas sobre la misma entidad con distinto `forSec` se disparan cada una a su hora.
 - **La traza lo dice.** Una ejecución disparada por una espera dice `binary_sensor.press_01_run changed from off to on and held for 300s`, y `fromState`, `toState` y `entity` son los del cambio que inició la espera.
-- **Una espera no sobrevive a un reinicio.** Se guarda en memoria y nada la rearma: los minutos que una prensa llevaba antes del reinicio no cuentan después. Lo que ve el proceso al volver es que todas las entidades aparecen (una referencia, no un cambio), normalmente como `unknown`, y luego la primera lectura del dispositivo las lleva a lo que lee. Con `"from": "off"` eso no coincide, así que una prensa que estaba en marcha antes del reinicio no inicia ninguna espera, y la regla se dispara la próxima vez que la prensa pase de off a on y funcione cinco minutos. Sin `from` depende de una carrera que no controlas. Si la primera lectura llega cuando las reglas ya escuchan, es un cambio, de `unknown` a `on`, e inicia una espera desde cero: la regla se dispara cinco minutos después, y su traza dice `changed from unknown to on`. Si el dispositivo responde antes de que el Gateway esté arriba, la prensa simplemente está `on` desde el principio, no cambió nada y no se dispara nada hasta que vuelva a hacerlo. Indica `from` cuando un reinicio no deba contar como un arranque, y no escribas una regla que necesite que cuente. Editar, desarmar o borrar la regla también descarta sus esperas; guardar otra regla no.
+- **Una retención no sobrevive a un reinicio.** Se guarda en memoria y nada la rearma, así que los minutos que una prensa llevaba retenidos antes del reinicio no cuentan después. El proceso ve cada entidad aparecer al volver (una base, no un cambio), normalmente como `unknown`. Luego la primera lectura del dispositivo la mueve a lo que lee. Con `"from": "off"` eso no es una coincidencia, así que una prensa que funcionaba antes del reinicio no inicia ninguna retención, y la regla se dispara la próxima vez que la prensa pase de off a on y funcione cinco minutos. Sin `from` depende de una carrera que usted no controla. Si la primera lectura llega cuando las reglas ya escuchan, es un cambio, `unknown` a `on`, e inicia una retención desde cero. La regla se dispara cinco minutos después, y su traza dice `changed from unknown to on`. Si el dispositivo responde más rápido de lo que arranca el Gateway, la prensa está simplemente `on` desde el principio, así que nada cambió y nada se dispara hasta que vuelva a ocurrir. Indique `from` cuando un reinicio no deba contar como un arranque, y no escriba una regla que necesite uno. Editar, desarmar o borrar la regla también descarta sus retenciones; guardar otra regla no.
 - **Una entidad que desaparece a mitad de la espera** (deshabilitada, o borrada con su dispositivo) nunca la dispara.
 
 `forSec` es como máximo un día (86400), y solo lo admite un disparador `state`. Se comprueba al guardar como todo lo demás.
@@ -111,7 +115,7 @@ Un atributo que la entidad no tiene se lee como `""`. Un disparador sobre un atr
 
 ### Disparadores solares
 
-Luces del patio, traza de calor, un aparcamiento, cualquier cosa a la que le importe si fuera está oscuro. `sun` se dispara en `dawn`, `sunrise`, `noon`, `sunset` o `dusk` en este sitio, desplazado por `offsetSec`: negativo es antes, así que esto es media hora antes de la puesta del sol.
+Luces de patio, traza de calor, un aparcamiento, cualquier cosa que dependa de si es de noche fuera: `sun` se dispara en `dawn`, `sunrise`, `noon`, `sunset` o `dusk` en este sitio. `offsetSec` lo desplaza, y negativo es antes, así que este ejemplo es media hora antes del atardecer.
 
 ```json
 {"type": "sun", "event": "sunset", "offsetSec": -1800}
@@ -126,7 +130,7 @@ Luces del patio, traza de calor, un aparcamiento, cualquier cosa a la que le imp
 
 La traza dice qué la disparó y cuándo: `30m before sunset at 2026-10-01T22:38:00Z`, y `trigger` es `sun` en la condición.
 
-## Condiciones
+## Las condiciones deciden si una regla sigue adelante
 
 Una expresión que devuelve un booleano. Vacía significa incondicional.
 
@@ -171,7 +175,7 @@ attrs['switch.press_01_pump']['armed'] == true
 
 Una condición debe devolver un booleano. Una que devuelva un número o una cadena se rechaza al guardar en lugar de forzarse a una veracidad que nadie pretendía.
 
-## Acciones
+## Las acciones dicen lo que hace la regla
 
 Las acciones se ejecutan en orden. Un paso fallido detiene la regla salvo que ponga `continueOnError`: un paso que debía cerrar una válvula y no lo hizo no debe ir seguido de pasos que dan por hecho que la válvula está cerrada.
 
@@ -203,7 +207,7 @@ O calculado:
 
 ### call_service
 
-Manda sobre una entidad mediante su servicio, igual que `POST /api/services/...` y la herramienta `call_service` de MCP. Consulta [Entidades](/es/iot/entities/#servicios) para ver qué admite cada dominio.
+Comanda una entidad por su servicio, como hacen `POST /api/services/...` y la herramienta MCP `call_service`, y [Entidades](/es/iot/entities/#qué-admite-cada-dominio) lista lo que acepta cada dominio.
 
 ```json
 {
@@ -228,9 +232,9 @@ Con datos, literales o calculados:
 }
 ```
 
-`service` es `domain.service` y su dominio debe ser el de la entidad, así que una regla que nombra un número con el servicio de un interruptor se rechaza al guardar. También se rechaza un servicio que el dominio no admite, y la lista de lo que admite cada dominio viene de la propia capa de entidades: cuando un dominio gana un servicio allí, las reglas pueden usarlo sin ningún cambio aquí. `data` son los datos literales del servicio; `dataExpressions` se evalúan al ejecutar y se combinan sobre ellos.
+`service` es `domain.service`, y su dominio debe ser el de la entidad, así que una regla que nombra un número con el servicio de un interruptor se rechaza al guardar. También un servicio que el dominio no acepta. La capa de entidades da la lista de lo que acepta cada dominio, así que cuando un dominio gana un servicio allí, las reglas pueden usarlo sin cambios aquí. `data` son los datos literales del servicio, y `dataExpressions` se evalúan en tiempo de ejecución y se mezclan por encima.
 
-Es `write_tag` con un nombre encima. La llamada se convierte en escrituras de tags por la misma puerta, auditadas como `automation:<rule-id>` con la entidad, el servicio y el id de la llamada en cada fila. Un rechazo (escrituras desactivadas, el tag desarmado, un valor fuera del paso de la entidad) hace fallar el paso y la ejecución, con el rechazo en la traza, exactamente como lo hace un `write_tag` rechazado, y toda escritura que la llamada hizo o que le rechazaron está en la salida del paso. Una llamada nunca se deshace: un compuesto que logró dos escrituras de tres se detiene ahí y lo dice.
+Es `write_tag` con un nombre encima. La llamada se convierte en escrituras de tags por la misma puerta, auditadas como `automation:<rule-id>` con la entidad, el servicio y el id de llamada en cada fila. Un rechazo (escrituras desactivadas, el tag desarmado, un valor fuera del paso de la entidad) hace fallar el paso y la ejecución, exactamente como un `write_tag` rechazado. El rechazo está en la traza, y cada escritura que la llamada hizo o que fue rechazada está en la salida del paso. Una llamada nunca se revierte: un compuesto que consiguió dos escrituras de tres se queda ahí y lo dice.
 
 ### condition
 
@@ -368,7 +372,7 @@ La receta hace lo que hace desde la pantalla Recetas, con esta regla como quien 
 }
 ```
 
-## Modos de ejecución
+## Elija qué hace una regla cuando se dispara de nuevo
 
 Qué ocurre cuando una regla se dispara mientras una ejecución anterior sigue en curso.
 
@@ -400,11 +404,11 @@ Una ejecución se cancela donde está, incluida una espera o un retardo, y se re
 
 - **su regla se desarma o se borra**: `the rule was disarmed or deleted`. Su ejecución en cola y sus esperas `forSec` también se descartan.
 - **su regla se edita**: `the rule was edited`. Una ejecución que espera una condición que el autor acaba de cambiar no continúa como si nada hubiera pasado; la regla editada empieza limpia. Guardar *otra* regla no toca nada: las ejecuciones, esperas, ejecuciones en cola, el hueco de ejecución y los temporizadores de intervalo de cada regla sin cambios continúan como estaban.
-- **el proceso se detiene**: `the process is stopping`. El apagado no espera a que termine una espera. Nada reanuda la ejecución en el siguiente arranque; una ejecución que el proceso no pudo registrar como cancelada (una caída, un corte de luz) se marca como cancelada en el siguiente arranque.
+- **el proceso se detiene**: `the process is stopping`. El apagado no espera a que termine una espera. Nada reanuda la ejecución en el siguiente arranque; el siguiente arranque marca como cancelada cualquier ejecución que el proceso no llegó a registrar como cancelada (un fallo, un corte de corriente).
 
 Un paso que se canceló o se quedó sin presupuesto detiene la ejecución incluso con `continueOnError`: esa marca es para un paso que falló, no para una ejecución que alguien detuvo. Todo lo que el paso ya había hecho queda hecho: una escritura que salió antes de la cancelación no se deshace, y está en la traza.
 
-## Historial de ejecuciones
+## Lea lo que hizo cada regla en su historial de ejecuciones
 
 Cada ejecución se registra con una traza por paso: las entradas **resueltas**, las salidas, las duraciones y los errores. No las plantillas: cuando una regla falla a las 3 de la mañana, `wrote 212.5 to press-01/Setpoint` es lo que vale la pena saber y `wrote {{expression}}` no.
 
@@ -440,7 +444,7 @@ Arrancar la refrigeración cuando una zona se calienta durante un turno, como m�
 
 Lee las protecciones en orden: se dispara al cruzar y no de forma continua; la histéresis evita que se rearme con un vaivén; la condición se niega a actuar sobre una lectura en la que no puede confiar y solo se ejecuta durante el turno; y el límite de frecuencia hace que, aunque todo lo demás falle, no pueda mandar sobre la planta más de una vez cada diez minutos.
 
-La misma idea con entidades: arrancar el extractor cuando la prensa empieza a funcionar, pero solo si nadie ha desarmado el extractor.
+La misma idea con entidades: arranque el ventilador de extracción cuando la prensa empiece a funcionar, pero solo cuando nadie haya desarmado el ventilador.
 
 ```json
 {
@@ -499,13 +503,13 @@ Y una que usa los pasos de secuencia: cuando la prensa lleva diez minutos en mar
 
 Léela de arriba abajo: la espera hace que una prensa que dispara a los dos minutos nunca abra la válvula, y `from` hace que un reinicio del Gateway no sea un arranque de prensa; la primera condición hace que una válvula ya abierta sea una ejecución correcta que no manda nada; la espera despierta en el momento en que cambia la entidad de la válvula; y cuando nunca abre, la segunda condición deja que la ejecución siga hasta un stop que la hace fallar, con el estado real de la válvula en el motivo y un aviso en el registro del sistema. Cuando la válvula sí abre, esa misma condición es falsa y la ejecución termina ahí, con éxito.
 
-## Webhooks
+## Inicie una regla desde un webhook
 
 Un disparador `webhook` registra `POST /api/webhook/<path>`. El cuerpo está disponible como `vars.body`. Una ruta que ninguna regla reclama devuelve 404 en lugar de aceptar en silencio: un webhook que publica en la nada se ve exactamente igual que uno que funciona.
 
 Dos reglas no pueden reclamar la misma ruta; la segunda se rechaza al cargar con una línea de registro que nombra a ambas.
 
-## Cuando una regla no se arma
+## Arregle una regla que no se arma
 
 Una regla que está habilitada pero no compiló aparece como **NOT ARMED** en la pantalla Automatizaciones, con un punto rojo y una explicación, y un error en el registro del sistema. Es el estado del que más hay que avisar: el autor cree que se está ejecutando.
 

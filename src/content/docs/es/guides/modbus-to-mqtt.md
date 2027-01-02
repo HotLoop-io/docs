@@ -31,7 +31,7 @@ HotLoop lee dispositivos Modbus TCP y RTU y los publica en su broker MQTT, como 
 
 ## Una pasarela PLC para toda la planta
 
-Modbus es el caballo de batalla de los datos de planta desde 1979. HotLoop es una pasarela PLC con veinte controladores nativos. El mismo equipo lee OPC UA, EtherNet/IP, S7comm, MTConnect y más junto a Modbus. El controlador Modbus se verificó contra servidores Modbus reales sobre TCP en hardware real, probado el 2026-11-17. Cada controlador indica contra qué se probó. Añada el historial y las alarmas en HotLoop Gateway y una sola herramienta cubre toda la planta.
+Modbus es el caballo de batalla de los datos de planta desde 1979. HotLoop es una pasarela PLC con veintiún controladores nativos. El mismo equipo lee OPC UA, EtherNet/IP, S7comm, MTConnect y más junto a Modbus. El controlador Modbus se verificó contra servidores Modbus reales sobre TCP en hardware real, probado el 2026-11-17. Cada controlador indica contra qué se probó. Añada el historial y las alarmas en HotLoop Gateway y una sola herramienta cubre toda la planta.
 
 [Conozca HotLoop Gateway.](https://hotloop.io/gateway/)
 
@@ -112,4 +112,4 @@ HotLoop sondea dispositivos Modbus TCP y RTU y los publica en un broker MQTT, co
 
 ### ¿Es HotLoop una pasarela PLC para algo más que Modbus?
 
-Sí. HotLoop incluye veinte controladores nativos. Entre ellos están OPC UA, Modbus TCP y RTU, MQTT y Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP y SNMP. Cada controlador indica contra qué se probó.
+Sí. HotLoop incluye veintiún controladores nativos. Entre ellos están OPC UA, Modbus TCP y RTU, MQTT y Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP y SNMP. Cada controlador indica contra qué se probó.

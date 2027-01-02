@@ -3,13 +3,13 @@ title: "Meteo"
 description: "Una stazione meteo sul tetto come un'unica entità, con punto di rugiada, indice di calore e temperatura percepita calcolati in locale, senza cloud."
 ---
 
-Una stazione meteo sul tetto dell'impianto, come un'unica cosa sullo schermo. HotLoop non telefona a nessuno per sapere che piove. Lo dice la stazione: una Ecowitt o una Tempest via MQTT, una Davis o una Vaisala via Modbus, qualsiasi altra via OPC UA. Una lettura di una qualsiasi di queste è già un tag, e un'entità meteo sono i tag di una stazione, ciascuno nel suo ruolo: la temperatura, l'umidità, la pressione, il vento, la pioggia e la luce solare.
+Una stazione meteo sul tetto dello stabilimento compare come un'unica cosa sullo schermo. HotLoop non telefona a nessuno per sapere che piove: lo dice la stazione. Una Ecowitt o una Tempest riporta via MQTT, una Davis o una Vaisala via Modbus, e qualsiasi altra via OPC UA. Una lettura da una qualsiasi di queste è già un tag. Un'entità meteo sono i tag di una stazione, ciascuno nel suo ruolo: temperatura, umidità, pressione, vento, pioggia e luce solare.
 
-Nessun servizio meteo, nessuna chiave API, nessuna internet. Un sito il cui uplink è caduto tre settimane fa mostra comunque la temperatura sul proprio tetto. (Per sapere dov'è il sole, vedi [il sole](/it/iot/sun/); si calcola da latitudine e longitudine del sito e non richiede alcuna stazione.)
+Nessun servizio meteo, nessuna chiave API, nessun internet. Un sito il cui collegamento è caduto tre settimane fa mostra comunque la temperatura del proprio tetto. Per sapere dov'è il sole, vedi [il sole](/it/iot/sun/): HotLoop lo calcola dalla latitudine e dalla longitudine del sito, senza bisogno di alcuna stazione.
 
-## Come crearla
+## Costruisci una stazione nominando i suoi tag
 
-Un'entità meteo si crea come si crea un motore (vedi [Entità](/it/iot/entities/#apparecchiature-composite)): un amministratore indica i tag. Nella schermata Entità, Nuova apparecchiatura, Meteo. Oppure tramite l'API:
+Un admin costruisce un'entità meteo come si costruisce un motore (vedi [Entità](/it/iot/entities/#apparecchiature-composite)): nominando i tag. Nella schermata Entità scegli Nuova apparecchiatura, poi Meteo. Oppure usa l'API:
 
 ```json
 POST /api/entities
@@ -25,7 +25,7 @@ POST /api/entities
 }
 ```
 
-Solo `temperature` è obbligatorio. Una stazione senza pluviometro non ha `rain_rate` e non mostra la riga della pioggia. Ogni ruolo accetta un tag numerico e nessuno viene scritto: una stazione si legge, non si comanda mai, quindi nessun tag va armato e l'entità non accetta servizi.
+Solo `temperature` è obbligatorio. Una stazione senza pluviometro non ha `rain_rate` e non mostra alcuna riga di pioggia. Ogni ruolo accetta un tag numerico, e nessuno viene scritto. Una stazione viene letta e mai comandata: nessun tag deve quindi essere armato e l'entità non accetta servizi.
 
 | Ruolo | <span class="sr-only">Dettagli</span> | Attributo che genera |
 |---|---|---|
@@ -40,11 +40,11 @@ Solo `temperature` è obbligatorio. Una stazione senza pluviometro non ha `rain_
 | `solar_radiation` | luce solare sul sensore, di solito in W/m² | `solar_radiation` |
 | `uv_index` | l'indice UV | `uv_index` |
 
-Ogni attributo porta anche `<name>_unit` con l'unità del suo tag, così una schermata non deve mai indovinare se la pressione è in hPa o in inHg.
+Ogni attributo porta anche `<name>_unit` con l'unità del suo tag. Una schermata non deve mai indovinare se la pressione è in hPa o in inHg.
 
-## Cosa viene calcolato sulla scatola
+## Punto di rugiada, indice di calore e raffreddamento da vento sono calcolati sul box
 
-Tre valori che una stazione invia di rado, calcolati dalle sue stesse letture:
+Una stazione raramente invia questi tre valori: HotLoop li calcola quindi dalle proprie letture:
 
 | Attributo | Da | Come |
 |---|---|---|
@@ -52,28 +52,48 @@ Tre valori che una stazione invia di rado, calcolati dalle sue stesse letture:
 | `heat_index` | temperatura, umidità | La regressione di Rothfusz del National Weather Service con i suoi due aggiustamenti pubblicati. Esiste solo da 80 °F (26,7 °C) in su, perché è lì che l'NWS smette di usarlo |
 | `wind_chill` | temperatura, velocità del vento | L'indice NWS del 2001. Esiste solo a 50 °F (10 °C) o meno con vento oltre 3 mph, l'intervallo su cui è stato tarato |
 
-Tornano nell'unità propria della temperatura, quindi una stazione in gradi Fahrenheit ottiene un punto di rugiada in gradi Fahrenheit. Le unità di temperatura che HotLoop converte sono °C, °F e K, e quelle del vento m/s, km/h, mph, nodi e ft/s, lette dall'unità del tag. Un tag di temperatura senza unità non viene convertito a intuito: il `unit_of_measurement` dell'entità stessa può dire che cos'è, e senza nessuno dei due non si calcola nulla da esso.
+Tornano nell'unità propria della temperatura: una stazione in gradi Fahrenheit ottiene un punto di rugiada in gradi Fahrenheit. HotLoop converte queste unità e le legge dall'unità del tag:
 
-Se mancano l'indice di calore e la temperatura percepita non è un guasto. Sotto gli 80 °F non c'è indice di calore, e con aria calma o calda non c'è temperatura percepita, quindi la scheda non ha una riga per loro.
+* Temperatura: °C, °F e K.
+* Vento: m/s, km/h, mph, nodi e ft/s.
 
-## Una lettura mancante non è zero
+Un tag di temperatura senza unità non viene convertito a intuito. Il `unit_of_measurement` proprio dell'entità può dire cos'è, e senza nessuno dei due, nulla viene calcolato da esso.
 
-Un'entità meteo non è mai ottimista e non riempie mai un vuoto con un numero.
+Un indice di calore o un raffreddamento da vento mancante non è un guasto:
+
+* Sotto 80 °F non c'è indice di calore.
+* In aria calma o calda non c'è raffreddamento da vento.
+
+La scheda non ha alcuna riga per l'uno né per l'altro.
+
+## Una lettura mancante non viene mai mostrata come zero
+
+Un'entità meteo non è mai ottimista, e non riempie mai un vuoto con un numero:
 
 * Un sensore non associato non è una riga.
-* Un sensore associato che non si può leggere in questo momento (il suo tag è cattivo, il suo dispositivo è fermo, non è ancora arrivato nulla) viene lasciato fuori dagli attributi e nominato in `unavailable`. La scheda dice **Non disponibile** dove ci sarebbe il suo numero.
-* Una lettura che non può essere una misura è trattata allo stesso modo: un'umidità sopra il 105 per cento, una direzione fuori da 0 a 360 gradi, una pioggia o una velocità del vento negative. Un'umidità di 101 o 102, che un sensore legge nella nebbia, viene mostrata come
-  100. La piccola lettura negativa di un piranometro di notte viene mostrata come 0.
-* Anche un valore calcolato da una lettura non disponibile è non disponibile, e viene nominato: senza umidità non ci sono `dew_point` né `heat_index`.
-* Se la temperatura non si può leggere, lo stato è `unknown` (o `unavailable` quando il dispositivo è fermo), con la solita qualità, e il resto della scheda mostra comunque ciò che dicono gli altri sensori.
+* Un sensore collegato che non si può leggere adesso viene nominato in `unavailable` e lasciato fuori dagli attributi. Il suo tag può essere non valido, il suo dispositivo giù, o non è ancora arrivato nulla. La scheda dice **Non disponibile** dove ci sarebbe il suo numero.
+* Una lettura che non può essere una misura viene trattata allo stesso modo: un'umidità sopra il 105 per cento, una direzione fuori da 0-360 gradi, una pioggia o una velocità del vento negative.
+* Un'umidità di 101 o 102, che un sensore nella nebbia legge, viene mostrata come 100. La piccola lettura negativa di un piranometro di notte viene mostrata come 0.
+* Un valore calcolato da una lettura non disponibile è anch'esso non disponibile, e viene nominato: senza umidità non ci sono né `dew_point` né `heat_index`.
+* Se la temperatura non si può leggere, lo stato è `unknown`. È `unavailable` quando il dispositivo è giù. Il resto della scheda mostra comunque ciò che dicono gli altri sensori.
 
-## Sullo schermo
+## Una sola tessera mostra ogni lettura che dà la stazione
 
-Nella schermata Entità una stazione meteo è un unico riquadro: la temperatura a caratteri grandi e, sotto, una riga per ogni lettura che la stazione fornisce, in ordine fisso (umidità, pressione, vento, direzione del vento, raffiche, intensità della pioggia, pioggia di oggi, luce solare, indice UV, punto di rugiada, indice di calore, temperatura percepita). La temperatura ha la solita linea di tendenza. La scheda si legge in tutte le lingue dell'interfaccia e si dispone da destra a sinistra in arabo.
+Una stazione meteo è una tessera nella schermata Entità. Mostra la temperatura a caratteri grandi, poi una riga per ogni lettura in un ordine fisso:
 
-## MCP
+* Umidità.
+* Pressione.
+* Vento e direzione del vento.
+* Raffiche.
+* Intensità della pioggia e pioggia di oggi.
+* Luce solare e indice UV.
+* Punto di rugiada, indice di calore e raffreddamento da vento.
 
-Gli agenti leggono e creano una stazione con gli strumenti che ha ogni entità, e con uno che dice loro che cosa accetta una stazione:
+La temperatura ha la consueta linea di trend. La scheda si legge in ogni lingua dell'interfaccia e si dispone da destra a sinistra in arabo.
+
+## Gli agenti leggono e costruiscono una stazione con cinque strumenti MCP
+
+Gli agenti usano gli strumenti che ha ogni entità, più uno che elenca ciò che accetta una stazione:
 
 | Strumento | Cosa fa |
 |---|---|
@@ -83,10 +103,10 @@ Gli agenti leggono e creano una stazione con gli strumenti che ha ogni entità, 
 | `list_entities` | Trova le stazioni con `domain: weather` |
 | `delete_entity` | Ne rimuove una |
 
-`call_service` su un'entità meteo viene rifiutato: non accetta servizi.
+`call_service` su un'entità meteo viene rifiutato, perché non accetta alcun servizio.
 
-## Che cosa ottenete
+## Cosa ti dà una stazione meteo
 
 * **Le letture della vostra stazione.** Il meteo è ciò che misura la vostra stazione, senza un servizio di previsioni di mezzo.
-* **Lo storico è quello del tag.** La linea di tendenza della tessera è quella del tag di temperatura, e ogni altro tag è nello storico come qualunque altro.
+* **Lo storico è quello del tag.** La linea di trend sulla tessera è quella del tag di temperatura. Ogni altro tag è nello storico come qualsiasi altro.
 * **La stazione arriva prima come tag.** Aggiungete il suo dispositivo (MQTT, Modbus o OPC UA), poi collegate i tag.

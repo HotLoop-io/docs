@@ -9,7 +9,7 @@ Sie haben es in Node-RED gebaut, und es läuft. Führen Sie dieselbe flows.json 
 
 ## Eine Node-RED-Alternative, die Sie produktiv einsetzen können
 
-Der Wildwuchs in Node-RED kostet Sie. HotLoop überführt dieselben Verbindungen in ein System, das Ihnen gehört, mit 20 nativen Treibern und HotLoop-Glass-Bildschirmen. [Richten Sie eine kostenlose Demo ein](https://hotloop.io/free-demo/).
+Der Wildwuchs in Node-RED kostet Sie. HotLoop überführt dieselben Verbindungen in ein System, das Ihnen gehört, mit 21 nativen Treibern und HotLoop-Glass-Bildschirmen. [Richten Sie eine kostenlose Demo ein](https://hotloop.io/free-demo/).
 
 ## Ein Node-RED-HMI, das Sie produktiv einsetzen können
 

@@ -5,9 +5,9 @@ sidebar:
   label: "Trong tài liệu EmberNET"
 ---
 
-HotLoop IoT là nền tảng tự động hóa, đủ nhỏ để chạy trên bất kỳ bo mạch giá rẻ nào đặt cạnh máy. EmberNET đóng gói và triển khai nó từ App Store, và tài liệu EmberNET nói về phần đó.
+Cài HotLoop IoT từ EmberNET App Store và nó chạy trên bất kỳ hộp giá rẻ nào cạnh máy của bạn. HotLoop IoT là nền tự động hóa, EmberNET đóng gói và triển khai nó, và tài liệu EmberNET nói về phần đó.
 
-Vị trí của nó trong tài liệu EmberNET:
+Tìm HotLoop IoT trong tài liệu EmberNET ở các trang sau:
 
 - [HotLoop IoT trên EmberNET](https://embernet.ai/docs/app-store/hotloop-iot)
 - [Tổng quan App Store](https://embernet.ai/docs/app-store/overview)

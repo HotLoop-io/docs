@@ -3,21 +3,28 @@ title: "Caméras ONVIF"
 description: "Ajoutez n'importe quelle caméra, encodeur ou NVR ONVIF avec son adresse et son identifiant. Flux, instantanés, pan tilt zoom et événements de mouvement en tags."
 ---
 
-Toute caméra IP, tout encodeur ou NVR qui parle ONVIF rejoint HotLoop avec son adresse et son identifiant. Vous obtenez sa marque et son firmware. Vous obtenez une adresse de flux en direct et un instantané pour chaque profil, ainsi que le pan, le tilt et le zoom. Les événements propres à la caméra (mouvement, sabotage, une entrée numérique) arrivent comme tags. Ils arrivent dans le journal d'activité à la seconde où ils se produisent. Une personne peut autoriser une caméra à bouger, à aller à une position prédéfinie ou à s'arrêter. Une alarme dans HotLoop peut faire de même.
+Toute caméra IP, tout encodeur ou NVR qui parle ONVIF rejoint HotLoop avec son adresse et son identifiant. Vous obtenez :
 
-## Les trouver
+* Sa marque et son firmware.
+* Une adresse de flux en direct et un instantané pour chaque profil.
+* Panoramique, inclinaison et zoom.
+* Les événements propres de la caméra en tags et dans le journal, à la seconde où ils se produisent : mouvement, sabotage et une entrée numérique.
+
+Une personne peut armer une caméra pour bouger, aller à un préréglage ou s'arrêter. Une alarme dans HotLoop peut faire de même.
+
+## Trouver chaque caméra du réseau en un seul appel
 
 `POST /api/onvif/discover` envoie la sonde ONVIF standard depuis chaque interface réseau. Il liste chaque caméra qui répond : son adresse, son nom, son matériel et les profils (S, T, G) qu'elle gère. Il n'ajoute rien. Ajoutez celle que vous voulez comme appareil avec le protocole `onvif`.
 
-## En ajouter une
+## Ajouter une caméra en trois étapes
 
 1. Ajoutez un appareil avec le protocole `onvif` et l'adresse de la caméra. Utilisez `192.168.1.50`, `192.168.1.50:8080` ou l'URL complète du service de l'appareil.
-2. Mettez son identifiant dans les options de l'appareil : `{"username":"...","password":"..."}`. Le mot de passe est stocké chiffré comme tous les mots de passe d'appareil.
+2. Mettez son identifiant dans les options de l'appareil : `{"username":"...","password":"..."}`. Le mot de passe est stocké chiffré comme tout mot de passe d'appareil.
 3. Les tags s'ajoutent d'eux-mêmes. Rien n'est autorisé en écriture tant qu'une personne ne l'autorise pas.
 
 HotLoop joint tous les services d'une caméra à l'adresse que vous avez donnée. Une caméra derrière un NAT ou dans un conteneur annonce souvent une adresse que personne d'autre ne peut atteindre. Si une caméra a vraiment ses services sur des hôtes différents, ajoutez `"keepXAddrHosts":true`.
 
-## Ce que vous obtenez
+## Chaque caméra vous donne quatre groupes de tags
 
 | Tag | Ce que c'est |
 |---|---|
@@ -26,9 +33,9 @@ HotLoop joint tous les services d'une caméra à l'adresse que vous avez donnée
 | `ptz.<token>.pan`, `.tilt`, `.zoom`, `.moving` | où pointe une caméra PTZ, dans la plage -1 à 1 propre à ONVIF |
 | `event.<topic>\|<source>\|<item>` | ce que la caméra dit qu'il se passe |
 
-Les caméras qui ont Media2 (profil T) sont lues par lui, et les autres par Media. Une caméra qui n'offre que l'ancien appel de capacités est lue par celui-ci.
+Les caméras qui ont Media2 (Profile T) sont lues par ce biais, et les autres par Media. Une caméra qui n'offre que l'ancien appel de capacités est lue par celui-ci.
 
-## La déplacer
+## Déplacer la caméra par une écriture
 
 | Écriture | Vers |
 |---|---|
@@ -37,17 +44,17 @@ Les caméras qui ont Media2 (profil T) sont lues par lui, et les autres par Medi
 | `ptz.<token>.goto_preset` | le nom ou le token d'une position prédéfinie |
 | `ptz.<token>.stop`, `.home` | `true` : arrêter, ou aller à la position d'origine |
 
-## Images
+## Récupérer une image quand vous la demandez
 
-`GET /api/onvif/<device>/profiles/<token>/snapshot` renvoie le JPEG actuel de la caméra, récupéré quand vous le demandez, avec l'identifiant de la caméra elle-même. Un écran Glass peut l'afficher, une automatisation peut le joindre à une notification.
+`GET /api/onvif/<device>/profiles/<token>/snapshot` renvoie le JPEG courant de la caméra. HotLoop le récupère quand vous le demandez, avec l'identifiant propre de la caméra. Un écran Glass peut l'afficher, et une automatisation peut le joindre à une notification.
 
-## Événements
+## Mouvement et sabotage atteignent le journal à la seconde où ils se produisent
 
-HotLoop s'abonne au service d'événements de la caméra et maintient l'abonnement. Il en crée un nouveau si la caméra le coupe. Une caméra qui garde un état (mouvement en cours, niveau d'une entrée) communique l'état à HotLoop au début de l'abonnement. Ainsi un tag est juste dès la première seconde. Chaque changement ensuite est dans le journal d'activité sous la caméra : "Acme Cam-9 RuleEngine/CellMotionDetector/Motion (Rule=MyMotionDetectorRule): IsMotion=true".
+HotLoop s'abonne au service d'événements de la caméra et garde l'abonnement actif. Il en crée un nouveau si la caméra le laisse tomber. Une caméra qui garde un état, comme un mouvement en cours, le dit à HotLoop au démarrage de l'abonnement : un tag est juste dès la première seconde. Chaque changement ensuite figure dans le journal sous la caméra : « Acme Cam-9 RuleEngine/CellMotionDetector/Motion (Rule=MyMotionDetectorRule): IsMotion=true ».
 
 ## Enregistrer sur le nœud
 
-Une caméra peut être enregistrée sur le disque du nœud lui-même, sans rien envoyer nulle part. Réglez-en une pour enregistrer et le nœud ouvre le flux de la caméra (RTSP, sur TCP, H.264 ou H.265). Il écrit des fichiers MP4 tels que le flux arrive. Il n'y a ni ffmpeg ni transcodage. Une caméra coûte au nœud le réseau qu'elle utilise et le disque qu'elle remplit.
+Une caméra peut être enregistrée sur le disque propre du nœud, sans rien envoyer nulle part. Réglez-en une sur l'enregistrement et le nœud ouvre le flux de la caméra (RTSP, sur TCP, H.264 ou H.265). Il écrit des fichiers MP4 à mesure que le flux arrive, sans ffmpeg et sans transcodage. Une caméra coûte au nœud le réseau qu'elle utilise et le disque qu'elle remplit.
 
 ```
 PUT /api/cameras/porch-cam/recording      {"mode":"events","pre_seconds":5,"post_seconds":10,"retention_days":14,"max_gb":20}
@@ -61,11 +68,21 @@ PUT /api/cameras/porch-cam/recording      {"mode":"events","pre_seconds":5,"post
 | `max_gb` | le maximum que les clips de cette caméra occupent sur le disque ; les plus anciens partent en premier |
 | `profile` | lequel des profils de la caméra ; omis, son image H.264 ou H.265 la plus grande |
 
-Un clip est un MP4 fragmenté. Il se lit dans le lecteur d'un navigateur, dans VLC et sur n'importe quel téléphone. Un clip interrompu par un plantage ou un disque plein se lit jusqu'à l'endroit où il s'est arrêté. Un clip commence sur une key frame. Les secondes d'avant un événement commencent à la key frame qui les précède. Une personne qui entre pendant un mouvement fait du clip un clip de personne. Une caméra qui voit du mouvement toute la nuit fait un clip toutes les dix minutes, et non un seul fichier. Les clips sont sous `HOTLOOP_RECORDINGS_DIR`, qui est `/data/recordings` dans un volume à part dans les charts. Chaque caméra a un dossier, puis la date. Listez-les avec `GET /api/cameras/{id}/clips`. Lisez-en un sur `/api/camera-clips/{clip}/video`. Demandez-en un maintenant avec `POST /api/cameras/{id}/record`.
+Un clip est un MP4 fragmenté. Il se lit dans le lecteur d'un navigateur, dans VLC et sur n'importe quel téléphone. Un clip coupé court par un plantage ou un disque plein se lit jusqu'où il s'est arrêté. Ces règles façonnent un clip :
 
-### Les événements lancent des flux
+* Un clip commence sur une image clé : les secondes avant un événement commencent donc à l'image clé qui les précède.
+* Une personne qui entre pendant un mouvement fait du clip un clip de personne.
+* Une caméra qui voit du mouvement toute la nuit fait un clip toutes les dix minutes, pas un seul fichier.
 
-Chaque caméra enregistrée a deux capteurs, `binary_sensor.<camera>_motion` et `binary_sensor.<camera>_person`, actifs tant que la caméra le dit et inconnus tant qu'elle n'a rien dit (toutes les caméras ne détectent pas les personnes). Une règle avec un déclencheur d'état sur l'un d'eux démarre à l'instant où la caméra le dit :
+Les clips se trouvent sous `HOTLOOP_RECORDINGS_DIR`, soit `/data/recordings` dans son propre volume dans les charts. Chaque caméra a un dossier, puis la date. Vous les manipulez par trois routes :
+
+* Listez-les avec `GET /api/cameras/{id}/clips`.
+* Lisez-en un à `/api/camera-clips/{clip}/video`.
+* Demandez-en un maintenant avec `POST /api/cameras/{id}/record`.
+
+### Le mouvement et les personnes vus par une caméra déclenchent vos règles
+
+Chaque caméra enregistrée a deux capteurs, `binary_sensor.<camera>_motion` et `binary_sensor.<camera>_person`. Ils sont actifs tant que la caméra le dit. Ils sont inconnus tant qu'elle n'a rien dit, parce que toutes les caméras ne détectent pas les personnes. Une règle avec un déclencheur d'état sur l'un d'eux démarre à l'instant où la caméra le dit :
 
 ```json
 {"id":"porch-person","name":"Person at the porch","enabled":true,
@@ -73,15 +90,21 @@ Chaque caméra enregistrée a deux capteurs, `binary_sensor.<camera>_motion` et 
  "actions":[{"type":"log_event","params":{"message":"someone is at the porch"}}]}
 ```
 
-L'attribut `clip` du capteur est le clip en cours d'écriture, si bien qu'un flux peut le transporter dans un message. Les noms que la caméra donne elle-même à ces événements sont reconnus d'après ce qu'ils disent. `CellMotionDetector/Motion` et `MotionAlarm` sont du mouvement. Les topics contenant `Person`, `People` ou `Human` sont une personne. Un sabotage, un véhicule, un visage ou un animal n'est ni l'un ni l'autre.
+L'attribut `clip` du capteur est le clip en cours d'écriture : un flux peut donc le porter dans un message. Les noms propres de la caméra pour ces événements sont reconnus d'après ce qu'ils disent. `CellMotionDetector/Motion` et `MotionAlarm` sont du mouvement. Les topics contenant `Person`, `People` ou `Human` sont une personne. Un sabotage, un véhicule, un visage ou un animal n'est ni l'un ni l'autre.
 
-L'écran Cameras (groupe Plant) liste les caméras enregistrées avec ce que chacune voit en ce moment. Il demande un clip, modifie ou arrête l'enregistrement d'une caméra, et liste ses clips. Il en lit un dans la page. Ses textes existent dans les 14 langues. L'outil d'agent `record_camera_now` demande un clip. `set_camera_recording`, `delete_camera_recording`, `list_cameras` et `list_camera_clips` font le reste. Le [pack maison](/fr/iot/home-pack/) met une image et les capteurs de chaque caméra sur un écran Cameras à part.
+L'écran Caméras (groupe Usine) liste les caméras enregistrées avec ce que chacune voit maintenant. Vous pouvez y :
 
-### Où il les conserve
+* Demander un clip.
+* Changer ou arrêter l'enregistrement d'une caméra.
+* Lister ses clips et en lire un dans la page.
+
+Ses mots sont dans les 14 langues. L'outil d'agent `record_camera_now` demande un clip. `set_camera_recording`, `delete_camera_recording`, `list_cameras` et `list_camera_clips` font le reste. Le [pack maison](/fr/iot/home-pack/) met une image et les capteurs de chaque caméra sur un écran Caméras à part.
+
+### Où HotLoop garde les clips, et les réglages qui les gouvernent
 
 | Réglage | Par défaut | Signification |
 |---|---|---|
 | `HOTLOOP_RECORDINGS_ENABLED` | `true` | l'enregistreur ; il ne fait rien tant qu'une caméra n'est pas configurée pour enregistrer |
 | `HOTLOOP_RECORDINGS_DIR` | `/data/recordings` | où sont les clips. Dans les charts Helm, c'est un volume à part (`recordings.persistence`, 50Gi) |
 
-L'enregistrement est écrit tel que le flux arrive. Une caméra qui envoie des B-frames est cadencée d'après ses propres horodatages, donc le clip se lit dans l'ordre. Le nœud lit le flux de la caméra sur TCP. Il traverse le NAT et Flux comme toute autre connexion vers la caméra. Une caméra qui perd son flux est rouverte après 2 secondes, puis après de plus en plus longtemps, jusqu'à une minute.
+L'enregistrement est écrit comme le flux arrive. Une caméra qui envoie des B-frames est cadencée d'après ses propres horodatages : le clip se lit donc dans l'ordre. Le nœud lit le flux de la caméra sur TCP, qui traverse le NAT et Flux comme toute autre connexion à la caméra. Une caméra qui coupe son flux est rouverte après 2 secondes, puis après plus longtemps, jusqu'à une minute.

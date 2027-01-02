@@ -3,9 +3,13 @@ title: "Nhập từ Perspective"
 description: "Đưa HotLoop một dự án Ignition Perspective. Mỗi view thành một màn hình Glass với bố cục, liên kết, nút bấm, faceplate và kiểm tra vai trò."
 ---
 
-Người vận hành của bạn đã chạy dây chuyền từ một dự án Ignition Perspective. Đưa dự án cho HotLoop và mỗi view sang thành một màn hình Glass. Nó giữ nguyên bố cục, thành phần, và màu sắc cùng chữ đi theo nhà máy. Nó giữ các nút ghi, faceplate và cửa sổ bật lên, việc chuyển trang và các kiểm tra vai trò. Dây chuyền chạy từ HotLoop Edge, Gateway hoặc IoT. Các màn hình cũ là dữ liệu của khách hàng, được nhập vào và không bao giờ là một phần của sản phẩm.
+:::note[Sắp có gì nữa]
+Một phần của trang này mới hơn HotLoop core 4.33.1, nên [ghi chú phát hành](/vi/releases/) cho biết bản cài của bạn có gì.
+:::
 
-## Cách dùng
+Operator của bạn đã điều hành dây chuyền từ một dự án Ignition Perspective. Đưa dự án cho HotLoop và mọi view chuyển sang thành màn hình Glass. Nó giữ bố cục, các thành phần, cùng màu sắc và văn bản theo nhà máy. Nó giữ các nút ghi, faceplate và popup, điều hướng trang và kiểm tra vai trò. Dây chuyền chạy từ HotLoop Edge, Gateway hoặc IoT. Các màn hình cũ là dữ liệu của khách hàng, được nhập vào và không bao giờ là một phần của sản phẩm.
+
+## Đưa dự án cho HotLoop: chạy thử trước, rồi mới nhập
 
 Lấy một bản sao lưu gateway (tệp `.gwbk` do Ignition ghi) hoặc xuất dự án từ Designer (một tệp `.zip`). Việc nhập là một lệnh gọi API và một công cụ MCP, không phải một màn hình. Nó tạo hàng chục màn hình cùng lúc.
 
@@ -14,11 +18,11 @@ curl -X POST -H "Authorization: Bearer $TOKEN" --data-binary @gateway.gwbk \
   'https://gateway/api/dashboards/import/perspective?provider=edge:plc-1&dryRun=true'
 ```
 
-`provider` cho biết mỗi nhà cung cấp tag của Ignition là thiết bị HotLoop nào. Ví dụ, `[edge]Motor1/Sts_Run` là tag `Motor1/Sts_Run` trên thiết bị `plc-1`. Chạy nó với `dryRun=true` trước. Báo cáo nói mọi thứ và không lưu gì. Sau đó chạy không có tùy chọn đó. Nó kiểm tra mọi màn hình và mọi tag trước khi lưu màn hình đầu tiên. Một lần nhập có bất kỳ vấn đề nào thì không lưu gì. Đường dẫn là [`POST /api/dashboards/import/perspective`](/vi/iot/api/). Một tác nhân có `perspective_import` ([Truy cập cho tác nhân](/vi/iot/mcp/)), là chạy thử trừ khi nói khác.
+`provider` cho biết mỗi nhà cung cấp tag của Ignition là thiết bị HotLoop nào. Ví dụ `[edge]Motor1/Sts_Run` là tag `Motor1/Sts_Run` trên thiết bị `plc-1`. Hãy chạy với `dryRun=true` trước. Báo cáo nói mọi thứ và không lưu gì. Rồi chạy không có nó. Nó kiểm tra mọi màn hình và mọi tag trước khi lưu màn hình đầu tiên. Lần nhập có bất kỳ vấn đề nào sẽ không lưu gì. Route là [`POST /api/dashboards/import/perspective`](/vi/iot/api/). Agent có `perspective_import` ([Truy cập của agent](/vi/iot/mcp/)), vốn là chạy thử trừ khi nó nói khác.
 
-Việc nhập cần hai thứ từ bản cài. Thứ nhất, các tag mà màn hình đọc và ghi, được nhập vào thiết bị trước. Tag của dự án đi cùng việc nhập tag của thiết bị. Thứ hai, một thiết bị cho mỗi nhà cung cấp. Tag không có ở đó được liệt kê, từng cái, trong báo cáo.
+Việc nhập cần hai thứ từ bản cài. Thứ nhất là các tag mà màn hình đọc và ghi, được nhập vào thiết bị trước. Các tag của dự án đến cùng việc nhập tag của thiết bị. Thứ hai là một thiết bị cho mỗi provider. Mọi tag không có sẽ được liệt kê trong báo cáo.
 
-## Những gì được chuyển sang
+## View, binding, handler và popup chuyển sang như cũ
 
 | Perspective | Trong HotLoop |
 |---|---|
@@ -40,39 +44,39 @@ Việc nhập cần hai thứ từ bản cài. Thứ nhất, các tag mà màn h
 
 Một faceplate phục vụ mọi động cơ trên một dây chuyền là một panel. Nó mở với tham số của từng động cơ, như trước đây.
 
-## Báo cáo
+## Báo cáo nêu tên mọi view và phần tử không chuyển sang được
 
 Không có gì bị bỏ lặng lẽ. Báo cáo liệt kê, kèm view và phần tử:
 
 * mọi thành phần không có tương đương (ví dụ một `ia.display.gauge`),
 * mọi thuộc tính và kiểu mà panel không đặt,
-* mọi bộ xử lý gọi thứ mà Glass không chạy (`system.net.httpGet`, `system.db.runQuery`, `system.perspective.login`), theo tên,
+* mọi handler gọi thứ mà Glass không chạy (`system.net.httpGet`, `system.db.runQuery`, `system.perspective.login`), theo tên,
 * mọi liên kết hoặc phép biến đổi không đọc được,
 * mọi hình ảnh đã được thu nhỏ cho vừa,
 * mọi nhà cung cấp tag không có thiết bị, và mọi tag không có ở đây.
 
-Nó cũng cho biết những gì đã sang. Đó là phần tử theo loại, liên kết và bộ xử lý. Nó liệt kê các mức bảo mật mà dự án kiểm tra và mỗi mức được kiểm tra ở bao nhiêu chỗ. Nó liệt kê những tag mà màn hình ghi.
+Nó cũng nói những gì đã chuyển sang. Đó là phần tử theo loại, binding và handler. Nó liệt kê các mức bảo mật mà dự án kiểm tra và bao nhiêu nơi kiểm tra từng mức. Nó liệt kê những tag mà màn hình ghi.
 
-## Các tag mà nút bấm ghi
+## Việc nhập kích hoạt đúng những tag mà nút của bạn ghi
 
-Tag của Ignition có thể đọc và ghi trừ khi nói khác. HotLoop nhập tag của thiết bị ở chế độ chỉ đọc, vì vài nghìn điểm không nên được cho phép ghi cùng lúc. Việc nhập tìm ra các tag mà màn hình ghi bằng cách chạy mọi bộ xử lý với các tham số mà nơi mở nó đưa vào. Faceplate động cơ dựng `devicePath/OCmd_Start` từ đường dẫn nó được mở bằng, nên không bộ xử lý nào nêu thẳng tên. Việc nhập đánh dấu đúng những tag đó là ghi được. Câu trả lời liệt kê chúng là `armed`. Một điểm trên thiết bị được phát hiện mà chưa ai chấp nhận thì không được cho phép ghi; hãy chấp nhận thiết bị trước. Tag mà Ignition đánh dấu Read_Only vẫn chỉ đọc.
+Tag Ignition là đọc và ghi trừ khi nói khác. HotLoop nhập tag của thiết bị ở chế độ chỉ đọc, vì không nên kích hoạt vài nghìn điểm cùng lúc. Việc nhập tìm các tag mà màn hình ghi bằng cách chạy mọi handler với các tham số mà nơi mở nó đưa. Faceplate động cơ dựng `devicePath/OCmd_Start` từ đường dẫn nó được mở với, nên không handler nào nêu thẳng tên nó. Việc nhập đánh dấu đúng những tag đó là ghi được. Câu trả lời liệt kê chúng là `armed`. Điểm trên thiết bị được phát hiện mà chưa ai chấp nhận thì không được kích hoạt; hãy chấp nhận thiết bị trước. Tag mà Ignition đánh dấu Read_Only vẫn chỉ đọc.
 
-Mọi lần ghi vẫn gặp cổng ghi, dải giá trị của tag, vai trò và nhật ký kiểm toán. Một nút bấm không phải là cách đi vòng qua chúng.
+Mọi lệnh ghi vẫn gặp cổng ghi, khoảng của tag, vai trò và dấu vết kiểm toán. Một nút không bao giờ là đường vòng qua chúng.
 
 ## Mức bảo mật
 
-`isAuthorized` của Ignition kiểm tra các mức bảo mật của một người. HotLoop có điều tương tự ([Xác thực và người dùng](/vi/iot/authentication/)). Một người nắm các mức có tên, như đường dẫn `Authenticated/Roles/Maintenance`. Người nắm một mức cũng đáp ứng các mức phía trên nó trên đường dẫn.
+`isAuthorized` của Ignition kiểm tra các mức bảo mật của một người. HotLoop có cùng thứ đó ([Xác thực và người dùng](/vi/iot/authentication/)). Một người giữ các mức có tên, như đường dẫn `Authenticated/Roles/Maintenance`. Người giữ một mức cũng đáp ứng các mức phía trên nó trên đường dẫn.
 
-Việc nhập đọc những gì chốt chặn của mỗi bộ xử lý yêu cầu. Một tag mà bộ xử lý chỉ ghi cho người được ủy quyền sẽ nhận các mức đó làm `writeLevels`. Máy chủ sau đó từ chối việc ghi vào nó từ bất kỳ ai không nắm mức nào. Điều đó đúng dù lần ghi đến từ màn hình hay máy khách nào. Một kỹ thuật viên bảo trì nhận đúng các lần ghi bảo trì. Người vận hành nhận các lần ghi không có chốt chặn nào đứng trước. Quản trị viên nắm mọi mức. Báo cáo liệt kê chúng là `levelled`. Gán cho một người các mức của họ trong Settings, Users, hoặc `securityLevels` qua API. Tên là những tên mà dự án đã dùng.
+Việc nhập đọc những gì guard của mỗi handler yêu cầu. Tag mà handler chỉ ghi cho người được ủy quyền nhận các mức đó làm `writeLevels`. Khi đó máy chủ từ chối lệnh ghi vào nó từ bất kỳ ai không giữ mức nào trong số đó. Điều đó đúng bất kể màn hình hay client nào gửi lệnh ghi. Kỹ thuật viên bảo trì nhận đúng các lệnh ghi của bảo trì. Operator nhận các lệnh ghi mà không guard nào đứng trước. Admin giữ mọi mức. Báo cáo liệt kê chúng là `levelled`. Cấp cho một người các mức của họ trong Settings, Users, hoặc bằng `securityLevels` qua API. Các tên là những tên mà dự án đã dùng.
 
 ## Những gì việc nhập để lại
 
 * Người dùng và vai trò của gateway: báo cáo đếm các mức đang dùng. Người được tạo trong HotLoop và Vord.
 * Script của gateway (thư viện dự án): một bộ xử lý gọi một script sẽ được liệt kê.
 * Cửa sổ Vision và tag máy khách.
-* Pipeline báo động và hồ sơ thông báo: HotLoop có quản lý báo động và thông báo riêng, thiết lập trên các màn hình của chúng.
-* Lịch sử thẻ: đưa nó sang bằng [việc nhập lịch sử](/vi/iot/api/), từ bộ lưu lịch sử SQL của Ignition hoặc từ một bản xuất của nó.
+* Pipeline báo động và hồ sơ thông báo: HotLoop có quản lý báo động và thông báo riêng, được thiết lập trên màn hình của chúng.
+* Lịch sử tag: đưa sang bằng [nhập lịch sử](/vi/iot/api/), từ historian SQL của Ignition hoặc từ một bản xuất của nó.
 
-## Giới hạn
+## Giới hạn: một bản sao lưu, một màn hình và một panel có thể lớn đến đâu
 
-Một bản sao lưu gateway tối đa 64 MB. Một màn hình chứa panel tối đa 4 MiB gồm cả hình ảnh bên trong. Một hình ảnh tối đa 2 MiB, được thu nhỏ cho vừa khi lớn hơn. Một panel có tối đa 6.000 phần tử, lồng sâu tối đa 12 cấp. Một bộ xử lý chạy tối đa 200.000 bước.
+Bản sao lưu gateway tối đa 64 MB. Màn hình chứa một panel tối đa 4 MiB kể cả hình ảnh bên trong. Một hình ảnh tối đa 2 MiB, được thu nhỏ cho vừa khi lớn hơn. Một panel có tối đa 6.000 phần tử, lồng tối đa 12 cấp. Một handler chạy tối đa 200.000 bước.
