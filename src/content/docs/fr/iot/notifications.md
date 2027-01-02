@@ -32,7 +32,13 @@ Le webhook ne convient pas aux services qui veulent le corps dans leur propre fo
 
 Chaque canal est actif par défaut et reste au repos tant qu'il n'a nulle part où envoyer. Un canal actif sans destination n'empêche jamais HotLoop de démarrer : il attend et le dit. Un admin donne à chaque canal sa destination sous Paramètres, « Où vont les alarmes et les mesures » :
 
-- l'URL du webhook - le relais e-mail et les destinataires - le serveur et le topic ntfy - le serveur et le jeton Gotify - l'URL du webhook Discord - le jeton et le canal du bot Discord - le broker et le groupe Sparkplug de l'éditeur edge
+- l'URL du webhook
+- le relais e-mail et les destinataires
+- le serveur et le topic ntfy
+- le serveur et le jeton Gotify
+- l'URL du webhook Discord
+- le jeton et le canal du bot Discord
+- le broker et le groupe Sparkplug de l'éditeur edge
 
 Chaque canal montre ce qu'il fait (envoi, attente d'une destination, désactivé) et ce qui lui manque.
 
@@ -58,7 +64,10 @@ Le même texte apparaît dans le journal, dans l'événement d'audit et dans la 
 
 [ntfy](https://ntfy.sh) est un serveur de push en publication/abonnement. HotLoop publie chaque alarme dans un topic, et l'application ntfy du téléphone s'y abonne.
 
-1. Faites tourner un serveur, ou utilisez ntfy.sh. Sur un réseau d'usine, faites tourner le vôtre (`binwiederhier/ntfy`, un seul conteneur) et verrouillez-le. Réglez `auth-default-access: deny-all`, créez pour HotLoop un utilisateur qui peut écrire dans le topic, et un utilisateur par personne qui peut le lire. Sur ntfy.sh, ou tout serveur que n'importe qui peut atteindre, **le nom du topic tient lieu de mot de passe**, parce que quiconque le devine lit vos alarmes. Faites-le long et aléatoire. 2. Donnez à HotLoop un jeton d'accès (`ntfy token add hotloop`) ou un nom d'utilisateur et un mot de passe pour cet utilisateur. 3. Réglez `HOTLOOP_PUBLIC_URL` sur l'adresse à laquelle un téléphone atteint HotLoop, par exemple `https://hotloop.plant.example`. Sans elle, la notification arrive quand même, mais sans bouton Acquitter ni ouverture au toucher, parce que le téléphone n'a nulle part où envoyer ni l'un ni l'autre. 4. Configurez-le et redémarrez :
+1. Faites tourner un serveur, ou utilisez ntfy.sh. Sur un réseau d'usine, faites tourner le vôtre (`binwiederhier/ntfy`, un seul conteneur) et verrouillez-le. Réglez `auth-default-access: deny-all`, créez pour HotLoop un utilisateur qui peut écrire dans le topic, et un utilisateur par personne qui peut le lire. Sur ntfy.sh, ou tout serveur que n'importe qui peut atteindre, **le nom du topic tient lieu de mot de passe**, parce que quiconque le devine lit vos alarmes. Faites-le long et aléatoire.
+2. Donnez à HotLoop un jeton d'accès (`ntfy token add hotloop`) ou un nom d'utilisateur et un mot de passe pour cet utilisateur.
+3. Réglez `HOTLOOP_PUBLIC_URL` sur l'adresse à laquelle un téléphone atteint HotLoop, par exemple `https://hotloop.plant.example`. Sans elle, la notification arrive quand même, mais sans bouton Acquitter ni ouverture au toucher, parce que le téléphone n'a nulle part où envoyer ni l'un ni l'autre.
+4. Configurez-le et redémarrez :
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -166,7 +175,9 @@ Corrigez le réglage et redémarrez HotLoop. Un 500 ou l'absence totale de répo
 
 ### Configurer le webhook Discord
 
-1. Dans Discord, ouvrez les réglages du canal (l'engrenage), puis **Intégrations**, **Webhooks**, **Nouveau webhook**. Nommez-le HotLoop et choisissez **Copier l'URL du webhook**. 2. Facultatif : choisissez un rôle à mentionner sur Critical. Activez le **Mode développeur** (Paramètres utilisateur, Avancé), puis faites un clic droit sur le rôle dans Paramètres du serveur, Rôles, et choisissez **Copier l'identifiant du rôle**. C'est un nombre, pas un nom. 3. Configurez-le et redémarrez :
+1. Dans Discord, ouvrez les réglages du canal (l'engrenage), puis **Intégrations**, **Webhooks**, **Nouveau webhook**. Nommez-le HotLoop et choisissez **Copier l'URL du webhook**.
+2. Facultatif : choisissez un rôle à mentionner sur Critical. Activez le **Mode développeur** (Paramètres utilisateur, Avancé), puis faites un clic droit sur le rôle dans Paramètres du serveur, Rôles, et choisissez **Copier l'identifiant du rôle**. C'est un nombre, pas un nom.
+3. Configurez-le et redémarrez :
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -184,13 +195,18 @@ Un webhook ne peut pas porter un bouton qui fait quelque chose, il n'a donc pas 
 
 ### Configurer le bot Discord pour les boutons Acquitter et Mettre en sommeil
 
-1. Allez sur le [portail développeur Discord](https://discord.com/developers/applications), choisissez **New Application** et nommez-la HotLoop. L'**Application ID** de la page General Information est ce dont le lien d'invitation a besoin. 2. Sur l'onglet **Bot**, choisissez **Reset Token** et copiez-le, car Discord ne le montre qu'une fois. C'est `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN`. Sur la même page, désactivez **Public Bot**, pour que vous seul puissiez l'ajouter à un serveur, et laissez désactivés les trois **Privileged Gateway Intents**. HotLoop ne demande aucun événement à Discord (intents 0), et les appuis sur les boutons arrivent quand même. 3. Invitez-le sur votre serveur avec le strict nécessaire : View Channels, Send Messages et Embed Links (permissions `19456`), et aucun scope autre que `bot` :
+1. Allez sur le [portail développeur Discord](https://discord.com/developers/applications), choisissez **New Application** et nommez-la HotLoop. L'**Application ID** de la page General Information est ce dont le lien d'invitation a besoin.
+2. Sur l'onglet **Bot**, choisissez **Reset Token** et copiez-le, car Discord ne le montre qu'une fois. C'est `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN`. Sur la même page, désactivez **Public Bot**, pour que vous seul puissiez l'ajouter à un serveur, et laissez désactivés les trois **Privileged Gateway Intents**. HotLoop ne demande aucun événement à Discord (intents 0), et les appuis sur les boutons arrivent quand même.
+3. Invitez-le sur votre serveur avec le strict nécessaire : View Channels, Send Messages et Embed Links (permissions `19456`), et aucun scope autre que `bot` :
 
 ```
 https://discord.com/oauth2/authorize?client_id=<APPLICATION ID>&scope=bot&permissions=19456
 ```
 
-   Ajoutez **Mention @everyone, @here, and All Roles** (`permissions=150528`) quand le rôle Critical n'est pas mentionnable et que vous préférez le laisser ainsi. Modifier son propre message après un appui ne demande aucune permission, car cela passe par l'appui lui-même. 4. Copiez l'identifiant du canal. Avec le Mode développeur activé, faites un clic droit sur le canal et choisissez **Copy Channel ID**. Si le canal est privé, ajoutez-y le rôle du bot. 5. Nommez les rôles qui peuvent presser les boutons. Créez un rôle, disons « Alarm ack », donnez-le aux personnes qui peuvent acquitter depuis Discord, et copiez son identifiant. La mise en sommeil retire une alarme de la liste pendant une heure, elle a donc son propre réglage. Ce peut être le même rôle ou un rôle plus étroit. 6. Configurez-le et redémarrez :
+   Ajoutez **Mention @everyone, @here, and All Roles** (`permissions=150528`) quand le rôle Critical n'est pas mentionnable et que vous préférez le laisser ainsi. Modifier son propre message après un appui ne demande aucune permission, car cela passe par l'appui lui-même.
+4. Copiez l'identifiant du canal. Avec le Mode développeur activé, faites un clic droit sur le canal et choisissez **Copy Channel ID**. Si le canal est privé, ajoutez-y le rôle du bot.
+5. Nommez les rôles qui peuvent presser les boutons. Créez un rôle, disons « Alarm ack », donnez-le aux personnes qui peuvent acquitter depuis Discord, et copiez son identifiant. La mise en sommeil retire une alarme de la liste pendant une heure, elle a donc son propre réglage. Ce peut être le même rôle ou un rôle plus étroit.
+6. Configurez-le et redémarrez :
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true

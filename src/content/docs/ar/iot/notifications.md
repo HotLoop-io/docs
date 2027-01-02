@@ -32,7 +32,13 @@ description: "أرسل الإنذارات إلى ntfy وGotify وDiscord وwebho
 
 كل قناة مفعّلة افتراضيًا وخاملة حتى يكون لها مكان ترسل إليه. والقناة المفعّلة دون وجهة لا تمنع HotLoop من البدء أبدًا، فهي تنتظر وتقول ذلك. ويعطي المسؤول كل قناة وجهتها في Settings، "أين تذهب الإنذارات والقراءات":
 
-- عنوان URL للـwebhook - الـrelay البريدي والمستلمون - خادم ntfy وموضوعه - خادم Gotify ورمزه - عنوان URL لـwebhook الخاص بـDiscord - رمز Discord bot وقناته - الـbroker ومجموعة Sparkplug للناشر الطرفي
+- عنوان URL للـwebhook
+- الـrelay البريدي والمستلمون
+- خادم ntfy وموضوعه
+- خادم Gotify ورمزه
+- عنوان URL لـwebhook الخاص بـDiscord
+- رمز Discord bot وقناته
+- الـbroker ومجموعة Sparkplug للناشر الطرفي
 
 تعرض كل قناة ما تفعله (ترسل، تنتظر وجهة، متوقفة) وما ينقصها.
 
@@ -58,7 +64,10 @@ webhook https://ntfy.example.com returned 401 Unauthorized
 
 [ntfy](https://ntfy.sh) خادم دفع بنمط النشر والاشتراك. ينشر HotLoop كل إنذار على موضوع، ويشترك تطبيق ntfy على الهاتف فيه.
 
-1. شغّل خادمًا، أو استخدم ntfy.sh. وفي شبكة المصنع شغّل خادمك الخاص (`binwiederhier/ntfy`، حاوية واحدة) وأحكم إغلاقه. اضبط `auth-default-access: deny-all`، وأنشئ مستخدمًا لـHotLoop يستطيع الكتابة في الموضوع، ومستخدمًا لكل شخص يستطيع قراءته. وعلى ntfy.sh، أو أي خادم يصل إليه أي أحد، **اسم الموضوع هو كلمة المرور**، لأن من يخمّنه يقرأ إنذاراتك. فاجعله طويلًا وعشوائيًا. 2. أعطِ HotLoop رمز وصول (`ntfy token add hotloop`) أو اسم مستخدم وكلمة مرور لذلك المستخدم. 3. اضبط `HOTLOOP_PUBLIC_URL` على العنوان الذي يصل به الهاتف إلى HotLoop، مثلًا `https://hotloop.plant.example`. وبدونه يصل الإشعار مع ذلك، لكن دون زر Acknowledge ودون فتح بالنقر، لأن الهاتف لا يجد وجهة لأيٍّ منهما. 4. اضبطه وأعد التشغيل:
+1. شغّل خادمًا، أو استخدم ntfy.sh. وفي شبكة المصنع شغّل خادمك الخاص (`binwiederhier/ntfy`، حاوية واحدة) وأحكم إغلاقه. اضبط `auth-default-access: deny-all`، وأنشئ مستخدمًا لـHotLoop يستطيع الكتابة في الموضوع، ومستخدمًا لكل شخص يستطيع قراءته. وعلى ntfy.sh، أو أي خادم يصل إليه أي أحد، **اسم الموضوع هو كلمة المرور**، لأن من يخمّنه يقرأ إنذاراتك. فاجعله طويلًا وعشوائيًا.
+2. أعطِ HotLoop رمز وصول (`ntfy token add hotloop`) أو اسم مستخدم وكلمة مرور لذلك المستخدم.
+3. اضبط `HOTLOOP_PUBLIC_URL` على العنوان الذي يصل به الهاتف إلى HotLoop، مثلًا `https://hotloop.plant.example`. وبدونه يصل الإشعار مع ذلك، لكن دون زر Acknowledge ودون فتح بالنقر، لأن الهاتف لا يجد وجهة لأيٍّ منهما.
+4. اضبطه وأعد التشغيل:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -166,7 +175,9 @@ HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 
 ### إعداد Discord webhook
 
-1. في Discord، افتح إعدادات القناة (الترس)، ثم **Integrations** ثم **Webhooks** ثم **New Webhook**. سمّه HotLoop واختر **Copy Webhook URL**. 2. اختياري: اختر دورًا لتنبيهه عند Critical. فعّل **Developer Mode** (User Settings، Advanced)، ثم انقر بزر الفأرة الأيمن على الدور في Server Settings، Roles، واختر **Copy Role ID**. وهو رقم لا اسم. 3. اضبطه وأعد التشغيل:
+1. في Discord، افتح إعدادات القناة (الترس)، ثم **Integrations** ثم **Webhooks** ثم **New Webhook**. سمّه HotLoop واختر **Copy Webhook URL**.
+2. اختياري: اختر دورًا لتنبيهه عند Critical. فعّل **Developer Mode** (User Settings، Advanced)، ثم انقر بزر الفأرة الأيمن على الدور في Server Settings، Roles، واختر **Copy Role ID**. وهو رقم لا اسم.
+3. اضبطه وأعد التشغيل:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -184,13 +195,18 @@ HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 
 ### إعداد Discord bot لزرّي Acknowledge وShelve
 
-1. اذهب إلى [بوابة مطوّري Discord](https://discord.com/developers/applications)، واختر **New Application** وسمّه HotLoop. ويحتاج رابط الدعوة إلى **Application ID** الموجود في صفحة General Information. 2. في تبويب **Bot**، اختر **Reset Token** وانسخه، لأن Discord يعرضه مرة واحدة. وهو `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN`. وفي الصفحة نفسها أوقف **Public Bot** حتى لا يضيفه إلى خادم سواك، واترك الثلاثة **Privileged Gateway Intents** متوقفة. ولا يطلب HotLoop من Discord أي أحداث (intents 0)، وتصل ضغطات الأزرار على أي حال. 3. ادعُه إلى خادمك بأقل ما يحتاجه: View Channels وSend Messages وEmbed Links (الأذونات `19456`)، ولا نطاق سوى `bot`:
+1. اذهب إلى [بوابة مطوّري Discord](https://discord.com/developers/applications)، واختر **New Application** وسمّه HotLoop. ويحتاج رابط الدعوة إلى **Application ID** الموجود في صفحة General Information.
+2. في تبويب **Bot**، اختر **Reset Token** وانسخه، لأن Discord يعرضه مرة واحدة. وهو `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN`. وفي الصفحة نفسها أوقف **Public Bot** حتى لا يضيفه إلى خادم سواك، واترك الثلاثة **Privileged Gateway Intents** متوقفة. ولا يطلب HotLoop من Discord أي أحداث (intents 0)، وتصل ضغطات الأزرار على أي حال.
+3. ادعُه إلى خادمك بأقل ما يحتاجه: View Channels وSend Messages وEmbed Links (الأذونات `19456`)، ولا نطاق سوى `bot`:
 
 ```
 https://discord.com/oauth2/authorize?client_id=<APPLICATION ID>&scope=bot&permissions=19456
 ```
 
-   أضف **Mention @everyone, @here, and All Roles** (`permissions=150528`) حين لا يكون دور Critical قابلًا للإشارة إليه وتفضّل إبقاءه كذلك. وتعديل الـbot رسالته بعد الضغط لا يحتاج إذنًا، لأنه يمر عبر الضغطة نفسها. 4. انسخ معرّف القناة. ومع تفعيل Developer Mode، انقر بزر الفأرة الأيمن على القناة واختر **Copy Channel ID**. وإن كانت القناة خاصة، فأضف دور الـbot إليها. 5. سمِّ الأدوار التي تستطيع الضغط على الأزرار. أنشئ دورًا، وليكن "Alarm ack"، وامنحه للأشخاص الذين يستطيعون الإقرار من Discord، وانسخ معرّفه. وتأجيل الإنذار يرفعه عن القائمة ساعة، فله إعداده الخاص. ويمكن أن يكون الدور نفسه أو أضيق منه. 6. اضبطه وأعد التشغيل:
+   أضف **Mention @everyone, @here, and All Roles** (`permissions=150528`) حين لا يكون دور Critical قابلًا للإشارة إليه وتفضّل إبقاءه كذلك. وتعديل الـbot رسالته بعد الضغط لا يحتاج إذنًا، لأنه يمر عبر الضغطة نفسها.
+4. انسخ معرّف القناة. ومع تفعيل Developer Mode، انقر بزر الفأرة الأيمن على القناة واختر **Copy Channel ID**. وإن كانت القناة خاصة، فأضف دور الـbot إليها.
+5. سمِّ الأدوار التي تستطيع الضغط على الأزرار. أنشئ دورًا، وليكن "Alarm ack"، وامنحه للأشخاص الذين يستطيعون الإقرار من Discord، وانسخ معرّفه. وتأجيل الإنذار يرفعه عن القائمة ساعة، فله إعداده الخاص. ويمكن أن يكون الدور نفسه أو أضيق منه.
+6. اضبطه وأعد التشغيل:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true

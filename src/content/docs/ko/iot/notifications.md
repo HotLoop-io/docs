@@ -32,7 +32,13 @@ Webhook은 자기 형식의 본문을 원하는 서비스에는 맞지 않습니
 
 모든 채널은 기본으로 켜져 있으며 보낼 곳이 생길 때까지 대기합니다. 대상이 없는 활성 채널이 HotLoop의 시작을 막는 일은 없으며, 기다리면서 그렇게 알립니다. 관리자는 Settings의 "Where alarms and readings go"에서 각 채널의 대상을 줍니다.
 
-- webhook URL - 이메일 릴레이와 수신자 - ntfy 서버와 토픽 - Gotify 서버와 토큰 - Discord webhook URL - Discord 봇의 토큰과 채널 - 엣지 퍼블리셔의 브로커와 Sparkplug 그룹
+- webhook URL
+- 이메일 릴레이와 수신자
+- ntfy 서버와 토픽
+- Gotify 서버와 토큰
+- Discord webhook URL
+- Discord 봇의 토큰과 채널
+- 엣지 퍼블리셔의 브로커와 Sparkplug 그룹
 
 각 채널은 무엇을 하고 있는지(전송 중, 대상 대기 중, 꺼짐)와 무엇이 빠졌는지 보여 줍니다.
 
@@ -58,7 +64,10 @@ webhook https://ntfy.example.com returned 401 Unauthorized
 
 [ntfy](https://ntfy.sh)는 발행/구독 방식의 푸시 서버입니다. HotLoop은 각 알람을 토픽에 발행하고, 휴대폰의 ntfy 앱이 그것을 구독합니다.
 
-1. 서버를 운영하거나 ntfy.sh를 사용합니다. 플랜트 네트워크에서는 직접 운영하고(`binwiederhier/ntfy`, 컨테이너 하나) 단단히 잠그십시오. `auth-default-access: deny-all`을 설정하고, HotLoop이 토픽에 쓸 수 있는 사용자와 사람마다 그것을 읽을 수 있는 사용자를 만듭니다. ntfy.sh나 누구나 닿을 수 있는 서버에서는 **토픽 이름이 비밀번호입니다.** 추측하는 사람은 누구든 알람을 읽기 때문입니다. 길고 무작위로 만드십시오. 2. HotLoop에 그 사용자의 액세스 토큰(`ntfy token add hotloop`) 또는 사용자 이름과 비밀번호를 줍니다. 3. `HOTLOOP_PUBLIC_URL`을 휴대폰이 HotLoop에 닿는 주소로 설정합니다. 예를 들어 `https://hotloop.plant.example`입니다. 이것이 없으면 알림은 도착하지만 Acknowledge 버튼도 탭해서 여는 동작도 없습니다. 휴대폰이 어느 쪽이든 보낼 곳이 없기 때문입니다. 4. 설정하고 다시 시작합니다.
+1. 서버를 운영하거나 ntfy.sh를 사용합니다. 플랜트 네트워크에서는 직접 운영하고(`binwiederhier/ntfy`, 컨테이너 하나) 단단히 잠그십시오. `auth-default-access: deny-all`을 설정하고, HotLoop이 토픽에 쓸 수 있는 사용자와 사람마다 그것을 읽을 수 있는 사용자를 만듭니다. ntfy.sh나 누구나 닿을 수 있는 서버에서는 **토픽 이름이 비밀번호입니다.** 추측하는 사람은 누구든 알람을 읽기 때문입니다. 길고 무작위로 만드십시오.
+2. HotLoop에 그 사용자의 액세스 토큰(`ntfy token add hotloop`) 또는 사용자 이름과 비밀번호를 줍니다.
+3. `HOTLOOP_PUBLIC_URL`을 휴대폰이 HotLoop에 닿는 주소로 설정합니다. 예를 들어 `https://hotloop.plant.example`입니다. 이것이 없으면 알림은 도착하지만 Acknowledge 버튼도 탭해서 여는 동작도 없습니다. 휴대폰이 어느 쪽이든 보낼 곳이 없기 때문입니다.
+4. 설정하고 다시 시작합니다.
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -166,7 +175,9 @@ Discord는 10분 동안 거부된 요청(401, 403, 429)이 10,000건 쌓인 주�
 
 ### Discord webhook 설정하기
 
-1. Discord에서 채널 설정(톱니)을 열고 **Integrations**, **Webhooks**, **New Webhook**을 선택합니다. 이름을 HotLoop으로 하고 **Copy Webhook URL**을 선택합니다. 2. 선택 사항: Critical에서 호출할 역할을 고릅니다. **Developer Mode**(User Settings, Advanced)를 켜고, Server Settings, Roles에서 그 역할을 오른쪽 클릭해 **Copy Role ID**를 선택합니다. 이름이 아니라 숫자입니다. 3. 설정하고 다시 시작합니다.
+1. Discord에서 채널 설정(톱니)을 열고 **Integrations**, **Webhooks**, **New Webhook**을 선택합니다. 이름을 HotLoop으로 하고 **Copy Webhook URL**을 선택합니다.
+2. 선택 사항: Critical에서 호출할 역할을 고릅니다. **Developer Mode**(User Settings, Advanced)를 켜고, Server Settings, Roles에서 그 역할을 오른쪽 클릭해 **Copy Role ID**를 선택합니다. 이름이 아니라 숫자입니다.
+3. 설정하고 다시 시작합니다.
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -184,13 +195,18 @@ webhook은 무언가를 하는 버튼을 담을 수 없으므로 Acknowledge가 
 
 ### Acknowledge와 Shelve 버튼을 위한 Discord 봇 설정하기
 
-1. [Discord developer portal](https://discord.com/developers/applications)에서 **New Application**을 선택하고 이름을 HotLoop으로 합니다. General Information 페이지의 **Application ID**가 초대 링크에 필요한 것입니다. 2. **Bot** 탭에서 **Reset Token**을 선택하고 복사하십시오. Discord는 한 번만 보여 주기 때문입니다. 그것이 `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN`입니다. 같은 페이지에서 **Public Bot**을 꺼서 본인만 서버에 추가할 수 있게 하고, 세 개의 **Privileged Gateway Intents**는 모두 꺼 둡니다. HotLoop은 Discord에 이벤트를 전혀 요청하지 않으며(intents 0), 버튼 누름은 상관없이 도착합니다. 3. 필요한 최소한으로 서버에 초대합니다. View Channels, Send Messages, Embed Links(권한 `19456`)이며 스코프는 `bot`뿐입니다.
+1. [Discord developer portal](https://discord.com/developers/applications)에서 **New Application**을 선택하고 이름을 HotLoop으로 합니다. General Information 페이지의 **Application ID**가 초대 링크에 필요한 것입니다.
+2. **Bot** 탭에서 **Reset Token**을 선택하고 복사하십시오. Discord는 한 번만 보여 주기 때문입니다. 그것이 `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN`입니다. 같은 페이지에서 **Public Bot**을 꺼서 본인만 서버에 추가할 수 있게 하고, 세 개의 **Privileged Gateway Intents**는 모두 꺼 둡니다. HotLoop은 Discord에 이벤트를 전혀 요청하지 않으며(intents 0), 버튼 누름은 상관없이 도착합니다.
+3. 필요한 최소한으로 서버에 초대합니다. View Channels, Send Messages, Embed Links(권한 `19456`)이며 스코프는 `bot`뿐입니다.
 
 ```
 https://discord.com/oauth2/authorize?client_id=<APPLICATION ID>&scope=bot&permissions=19456
 ```
 
-   Critical 역할을 멘션할 수 없게 해 두었고 그대로 두고 싶다면 **Mention @everyone, @here, and All Roles**(`permissions=150528`)를 더하십시오. 누른 뒤 자신의 메시지를 편집하는 데는 권한이 필요 없습니다. 누름 자체를 통해 가기 때문입니다. 4. 채널 id를 복사합니다. Developer Mode를 켜고 채널을 오른쪽 클릭해 **Copy Channel ID**를 선택합니다. 채널이 비공개이면 봇의 역할을 추가합니다. 5. 버튼을 누를 수 있는 역할을 지정합니다. "Alarm ack" 같은 역할을 만들어 Discord에서 확인할 수 있는 사람에게 주고 그 id를 복사합니다. 보류는 알람을 한 시간 동안 목록에서 빼므로 별도 설정이 있습니다. 같은 역할이어도 더 좁은 역할이어도 됩니다. 6. 설정하고 다시 시작합니다.
+   Critical 역할을 멘션할 수 없게 해 두었고 그대로 두고 싶다면 **Mention @everyone, @here, and All Roles**(`permissions=150528`)를 더하십시오. 누른 뒤 자신의 메시지를 편집하는 데는 권한이 필요 없습니다. 누름 자체를 통해 가기 때문입니다.
+4. 채널 id를 복사합니다. Developer Mode를 켜고 채널을 오른쪽 클릭해 **Copy Channel ID**를 선택합니다. 채널이 비공개이면 봇의 역할을 추가합니다.
+5. 버튼을 누를 수 있는 역할을 지정합니다. "Alarm ack" 같은 역할을 만들어 Discord에서 확인할 수 있는 사람에게 주고 그 id를 복사합니다. 보류는 알람을 한 시간 동안 목록에서 빼므로 별도 설정이 있습니다. 같은 역할이어도 더 좁은 역할이어도 됩니다.
+6. 설정하고 다시 시작합니다.
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true

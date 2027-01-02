@@ -235,7 +235,9 @@ Trên máy tính của riêng bạn, không điều nào trong số này áp d�
 
 **Bảng điều khiển gõ được mà không cần bàn phím.** Trình duyệt trên PC bảng điều khiển là Firefox ở chế độ kiosk trên Linux, và nó không vẽ bàn phím của riêng nó. Màn hình cảm ứng không cắm gì không nhập được PIN hay setpoint. Vì vậy khi bạn chạm vào một trường, HotLoop vẽ một bàn phím dọc phía dưới màn hình:
 
-- một **PIN pad** ở màn hình đăng nhập, hiện ngay khi bảng yêu cầu PIN (mã sai sẽ đưa nó trở lại). PIN hiện dưới dạng chấm, và mọi chữ số, kể cả số không ở đầu, được giữ đúng như đã gõ - một **number pad** cho setpoint, ô số và mọi trường nhận số, có phím dấu ở nơi cho phép số âm và dấu thập phân ở nơi cho phép phân số. Nó giữ số trong min và max của trường. Chữ số nào đẩy nó vượt quá mức tối đa bị từ chối và pad nói giới hạn là bao nhiêu. Enter trên một số ngoài phạm vi vẫn để pad mở và nói như vậy. Phím đầu tiên sau khi pad mở trên một số sẽ thay số đó, nên một setpoint là chạm, gõ, Enter - một **bàn phím** cho văn bản, với chữ cái của ngôn ngữ trang. Tiếng Đức, Pháp, Tây Ban Nha, Ý, Na Uy, Việt, Bulgaria và Hy Lạp có bàn phím riêng. Nó thêm một trang số và ký hiệu cho tên tag và địa chỉ, Shift và giữ Backspace
+- một **PIN pad** ở màn hình đăng nhập, hiện ngay khi bảng yêu cầu PIN (mã sai sẽ đưa nó trở lại). PIN hiện dưới dạng chấm, và mọi chữ số, kể cả số không ở đầu, được giữ đúng như đã gõ
+- một **number pad** cho setpoint, ô số và mọi trường nhận số, có phím dấu ở nơi cho phép số âm và dấu thập phân ở nơi cho phép phân số. Nó giữ số trong min và max của trường. Chữ số nào đẩy nó vượt quá mức tối đa bị từ chối và pad nói giới hạn là bao nhiêu. Enter trên một số ngoài phạm vi vẫn để pad mở và nói như vậy. Phím đầu tiên sau khi pad mở trên một số sẽ thay số đó, nên một setpoint là chạm, gõ, Enter
+- một **bàn phím** cho văn bản, với chữ cái của ngôn ngữ trang. Tiếng Đức, Pháp, Tây Ban Nha, Ý, Na Uy, Việt, Bulgaria và Hy Lạp có bàn phím riêng. Nó thêm một trang số và ký hiệu cho tên tag và địa chỉ, Shift và giữ Backspace
 
 Pad không bao giờ che trường đang gõ. Hộp thoại hoặc màn hình đăng nhập co lại vào khoảng trống phía trên nó. Trang cuộn trường ra khỏi vùng che. Bảng điều khiển, vốn không cuộn, được nâng lên vừa đủ. Enter làm đúng điều Enter làm trên bàn phím (hộp thoại bấm nút chính của nó, biểu mẫu gửi đi), rồi đóng pad. Escape, phím ẩn và chạm ra ngoài cũng vậy, và chạm vào trường sẽ đưa nó trở lại. Bàn phím vật lý vẫn chạy như mọi khi khi pad đang hiện, và pad theo những gì nó gõ.
 
@@ -247,7 +249,11 @@ Bàn phím có chữ cái cho các bảng chữ Latin, Cyrillic và Hy Lạp. Tr
 
 Ai có `dashboards.write` (quản trị viên) thấy **Sửa** trên một màn hình Glass và **Màn hình Glass mới** trên thanh. Khi đang sửa:
 
-- các thẻ bất động, nên nắm một nút để di chuyển nó không thể bấm nó - kéo một thẻ lên thẻ khác để đặt nó ở đó, hoặc dùng mũi tên trên thanh công cụ của nó, điều điện thoại cần vì màn hình cảm ứng không bắt đầu kéo - kéo góc để đổi kích thước, chiều rộng khớp vào một cột trong mười hai và chiều cao vào một hàng - bánh răng sửa thẻ, nút sao chép nhân đôi nó và dấu chéo xóa nó - **Settings** là tên, nó được cấp cho ai, nó mở đầu tiên cho ai, các màn hình vật lý của nó và vị trí của nó trong bộ chuyển
+- các thẻ bất động, nên nắm một nút để di chuyển nó không thể bấm nó
+- kéo một thẻ lên thẻ khác để đặt nó ở đó, hoặc dùng mũi tên trên thanh công cụ của nó, điều điện thoại cần vì màn hình cảm ứng không bắt đầu kéo
+- kéo góc để đổi kích thước, chiều rộng khớp vào một cột trong mười hai và chiều cao vào một hàng
+- bánh răng sửa thẻ, nút sao chép nhân đôi nó và dấu chéo xóa nó
+- **Settings** là tên, nó được cấp cho ai, nó mở đầu tiên cho ai, các màn hình vật lý của nó và vị trí của nó trong bộ chuyển
 
 Không có gì được lưu cho đến khi **Save**, và **Discard** bỏ các thay đổi. Mã `409` khi lưu nghĩa là có người lưu trước, và trang đề nghị tải bản của họ.
 

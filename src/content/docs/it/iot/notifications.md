@@ -32,7 +32,13 @@ Il webhook non si adatta ai servizi che vogliono il corpo nella loro forma. Disc
 
 Ogni canale è attivo per impostazione predefinita e resta inerte finché non ha un posto dove inviare. Un canale abilitato senza destinazione non impedisce mai l'avvio di HotLoop: aspetta e lo dice. Un admin dà a ogni canale la sua destinazione in Impostazioni, « Dove vanno allarmi e letture »:
 
-- l'URL del webhook - il relay email e i destinatari - il server e il topic ntfy - il server e il token Gotify - l'URL del webhook Discord - il token e il canale del bot Discord - il broker e il gruppo Sparkplug del publisher edge
+- l'URL del webhook
+- il relay email e i destinatari
+- il server e il topic ntfy
+- il server e il token Gotify
+- l'URL del webhook Discord
+- il token e il canale del bot Discord
+- il broker e il gruppo Sparkplug del publisher edge
 
 Ogni canale mostra cosa sta facendo (invio, attesa di una destinazione, disattivato) e cosa gli manca.
 
@@ -58,7 +64,10 @@ Lo stesso testo compare nel log, nell'evento di audit e nella risposta di `POST 
 
 [ntfy](https://ntfy.sh) è un server push publish/subscribe. HotLoop pubblica ogni allarme su un topic, e l'app ntfy sul telefono vi si iscrive.
 
-1. Avvia un server, oppure usa ntfy.sh. Su una rete d'impianto, avvia il tuo (`binwiederhier/ntfy`, un solo container) e bloccalo. Imposta `auth-default-access: deny-all`, crea per HotLoop un utente che possa scrivere sul topic, e un utente per persona che possa leggerlo. Su ntfy.sh, o su qualsiasi server raggiungibile da chiunque, **il nome del topic è la password**, perché chiunque lo indovini legge i tuoi allarmi. Fallo lungo e casuale. 2. Dai a HotLoop un token di accesso (`ntfy token add hotloop`) oppure un nome utente e una password per quell'utente. 3. Imposta `HOTLOOP_PUBLIC_URL` all'indirizzo con cui un telefono raggiunge HotLoop, per esempio `https://hotloop.plant.example`. Senza di esso la notifica arriva comunque, ma senza pulsante Riconosci e senza apertura al tocco, perché il telefono non ha dove inviare né l'uno né l'altro. 4. Configuralo e riavvia:
+1. Avvia un server, oppure usa ntfy.sh. Su una rete d'impianto, avvia il tuo (`binwiederhier/ntfy`, un solo container) e bloccalo. Imposta `auth-default-access: deny-all`, crea per HotLoop un utente che possa scrivere sul topic, e un utente per persona che possa leggerlo. Su ntfy.sh, o su qualsiasi server raggiungibile da chiunque, **il nome del topic è la password**, perché chiunque lo indovini legge i tuoi allarmi. Fallo lungo e casuale.
+2. Dai a HotLoop un token di accesso (`ntfy token add hotloop`) oppure un nome utente e una password per quell'utente.
+3. Imposta `HOTLOOP_PUBLIC_URL` all'indirizzo con cui un telefono raggiunge HotLoop, per esempio `https://hotloop.plant.example`. Senza di esso la notifica arriva comunque, ma senza pulsante Riconosci e senza apertura al tocco, perché il telefono non ha dove inviare né l'uno né l'altro.
+4. Configuralo e riavvia:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -166,7 +175,9 @@ Correggi l'impostazione e riavvia HotLoop. Un 500 o nessuna risposta non disatti
 
 ### Configura il webhook Discord
 
-1. In Discord, apri le impostazioni del canale (l'ingranaggio), poi **Integrazioni**, **Webhook**, **Nuovo webhook**. Chiamalo HotLoop e scegli **Copia URL webhook**. 2. Facoltativo: scegli un ruolo da menzionare su Critical. Attiva la **Modalità sviluppatore** (Impostazioni utente, Avanzate), poi clic destro sul ruolo in Impostazioni server, Ruoli, e scegli **Copia ID ruolo**. È un numero, non un nome. 3. Configuralo e riavvia:
+1. In Discord, apri le impostazioni del canale (l'ingranaggio), poi **Integrazioni**, **Webhook**, **Nuovo webhook**. Chiamalo HotLoop e scegli **Copia URL webhook**.
+2. Facoltativo: scegli un ruolo da menzionare su Critical. Attiva la **Modalità sviluppatore** (Impostazioni utente, Avanzate), poi clic destro sul ruolo in Impostazioni server, Ruoli, e scegli **Copia ID ruolo**. È un numero, non un nome.
+3. Configuralo e riavvia:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -184,13 +195,18 @@ Un webhook non può portare un pulsante che faccia qualcosa, quindi non ha Ricon
 
 ### Configura il bot Discord per i pulsanti Riconosci e Metti in pausa
 
-1. Vai al [portale sviluppatori Discord](https://discord.com/developers/applications), scegli **New Application** e chiamala HotLoop. L'**Application ID** nella pagina General Information è ciò che serve al link di invito. 2. Nella scheda **Bot**, scegli **Reset Token** e copialo, perché Discord lo mostra una volta sola. È `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN`. Sulla stessa pagina disattiva **Public Bot**, così solo tu puoi aggiungerlo a un server, e lascia disattivati tutti e tre i **Privileged Gateway Intents**. HotLoop non chiede a Discord alcun evento (intents 0), e le pressioni dei pulsanti arrivano comunque. 3. Invitalo nel tuo server con il minimo che gli serve: View Channels, Send Messages ed Embed Links (permessi `19456`), e nessuno scope oltre a `bot`:
+1. Vai al [portale sviluppatori Discord](https://discord.com/developers/applications), scegli **New Application** e chiamala HotLoop. L'**Application ID** nella pagina General Information è ciò che serve al link di invito.
+2. Nella scheda **Bot**, scegli **Reset Token** e copialo, perché Discord lo mostra una volta sola. È `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN`. Sulla stessa pagina disattiva **Public Bot**, così solo tu puoi aggiungerlo a un server, e lascia disattivati tutti e tre i **Privileged Gateway Intents**. HotLoop non chiede a Discord alcun evento (intents 0), e le pressioni dei pulsanti arrivano comunque.
+3. Invitalo nel tuo server con il minimo che gli serve: View Channels, Send Messages ed Embed Links (permessi `19456`), e nessuno scope oltre a `bot`:
 
 ```
 https://discord.com/oauth2/authorize?client_id=<APPLICATION ID>&scope=bot&permissions=19456
 ```
 
-   Aggiungi **Mention @everyone, @here, and All Roles** (`permissions=150528`) quando il ruolo Critical non è menzionabile e preferisci lasciarlo così. Modificare il proprio messaggio dopo una pressione non richiede alcun permesso, perché passa attraverso la pressione stessa. 4. Copia l'id del canale. Con la Modalità sviluppatore attiva, clic destro sul canale e scegli **Copy Channel ID**. Se il canale è privato, aggiungi il ruolo del bot. 5. Nomina i ruoli che possono premere i pulsanti. Crea un ruolo, diciamo « Alarm ack », dallo alle persone che possono riconoscere da Discord e copia il suo id. La messa in pausa toglie un allarme dall'elenco per un'ora, quindi ha una sua impostazione. Può essere lo stesso ruolo o uno più stretto. 6. Configuralo e riavvia:
+   Aggiungi **Mention @everyone, @here, and All Roles** (`permissions=150528`) quando il ruolo Critical non è menzionabile e preferisci lasciarlo così. Modificare il proprio messaggio dopo una pressione non richiede alcun permesso, perché passa attraverso la pressione stessa.
+4. Copia l'id del canale. Con la Modalità sviluppatore attiva, clic destro sul canale e scegli **Copy Channel ID**. Se il canale è privato, aggiungi il ruolo del bot.
+5. Nomina i ruoli che possono premere i pulsanti. Crea un ruolo, diciamo « Alarm ack », dallo alle persone che possono riconoscere da Discord e copia il suo id. La messa in pausa toglie un allarme dall'elenco per un'ora, quindi ha una sua impostazione. Può essere lo stesso ruolo o uno più stretto.
+6. Configuralo e riavvia:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true

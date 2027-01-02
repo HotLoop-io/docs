@@ -235,7 +235,9 @@ Det er Glass-panelmodus. Det er en Glass-skjerm med `screens` satt, på en maski
 
 **Et panel skriver uten tastatur.** Nettleseren på en panel-PC er Firefox i kioskmodus på Linux, og den tegner ikke noe tastatur selv. En berøringsskjerm uten noe tilkoblet, kan ikke ta en PIN eller et settpunkt. Så når du trykker på et felt, tegner HotLoop et tastatur langs bunnen av skjermen:
 
-- en **PIN-pad** ved innloggingen, oppe så snart panelet ber om en PIN (en feil kode setter den tilbake). PIN-en vises som prikker, og hvert siffer, ledende null inkludert, beholdes slik det er skrevet - en **tallpad** for et settpunkt, en tallboks og hvert felt som tar et tall, med en fortegnstast der et negativt tall er tillatt og et desimaltegn der en brøk er det. Den holder tallet innenfor feltets min og max. Et siffer som ville tatt det forbi maksimum, avvises og padden sier hva grensen er. Enter på et tall utenfor området forblir åpent og sier det. Den første tasten etter at padden åpner på et tall, erstatter det tallet, så et settpunkt er trykk, skriv, Enter - et **tastatur** for tekst, med bokstavene i sidens språk. Tysk, fransk, spansk, italiensk, norsk, vietnamesisk, bulgarsk og gresk har sine egne. Det legger til en side med tall og symboler for tagnavn og adresser, Shift og en holdt Backspace
+- en **PIN-pad** ved innloggingen, oppe så snart panelet ber om en PIN (en feil kode setter den tilbake). PIN-en vises som prikker, og hvert siffer, ledende null inkludert, beholdes slik det er skrevet
+- en **tallpad** for et settpunkt, en tallboks og hvert felt som tar et tall, med en fortegnstast der et negativt tall er tillatt og et desimaltegn der en brøk er det. Den holder tallet innenfor feltets min og max. Et siffer som ville tatt det forbi maksimum, avvises og padden sier hva grensen er. Enter på et tall utenfor området forblir åpent og sier det. Den første tasten etter at padden åpner på et tall, erstatter det tallet, så et settpunkt er trykk, skriv, Enter
+- et **tastatur** for tekst, med bokstavene i sidens språk. Tysk, fransk, spansk, italiensk, norsk, vietnamesisk, bulgarsk og gresk har sine egne. Det legger til en side med tall og symboler for tagnavn og adresser, Shift og en holdt Backspace
 
 Padden dekker aldri feltet det skrives i. En dialog eller innloggingen krymper seg inn i plassen over den. En side ruller feltet fri. Et panel, som ikke ruller, løftes akkurat langt nok. Enter gjør det Enter gjør på et tastatur (en dialog trykker hovedknappen sin, et skjema sender), og lukker så padden. Det gjør også Escape, skjuletasten og et trykk utenfor, og et trykk på feltet henter den tilbake. Et fysisk tastatur virker som alltid med padden oppe, og padden følger det det skriver.
 
@@ -247,7 +249,11 @@ Tastaturet har bokstaver for det latinske, kyrilliske og greske alfabetet. På e
 
 Den som har `dashboards.write` (administratorer), ser **Rediger** på et Glass-skjermbilde og **Nytt Glass-skjermbilde** i linjen. Under redigering:
 
-- kort er inerte, så å gripe en knapp for å flytte den kan ikke trykke på den - dra et kort til et annet for å sette det der, eller bruk pilene på verktøylinja, som en telefon trenger fordi en berøringsskjerm ikke starter en drag - dra i hjørnet for å endre størrelse, og bredden hekter seg til en kolonne av tolv og høyden til en rad - tannhjulet redigerer kortet, kopieringsknappen duplikerer det og krysset sletter det - **Settings** er navnet, hvem den tilbys, hvem den åpnes først for, de fysiske skjermene og plassen i bryteren
+- kort er inerte, så å gripe en knapp for å flytte den kan ikke trykke på den
+- dra et kort til et annet for å sette det der, eller bruk pilene på verktøylinja, som en telefon trenger fordi en berøringsskjerm ikke starter en drag
+- dra i hjørnet for å endre størrelse, og bredden hekter seg til en kolonne av tolv og høyden til en rad
+- tannhjulet redigerer kortet, kopieringsknappen duplikerer det og krysset sletter det
+- **Settings** er navnet, hvem den tilbys, hvem den åpnes først for, de fysiske skjermene og plassen i bryteren
 
 Ingenting lagres før **Save**, og **Discard** kaster endringene. En `409` ved lagring betyr at noen lagret først, og siden tilbyr å laste deres.
 

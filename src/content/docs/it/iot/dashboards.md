@@ -235,7 +235,9 @@ Questa è la modalità pannello Glass: una schermata Glass con `screens` imposta
 
 **Un pannello digita senza tastiera.** Il browser di un PC da pannello è Firefox in modalità kiosk su Linux, e non disegna alcuna tastiera. Un touch screen senza nulla collegato non può accettare un PIN o un setpoint. Quando tocchi un campo, HotLoop disegna quindi una tastiera lungo il fondo dello schermo:
 
-- un **tastierino PIN** all'accesso, presente non appena il pannello chiede un PIN (un codice sbagliato lo riporta). Il PIN compare come puntini, e ogni cifra, zero iniziale compreso, viene conservata come digitata - un **tastierino numerico** per un setpoint, una casella numerica e qualsiasi campo che accetti un numero, con un tasto del segno dove è permesso un numero negativo e una virgola decimale dove lo è una frazione. Tiene il numero entro il min e il max del campo. Una cifra che lo porterebbe oltre il massimo viene rifiutata e il tastierino dice qual è il limite. Invio su un numero fuori intervallo resta aperto e lo dice. Il primo tasto dopo l'apertura del tastierino su un numero sostituisce quel numero, così un setpoint è tocca, digita, Invio - una **tastiera** per il testo, con le lettere della lingua della pagina. Tedesco, francese, spagnolo, italiano, norvegese, vietnamita, bulgaro e greco hanno la propria. Aggiunge una pagina di numeri e simboli per nomi e indirizzi di tag, Maiusc e un Backspace tenuto premuto
+- un **tastierino PIN** all'accesso, presente non appena il pannello chiede un PIN (un codice sbagliato lo riporta). Il PIN compare come puntini, e ogni cifra, zero iniziale compreso, viene conservata come digitata
+- un **tastierino numerico** per un setpoint, una casella numerica e qualsiasi campo che accetti un numero, con un tasto del segno dove è permesso un numero negativo e una virgola decimale dove lo è una frazione. Tiene il numero entro il min e il max del campo. Una cifra che lo porterebbe oltre il massimo viene rifiutata e il tastierino dice qual è il limite. Invio su un numero fuori intervallo resta aperto e lo dice. Il primo tasto dopo l'apertura del tastierino su un numero sostituisce quel numero, così un setpoint è tocca, digita, Invio
+- una **tastiera** per il testo, con le lettere della lingua della pagina. Tedesco, francese, spagnolo, italiano, norvegese, vietnamita, bulgaro e greco hanno la propria. Aggiunge una pagina di numeri e simboli per nomi e indirizzi di tag, Maiusc e un Backspace tenuto premuto
 
 Il tastierino non copre mai il campo in cui si digita. Una finestra di dialogo o l'accesso si restringe nello spazio sopra di esso. Una pagina fa scorrere il campo fuori dal tastierino. Un pannello, che non scorre, viene sollevato quanto basta. Invio fa ciò che fa Invio su una tastiera (una finestra preme il suo pulsante principale, un modulo invia), poi chiude il tastierino. Lo fanno anche Esc, il tasto di chiusura e un tocco fuori, e un tocco sul campo lo riporta. Una tastiera fisica funziona come sempre con il tastierino aperto, e il tastierino segue ciò che digita.
 
@@ -247,7 +249,11 @@ La tastiera ha lettere per gli alfabeti latino, cirillico e greco. Su un pannell
 
 Chi possiede `dashboards.write` (gli amministratori) vede **Modifica** su una schermata Glass e **Nuova schermata Glass** nella barra. Durante la modifica:
 
-- le schede sono inerti, quindi afferrare un pulsante per spostarlo non può premerlo - trascina una scheda su un'altra per metterla lì, oppure usa le frecce della sua barra degli strumenti, di cui un telefono ha bisogno perché un touch screen non avvia un trascinamento - trascina l'angolo per ridimensionare, e la larghezza si aggancia a una colonna su dodici e l'altezza a una riga - l'ingranaggio modifica la scheda, il pulsante copia la duplica e la croce la cancella - **Impostazioni** è il nome, a chi viene offerta, per chi si apre per prima, i suoi schermi fisici e il suo posto nel selettore
+- le schede sono inerti, quindi afferrare un pulsante per spostarlo non può premerlo
+- trascina una scheda su un'altra per metterla lì, oppure usa le frecce della sua barra degli strumenti, di cui un telefono ha bisogno perché un touch screen non avvia un trascinamento
+- trascina l'angolo per ridimensionare, e la larghezza si aggancia a una colonna su dodici e l'altezza a una riga
+- l'ingranaggio modifica la scheda, il pulsante copia la duplica e la croce la cancella
+- **Impostazioni** è il nome, a chi viene offerta, per chi si apre per prima, i suoi schermi fisici e il suo posto nel selettore
 
 Nulla viene salvato finché non premi **Salva**, e **Scarta** butta via le modifiche. Un `409` al salvataggio significa che qualcuno ha salvato prima, e la pagina offre di caricare la sua.
 

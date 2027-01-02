@@ -235,7 +235,9 @@ Eso es el modo panel de Glass. Es una pantalla Glass con `screens` definido, en 
 
 **Un panel escribe sin teclado.** El navegador de un PC de panel es Firefox en modo quiosco en Linux, y no dibuja teclado propio. Una pantalla táctil sin nada conectado no puede recibir un PIN ni una consigna. Por eso, cuando toca un campo, HotLoop dibuja un teclado a lo largo del borde inferior de la pantalla:
 
-- un **teclado de PIN** en el inicio de sesión, que aparece en cuanto el panel pide un PIN (un código incorrecto lo vuelve a sacar). El PIN se muestra como puntos, y cada dígito, incluido un cero inicial, se conserva tal como se tecleó - un **teclado numérico** para una consigna, un cuadro de número y cualquier campo que admita un número, con una tecla de signo donde se permite un número negativo y un punto decimal donde se permite una fracción. Mantiene el número dentro del mín. y el máx. del campo. Un dígito que lo llevaría por encima del máximo se rechaza y el teclado dice cuál es el límite. Intro sobre un número fuera del rango se queda abierto y lo dice. La primera tecla tras abrirse el teclado sobre un número sustituye ese número, así que una consigna es tocar, teclear, Intro - un **teclado** para texto, con las letras del idioma de la página. El alemán, el francés, el español, el italiano, el noruego, el vietnamita, el búlgaro y el griego tienen el suyo. Añade una página de números y símbolos para nombres de tags y direcciones, Mayús y Retroceso mantenido
+- un **teclado de PIN** en el inicio de sesión, que aparece en cuanto el panel pide un PIN (un código incorrecto lo vuelve a sacar). El PIN se muestra como puntos, y cada dígito, incluido un cero inicial, se conserva tal como se tecleó
+- un **teclado numérico** para una consigna, un cuadro de número y cualquier campo que admita un número, con una tecla de signo donde se permite un número negativo y un punto decimal donde se permite una fracción. Mantiene el número dentro del mín. y el máx. del campo. Un dígito que lo llevaría por encima del máximo se rechaza y el teclado dice cuál es el límite. Intro sobre un número fuera del rango se queda abierto y lo dice. La primera tecla tras abrirse el teclado sobre un número sustituye ese número, así que una consigna es tocar, teclear, Intro
+- un **teclado** para texto, con las letras del idioma de la página. El alemán, el francés, el español, el italiano, el noruego, el vietnamita, el búlgaro y el griego tienen el suyo. Añade una página de números y símbolos para nombres de tags y direcciones, Mayús y Retroceso mantenido
 
 El teclado nunca tapa el campo en el que se escribe. Un diálogo o el inicio de sesión se encoge en el espacio de encima. Una página desplaza el campo hasta dejarlo libre. Un panel, que no se desplaza, se levanta lo justo. Intro hace lo que hace Intro en un teclado (un diálogo pulsa su botón principal, un formulario envía), y luego cierra el teclado. También lo hacen Escape, la tecla de ocultar y un toque fuera, y un toque en el campo lo vuelve a traer. Un teclado físico funciona como siempre con el teclado en pantalla abierto, y este sigue lo que se teclea.
 
@@ -247,7 +249,11 @@ El teclado tiene letras para los alfabetos latino, cirílico y griego. En un pan
 
 Quien tiene `dashboards.write` (los administradores) ve **Editar** en una pantalla Glass y **Nueva pantalla Glass** en la barra. Mientras se edita:
 
-- las tarjetas son inertes, así que agarrar un botón para moverlo no puede pulsarlo - arrastre una tarjeta sobre otra para ponerla allí, o use las flechas de su barra de herramientas, que un teléfono necesita porque una pantalla táctil no inicia un arrastre - arrastre la esquina para cambiar el tamaño, y el ancho se ajusta a una columna de doce y el alto a una fila - el engranaje edita la tarjeta, el botón de copiar la duplica y la cruz la borra - **Ajustes** son el nombre, a quién se ofrece, para quién se abre primero, sus pantallas físicas y su lugar en el selector
+- las tarjetas son inertes, así que agarrar un botón para moverlo no puede pulsarlo
+- arrastre una tarjeta sobre otra para ponerla allí, o use las flechas de su barra de herramientas, que un teléfono necesita porque una pantalla táctil no inicia un arrastre
+- arrastre la esquina para cambiar el tamaño, y el ancho se ajusta a una columna de doce y el alto a una fila
+- el engranaje edita la tarjeta, el botón de copiar la duplica y la cruz la borra
+- **Ajustes** son el nombre, a quién se ofrece, para quién se abre primero, sus pantallas físicas y su lugar en el selector
 
 No se guarda nada hasta **Guardar**, y **Descartar** tira los cambios. Un `409` al guardar significa que alguien guardó primero, y la página ofrece cargar lo suyo.
 

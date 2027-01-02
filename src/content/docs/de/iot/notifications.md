@@ -32,7 +32,13 @@ Der Webhook passt nicht zu Diensten, die den Body in ihrer eigenen Form wollen. 
 
 Jeder Kanal ist standardmäßig an und ruht, bis er ein Ziel hat. Ein aktivierter Kanal ohne Ziel hält HotLoop nie vom Start ab, er wartet also und sagt das. Ein Administrator gibt jedem Kanal sein Ziel unter Einstellungen, „Wohin Alarme und Messwerte gehen“:
 
-- die Webhook-URL - das E-Mail-Relay und die Empfänger - der ntfy-Server und das Topic - der Gotify-Server und das Token - die Discord-Webhook-URL - das Token und der Kanal des Discord-Bots - der Broker und die Sparkplug-Gruppe des Edge-Publishers
+- die Webhook-URL
+- das E-Mail-Relay und die Empfänger
+- der ntfy-Server und das Topic
+- der Gotify-Server und das Token
+- die Discord-Webhook-URL
+- das Token und der Kanal des Discord-Bots
+- der Broker und die Sparkplug-Gruppe des Edge-Publishers
 
 Jeder Kanal zeigt, was er tut (sendet, wartet auf ein Ziel, aus) und was ihm fehlt.
 
@@ -58,7 +64,10 @@ Derselbe Text erscheint im Protokoll, im Audit-Ereignis und in der Antwort von `
 
 [ntfy](https://ntfy.sh) ist ein Publish/Subscribe-Push-Server. HotLoop veröffentlicht jeden Alarm in einem Topic, und die ntfy-App auf dem Telefon abonniert es.
 
-1. Betreiben Sie einen Server oder nutzen Sie ntfy.sh. Betreiben Sie in einem Werksnetz Ihren eigenen (`binwiederhier/ntfy`, ein Container) und sperren Sie ihn ab. Setzen Sie `auth-default-access: deny-all`, legen Sie einen Benutzer für HotLoop an, der das Topic schreiben kann, und einen pro Person, der es lesen kann. Auf ntfy.sh oder jedem Server, den jeder erreichen kann, ist **der Topic-Name das Passwort**, denn jeder, der ihn errät, liest Ihre Alarme. Machen Sie ihn lang und zufällig. 2. Geben Sie HotLoop ein Zugriffstoken (`ntfy token add hotloop`) oder einen Benutzernamen und ein Passwort für diesen Benutzer. 3. Setzen Sie `HOTLOOP_PUBLIC_URL` auf die Adresse, unter der ein Telefon HotLoop erreicht, zum Beispiel `https://hotloop.plant.example`. Ohne sie kommt die Benachrichtigung trotzdem an, aber ohne Quittieren-Button und ohne Tippen zum Öffnen, weil das Telefon für beides keinen Ort zum Senden hat. 4. Konfigurieren Sie es und starten Sie neu:
+1. Betreiben Sie einen Server oder nutzen Sie ntfy.sh. Betreiben Sie in einem Werksnetz Ihren eigenen (`binwiederhier/ntfy`, ein Container) und sperren Sie ihn ab. Setzen Sie `auth-default-access: deny-all`, legen Sie einen Benutzer für HotLoop an, der das Topic schreiben kann, und einen pro Person, der es lesen kann. Auf ntfy.sh oder jedem Server, den jeder erreichen kann, ist **der Topic-Name das Passwort**, denn jeder, der ihn errät, liest Ihre Alarme. Machen Sie ihn lang und zufällig.
+2. Geben Sie HotLoop ein Zugriffstoken (`ntfy token add hotloop`) oder einen Benutzernamen und ein Passwort für diesen Benutzer.
+3. Setzen Sie `HOTLOOP_PUBLIC_URL` auf die Adresse, unter der ein Telefon HotLoop erreicht, zum Beispiel `https://hotloop.plant.example`. Ohne sie kommt die Benachrichtigung trotzdem an, aber ohne Quittieren-Button und ohne Tippen zum Öffnen, weil das Telefon für beides keinen Ort zum Senden hat.
+4. Konfigurieren Sie es und starten Sie neu:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -166,7 +175,9 @@ Korrigieren Sie die Einstellung und starten Sie HotLoop neu. Ein 500 oder gar ke
 
 ### Den Discord-Webhook einrichten
 
-1. Öffnen Sie in Discord die Einstellungen des Kanals (das Zahnrad), dann **Integrations**, **Webhooks**, **New Webhook**. Nennen Sie ihn HotLoop und wählen Sie **Copy Webhook URL**. 2. Optional: Wählen Sie eine Rolle, die bei Kritisch angerufen wird. Schalten Sie den **Developer Mode** ein (User Settings, Advanced), klicken Sie dann in Server Settings, Roles mit der rechten Maustaste auf die Rolle und wählen Sie **Copy Role ID**. Es ist eine Zahl und kein Name. 3. Konfigurieren Sie es und starten Sie neu:
+1. Öffnen Sie in Discord die Einstellungen des Kanals (das Zahnrad), dann **Integrations**, **Webhooks**, **New Webhook**. Nennen Sie ihn HotLoop und wählen Sie **Copy Webhook URL**.
+2. Optional: Wählen Sie eine Rolle, die bei Kritisch angerufen wird. Schalten Sie den **Developer Mode** ein (User Settings, Advanced), klicken Sie dann in Server Settings, Roles mit der rechten Maustaste auf die Rolle und wählen Sie **Copy Role ID**. Es ist eine Zahl und kein Name.
+3. Konfigurieren Sie es und starten Sie neu:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -184,13 +195,18 @@ Ein Webhook kann keinen Button tragen, der etwas tut, also hat er kein Quittiere
 
 ### Den Discord-Bot für die Buttons Quittieren und Ausblenden einrichten
 
-1. Gehen Sie zum [Discord-Entwicklerportal](https://discord.com/developers/applications), wählen Sie **New Application** und nennen Sie sie HotLoop. Die **Application ID** auf der Seite General Information braucht der Einladungslink. 2. Wählen Sie auf dem Reiter **Bot** **Reset Token** und kopieren Sie es, denn Discord zeigt es einmal. Das ist `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN`. Schalten Sie auf derselben Seite **Public Bot** aus, damit nur Sie ihn zu einem Server hinzufügen können, und lassen Sie alle drei **Privileged Gateway Intents** aus. HotLoop bittet Discord um gar keine Ereignisse (Intents 0), und Button-Klicks kommen trotzdem an. 3. Laden Sie ihn mit dem Wenigsten auf Ihren Server ein, das er braucht: View Channels, Send Messages und Embed Links (Berechtigungen `19456`), und kein anderer Scope als `bot`:
+1. Gehen Sie zum [Discord-Entwicklerportal](https://discord.com/developers/applications), wählen Sie **New Application** und nennen Sie sie HotLoop. Die **Application ID** auf der Seite General Information braucht der Einladungslink.
+2. Wählen Sie auf dem Reiter **Bot** **Reset Token** und kopieren Sie es, denn Discord zeigt es einmal. Das ist `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN`. Schalten Sie auf derselben Seite **Public Bot** aus, damit nur Sie ihn zu einem Server hinzufügen können, und lassen Sie alle drei **Privileged Gateway Intents** aus. HotLoop bittet Discord um gar keine Ereignisse (Intents 0), und Button-Klicks kommen trotzdem an.
+3. Laden Sie ihn mit dem Wenigsten auf Ihren Server ein, das er braucht: View Channels, Send Messages und Embed Links (Berechtigungen `19456`), und kein anderer Scope als `bot`:
 
 ```
 https://discord.com/oauth2/authorize?client_id=<APPLICATION ID>&scope=bot&permissions=19456
 ```
 
-   Fügen Sie **Mention @everyone, @here, and All Roles** (`permissions=150528`) hinzu, wenn die Rolle für Kritisch nicht erwähnbar ist und Sie es lieber so lassen. Das Bearbeiten der eigenen Nachricht nach einem Klick braucht keine Berechtigung, weil das über den Klick selbst geht. 4. Kopieren Sie die Kanal-ID. Klicken Sie bei eingeschaltetem Developer Mode mit der rechten Maustaste auf den Kanal und wählen Sie **Copy Channel ID**. Ist der Kanal privat, fügen Sie ihm die Rolle des Bots hinzu. 5. Benennen Sie die Rollen, die die Buttons drücken können. Legen Sie eine Rolle an, etwa „Alarm ack“, geben Sie sie den Leuten, die aus Discord quittieren können, und kopieren Sie ihre ID. Das Ausblenden nimmt einen Alarm für eine Stunde aus der Liste, also hat es eine eigene Einstellung. Es kann dieselbe Rolle oder eine engere sein. 6. Konfigurieren Sie es und starten Sie neu:
+   Fügen Sie **Mention @everyone, @here, and All Roles** (`permissions=150528`) hinzu, wenn die Rolle für Kritisch nicht erwähnbar ist und Sie es lieber so lassen. Das Bearbeiten der eigenen Nachricht nach einem Klick braucht keine Berechtigung, weil das über den Klick selbst geht.
+4. Kopieren Sie die Kanal-ID. Klicken Sie bei eingeschaltetem Developer Mode mit der rechten Maustaste auf den Kanal und wählen Sie **Copy Channel ID**. Ist der Kanal privat, fügen Sie ihm die Rolle des Bots hinzu.
+5. Benennen Sie die Rollen, die die Buttons drücken können. Legen Sie eine Rolle an, etwa „Alarm ack“, geben Sie sie den Leuten, die aus Discord quittieren können, und kopieren Sie ihre ID. Das Ausblenden nimmt einen Alarm für eine Stunde aus der Liste, also hat es eine eigene Einstellung. Es kann dieselbe Rolle oder eine engere sein.
+6. Konfigurieren Sie es und starten Sie neu:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true

@@ -32,7 +32,13 @@ El webhook no encaja con servicios que quieren el cuerpo con su propia forma. Di
 
 Todo canal está activado por defecto e inactivo hasta que tiene adónde enviar. Un canal habilitado sin destino nunca impide que HotLoop arranque, así que espera y lo dice. Un administrador da a cada canal su destino en Ajustes, «Adónde van las alarmas y las lecturas»:
 
-- la URL del webhook - el relé de correo y los destinatarios - el servidor y el tema de ntfy - el servidor y el token de Gotify - la URL del webhook de Discord - el token y el canal del bot de Discord - el broker y el grupo Sparkplug del publicador de Edge
+- la URL del webhook
+- el relé de correo y los destinatarios
+- el servidor y el tema de ntfy
+- el servidor y el token de Gotify
+- la URL del webhook de Discord
+- el token y el canal del bot de Discord
+- el broker y el grupo Sparkplug del publicador de Edge
 
 Cada canal muestra lo que está haciendo (enviando, esperando un destino, apagado) y lo que le falta.
 
@@ -58,7 +64,10 @@ El mismo texto aparece en el registro, en el evento de auditoría y en la respue
 
 [ntfy](https://ntfy.sh) es un servidor push de publicación y suscripción. HotLoop publica cada alarma en un tema, y la app ntfy del teléfono se suscribe a él.
 
-1. Ejecute un servidor, o use ntfy.sh. En una red de planta, ejecute el suyo (`binwiederhier/ntfy`, un contenedor) y bloquéelo. Defina `auth-default-access: deny-all`, cree un usuario para HotLoop que pueda escribir en el tema, y un usuario por persona que pueda leerlo. En ntfy.sh, o en cualquier servidor al que cualquiera pueda llegar, **el nombre del tema es la contraseña**, porque quien lo adivine lee sus alarmas. Hágalo largo y aleatorio. 2. Dé a HotLoop un token de acceso (`ntfy token add hotloop`) o un usuario y una contraseña para ese usuario. 3. Defina `HOTLOOP_PUBLIC_URL` como la dirección a la que un teléfono llega a HotLoop, por ejemplo `https://hotloop.plant.example`. Sin ella la notificación sigue llegando, pero sin botón Reconocer ni toque para abrir, porque el teléfono no tiene adónde enviar ninguna de las dos cosas. 4. Configúrelo y reinicie:
+1. Ejecute un servidor, o use ntfy.sh. En una red de planta, ejecute el suyo (`binwiederhier/ntfy`, un contenedor) y bloquéelo. Defina `auth-default-access: deny-all`, cree un usuario para HotLoop que pueda escribir en el tema, y un usuario por persona que pueda leerlo. En ntfy.sh, o en cualquier servidor al que cualquiera pueda llegar, **el nombre del tema es la contraseña**, porque quien lo adivine lee sus alarmas. Hágalo largo y aleatorio.
+2. Dé a HotLoop un token de acceso (`ntfy token add hotloop`) o un usuario y una contraseña para ese usuario.
+3. Defina `HOTLOOP_PUBLIC_URL` como la dirección a la que un teléfono llega a HotLoop, por ejemplo `https://hotloop.plant.example`. Sin ella la notificación sigue llegando, pero sin botón Reconocer ni toque para abrir, porque el teléfono no tiene adónde enviar ninguna de las dos cosas.
+4. Configúrelo y reinicie:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -166,7 +175,9 @@ Corrija el ajuste y reinicie HotLoop. Un 500 o ninguna respuesta no apaga nada, 
 
 ### Configure el webhook de Discord
 
-1. En Discord, abra los ajustes del canal (el engranaje), luego **Integraciones**, **Webhooks**, **Nuevo webhook**. Llámelo HotLoop y elija **Copiar URL del webhook**. 2. Opcional: elija un rol al que avisar en Crítica. Active el **Modo desarrollador** (Ajustes de usuario, Avanzado), luego haga clic derecho en el rol en Ajustes del servidor, Roles, y elija **Copiar ID del rol**. Es un número, no un nombre. 3. Configúrelo y reinicie:
+1. En Discord, abra los ajustes del canal (el engranaje), luego **Integraciones**, **Webhooks**, **Nuevo webhook**. Llámelo HotLoop y elija **Copiar URL del webhook**.
+2. Opcional: elija un rol al que avisar en Crítica. Active el **Modo desarrollador** (Ajustes de usuario, Avanzado), luego haga clic derecho en el rol en Ajustes del servidor, Roles, y elija **Copiar ID del rol**. Es un número, no un nombre.
+3. Configúrelo y reinicie:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -184,13 +195,18 @@ Un webhook no puede llevar un botón que haga nada, así que no tiene Reconocer.
 
 ### Configure el bot de Discord para los botones Reconocer y Aplazar
 
-1. Vaya al [portal de desarrolladores de Discord](https://discord.com/developers/applications), elija **New Application** y llámela HotLoop. El **Application ID** de la página General Information es lo que necesita el enlace de invitación. 2. En la pestaña **Bot**, elija **Reset Token** y cópielo, porque Discord lo muestra una sola vez. Ese es `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN`. En la misma página desactive **Public Bot**, para que solo usted pueda añadirlo a un servidor, y deje desactivados los tres **Privileged Gateway Intents**. HotLoop no pide a Discord ningún evento (intents 0), y las pulsaciones de botón llegan igualmente. 3. Invítelo a su servidor con lo mínimo que necesita: View Channels, Send Messages y Embed Links (permisos `19456`), y ningún otro ámbito que `bot`:
+1. Vaya al [portal de desarrolladores de Discord](https://discord.com/developers/applications), elija **New Application** y llámela HotLoop. El **Application ID** de la página General Information es lo que necesita el enlace de invitación.
+2. En la pestaña **Bot**, elija **Reset Token** y cópielo, porque Discord lo muestra una sola vez. Ese es `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN`. En la misma página desactive **Public Bot**, para que solo usted pueda añadirlo a un servidor, y deje desactivados los tres **Privileged Gateway Intents**. HotLoop no pide a Discord ningún evento (intents 0), y las pulsaciones de botón llegan igualmente.
+3. Invítelo a su servidor con lo mínimo que necesita: View Channels, Send Messages y Embed Links (permisos `19456`), y ningún otro ámbito que `bot`:
 
 ```
 https://discord.com/oauth2/authorize?client_id=<APPLICATION ID>&scope=bot&permissions=19456
 ```
 
-   Añada **Mention @everyone, @here, and All Roles** (`permissions=150528`) cuando el rol Crítica no se pueda mencionar y prefiera dejarlo así. Editar su propio mensaje tras una pulsación no necesita ningún permiso, porque pasa por la propia pulsación. 4. Copie el id del canal. Con el Modo desarrollador activado, haga clic derecho en el canal y elija **Copiar ID del canal**. Si el canal es privado, añádale el rol del bot. 5. Nombre los roles que pueden pulsar los botones. Cree un rol, por ejemplo «Alarm ack», désele a las personas que pueden reconocer desde Discord y copie su id. Aplazar saca una alarma de la lista durante una hora, así que tiene su propio ajuste. Puede ser el mismo rol o uno más estrecho. 6. Configúrelo y reinicie:
+   Añada **Mention @everyone, @here, and All Roles** (`permissions=150528`) cuando el rol Crítica no se pueda mencionar y prefiera dejarlo así. Editar su propio mensaje tras una pulsación no necesita ningún permiso, porque pasa por la propia pulsación.
+4. Copie el id del canal. Con el Modo desarrollador activado, haga clic derecho en el canal y elija **Copiar ID del canal**. Si el canal es privado, añádale el rol del bot.
+5. Nombre los roles que pueden pulsar los botones. Cree un rol, por ejemplo «Alarm ack», désele a las personas que pueden reconocer desde Discord y copie su id. Aplazar saca una alarma de la lista durante una hora, así que tiene su propio ajuste. Puede ser el mismo rol o uno más estrecho.
+6. Configúrelo y reinicie:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true

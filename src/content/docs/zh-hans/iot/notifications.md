@@ -32,7 +32,13 @@ Webhook 不适合要求自己格式的正文的服务。Discord 会返回 400，
 
 每个通道默认开启，在有地方可发之前处于空闲。没有目标的启用通道绝不会阻止 HotLoop 启动，它会等待并如实说明。管理员在 Settings 的“Where alarms and readings go”里为每个通道指定目标：
 
-- webhook URL - 邮件中继和收件人 - ntfy 服务器和主题 - Gotify 服务器和令牌 - Discord webhook URL - Discord 机器人的令牌和频道 - 边缘发布器的代理和 Sparkplug 组
+- webhook URL
+- 邮件中继和收件人
+- ntfy 服务器和主题
+- Gotify 服务器和令牌
+- Discord webhook URL
+- Discord 机器人的令牌和频道
+- 边缘发布器的代理和 Sparkplug 组
 
 每个通道都显示它在做什么（发送中、等待目标、关闭），以及它缺什么。
 
@@ -58,7 +64,10 @@ webhook https://ntfy.example.com returned 401 Unauthorized
 
 [ntfy](https://ntfy.sh) 是一个发布/订阅推送服务器。HotLoop 把每个报警发布到一个主题，手机上的 ntfy 应用订阅它。
 
-1. 运行一个服务器，或使用 ntfy.sh。在工厂网络里，请自己运行（`binwiederhier/ntfy`，一个容器）并锁紧它。设置 `auth-default-access: deny-all`，为 HotLoop 创建一个能写这个主题的用户，再为每个人创建一个能读它的用户。在 ntfy.sh 或任何人都能访问的服务器上，**主题名就是密码**，因为谁猜到它，谁就能读到您的报警。请把它设得长而随机。 2. 给 HotLoop 一个访问令牌（`ntfy token add hotloop`），或该用户的用户名和密码。 3. 把 `HOTLOOP_PUBLIC_URL` 设为手机访问 HotLoop 的地址，例如 `https://hotloop.plant.example`。没有它，通知仍会到达，但没有 Acknowledge 按钮，也不能点按打开，因为手机没有地方可发送。 4. 配置并重启：
+1. 运行一个服务器，或使用 ntfy.sh。在工厂网络里，请自己运行（`binwiederhier/ntfy`，一个容器）并锁紧它。设置 `auth-default-access: deny-all`，为 HotLoop 创建一个能写这个主题的用户，再为每个人创建一个能读它的用户。在 ntfy.sh 或任何人都能访问的服务器上，**主题名就是密码**，因为谁猜到它，谁就能读到您的报警。请把它设得长而随机。
+2. 给 HotLoop 一个访问令牌（`ntfy token add hotloop`），或该用户的用户名和密码。
+3. 把 `HOTLOOP_PUBLIC_URL` 设为手机访问 HotLoop 的地址，例如 `https://hotloop.plant.example`。没有它，通知仍会到达，但没有 Acknowledge 按钮，也不能点按打开，因为手机没有地方可发送。
+4. 配置并重启：
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -166,7 +175,9 @@ Discord 会封禁在十分钟内累积 10,000 次被拒绝请求（401、403、4
 
 ### 设置 Discord webhook
 
-1. 在 Discord 里，打开频道的设置（齿轮），然后选择 **Integrations**、**Webhooks**、**New Webhook**。命名为 HotLoop，选择 **Copy Webhook URL**。 2. 可选：选一个在 Critical 时要提及的角色。打开 **Developer Mode**（User Settings、Advanced），在 Server Settings、Roles 里右键点击该角色，选择 **Copy Role ID**。它是数字，不是名称。 3. 配置并重启：
+1. 在 Discord 里，打开频道的设置（齿轮），然后选择 **Integrations**、**Webhooks**、**New Webhook**。命名为 HotLoop，选择 **Copy Webhook URL**。
+2. 可选：选一个在 Critical 时要提及的角色。打开 **Developer Mode**（User Settings、Advanced），在 Server Settings、Roles 里右键点击该角色，选择 **Copy Role ID**。它是数字，不是名称。
+3. 配置并重启：
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -184,13 +195,18 @@ webhook 无法携带会做事的按钮，所以它没有 Acknowledge。标题链
 
 ### 为 Acknowledge 和 Shelve 按钮设置 Discord 机器人
 
-1. 前往 [Discord developer portal](https://discord.com/developers/applications)，选择 **New Application**，命名为 HotLoop。General Information 页面上的 **Application ID** 是邀请链接所需要的。 2. 在 **Bot** 标签页上，选择 **Reset Token** 并复制它，因为 Discord 只显示一次。那就是 `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN`。在同一页面关闭 **Public Bot**，这样只有您能把它添加到服务器，并让三个 **Privileged Gateway Intents** 都保持关闭。HotLoop 完全不向 Discord 请求任何事件（intents 0），按钮按压无论如何都会到达。 3. 以它所需的最低权限邀请它进入您的服务器：View Channels、Send Messages 和 Embed Links（权限 `19456`），除 `bot` 之外没有其他范围：
+1. 前往 [Discord developer portal](https://discord.com/developers/applications)，选择 **New Application**，命名为 HotLoop。General Information 页面上的 **Application ID** 是邀请链接所需要的。
+2. 在 **Bot** 标签页上，选择 **Reset Token** 并复制它，因为 Discord 只显示一次。那就是 `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN`。在同一页面关闭 **Public Bot**，这样只有您能把它添加到服务器，并让三个 **Privileged Gateway Intents** 都保持关闭。HotLoop 完全不向 Discord 请求任何事件（intents 0），按钮按压无论如何都会到达。
+3. 以它所需的最低权限邀请它进入您的服务器：View Channels、Send Messages 和 Embed Links（权限 `19456`），除 `bot` 之外没有其他范围：
 
 ```
 https://discord.com/oauth2/authorize?client_id=<APPLICATION ID>&scope=bot&permissions=19456
 ```
 
-   当 Critical 角色不可被提及，而您想保持这样时，加上 **Mention @everyone, @here, and All Roles**（`permissions=150528`）。按压之后编辑它自己的消息不需要权限，因为那是通过按压本身完成的。 4. 复制频道 id。打开 Developer Mode，右键点击频道，选择 **Copy Channel ID**。如果频道是私有的，把机器人的角色加进去。 5. 指定可以按按钮的角色。创建一个角色，比如“Alarm ack”，把它给可以在 Discord 里确认的人，并复制它的 id。搁置会让报警离开列表一小时，所以它有自己的设置。它可以是同一个角色，也可以是范围更窄的角色。 6. 配置并重启：
+   当 Critical 角色不可被提及，而您想保持这样时，加上 **Mention @everyone, @here, and All Roles**（`permissions=150528`）。按压之后编辑它自己的消息不需要权限，因为那是通过按压本身完成的。
+4. 复制频道 id。打开 Developer Mode，右键点击频道，选择 **Copy Channel ID**。如果频道是私有的，把机器人的角色加进去。
+5. 指定可以按按钮的角色。创建一个角色，比如“Alarm ack”，把它给可以在 Discord 里确认的人，并复制它的 id。搁置会让报警离开列表一小时，所以它有自己的设置。它可以是同一个角色，也可以是范围更窄的角色。
+6. 配置并重启：
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true

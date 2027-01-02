@@ -235,7 +235,9 @@ C'est le mode panneau Glass : un écran Glass avec `screens` défini, sur une ma
 
 **Un panneau saisit sans clavier.** Le navigateur d'un PC de panneau est Firefox en mode kiosque sous Linux, et il ne dessine aucun clavier. Un écran tactile sans rien de branché ne peut prendre ni un PIN ni une consigne. Quand vous touchez un champ, HotLoop dessine donc un clavier le long du bas de l'écran :
 
-- un **pavé PIN** à la connexion, présent dès que le panneau demande un PIN (un mauvais code le remet). Le PIN s'affiche en points, et chaque chiffre, zéro initial compris, est gardé tel que saisi - un **pavé numérique** pour une consigne, une case numérique et tout champ qui prend un nombre, avec une touche de signe là où un nombre négatif est permis et un point décimal là où une fraction l'est. Il tient le nombre entre le min et le max du champ. Un chiffre qui le ferait dépasser le maximum est refusé et le pavé dit quelle est la limite. Entrée sur un nombre hors plage reste ouvert et le dit. La première touche après l'ouverture du pavé sur un nombre remplace ce nombre : une consigne se fait donc en touchant, tapant, Entrée - un **clavier** pour le texte, avec les lettres de la langue de la page. L'allemand, le français, l'espagnol, l'italien, le norvégien, le vietnamien, le bulgare et le grec ont le leur. Il ajoute une page de nombres et de symboles pour les noms et adresses de tags, Maj et une touche Retour arrière maintenue
+- un **pavé PIN** à la connexion, présent dès que le panneau demande un PIN (un mauvais code le remet). Le PIN s'affiche en points, et chaque chiffre, zéro initial compris, est gardé tel que saisi
+- un **pavé numérique** pour une consigne, une case numérique et tout champ qui prend un nombre, avec une touche de signe là où un nombre négatif est permis et un point décimal là où une fraction l'est. Il tient le nombre entre le min et le max du champ. Un chiffre qui le ferait dépasser le maximum est refusé et le pavé dit quelle est la limite. Entrée sur un nombre hors plage reste ouvert et le dit. La première touche après l'ouverture du pavé sur un nombre remplace ce nombre : une consigne se fait donc en touchant, tapant, Entrée
+- un **clavier** pour le texte, avec les lettres de la langue de la page. L'allemand, le français, l'espagnol, l'italien, le norvégien, le vietnamien, le bulgare et le grec ont le leur. Il ajoute une page de nombres et de symboles pour les noms et adresses de tags, Maj et une touche Retour arrière maintenue
 
 Le pavé ne recouvre jamais le champ où l'on tape. Une boîte de dialogue ou la connexion se réduit dans la place au-dessus. Une page fait défiler le champ hors du pavé. Un panneau, qui ne défile pas, est relevé juste assez. Entrée fait ce que fait Entrée sur un clavier (une boîte de dialogue appuie sur son bouton principal, un formulaire envoie), puis ferme le pavé. Échap, la touche de masquage et un toucher en dehors aussi, et un toucher sur le champ le ramène. Un clavier physique fonctionne comme toujours avec le pavé levé, et le pavé suit ce qu'il tape.
 
@@ -247,7 +249,11 @@ Le clavier a des lettres pour les alphabets latin, cyrillique et grec. Sur un pa
 
 Celui qui détient `dashboards.write` (les administrateurs) voit **Modifier** sur un écran Glass et **Nouvel écran Glass** dans la barre. Pendant la modification :
 
-- les cartes sont inertes : en saisir un bouton pour le déplacer ne peut donc pas l'actionner - glissez une carte sur une autre pour l'y mettre, ou utilisez les flèches de sa barre d'outils, dont un téléphone a besoin parce qu'un écran tactile ne commence pas un glissement - glissez le coin pour redimensionner : la largeur s'aligne sur une colonne de douze et la hauteur sur une ligne - l'engrenage modifie la carte, le bouton copie la duplique et la croix la supprime - **Réglages** est le nom, à qui elle est proposée, pour qui elle s'ouvre d'abord, ses écrans physiques et sa place dans le sélecteur
+- les cartes sont inertes : en saisir un bouton pour le déplacer ne peut donc pas l'actionner
+- glissez une carte sur une autre pour l'y mettre, ou utilisez les flèches de sa barre d'outils, dont un téléphone a besoin parce qu'un écran tactile ne commence pas un glissement
+- glissez le coin pour redimensionner : la largeur s'aligne sur une colonne de douze et la hauteur sur une ligne
+- l'engrenage modifie la carte, le bouton copie la duplique et la croix la supprime
+- **Réglages** est le nom, à qui elle est proposée, pour qui elle s'ouvre d'abord, ses écrans physiques et sa place dans le sélecteur
 
 Rien n'est enregistré avant **Enregistrer**, et **Abandonner** jette les changements. Un `409` à l'enregistrement veut dire que quelqu'un a enregistré le premier, et la page propose de charger sa version.
 

@@ -34,7 +34,13 @@ The webhook does not fit services that want the body in their own shape. Discord
 
 Every channel is on by default and idle until it has somewhere to send. An enabled channel with no destination never stops HotLoop starting, so it waits and says so. An admin gives each channel its destination under Settings, "Where alarms and readings go":
 
-- the webhook URL - the email relay and recipients - the ntfy server and topic - the Gotify server and token - the Discord webhook URL - the Discord bot's token and channel - the edge publisher's broker and Sparkplug group
+- the webhook URL
+- the email relay and recipients
+- the ntfy server and topic
+- the Gotify server and token
+- the Discord webhook URL
+- the Discord bot's token and channel
+- the edge publisher's broker and Sparkplug group
 
 Each channel shows what it is doing (sending, waiting for a destination, off) and what it is missing.
 
@@ -69,7 +75,10 @@ The same text appears in the log, in the audit event and in the `POST /api/notif
 
 [ntfy](https://ntfy.sh) is a publish/subscribe push server. HotLoop publishes each alarm to a topic, and the ntfy app on the phone subscribes to it.
 
-1. Run a server, or use ntfy.sh. On a plant network, run your own (`binwiederhier/ntfy`, one container) and lock it down. Set `auth-default-access: deny-all`, create a user for HotLoop that can write the topic, and one user per person that can read it. On ntfy.sh, or any server anyone can reach, **the topic name is the password**, because anybody who guesses it reads your alarms. Make it long and random. 2. Give HotLoop an access token (`ntfy token add hotloop`) or a username and password for that user. 3. Set `HOTLOOP_PUBLIC_URL` to the address a phone reaches HotLoop at, for example `https://hotloop.plant.example`. Without it the notification still arrives, but with no Acknowledge button and no tap-to-open, because the phone has nowhere to send either. 4. Configure it and restart:
+1. Run a server, or use ntfy.sh. On a plant network, run your own (`binwiederhier/ntfy`, one container) and lock it down. Set `auth-default-access: deny-all`, create a user for HotLoop that can write the topic, and one user per person that can read it. On ntfy.sh, or any server anyone can reach, **the topic name is the password**, because anybody who guesses it reads your alarms. Make it long and random.
+2. Give HotLoop an access token (`ntfy token add hotloop`) or a username and password for that user.
+3. Set `HOTLOOP_PUBLIC_URL` to the address a phone reaches HotLoop at, for example `https://hotloop.plant.example`. Without it the notification still arrives, but with no Acknowledge button and no tap-to-open, because the phone has nowhere to send either.
+4. Configure it and restart:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -177,7 +186,9 @@ Fix the setting and restart HotLoop. A 500 or no answer at all switches nothing 
 
 ### Set up the Discord webhook
 
-1. In Discord, open the channel's settings (the gear), then **Integrations**, **Webhooks**, **New Webhook**. Name it HotLoop and choose **Copy Webhook URL**. 2. Optional: pick a role to ping on Critical. Turn on **Developer Mode** (User Settings, Advanced), then right-click the role in Server Settings, Roles, and choose **Copy Role ID**. It is a number, not a name. 3. Configure it and restart:
+1. In Discord, open the channel's settings (the gear), then **Integrations**, **Webhooks**, **New Webhook**. Name it HotLoop and choose **Copy Webhook URL**.
+2. Optional: pick a role to ping on Critical. Turn on **Developer Mode** (User Settings, Advanced), then right-click the role in Server Settings, Roles, and choose **Copy Role ID**. It is a number, not a name.
+3. Configure it and restart:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -195,13 +206,18 @@ A webhook cannot carry a button that does anything, so it has no Acknowledge. Th
 
 ### Set up the Discord bot for Acknowledge and Shelve buttons
 
-1. Go to the [Discord developer portal](https://discord.com/developers/applications), choose **New Application** and call it HotLoop. The **Application ID** on the General Information page is what the invite link needs. 2. On the **Bot** tab, choose **Reset Token** and copy it, because Discord shows it once. That is `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN`. On the same page turn **Public Bot** off, so only you can add it to a server, and leave all three **Privileged Gateway Intents** off. HotLoop asks Discord for no events at all (intents 0), and button presses arrive regardless. 3. Invite it to your server with the least it needs: View Channels, Send Messages and Embed Links (permissions `19456`), and no scope other than `bot`:
+1. Go to the [Discord developer portal](https://discord.com/developers/applications), choose **New Application** and call it HotLoop. The **Application ID** on the General Information page is what the invite link needs.
+2. On the **Bot** tab, choose **Reset Token** and copy it, because Discord shows it once. That is `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN`. On the same page turn **Public Bot** off, so only you can add it to a server, and leave all three **Privileged Gateway Intents** off. HotLoop asks Discord for no events at all (intents 0), and button presses arrive regardless.
+3. Invite it to your server with the least it needs: View Channels, Send Messages and Embed Links (permissions `19456`), and no scope other than `bot`:
 
 ```
 https://discord.com/oauth2/authorize?client_id=<APPLICATION ID>&scope=bot&permissions=19456
 ```
 
-   Add **Mention @everyone, @here, and All Roles** (`permissions=150528`) when the Critical role is not mentionable and you would rather keep it that way. Editing its own message after a press needs no permission, because that goes through the press itself. 4. Copy the channel id. With Developer Mode on, right-click the channel and choose **Copy Channel ID**. If the channel is private, add the bot's role to it. 5. Name the roles that can press the buttons. Make a role, say "Alarm ack", give it to the people who can acknowledge from Discord, and copy its id. Shelving takes an alarm off the list for an hour, so it has its own setting. It can be the same role or a narrower one. 6. Configure it and restart:
+   Add **Mention @everyone, @here, and All Roles** (`permissions=150528`) when the Critical role is not mentionable and you would rather keep it that way. Editing its own message after a press needs no permission, because that goes through the press itself.
+4. Copy the channel id. With Developer Mode on, right-click the channel and choose **Copy Channel ID**. If the channel is private, add the bot's role to it.
+5. Name the roles that can press the buttons. Make a role, say "Alarm ack", give it to the people who can acknowledge from Discord, and copy its id. Shelving takes an alarm off the list for an hour, so it has its own setting. It can be the same role or a narrower one.
+6. Configure it and restart:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true

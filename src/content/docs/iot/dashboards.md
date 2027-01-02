@@ -240,7 +240,9 @@ That is Glass panel mode. It is a Glass screen with `screens` set, on a machine 
 
 **A panel types without a keyboard.** The browser on a panel PC is Firefox in kiosk mode on Linux, and it draws no keyboard of its own. A touch screen with nothing plugged in cannot take a PIN or a setpoint. So when you tap a field, HotLoop draws a keyboard along the bottom of the screen:
 
-- a **PIN pad** on the sign-in, up as soon as the panel asks for a PIN (a wrong code puts it back). The PIN shows as dots, and every digit, a leading zero included, is kept as typed - a **number pad** for a setpoint, a number box and any field that takes a number, with a sign key where a negative number is allowed and a decimal point where a fraction is. It holds the number to the field's min and max. A digit that would take it past the maximum is refused and the pad says what the limit is. Enter on a number outside the range stays open and says so. The first key after the pad opens on a number replaces that number, so a setpoint is tap, type, Enter - a **keyboard** for text, with the letters of the page's language. German, French, Spanish, Italian, Norwegian, Vietnamese, Bulgarian and Greek have their own. It adds a numbers and symbols page for tag names and addresses, Shift and a held Backspace
+- a **PIN pad** on the sign-in, up as soon as the panel asks for a PIN (a wrong code puts it back). The PIN shows as dots, and every digit, a leading zero included, is kept as typed
+- a **number pad** for a setpoint, a number box and any field that takes a number, with a sign key where a negative number is allowed and a decimal point where a fraction is. It holds the number to the field's min and max. A digit that would take it past the maximum is refused and the pad says what the limit is. Enter on a number outside the range stays open and says so. The first key after the pad opens on a number replaces that number, so a setpoint is tap, type, Enter
+- a **keyboard** for text, with the letters of the page's language. German, French, Spanish, Italian, Norwegian, Vietnamese, Bulgarian and Greek have their own. It adds a numbers and symbols page for tag names and addresses, Shift and a held Backspace
 
 The pad never covers the field being typed into. A dialog or the sign-in shrinks into the room above it. A page scrolls the field clear. A panel, which does not scroll, is lifted just far enough. Enter does what Enter does on a keyboard (a dialog presses its main button, a form sends), then closes the pad. So do Escape, the hide key and a tap outside, and a tap on the field brings it back. A physical keyboard works as ever with the pad up, and the pad follows what it types.
 
@@ -253,7 +255,11 @@ The keyboard has letters for the Latin, Cyrillic and Greek alphabets. On a panel
 Whoever holds `dashboards.write` (admins) sees **Edit** on a Glass screen and
 **New Glass screen** in the bar. While editing:
 
-- cards are inert, so grabbing a button to move it cannot press it - drag a card onto another to put it there, or use the arrows on its toolbar, which a phone needs because a touchscreen does not start a drag - drag the corner to resize, and the width snaps to a column of twelve and the height to a row - the gear edits the card, the copy button duplicates it and the cross deletes it - **Settings** is the name, who it is offered to, who it opens first for, its physical screens and its place in the switcher
+- cards are inert, so grabbing a button to move it cannot press it
+- drag a card onto another to put it there, or use the arrows on its toolbar, which a phone needs because a touchscreen does not start a drag
+- drag the corner to resize, and the width snaps to a column of twelve and the height to a row
+- the gear edits the card, the copy button duplicates it and the cross deletes it
+- **Settings** is the name, who it is offered to, who it opens first for, its physical screens and its place in the switcher
 
 Nothing is saved until **Save**, and **Discard** throws the changes away. A `409` on save means somebody saved first, and the page offers to load theirs.
 

@@ -32,7 +32,13 @@ Webhooken passer ikke tjenester som vil ha kroppen i sin egen form. Discord svar
 
 Hver kanal er på som standard og i hvile til den har et sted å sende. En aktivert kanal uten mål hindrer aldri HotLoop i å starte, så den venter og sier det. En admin gir hver kanal målet sitt under Settings, «Hvor alarmer og målinger går»:
 
-- webhook-URL-en - e-postreleet og mottakerne - ntfy-serveren og emnet - Gotify-serveren og tokenet - Discord-webhook-URL-en - Discord-botens token og kanal - edge-utgiverens megler og Sparkplug-gruppe
+- webhook-URL-en
+- e-postreleet og mottakerne
+- ntfy-serveren og emnet
+- Gotify-serveren og tokenet
+- Discord-webhook-URL-en
+- Discord-botens token og kanal
+- edge-utgiverens megler og Sparkplug-gruppe
 
 Hver kanal viser hva den gjør (sender, venter på et mål, av) og hva den mangler.
 
@@ -58,7 +64,10 @@ Den samme teksten står i loggen, i revisjonshendelsen og i `POST /api/notify/te
 
 [ntfy](https://ntfy.sh) er en publiser/abonner-pushserver. HotLoop publiserer hver alarm til et emne, og ntfy-appen på telefonen abonnerer på det.
 
-1. Kjør en server, eller bruk ntfy.sh. På et anleggsnettverk, kjør din egen (`binwiederhier/ntfy`, én container) og lås den ned. Sett `auth-default-access: deny-all`, lag en bruker for HotLoop som kan skrive emnet, og én bruker per person som kan lese det. På ntfy.sh, eller en hvilken som helst server alle kan nå, **er emnenavnet passordet**, fordi alle som gjetter det, leser alarmene dine. Gjør det langt og tilfeldig. 2. Gi HotLoop et tilgangstoken (`ntfy token add hotloop`) eller et brukernavn og passord for den brukeren. 3. Sett `HOTLOOP_PUBLIC_URL` til adressen en telefon når HotLoop på, for eksempel `https://hotloop.plant.example`. Uten den kommer varselet likevel frem, men uten Acknowledge-knapp og uten trykk-for-å-åpne, fordi telefonen ikke har noe sted å sende noen av delene. 4. Konfigurer den og start på nytt:
+1. Kjør en server, eller bruk ntfy.sh. På et anleggsnettverk, kjør din egen (`binwiederhier/ntfy`, én container) og lås den ned. Sett `auth-default-access: deny-all`, lag en bruker for HotLoop som kan skrive emnet, og én bruker per person som kan lese det. På ntfy.sh, eller en hvilken som helst server alle kan nå, **er emnenavnet passordet**, fordi alle som gjetter det, leser alarmene dine. Gjør det langt og tilfeldig.
+2. Gi HotLoop et tilgangstoken (`ntfy token add hotloop`) eller et brukernavn og passord for den brukeren.
+3. Sett `HOTLOOP_PUBLIC_URL` til adressen en telefon når HotLoop på, for eksempel `https://hotloop.plant.example`. Uten den kommer varselet likevel frem, men uten Acknowledge-knapp og uten trykk-for-å-åpne, fordi telefonen ikke har noe sted å sende noen av delene.
+4. Konfigurer den og start på nytt:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -166,7 +175,9 @@ Rett innstillingen og start HotLoop på nytt. En 500 eller ikke noe svar i det h
 
 ### Sett opp Discord-webhooken
 
-1. Åpne kanalens innstillinger i Discord (tannhjulet), så **Integrations**, **Webhooks**, **New Webhook**. Gi den navnet HotLoop og velg **Copy Webhook URL**. 2. Valgfritt: velg en rolle som skal pinges ved Critical. Slå på **Developer Mode** (User Settings, Advanced), høyreklikk så rollen i Server Settings, Roles, og velg **Copy Role ID**. Det er et tall, ikke et navn. 3. Konfigurer den og start på nytt:
+1. Åpne kanalens innstillinger i Discord (tannhjulet), så **Integrations**, **Webhooks**, **New Webhook**. Gi den navnet HotLoop og velg **Copy Webhook URL**.
+2. Valgfritt: velg en rolle som skal pinges ved Critical. Slå på **Developer Mode** (User Settings, Advanced), høyreklikk så rollen i Server Settings, Roles, og velg **Copy Role ID**. Det er et tall, ikke et navn.
+3. Konfigurer den og start på nytt:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -184,13 +195,18 @@ En webhook kan ikke bære en knapp som gjør noe, så den har ingen Acknowledge.
 
 ### Sett opp Discord-boten for Acknowledge- og Shelve-knapper
 
-1. Gå til [Discords utviklerportal](https://discord.com/developers/applications), velg **New Application** og kall den HotLoop. **Application ID** på General Information-siden er det invitasjonslenken trenger. 2. På **Bot**-fanen, velg **Reset Token** og kopier det, fordi Discord viser det én gang. Det er `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN`. På samme side slår du **Public Bot** av, så bare du kan legge den til på en server, og lar alle tre **Privileged Gateway Intents** stå av. HotLoop ber Discord om ingen hendelser i det hele tatt (intents 0), og knappetrykk kommer uansett. 3. Inviter den til serveren din med det minste den trenger: View Channels, Send Messages og Embed Links (tillatelser `19456`), og ingen annen scope enn `bot`:
+1. Gå til [Discords utviklerportal](https://discord.com/developers/applications), velg **New Application** og kall den HotLoop. **Application ID** på General Information-siden er det invitasjonslenken trenger.
+2. På **Bot**-fanen, velg **Reset Token** og kopier det, fordi Discord viser det én gang. Det er `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN`. På samme side slår du **Public Bot** av, så bare du kan legge den til på en server, og lar alle tre **Privileged Gateway Intents** stå av. HotLoop ber Discord om ingen hendelser i det hele tatt (intents 0), og knappetrykk kommer uansett.
+3. Inviter den til serveren din med det minste den trenger: View Channels, Send Messages og Embed Links (tillatelser `19456`), og ingen annen scope enn `bot`:
 
 ```
 https://discord.com/oauth2/authorize?client_id=<APPLICATION ID>&scope=bot&permissions=19456
 ```
 
-   Legg til **Mention @everyone, @here, and All Roles** (`permissions=150528`) når Critical-rollen ikke kan nevnes og du heller vil la det være slik. Å redigere sin egen melding etter et trykk trenger ingen tillatelse, fordi det går gjennom selve trykket. 4. Kopier kanal-id-en. Med Developer Mode på, høyreklikk kanalen og velg **Copy Channel ID**. Hvis kanalen er privat, legg botens rolle til i den. 5. Navngi rollene som kan trykke knappene. Lag en rolle, si «Alarm ack», gi den til folkene som kan kvittere fra Discord, og kopier id-en. Å sette på vent tar en alarm av listen i en time, så den har sin egen innstilling. Den kan være samme rolle eller en snevrere. 6. Konfigurer den og start på nytt:
+   Legg til **Mention @everyone, @here, and All Roles** (`permissions=150528`) når Critical-rollen ikke kan nevnes og du heller vil la det være slik. Å redigere sin egen melding etter et trykk trenger ingen tillatelse, fordi det går gjennom selve trykket.
+4. Kopier kanal-id-en. Med Developer Mode på, høyreklikk kanalen og velg **Copy Channel ID**. Hvis kanalen er privat, legg botens rolle til i den.
+5. Navngi rollene som kan trykke knappene. Lag en rolle, si «Alarm ack», gi den til folkene som kan kvittere fra Discord, og kopier id-en. Å sette på vent tar en alarm av listen i en time, så den har sin egen innstilling. Den kan være samme rolle eller en snevrere.
+6. Konfigurer den og start på nytt:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true

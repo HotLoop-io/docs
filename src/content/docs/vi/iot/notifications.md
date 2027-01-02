@@ -32,7 +32,13 @@ Webhook không hợp với các dịch vụ muốn phần thân theo dạng riê
 
 Kênh nào cũng bật sẵn và nằm yên cho đến khi có nơi để gửi. Kênh đã bật mà chưa có đích không bao giờ chặn HotLoop khởi động, nên nó chờ và nói rõ điều đó. Quản trị viên đặt đích cho từng kênh trong Settings, "Nơi báo động và số đọc được gửi tới":
 
-- URL của webhook - email relay và người nhận - máy chủ và topic của ntfy - máy chủ và token của Gotify - URL webhook của Discord - token và kênh của Discord bot - broker và nhóm Sparkplug của edge publisher
+- URL của webhook
+- email relay và người nhận
+- máy chủ và topic của ntfy
+- máy chủ và token của Gotify
+- URL webhook của Discord
+- token và kênh của Discord bot
+- broker và nhóm Sparkplug của edge publisher
 
 Mỗi kênh cho thấy nó đang làm gì (đang gửi, chờ đích, tắt) và còn thiếu gì.
 
@@ -58,7 +64,10 @@ Cùng đoạn văn bản đó xuất hiện trong log, trong sự kiện kiểm 
 
 [ntfy](https://ntfy.sh) là máy chủ thông báo đẩy kiểu publish/subscribe. HotLoop đăng mỗi báo động lên một topic, và ứng dụng ntfy trên điện thoại đăng ký nhận topic đó.
 
-1. Chạy một máy chủ, hoặc dùng ntfy.sh. Trên mạng nhà máy, hãy chạy máy chủ riêng của bạn (`binwiederhier/ntfy`, một container) và khóa nó lại. Đặt `auth-default-access: deny-all`, tạo một người dùng cho HotLoop có quyền ghi topic, và mỗi người một người dùng có quyền đọc. Trên ntfy.sh, hoặc bất kỳ máy chủ nào ai cũng truy cập được, **tên topic chính là mật khẩu**, vì ai đoán ra nó là đọc được báo động của bạn. Hãy đặt tên dài và ngẫu nhiên. 2. Cấp cho HotLoop một access token (`ntfy token add hotloop`) hoặc tên người dùng và mật khẩu của người dùng đó. 3. Đặt `HOTLOOP_PUBLIC_URL` thành địa chỉ mà điện thoại dùng để tới HotLoop, ví dụ `https://hotloop.plant.example`. Thiếu nó, thông báo vẫn đến, nhưng không có nút Acknowledge và không chạm để mở được, vì điện thoại không có nơi nào để gửi cả hai. 4. Cấu hình và khởi động lại:
+1. Chạy một máy chủ, hoặc dùng ntfy.sh. Trên mạng nhà máy, hãy chạy máy chủ riêng của bạn (`binwiederhier/ntfy`, một container) và khóa nó lại. Đặt `auth-default-access: deny-all`, tạo một người dùng cho HotLoop có quyền ghi topic, và mỗi người một người dùng có quyền đọc. Trên ntfy.sh, hoặc bất kỳ máy chủ nào ai cũng truy cập được, **tên topic chính là mật khẩu**, vì ai đoán ra nó là đọc được báo động của bạn. Hãy đặt tên dài và ngẫu nhiên.
+2. Cấp cho HotLoop một access token (`ntfy token add hotloop`) hoặc tên người dùng và mật khẩu của người dùng đó.
+3. Đặt `HOTLOOP_PUBLIC_URL` thành địa chỉ mà điện thoại dùng để tới HotLoop, ví dụ `https://hotloop.plant.example`. Thiếu nó, thông báo vẫn đến, nhưng không có nút Acknowledge và không chạm để mở được, vì điện thoại không có nơi nào để gửi cả hai.
+4. Cấu hình và khởi động lại:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -166,7 +175,9 @@ Sửa cài đặt và khởi động lại HotLoop. Mã 500 hoặc không có ph
 
 ### Cài webhook Discord
 
-1. Trong Discord, mở cài đặt của kênh (biểu tượng bánh răng), rồi **Integrations**, **Webhooks**, **New Webhook**. Đặt tên là HotLoop và chọn **Copy Webhook URL**. 2. Tùy chọn: chọn một vai trò để ping khi Critical. Bật **Developer Mode** (User Settings, Advanced), rồi bấm chuột phải vào vai trò trong Server Settings, Roles, và chọn **Copy Role ID**. Đó là một con số, không phải tên. 3. Cấu hình và khởi động lại:
+1. Trong Discord, mở cài đặt của kênh (biểu tượng bánh răng), rồi **Integrations**, **Webhooks**, **New Webhook**. Đặt tên là HotLoop và chọn **Copy Webhook URL**.
+2. Tùy chọn: chọn một vai trò để ping khi Critical. Bật **Developer Mode** (User Settings, Advanced), rồi bấm chuột phải vào vai trò trong Server Settings, Roles, và chọn **Copy Role ID**. Đó là một con số, không phải tên.
+3. Cấu hình và khởi động lại:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -184,13 +195,18 @@ Webhook không mang được nút làm gì cả, nên nó không có Acknowledge
 
 ### Cài bot Discord cho nút Acknowledge và Shelve
 
-1. Vào [cổng nhà phát triển Discord](https://discord.com/developers/applications), chọn **New Application** và đặt tên HotLoop. **Application ID** trên trang General Information là thứ liên kết mời cần. 2. Ở tab **Bot**, chọn **Reset Token** và sao chép nó, vì Discord chỉ hiện một lần. Đó là `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN`. Trên cùng trang, tắt **Public Bot** để chỉ bạn thêm được nó vào máy chủ, và để cả ba **Privileged Gateway Intents** ở trạng thái tắt. HotLoop không xin Discord sự kiện nào cả (intents 0), và lượt bấm nút vẫn tới bình thường. 3. Mời nó vào máy chủ của bạn với quyền tối thiểu nó cần: View Channels, Send Messages và Embed Links (quyền `19456`), và không scope nào ngoài `bot`:
+1. Vào [cổng nhà phát triển Discord](https://discord.com/developers/applications), chọn **New Application** và đặt tên HotLoop. **Application ID** trên trang General Information là thứ liên kết mời cần.
+2. Ở tab **Bot**, chọn **Reset Token** và sao chép nó, vì Discord chỉ hiện một lần. Đó là `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN`. Trên cùng trang, tắt **Public Bot** để chỉ bạn thêm được nó vào máy chủ, và để cả ba **Privileged Gateway Intents** ở trạng thái tắt. HotLoop không xin Discord sự kiện nào cả (intents 0), và lượt bấm nút vẫn tới bình thường.
+3. Mời nó vào máy chủ của bạn với quyền tối thiểu nó cần: View Channels, Send Messages và Embed Links (quyền `19456`), và không scope nào ngoài `bot`:
 
 ```
 https://discord.com/oauth2/authorize?client_id=<APPLICATION ID>&scope=bot&permissions=19456
 ```
 
-   Thêm **Mention @everyone, @here, and All Roles** (`permissions=150528`) khi vai trò Critical không cho nhắc tới mà bạn muốn giữ nguyên như vậy. Việc sửa tin nhắn của chính nó sau một lượt bấm không cần quyền nào, vì nó đi qua chính lượt bấm. 4. Sao chép id của kênh. Khi Developer Mode bật, bấm chuột phải vào kênh và chọn **Copy Channel ID**. Nếu kênh là riêng tư, thêm vai trò của bot vào đó. 5. Đặt tên các vai trò được bấm nút. Tạo một vai trò, ví dụ "Alarm ack", cấp cho những người được xác nhận từ Discord, và sao chép id của nó. Hoãn một báo động khỏi danh sách trong một giờ, nên nó có cài đặt riêng. Nó có thể là cùng vai trò hoặc một vai trò hẹp hơn. 6. Cấu hình và khởi động lại:
+   Thêm **Mention @everyone, @here, and All Roles** (`permissions=150528`) khi vai trò Critical không cho nhắc tới mà bạn muốn giữ nguyên như vậy. Việc sửa tin nhắn của chính nó sau một lượt bấm không cần quyền nào, vì nó đi qua chính lượt bấm.
+4. Sao chép id của kênh. Khi Developer Mode bật, bấm chuột phải vào kênh và chọn **Copy Channel ID**. Nếu kênh là riêng tư, thêm vai trò của bot vào đó.
+5. Đặt tên các vai trò được bấm nút. Tạo một vai trò, ví dụ "Alarm ack", cấp cho những người được xác nhận từ Discord, và sao chép id của nó. Hoãn một báo động khỏi danh sách trong một giờ, nên nó có cài đặt riêng. Nó có thể là cùng vai trò hoặc một vai trò hẹp hơn.
+6. Cấu hình và khởi động lại:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true

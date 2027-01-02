@@ -32,7 +32,13 @@ Webhook は、自分の形の本文を求めるサービスには合いません
 
 どのチャネルも既定でオンで、送り先ができるまで待機しています。宛先のない有効なチャネルが、HotLoop の起動を止めることは決してなく、待機してそう伝えます。管理者は、Settings の「Where alarms and readings go」で、各チャネルの宛先を設定します。
 
-- webhook の URL - メールのリレーと受信者 - ntfy のサーバーとトピック - Gotify のサーバーとトークン - Discord の webhook の URL - Discord ボットのトークンとチャネル - エッジパブリッシャーのブローカーと Sparkplug グループ
+- webhook の URL
+- メールのリレーと受信者
+- ntfy のサーバーとトピック
+- Gotify のサーバーとトークン
+- Discord の webhook の URL
+- Discord ボットのトークンとチャネル
+- エッジパブリッシャーのブローカーと Sparkplug グループ
 
 各チャネルは、何をしているか(送信中、宛先待ち、オフ)と、何が足りないかを表示します。
 
@@ -58,7 +64,10 @@ webhook https://ntfy.example.com returned 401 Unauthorized
 
 [ntfy](https://ntfy.sh) はパブリッシュ/サブスクライブ型のプッシュサーバーです。HotLoop は各アラームをトピックに発行し、スマホの ntfy アプリがそれを購読します。
 
-1. サーバーを動かすか、ntfy.sh を使います。プラントネットワークでは自前で動かし(`binwiederhier/ntfy`、コンテナ 1 つ)、固く守ってください。`auth-default-access: deny-all` を設定し、HotLoop がトピックに書き込めるユーザーと、各人がそれを読めるユーザーを作ります。ntfy.sh や誰でも届くサーバーでは、**トピック名がパスワードです**。推測した人は誰でもアラームを読めるからです。長くランダムにしてください。 2. HotLoop に、そのユーザーのアクセストークン(`ntfy token add hotloop`)か、ユーザー名とパスワードを与えます。 3. `HOTLOOP_PUBLIC_URL` を、スマホが HotLoop に届くアドレスにします。たとえば `https://hotloop.plant.example` です。これがないと、通知は届きますが、Acknowledge ボタンもタップして開く操作もありません。スマホには、どちらの送り先もないからです。 4. 設定して再起動します。
+1. サーバーを動かすか、ntfy.sh を使います。プラントネットワークでは自前で動かし(`binwiederhier/ntfy`、コンテナ 1 つ)、固く守ってください。`auth-default-access: deny-all` を設定し、HotLoop がトピックに書き込めるユーザーと、各人がそれを読めるユーザーを作ります。ntfy.sh や誰でも届くサーバーでは、**トピック名がパスワードです**。推測した人は誰でもアラームを読めるからです。長くランダムにしてください。
+2. HotLoop に、そのユーザーのアクセストークン(`ntfy token add hotloop`)か、ユーザー名とパスワードを与えます。
+3. `HOTLOOP_PUBLIC_URL` を、スマホが HotLoop に届くアドレスにします。たとえば `https://hotloop.plant.example` です。これがないと、通知は届きますが、Acknowledge ボタンもタップして開く操作もありません。スマホには、どちらの送り先もないからです。
+4. 設定して再起動します。
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -166,7 +175,9 @@ Discord は、10 分間に 10,000 件の拒否されたリクエスト(401、403
 
 ### Discord webhook を設定する
 
-1. Discord でチャネルの設定(歯車)を開き、**Integrations**、**Webhooks**、**New Webhook** を選びます。名前を HotLoop にして、**Copy Webhook URL** を選びます。 2. 任意:Critical でメンションするロールを選びます。**Developer Mode**(User Settings、Advanced)をオンにして、Server Settings、Roles でそのロールを右クリックし、**Copy Role ID** を選びます。名前ではなく、数字です。 3. 設定して再起動します。
+1. Discord でチャネルの設定(歯車)を開き、**Integrations**、**Webhooks**、**New Webhook** を選びます。名前を HotLoop にして、**Copy Webhook URL** を選びます。
+2. 任意:Critical でメンションするロールを選びます。**Developer Mode**(User Settings、Advanced)をオンにして、Server Settings、Roles でそのロールを右クリックし、**Copy Role ID** を選びます。名前ではなく、数字です。
+3. 設定して再起動します。
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -184,13 +195,18 @@ webhook は、何かをするボタンを持てないので、Acknowledge はあ
 
 ### Acknowledge と Shelve のボタン用に Discord ボットを設定する
 
-1. [Discord developer portal](https://discord.com/developers/applications) で **New Application** を選び、HotLoop と名付けます。General Information ページの **Application ID** が、招待リンクに必要なものです。 2. **Bot** タブで **Reset Token** を選んでコピーします。Discord は 1 回しか表示しないからです。これが `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN` です。同じページで **Public Bot** をオフにして、あなただけがサーバーに追加できるようにし、3 つの **Privileged Gateway Intents** はすべてオフのままにします。HotLoop は Discord にイベントをまったく求めず(intents 0)、ボタンの操作は関係なく届きます。 3. 必要最小限で、サーバーに招待します。View Channels、Send Messages、Embed Links(権限 `19456`)で、スコープは `bot` だけです。
+1. [Discord developer portal](https://discord.com/developers/applications) で **New Application** を選び、HotLoop と名付けます。General Information ページの **Application ID** が、招待リンクに必要なものです。
+2. **Bot** タブで **Reset Token** を選んでコピーします。Discord は 1 回しか表示しないからです。これが `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN` です。同じページで **Public Bot** をオフにして、あなただけがサーバーに追加できるようにし、3 つの **Privileged Gateway Intents** はすべてオフのままにします。HotLoop は Discord にイベントをまったく求めず(intents 0)、ボタンの操作は関係なく届きます。
+3. 必要最小限で、サーバーに招待します。View Channels、Send Messages、Embed Links(権限 `19456`)で、スコープは `bot` だけです。
 
 ```
 https://discord.com/oauth2/authorize?client_id=<APPLICATION ID>&scope=bot&permissions=19456
 ```
 
-   Critical のロールがメンション可能でなく、そのままにしておきたい場合は、**Mention @everyone, @here, and All Roles**(`permissions=150528`)を加えます。操作のあとの自分のメッセージの編集には、権限は要りません。操作そのものを通るからです。 4. チャネル ID をコピーします。Developer Mode をオンにして、チャネルを右クリックし、**Copy Channel ID** を選びます。チャネルが非公開なら、ボットのロールを追加します。 5. ボタンを押せるロールを指定します。たとえば「Alarm ack」というロールを作り、Discord から確認できる人に与え、その ID をコピーします。保留はアラームを 1 時間一覧から外すので、専用の設定があります。同じロールでも、もっと絞ったロールでも構いません。 6. 設定して再起動します。
+   Critical のロールがメンション可能でなく、そのままにしておきたい場合は、**Mention @everyone, @here, and All Roles**(`permissions=150528`)を加えます。操作のあとの自分のメッセージの編集には、権限は要りません。操作そのものを通るからです。
+4. チャネル ID をコピーします。Developer Mode をオンにして、チャネルを右クリックし、**Copy Channel ID** を選びます。チャネルが非公開なら、ボットのロールを追加します。
+5. ボタンを押せるロールを指定します。たとえば「Alarm ack」というロールを作り、Discord から確認できる人に与え、その ID をコピーします。保留はアラームを 1 時間一覧から外すので、専用の設定があります。同じロールでも、もっと絞ったロールでも構いません。
+6. 設定して再起動します。
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
