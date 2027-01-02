@@ -204,7 +204,7 @@ export const PRE = {
   'relay/reference': [
     { sub: [/^\| Source \| `cmd\/relay`[^\n]*\n/m, ''] },
     { sub: [ws('`cmd/relay` never imports `internal/store` (PostgreSQL/TimescaleDB), `internal/api` (the web UI and auth), `internal/mcpserver`, `internal/mcpclient`, `internal/automation` or `internal/entity` (the entity registry).'),
-      'It carries no database, no web UI, no authentication, no MCP server or client, no automation engine and no entity registry.'] },
+      'It carries no database, no web UI, no authentication and no MCP server or client. It has no automation engine and no entity registry.'] },
   ],
   'flow/durable-state': [
     { sub: [ws('Measured 2026-10-19 on Linux under WSL2, with the native binary built from this branch and a real InfluxDB 2.9.1 (`docker.io/library/influxdb:2.9.1`, the newest 2.x on docker.io that day) in Podman. Nothing is mocked. The script is store-and-forward.sh, and it is the whole experiment:'),
@@ -524,7 +524,7 @@ add('iot/protocols',
   { cut: /Not shown: the IDE's Security Screen/ },
   { sub: [ws("**Routing is not built.** HotLoop talks to a device it can send a UDP datagram to. A controller on an MS/TP trunk behind a BACnet router, or on another BACnet network, is not reachable, and neither is a device only a BBMD can reach (foreign device registration). Address the router's own BACnet/IP side, or put a gateway in front:"), "**One BACnet network.** HotLoop talks to every device it can send a UDP datagram to. For a controller on an MS/TP trunk behind a BACnet router, address the router's own BACnet/IP side, or put a gateway in front:"] });
 add('flow/flowlab',
-  { cut: /Not yet built: digital in and out and counters/ },
+  { cut: /Not yet built: digital in and out and counters|What\s+is\s+not:\s+digital\s+in\s+and\s+out\s+and\s+counters/ },
   { cut: /That is the event structure, and it is not built/ },
   { cut: /A scripted serial device, to test a cable pull or a run of garbage frames, is not built/ });
 add('iot/dashboards', { drop: /^- \*\*Holding a button\.\*\*/ });
