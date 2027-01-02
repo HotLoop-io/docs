@@ -33,7 +33,7 @@ Configuration comes from one JSON file on the box, which holds the devices and t
 
 ## Who gets to command it
 
-The Gateway checks permissions at its API. `fleet.rebirth` covers a rebirth. `fleet.restart`, `fleet.update` and `fleet.config` cover a restart, an update approval and a push. All of them are admin only. The commands then travel over the broker. Anyone who can publish to the Relay's Sparkplug NCMD topic can do exactly what the Gateway does. The same goes for anyone who can publish to `hotloop/edge-relay-config/#`.
+The Gateway checks permissions at its API, where `fleet.rebirth` covers a rebirth. `fleet.restart`, `fleet.update` and `fleet.config` cover a restart, an update approval and a push, and all are admin only. The commands then travel over the broker. Anyone who can publish to the Relay's Sparkplug NCMD topic can do exactly what the Gateway does. The same goes for anyone who can publish to `hotloop/edge-relay-config/#`.
 
 So lock the broker down. Its ACL lets only the Gateway's own credentials publish NCMD and the config topic. Put TLS on the broker before you push a device file with passwords in it. A push is published retained, so anyone who can subscribe to that topic can read every credential in the file.
 
@@ -47,7 +47,7 @@ Updates have been run too. That covers the Quadlet unit's rollback and the opt-i
 
 This binary has been run on bare metal (2026-11-17). Its OPC UA, Modbus, EtherNet/IP and S7comm drivers are the same code the Gateway runs.
 
-Install HotLoop Relay and your next uplink outage leaves a backfilled record, not a hole. [Install it on a box beside your machines](/relay/install/). Running it at a plant? [Using HotLoop in a business](/business/) covers licensing and how to reach us.
+[Install HotLoop Relay](/relay/install/) beside your machines, and your next uplink outage leaves a backfilled record, not a hole. Running it at a plant? [Using HotLoop in a business](/business/) covers licensing and how to reach us.
 
 ## Use the Relay free under the HotLoop Source License
 

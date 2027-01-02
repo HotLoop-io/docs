@@ -67,7 +67,7 @@ helm install press-line-3 hotloop/hotloop-relay \
   -f devices.yaml
 ```
 
-Set `edgePublish.broker` and `edgePublish.group`, because the chart refuses to render without them. Set `edgePublish.node` too. Left empty, it is the pod's hostname. A Deployment's pod gets a new name every time it's replaced. After the next node drain, the Gateway's fleet and every upstream Sparkplug host would see a brand new edge node. The one you registered would show offline.
+Set `edgePublish.broker` and `edgePublish.group`, because the chart refuses to render without them. Set `edgePublish.node` too. Left empty, it is the pod's hostname, which changes every time a Deployment replaces the pod. After the next node drain, the Gateway's fleet and every upstream Sparkplug host would see a new edge node. The one you registered would show offline.
 
 Broker password: put it in `edgePublish.password`, or name a Secret with a `password` key in `edgePublish.existingSecret`. Turn on `edgePublish.tls` if the broker speaks TLS.
 
@@ -199,7 +199,7 @@ TimeoutStartSec=120
 WantedBy=multi-user.target
 ```
 
-And this as `/etc/containers/systemd/relay-data.volume`. It holds the forward queue and any pushed device file. It's a named volume. It survives a `podman system prune`, and its ownership matches the container's non-root user without a chown:
+And this as `/etc/containers/systemd/relay-data.volume`. It holds the forward queue and any pushed device file. Because it's a named volume, it survives a `podman system prune`. Its ownership matches the container's non-root user without a chown:
 
 ```ini
 [Volume]
