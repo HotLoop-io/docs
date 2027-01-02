@@ -17,7 +17,7 @@ description: "带有 21 个原生驱动的 PLC 网关：OPC UA 网关、Modbus T
 
 ## HotLoop 是不止 Modbus 的 PLC 网关吗？
 
-是的。HotLoop 自带 21 个原生驱动，包括 OPC UA、Modbus TCP 和 RTU、MQTT 和 Sparkplug B、EtherNet/IP、S7comm、MTConnect、BACnet/IP 和 SNMP。每个驱动都列出它针对什么做过测试。作为 PLC 网关，它是一个 Modbus TCP 网关、一个 OPC UA 网关、一个 MQTT Sparkplug B 网关和一个 Siemens S7 网关，集于一个程序。
+是的。HotLoop 自带 21 个原生驱动。包括 OPC UA、Modbus TCP 和 RTU、MQTT 和 Sparkplug B、EtherNet/IP、S7comm、MTConnect、BACnet/IP 和 SNMP。每个驱动都列出它针对什么做过测试。作为 PLC 网关，它是一个 Modbus TCP 网关、一个 OPC UA 网关、一个 MQTT Sparkplug B 网关和一个 Siemens S7 网关，集于一个程序。
 
 ## 原生驱动
 
@@ -461,9 +461,33 @@ HotLoop 运行所在的机器，作为只读设备：`cpu_util_pct`（自上次�
 
 ### Bambu Lab 打印机
 
-通过 Bambu Lab X1、P1、A1 或 H2 打印机自己的本地 MQTT 直接与它通信，中间没有云，也没有我们的代理。用协议 `bambu`、打印机的地址，以及 `{"serial":"<serial number>","accessCode":"<LAN access code from the printer's screen>"}` 添加设备。驱动以 `bblp` 连接到 8883 端口，以序列号作为服务器名，对照 Bambu 的 CA 检查打印机的证书，向它请求一次完整状态，并保存每份报告合并后的副本，所以 P1 的部分报告和 X1 的完整报告读起来一样。变量会自动添加：State（0 空闲，1 准备中或打印中，2 暂停，3 失败，4 完成，旁边附有打印机自己的说法）、Tool0Temp 和 Tool0Target、BedTemp 和 BedTarget、ChamberTemp、Progress、Layer 和 LayerTotal、PrintTimeLeft（分钟）、File、SpeedLevel、三个风扇、WifiSignal、ErrorCode、HmsList、AmsActiveTray、DeveloperMode（来自打印机自己的 `fun` 字段）、Notice（用平实的话写出打印机的 HMS 消息）和 Job（作业的名称，或“No job”），以及对打印机报告的每个 AMS 单元的每个槽位，一个用文字说明里面是什么的 Filament 变量（“PLA, red”或“Empty”），旁边是原始的材料、颜色和剩余百分比，另外对打印机报告的每个 AMS 单元，还有它的湿度、温度，以及每个槽位的 Type、Color 和 Remain。状态名称与 EmberNET 仪表板的打印机采集器一致，所以一张 Glass 卡片两者都适用。
+HotLoop 通过 Bambu Lab X1、P1、A1 或 H2 自己的本地 MQTT 与它通信。中间没有云，也没有我们的代理。用协议 `bambu`、打印机的地址，以及 `{"serial":"<serial number>","accessCode":"<LAN access code from the printer's screen>"}` 添加设备。
 
-Bambu 的授权说明指出，状态推送不需要授权，而开始打印、运动、温度、风扇和 AMS 设置需要授权，除非打印机处于开启了 Developer Mode 的 LAN Only 模式。控制变量有 JobControl（暂停、恢复、停止）、NozzleSet（0 到 300）、BedSet（0 到 120）、SpeedSet（1 到 4）和 LightSet（腔体灯）。在有人放开之前，它们是只读的，它们像任何变量一样经过写入关卡，并且各自等待打印机自己的回答。温度的 G-code 由经过检查的数字构建：没有任何变量接受来自人的 G-code。打印机连接后，驱动只发送一个请求，索取完整状态（`pushall`），不发送任何需要 Bambu 命令验证的东西；关闭了 Developer Mode 的打印机，会对这样的命令在屏幕上回应 HMS 0500-0500-0001-0007。如果列出了这条消息，Notice 会用平实的话说明，并说明要打开 LAN Only 和 Developer Mode，或者在 Developer Mode 已经打开时，重启打印机来清除它。开始打印（FTPS 上传和 `project_file`）是下一步，这个驱动里还没有。
+驱动以 `bblp` 连接到 8883 端口。它对照 Bambu 的 CA 检查打印机的证书，以序列号作为服务器名。它向打印机请求一次完整状态，并保存每份报告合并后的副本。这样 P1 的部分报告和 X1 的完整报告读起来一样。
+
+变量会自动添加：
+
+- State：0 空闲，1 准备中或打印中，2 暂停，3 失败，4 完成。旁边附有打印机自己的说法。
+- Tool0Temp 和 Tool0Target，BedTemp 和 BedTarget，ChamberTemp。
+- Progress、Layer、LayerTotal、PrintTimeLeft（分钟）、File 和 SpeedLevel。
+- 三个风扇、WifiSignal、ErrorCode、HmsList 和 AmsActiveTray。
+- DeveloperMode，来自打印机自己的 `fun` 字段。
+- Notice：用平实的话写出打印机的 HMS 消息。
+- Job：作业的名称，或“No job”。
+- Filament 用文字说明 AMS 槽位里是什么，例如“PLA, red”或“Empty”。打印机报告的每个槽位都有一个。
+- 每个槽位的 Type、Color 和 Remain，以及每个 AMS 单元的湿度和温度。
+
+状态名称与 EmberNET 仪表板的打印机采集器一致，所以一张 Glass 卡片两者都适用。
+
+Bambu 的授权说明指出，状态推送不需要授权。开始打印、运动、温度、风扇和 AMS 设置需要授权。例外是开启了 Developer Mode 的 LAN Only 模式的打印机。控制变量有：
+
+- JobControl：暂停、恢复或停止。
+- NozzleSet：0 到 300。
+- BedSet：0 到 120。
+- SpeedSet：1 到 4。
+- LightSet：腔体灯。
+
+在有人放开之前，它们是只读的。它们像任何变量一样经过写入关卡，各自等待打印机回答。温度的 G-code 由经过检查的数字构建：没有任何变量接受来自人的 G-code。打印机连接后，驱动发送一个请求，索取完整状态（`pushall`）。它不发送任何需要 Bambu 命令验证的东西。关闭了 Developer Mode 的打印机，会对这样的命令在屏幕上回应 HMS 0500-0500-0001-0007。列出这条消息时，Notice 会用平实的话说明。它会说明要打开 LAN Only 和 Developer Mode。Developer Mode 已经打开时，它会说明要重启打印机来清除这条消息。开始打印（FTPS 上传和 `project_file`）是下一步，这个驱动里还没有。
 
 ### Shelly
 

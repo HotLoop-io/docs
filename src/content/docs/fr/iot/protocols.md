@@ -17,7 +17,7 @@ Amenez les tags EtherNet/IP dans le même espace de noms que Modbus, OPC UA et M
 
 ## HotLoop est-il une passerelle PLC pour plus que Modbus ?
 
-Oui. HotLoop livre vingt et un pilotes natifs, dont OPC UA, Modbus TCP et RTU, MQTT et Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP et SNMP. Chaque pilote liste ce contre quoi il a été testé. Comme passerelle d'automate, c'est une passerelle Modbus TCP, une passerelle OPC UA, une passerelle MQTT Sparkplug B et une passerelle Siemens S7 dans un seul programme.
+Oui. HotLoop livre vingt et un pilotes natifs, dont OPC UA, Modbus TCP et RTU, MQTT et Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP et SNMP. Chaque pilote liste ce contre quoi il a été testé. Comme passerelle d'automate, c'est une passerelle Modbus TCP, OPC UA, MQTT Sparkplug B et Siemens S7 dans un seul programme.
 
 ## Pilotes natifs
 
@@ -461,9 +461,33 @@ Un flottant se lit tel quel, un entier ou booléen comme un nombre, un point dou
 
 ### Imprimante Bambu Lab
 
-Une imprimante Bambu Lab X1, P1, A1 ou H2, interrogée directement par son propre MQTT local, sans cloud et sans broker à nous entre les deux. Ajoutez un appareil avec le protocole `bambu`, l'adresse de l'imprimante et `{"serial":"<serial number>","accessCode":"<LAN access code from the printer's screen>"}`. Le pilote se connecte au port 8883 sous le nom `bblp`, vérifie le certificat de l'imprimante contre la CA de Bambu avec le numéro de série comme nom de serveur, demande l'état complet une fois et garde une copie fusionnée de chaque rapport, si bien que les rapports partiels d'une P1 et les rapports complets d'une X1 se lisent pareil. Les tags s'ajoutent d'eux-mêmes : State (0 au repos, 1 en préparation ou en impression, 2 en pause, 3 en échec, 4 terminé, avec le mot propre de l'imprimante à côté), Tool0Temp et Tool0Target, BedTemp et BedTarget, ChamberTemp, Progress, Layer et LayerTotal, PrintTimeLeft (minutes), File, SpeedLevel, les trois ventilateurs, WifiSignal, ErrorCode, HmsList, AmsActiveTray, DeveloperMode (tiré du champ `fun` de l'imprimante), Notice (les messages HMS de l'imprimante en mots simples) et Job (le nom du travail, ou « No job »), et pour chaque unité AMS que l'imprimante déclare, et chaque emplacement qu'elle a, un tag Filament qui dit en mots ce qu'il contient (« PLA, red », ou « Empty ») à côté de la matière brute, de la couleur et du pourcentage restant, et pour chaque unité AMS déclarée, son humidité, sa température et le Type, la Color et le Remain de chaque emplacement. Les noms d'état correspondent au collecteur d'imprimantes du tableau de bord EmberNET, si bien qu'une seule carte Glass convient aux deux.
+HotLoop parle à une Bambu Lab X1, P1, A1 ou H2 par le MQTT local de l'imprimante. Aucun cloud et aucun broker à nous entre les deux. Ajoutez un appareil avec le protocole `bambu`, l'adresse de l'imprimante et `{"serial":"<serial number>","accessCode":"<LAN access code from the printer's screen>"}`.
 
-L'avis d'autorisation de Bambu dit que les envois d'état n'exigent aucune autorisation, tandis que démarrer une impression, les mouvements, les températures, les ventilateurs et les réglages AMS en exigent une, sauf si l'imprimante est en mode LAN Only avec le Developer Mode activé. Les tags de commande sont JobControl (pause, reprise, arrêt), NozzleSet (0 à 300), BedSet (0 à 120), SpeedSet (1 à 4) et LightSet (la lumière de la chambre). Ils sont en lecture seule jusqu'à ce qu'une personne les arme, ils passent par la porte d'écriture comme tout tag, et chacun attend la réponse de l'imprimante. Le G-code d'une température est construit à partir d'un nombre vérifié : aucun tag ne prend de G-code d'une personne. Quand l'imprimante est connectée, le pilote envoie une seule requête, pour l'état complet (`pushall`), et rien qui demande la vérification de commande de Bambu ; une imprimante dont le Developer Mode est désactivé répond à une telle commande par HMS 0500-0500-0001-0007 sur son écran. Si ce message est listé, Notice le dit en mots simples et dit d'activer LAN Only et le Developer Mode, ou, quand le Developer Mode est déjà activé, de redémarrer l'imprimante pour l'effacer. Lancer une impression (un envoi FTPS et `project_file`) est l'étape suivante et n'est pas encore dans ce pilote.
+Le pilote se connecte au port 8883 sous le nom `bblp`. Il vérifie le certificat de l'imprimante contre la CA de Bambu, avec le numéro de série comme nom de serveur. Il demande l'état complet une fois et garde une copie fusionnée de chaque rapport. Ainsi, les rapports partiels d'une P1 et les rapports complets d'une X1 se lisent pareil.
+
+Les tags s'ajoutent d'eux-mêmes :
+
+- State : 0 au repos, 1 en préparation ou en impression, 2 en pause, 3 en échec, 4 terminé. Le mot propre de l'imprimante est à côté.
+- Tool0Temp et Tool0Target, BedTemp et BedTarget, ChamberTemp.
+- Progress, Layer, LayerTotal, PrintTimeLeft (minutes), File et SpeedLevel.
+- Les trois ventilateurs, WifiSignal, ErrorCode, HmsList et AmsActiveTray.
+- DeveloperMode, tiré du champ `fun` de l'imprimante.
+- Notice : les messages HMS de l'imprimante en mots simples.
+- Job : le nom du travail, ou « No job ».
+- Filament dit en mots ce qu'un emplacement AMS contient, par exemple « PLA, red » ou « Empty ». Vous en avez un pour chaque emplacement que l'imprimante déclare.
+- Type, Color et Remain pour chaque emplacement, et l'humidité et la température de chaque unité AMS.
+
+Les noms d'état correspondent au collecteur d'imprimantes du tableau de bord EmberNET, si bien qu'une seule carte Glass convient aux deux.
+
+L'avis d'autorisation de Bambu dit que les envois d'état n'exigent aucune autorisation. Démarrer une impression, les mouvements, les températures, les ventilateurs et les réglages AMS en exigent une. L'exception est une imprimante en mode LAN Only avec le Developer Mode activé. Les tags de commande sont :
+
+- JobControl : pause, reprise ou arrêt.
+- NozzleSet : 0 à 300.
+- BedSet : 0 à 120.
+- SpeedSet : 1 à 4.
+- LightSet : la lumière de la chambre.
+
+Ils sont en lecture seule jusqu'à ce qu'une personne les arme. Ils passent par la porte d'écriture comme tout tag, et chacun attend la réponse de l'imprimante. Le G-code d'une température est construit à partir d'un nombre vérifié : aucun tag ne prend de G-code d'une personne. Quand l'imprimante se connecte, le pilote envoie une seule requête, pour l'état complet (`pushall`). Il n'envoie rien qui demande la vérification de commande de Bambu. Une imprimante dont le Developer Mode est désactivé y répond par HMS 0500-0500-0001-0007 sur son écran. Quand ce message est listé, Notice le dit en mots simples. Il dit d'activer LAN Only et le Developer Mode. Quand le Developer Mode est déjà activé, il dit de redémarrer l'imprimante pour effacer le message. Lancer une impression (un envoi FTPS et `project_file`) est l'étape suivante et n'est pas encore dans ce pilote.
 
 ### Shelly
 

@@ -5,4 +5,4 @@ sidebar:
   label: "4.34.9"
 ---
 
-4.34.9 er multi-arch-bygget av 4.34.8: den samme koden, bygget for arm64 (og arm/v7 for Edge, IoT og Relay) så vel som amd64. Alt fra 4.34.8 er med, så les [4.34.8](/nb/releases/hotloop-4-34-8/) for alt som er endret.
+4.34.9 er multi-arch-bygget av 4.34.8, med den samme koden. Den er bygget for arm64 så vel som amd64. Edge, IoT og Relay får også arm/v7. Alt i 4.34.8 er med, så les [4.34.8](/nb/releases/hotloop-4-34-8/) for alt som er endret.

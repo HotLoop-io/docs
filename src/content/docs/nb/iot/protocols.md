@@ -17,7 +17,7 @@ Ta EtherNet/IP-tagger inn i samme navnerom som Modbus, OPC UA og MQTT. [Sett opp
 
 ## Er HotLoop en PLS-gateway for mer enn Modbus?
 
-Ja. HotLoop leveres med tjueen innebygde drivere, blant dem OPC UA, Modbus TCP og RTU, MQTT og Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP og SNMP. Hver driver lister hva den ble testet mot. Som PLS-gateway er den en Modbus TCP-gateway, en OPC UA-gateway, en MQTT Sparkplug B-gateway og en Siemens S7-gateway i ett program.
+Ja. HotLoop leveres med tjueen innebygde drivere. Blant dem er OPC UA, Modbus TCP og RTU, MQTT og Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP og SNMP. Hver driver lister hva den ble testet mot. Som PLS-gateway er den en Modbus TCP-, OPC UA-, MQTT Sparkplug B- og Siemens S7-gateway i ett program.
 
 ## Innebygde drivere
 
@@ -461,9 +461,33 @@ En float leses som seg selv, et heltall eller en bool som et tall, et dobbeltpun
 
 ### Bambu Lab-skriver
 
-En Bambu Lab X1-, P1-, A1- eller H2-skriver som snakkes til direkte over sin egen lokale MQTT, uten sky og uten noen megler av vår imellom. Legg til en enhet med protokollen `bambu`, skriverens adresse og `{"serial":"<serial number>","accessCode":"<LAN access code from the printer's screen>"}`. Driveren kobler til port 8883 som `bblp`, sjekker skriverens sertifikat mot Bambus CA med serienummeret som servernavn, ber om hele tilstanden én gang og holder en sammenslått kopi av hver rapport, så en P1s delvise rapporter og en X1s fulle leses likt. Taggene legger seg til selv: State (0 inaktiv, 1 forbereder eller skriver ut, 2 pauset, 3 feilet, 4 ferdig, skriverens eget ord ved siden av), Tool0Temp og Tool0Target, BedTemp og BedTarget, ChamberTemp, Progress, Layer og LayerTotal, PrintTimeLeft (minutter), File, SpeedLevel, de tre viftene, WifiSignal, ErrorCode, HmsList, AmsActiveTray, DeveloperMode (fra skriverens eget `fun`-felt), Notice (skriverens HMS-meldinger i klare ord) og Job (jobbens navn, eller «No job»), og for hver AMS-enhet skriveren rapporterer, og hvert spor den har, en Filament-tag som sier hva som ligger i det med ord («PLA, red», eller «Empty») ved siden av råmaterialet, fargen og prosent igjen, og for hver AMS-enhet skriveren rapporterer, fuktigheten, temperaturen og hvert spors Type, Color og Remain. State-navnene stemmer med EmberNET-dashbordets skriverinnsamler, så ett Glass-kort passer begge.
+HotLoop snakker med en Bambu Lab X1, P1, A1 eller H2 over skriverens egen lokale MQTT. Ingen sky og ingen megler av vår står imellom. Legg til en enhet med protokollen `bambu`, skriverens adresse og `{"serial":"<serial number>","accessCode":"<LAN access code from the printer's screen>"}`.
 
-Bambus autorisasjonsmerknad sier at statuspush ikke trenger autorisasjon, mens å starte en utskrift, bevegelse, temperaturer, vifter og AMS-innstillinger gjør det, med mindre skriveren er i LAN Only-modus med Developer Mode på. Kontroll-taggene er JobControl (pause, resume, stop), NozzleSet (0 til 300), BedSet (0 til 120), SpeedSet (1 til 4) og LightSet (kammerlyset). De er skrivebeskyttet til et menneske armerer dem, de går gjennom skriveporten som enhver tag, og hver venter på skriverens eget svar. G-koden for en temperatur bygges fra et sjekket tall: ingen tag tar G-kode fra et menneske. Når skriveren er tilkoblet, sender driveren én forespørsel, for hele tilstanden (`pushall`), og ingenting som trenger Bambus kommandoverifisering; en skriver med Developer Mode av, svarer på en slik kommando med HMS 0500-0500-0001-0007 på skjermen sin. Hvis den meldingen er listet, sier Notice det i klare ord og sier at du skal slå på LAN Only og Developer Mode, eller, når Developer Mode allerede er på, at du skal starte skriveren på nytt for å fjerne den. Å starte en utskrift (en FTPS-opplasting og `project_file`) er neste steg og er ikke i denne driveren ennå.
+Driveren kobler til port 8883 som `bblp`. Den sjekker skriverens sertifikat mot Bambus CA, med serienummeret som servernavn. Den ber om hele tilstanden én gang og holder en sammenslått kopi av hver rapport. Slik leses en P1s delvise rapporter og en X1s fulle likt.
+
+Taggene legger seg til selv:
+
+- State: 0 inaktiv, 1 forbereder eller skriver ut, 2 pauset, 3 feilet, 4 ferdig. Skriverens eget ord står ved siden av.
+- Tool0Temp og Tool0Target, BedTemp og BedTarget, ChamberTemp.
+- Progress, Layer, LayerTotal, PrintTimeLeft (minutter), File og SpeedLevel.
+- De tre viftene, WifiSignal, ErrorCode, HmsList og AmsActiveTray.
+- DeveloperMode, fra skriverens eget `fun`-felt.
+- Notice: skriverens HMS-meldinger i klare ord.
+- Job: jobbens navn, eller "No job".
+- Filament sier med ord hva som ligger i et AMS-spor, som "PLA, red" eller "Empty". Du får én for hvert spor skriveren rapporterer.
+- Type, Color og Remain for hvert spor, og fuktighet og temperatur for hver AMS-enhet.
+
+State-navnene stemmer med EmberNET-dashbordets skriverinnsamler, så ett Glass-kort passer begge.
+
+Bambus autorisasjonsmerknad sier at statuspush ikke trenger autorisasjon. Å starte en utskrift, bevegelse, temperaturer, vifter og AMS-innstillinger gjør det. Unntaket er en skriver i LAN Only-modus med Developer Mode på. Kontroll-taggene er:
+
+- JobControl: pause, resume eller stop.
+- NozzleSet: 0 til 300.
+- BedSet: 0 til 120.
+- SpeedSet: 1 til 4.
+- LightSet: kammerlyset.
+
+De er skrivebeskyttet til et menneske armerer dem. De går gjennom skriveporten som enhver tag, og hver venter på at skriveren svarer. G-koden for en temperatur bygges fra et sjekket tall: ingen tag tar G-kode fra et menneske. Når skriveren kobler til, sender driveren én forespørsel, for hele tilstanden (`pushall`). Den sender ingenting som trenger Bambus kommandoverifisering. En skriver med Developer Mode av, svarer på en slik med HMS 0500-0500-0001-0007 på skjermen sin. Når den meldingen er listet, sier Notice det i klare ord. Den sier at du skal slå på LAN Only og Developer Mode. Når Developer Mode allerede er på, sier den at du skal starte skriveren på nytt for å fjerne meldingen. Å starte en utskrift (en FTPS-opplasting og `project_file`) er neste steg og er ikke i denne driveren ennå.
 
 ### Shelly
 

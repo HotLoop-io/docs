@@ -17,7 +17,7 @@ EtherNet/IP 태그를 Modbus, OPC UA, MQTT와 같은 네임스페이스로 가�
 
 ## HotLoop은 Modbus 이상을 다루는 PLC 게이트웨이인가요?
 
-예. HotLoop은 OPC UA, Modbus TCP와 RTU, MQTT와 Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP, SNMP를 포함해 21개의 네이티브 드라이버를 갖추고 있습니다. 각 드라이버에는 무엇에 대해 테스트했는지가 적혀 있습니다. PLC 게이트웨이로서는 Modbus TCP 게이트웨이, OPC UA 게이트웨이, MQTT Sparkplug B 게이트웨이, Siemens S7 게이트웨이가 하나의 프로그램에 들어 있습니다.
+예. HotLoop은 21개의 네이티브 드라이버를 갖추고 있습니다. OPC UA, Modbus TCP와 RTU, MQTT와 Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP, SNMP 등이 포함됩니다. 각 드라이버에는 무엇에 대해 테스트했는지가 적혀 있습니다. PLC 게이트웨이로서는 Modbus TCP 게이트웨이, OPC UA 게이트웨이, MQTT Sparkplug B 게이트웨이, Siemens S7 게이트웨이가 하나의 프로그램에 들어 있습니다.
 
 ## 네이티브 드라이버
 
@@ -461,9 +461,33 @@ float은 그 값 그대로, 정수나 bool은 숫자로, 차단기 위치 같은
 
 ### Bambu Lab 프린터
 
-Bambu Lab의 X1, P1, A1, H2 프린터와 프린터 자체의 로컬 MQTT로 직접 통신합니다. 클라우드도, 우리 쪽 브로커도 사이에 끼지 않습니다. 프로토콜 `bambu`, 프린터의 주소, `{"serial":"<serial number>","accessCode":"<LAN access code from the printer's screen>"}`로 장치를 추가합니다. 드라이버는 포트 8883에 `bblp`로 연결하고, 시리얼을 서버 이름으로 하여 프린터의 인증서를 Bambu의 CA에 대해 확인하며, 전체 상태를 한 번 요청하고, 모든 보고를 합친 사본을 유지하므로 P1의 부분 보고와 X1의 전체 보고가 똑같이 읽힙니다. 태그는 저절로 추가됩니다. State(0은 유휴, 1은 준비 중 또는 인쇄 중, 2는 일시 정지, 3은 실패, 4는 완료이며 프린터 자체의 말이 옆에 붙습니다), Tool0Temp와 Tool0Target, BedTemp와 BedTarget, ChamberTemp, Progress, Layer와 LayerTotal, PrintTimeLeft(분), File, SpeedLevel, 팬 세 개, WifiSignal, ErrorCode, HmsList, AmsActiveTray, DeveloperMode(프린터 자체의 `fun` 필드에서), Notice(프린터의 HMS 메시지를 쉬운 말로), Job(작업의 이름 또는 "No job"), 그리고 프린터가 보고하는 모든 AMS 유닛의 모든 슬롯에 대해 안에 무엇이 있는지를 말로 알려 주는 Filament 태그("PLA, red" 또는 "Empty")가 원래 소재, 색, 남은 퍼센트 옆에 붙고, 프린터가 보고하는 모든 AMS 유닛에 대해 습도, 온도, 각 슬롯의 Type, Color, Remain이 있습니다. 상태 이름은 EmberNET 대시보드의 프린터 수집기와 일치하므로 Glass 카드 하나가 둘 다에 맞습니다.
+HotLoop은 Bambu Lab X1, P1, A1, H2와 프린터 자체의 로컬 MQTT로 통신합니다. 클라우드도, 우리 쪽 브로커도 사이에 끼지 않습니다. 프로토콜 `bambu`, 프린터의 주소, `{"serial":"<serial number>","accessCode":"<LAN access code from the printer's screen>"}`로 장치를 추가합니다.
 
-Bambu의 인증 안내에 따르면 상태 푸시는 인증이 필요 없고, 인쇄 시작, 움직임, 온도, 팬, AMS 설정은 프린터가 Developer Mode를 켠 LAN Only 모드가 아닌 한 인증이 필요합니다. 제어 태그는 JobControl(일시 정지, 재개, 정지), NozzleSet(0에서 300), BedSet(0에서 120), SpeedSet(1에서 4), LightSet(챔버 조명)입니다. 사람이 활성화하기 전에는 읽기 전용이며, 다른 태그처럼 쓰기 게이트를 거치고, 각각 프린터 자체의 답을 기다립니다. 온도의 G-code는 확인된 숫자로 만들어지며, 어떤 태그도 사람이 주는 G-code를 받지 않습니다. 프린터가 연결되면 드라이버는 전체 상태를 요청하는 하나의 요청(`pushall`)만 보내고, Bambu의 명령 검증이 필요한 것은 아무것도 보내지 않습니다. Developer Mode가 꺼진 프린터는 그런 명령에 화면의 HMS 0500-0500-0001-0007로 답합니다. 그 메시지가 목록에 있으면 Notice가 쉬운 말로 그렇게 알리고, LAN Only와 Developer Mode를 켜라고, 또는 Developer Mode가 이미 켜져 있으면 프린터를 재시작해 지우라고 알립니다. 인쇄 시작(FTPS 업로드와 `project_file`)은 다음 단계이며 이 드라이버에는 아직 없습니다.
+드라이버는 포트 8883에 `bblp`로 연결합니다. 시리얼을 서버 이름으로 하여 프린터의 인증서를 Bambu의 CA에 대해 확인합니다. 전체 상태를 한 번 요청하고 모든 보고를 합친 사본을 유지합니다. 그래서 P1의 부분 보고와 X1의 전체 보고가 똑같이 읽힙니다.
+
+태그는 저절로 추가됩니다.
+
+- State: 0은 유휴, 1은 준비 중 또는 인쇄 중, 2는 일시 정지, 3은 실패, 4는 완료입니다. 프린터 자체의 말이 옆에 붙습니다.
+- Tool0Temp와 Tool0Target, BedTemp와 BedTarget, ChamberTemp.
+- Progress, Layer, LayerTotal, PrintTimeLeft(분), File, SpeedLevel.
+- 팬 세 개, WifiSignal, ErrorCode, HmsList, AmsActiveTray.
+- DeveloperMode: 프린터 자체의 `fun` 필드에서.
+- Notice: 프린터의 HMS 메시지를 쉬운 말로.
+- Job: 작업의 이름 또는 "No job".
+- Filament는 AMS 슬롯 안에 무엇이 있는지 "PLA, red"나 "Empty"처럼 말로 알려 줍니다. 프린터가 보고하는 슬롯마다 하나씩 있습니다.
+- 모든 슬롯의 Type, Color, Remain, 그리고 모든 AMS 유닛의 습도와 온도.
+
+상태 이름은 EmberNET 대시보드의 프린터 수집기와 일치하므로 Glass 카드 하나가 둘 다에 맞습니다.
+
+Bambu의 인증 안내에 따르면 상태 푸시에는 인증이 필요 없습니다. 인쇄 시작, 움직임, 온도, 팬, AMS 설정에는 인증이 필요합니다. 예외는 Developer Mode를 켠 LAN Only 모드의 프린터입니다. 제어 태그는 다음과 같습니다.
+
+- JobControl: 일시 정지, 재개, 정지.
+- NozzleSet: 0에서 300.
+- BedSet: 0에서 120.
+- SpeedSet: 1에서 4.
+- LightSet: 챔버 조명.
+
+사람이 활성화하기 전에는 읽기 전용입니다. 다른 태그처럼 쓰기 게이트를 거치고, 각각 프린터의 답을 기다립니다. 온도의 G-code는 확인된 숫자로 만들어지며, 어떤 태그도 사람이 주는 G-code를 받지 않습니다. 프린터가 연결되면 드라이버는 전체 상태를 요청하는 하나의 요청(`pushall`)을 보냅니다. Bambu의 명령 검증이 필요한 것은 아무것도 보내지 않습니다. Developer Mode가 꺼진 프린터는 그런 명령에 화면의 HMS 0500-0500-0001-0007로 답합니다. 그 메시지가 목록에 있으면 Notice가 쉬운 말로 그렇게 알립니다. LAN Only와 Developer Mode를 켜라고 알립니다. Developer Mode가 이미 켜져 있으면 메시지를 지우도록 프린터를 재시작하라고 알립니다. 인쇄 시작(FTPS 업로드와 `project_file`)은 다음 단계이며 이 드라이버에는 아직 없습니다.
 
 ### Shelly
 

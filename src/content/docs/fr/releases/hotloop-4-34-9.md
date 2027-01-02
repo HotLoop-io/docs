@@ -5,4 +5,4 @@ sidebar:
   label: "4.34.9"
 ---
 
-La 4.34.9 est la version multi-architecture de la 4.34.8 : le même code, construit pour arm64 (et arm/v7 pour Edge, IoT et le Relay) autant que pour amd64. Tout ce que contient la 4.34.8 est inclus, lisez donc [4.34.8](/fr/releases/hotloop-4-34-8/) pour tout ce qui a changé.
+La 4.34.9 est la version multi-architecture de la 4.34.8, avec le même code. Elle est construite pour arm64 autant que pour amd64. Edge, IoT et le Relay reçoivent aussi arm/v7. Tout ce que contient la 4.34.8 est inclus, lisez donc [4.34.8](/fr/releases/hotloop-4-34-8/) pour tout ce qui a changé.

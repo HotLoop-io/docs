@@ -17,7 +17,7 @@ Bringen Sie EtherNet/IP-Tags in denselben Namensraum wie Modbus, OPC UA und MQTT
 
 ## Ist HotLoop ein SPS-Gateway für mehr als Modbus?
 
-Ja. HotLoop bringt einundzwanzig native Treiber mit, darunter OPC UA, Modbus TCP und RTU, MQTT und Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP und SNMP. Jeder Treiber nennt, wogegen er getestet wurde. Als SPS-Gateway ist es ein Modbus-TCP-Gateway, ein OPC-UA-Gateway, ein MQTT-Sparkplug-B-Gateway und ein Siemens-S7-Gateway in einem Programm.
+Ja. HotLoop bringt einundzwanzig native Treiber mit. Dazu gehören OPC UA, Modbus TCP und RTU, MQTT und Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP und SNMP. Jeder Treiber nennt, wogegen er getestet wurde. Als SPS-Gateway ist es ein Modbus-TCP-Gateway, ein OPC-UA-Gateway, ein MQTT-Sparkplug-B-Gateway und ein Siemens-S7-Gateway in einem Programm.
 
 ## Native Treiber
 
@@ -461,9 +461,33 @@ Ein Float wird als er selbst gelesen, ein Integer oder Bool als Zahl, ein Doppel
 
 ### Bambu-Lab-Drucker
 
-Ein Drucker Bambu Lab X1, P1, A1 oder H2, direkt über sein eigenes lokales MQTT angesprochen, ohne Cloud und ohne einen Broker von uns dazwischen. Fügen Sie ein Gerät mit dem Protokoll `bambu`, der Adresse des Druckers und `{"serial":"<serial number>","accessCode":"<LAN access code from the printer's screen>"}` hinzu. Der Treiber verbindet sich auf Port 8883 als `bblp`, prüft das Zertifikat des Druckers gegen die CA von Bambu mit der Seriennummer als Servernamen, fragt einmal den ganzen Zustand ab und hält eine zusammengeführte Kopie jedes Berichts, sodass die Teilberichte eines P1 und die vollständigen eines X1 sich gleich lesen. Tags fügen sich selbst hinzu: State (0 untätig, 1 Vorbereiten oder Drucken, 2 pausiert, 3 fehlgeschlagen, 4 fertig, daneben das eigene Wort des Druckers), Tool0Temp und Tool0Target, BedTemp und BedTarget, ChamberTemp, Progress, Layer und LayerTotal, PrintTimeLeft (Minuten), File, SpeedLevel, die drei Lüfter, WifiSignal, ErrorCode, HmsList, AmsActiveTray, DeveloperMode (aus dem eigenen Feld `fun` des Druckers), Notice (die HMS-Meldungen des Druckers in einfachen Worten) und Job (der Name des Auftrags oder „No job“), und für jede AMS-Einheit, die der Drucker meldet, und jeden ihrer Slots ein Tag Filament, das in Worten sagt, was darin ist („PLA, red“ oder „Empty“), neben dem rohen Material, der Farbe und dem verbleibenden Prozentsatz, und für jede gemeldete AMS-Einheit ihre Luftfeuchtigkeit, Temperatur und je Slot Type, Color und Remain. Die Zustandsnamen entsprechen dem Drucker-Collector des EmberNET-Dashboards, sodass eine Glass-Karte zu beiden passt.
+HotLoop spricht mit einem Bambu Lab X1, P1, A1 oder H2 über das eigene lokale MQTT des Druckers. Dazwischen liegen keine Cloud und kein Broker von uns. Fügen Sie ein Gerät mit dem Protokoll `bambu`, der Adresse des Druckers und `{"serial":"<serial number>","accessCode":"<LAN access code from the printer's screen>"}` hinzu.
 
-Die Autorisierungshinweise von Bambu sagen, dass Status-Pushes keine Autorisierung brauchen, das Starten eines Drucks, Bewegung, Temperaturen, Lüfter und AMS-Einstellungen aber schon, es sei denn, der Drucker ist im Modus LAN Only mit eingeschaltetem Developer Mode. Die Steuer-Tags sind JobControl (pause, resume, stop), NozzleSet (0 bis 300), BedSet (0 bis 120), SpeedSet (1 bis 4) und LightSet (das Kammerlicht). Sie sind schreibgeschützt, bis eine Person sie scharf schaltet, sie gehen wie jedes Tag durch das Schreib-Gate, und jedes wartet auf die eigene Antwort des Druckers. Der G-Code für eine Temperatur wird aus einer geprüften Zahl gebaut: Kein Tag nimmt G-Code von einer Person. Ist der Drucker verbunden, sendet der Treiber eine Anfrage, für den ganzen Zustand (`pushall`), und nichts, was die Befehlsverifizierung von Bambu braucht. Ein Drucker mit ausgeschaltetem Developer Mode beantwortet einen solchen Befehl mit HMS 0500-0500-0001-0007 auf seinem Bildschirm. Wenn diese Meldung gelistet ist, sagt Notice das in einfachen Worten und sagt, LAN Only und Developer Mode einzuschalten oder, wenn Developer Mode schon an ist, den Drucker neu zu starten, um sie zu löschen. Einen Druck zu starten (ein FTPS-Upload und `project_file`) ist der nächste Schritt und noch nicht in diesem Treiber.
+Der Treiber verbindet sich auf Port 8883 als `bblp`. Er prüft das Zertifikat des Druckers gegen die CA von Bambu, mit der Seriennummer als Servernamen. Er fragt einmal den ganzen Zustand ab und hält eine zusammengeführte Kopie jedes Berichts. So lesen sich die Teilberichte eines P1 und die vollständigen eines X1 gleich.
+
+Tags fügen sich selbst hinzu:
+
+- State: 0 untätig, 1 Vorbereiten oder Drucken, 2 pausiert, 3 fehlgeschlagen, 4 fertig. Das eigene Wort des Druckers steht daneben.
+- Tool0Temp und Tool0Target, BedTemp und BedTarget, ChamberTemp.
+- Progress, Layer, LayerTotal, PrintTimeLeft (Minuten), File und SpeedLevel.
+- Die drei Lüfter, WifiSignal, ErrorCode, HmsList und AmsActiveTray.
+- DeveloperMode, aus dem eigenen Feld `fun` des Druckers.
+- Notice: die HMS-Meldungen des Druckers in einfachen Worten.
+- Job: der Name des Auftrags oder „No job“.
+- Filament sagt in Worten, was in einem AMS-Slot ist, etwa „PLA, red“ oder „Empty“. Sie bekommen eines für jeden Slot, den der Drucker meldet.
+- Type, Color und Remain für jeden Slot sowie Luftfeuchtigkeit und Temperatur für jede AMS-Einheit.
+
+Die Zustandsnamen entsprechen dem Drucker-Collector des EmberNET-Dashboards, sodass eine Glass-Karte zu beiden passt.
+
+Die Autorisierungshinweise von Bambu sagen, dass Status-Pushes keine Autorisierung brauchen. Das Starten eines Drucks, Bewegung, Temperaturen, Lüfter und AMS-Einstellungen brauchen sie. Die Ausnahme ist ein Drucker im Modus LAN Only mit eingeschaltetem Developer Mode. Die Steuer-Tags sind:
+
+- JobControl: pause, resume oder stop.
+- NozzleSet: 0 bis 300.
+- BedSet: 0 bis 120.
+- SpeedSet: 1 bis 4.
+- LightSet: das Kammerlicht.
+
+Sie sind schreibgeschützt, bis eine Person sie scharf schaltet. Sie gehen wie jedes Tag durch das Schreib-Gate, und jedes wartet auf die Antwort des Druckers. Der G-Code für eine Temperatur wird aus einer geprüften Zahl gebaut: Kein Tag nimmt G-Code von einer Person. Wenn sich der Drucker verbindet, sendet der Treiber eine Anfrage, für den ganzen Zustand (`pushall`). Er sendet nichts, was die Befehlsverifizierung von Bambu braucht. Ein Drucker mit ausgeschaltetem Developer Mode beantwortet eine solche mit HMS 0500-0500-0001-0007 auf seinem Bildschirm. Ist diese Meldung gelistet, sagt Notice das in einfachen Worten. Sie sagt, LAN Only und Developer Mode einzuschalten. Ist Developer Mode schon an, sagt sie, den Drucker neu zu starten, um die Meldung zu löschen. Einen Druck zu starten (ein FTPS-Upload und `project_file`) ist der nächste Schritt und noch nicht in diesem Treiber.
 
 ### Shelly
 

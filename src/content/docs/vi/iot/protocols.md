@@ -17,7 +17,7 @@ Danh sách giao thức gốc đến từ các trình điều khiển được bi
 
 ## HotLoop có phải gateway PLC cho nhiều hơn Modbus không?
 
-Có. HotLoop đi kèm hai mươi mốt trình điều khiển gốc, gồm OPC UA, Modbus TCP và RTU, MQTT và Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP và SNMP. Mỗi trình điều khiển liệt kê những gì nó đã được kiểm thử. Là một cổng PLC, nó là cổng Modbus TCP, cổng OPC UA, cổng MQTT Sparkplug B và cổng Siemens S7 trong một chương trình.
+Có. HotLoop đi kèm hai mươi mốt trình điều khiển gốc. Chúng gồm OPC UA, Modbus TCP và RTU, MQTT và Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP và SNMP. Mỗi trình điều khiển liệt kê những gì nó đã được kiểm thử. Là một cổng PLC, nó là cổng Modbus TCP, cổng OPC UA, cổng MQTT Sparkplug B và cổng Siemens S7 trong một chương trình.
 
 ## Trình điều khiển gốc
 
@@ -461,9 +461,33 @@ Một số thực được đọc như chính nó, một số nguyên hoặc boo
 
 ### Máy in Bambu Lab
 
-Một máy in Bambu Lab X1, P1, A1 hoặc H2 được nói chuyện trực tiếp qua MQTT cục bộ của chính nó, không có đám mây và không có broker của chúng tôi ở giữa. Thêm một thiết bị với giao thức `bambu`, địa chỉ của máy in, và `{"serial":"<serial number>","accessCode":"<LAN access code from the printer's screen>"}`. Trình điều khiển kết nối tới cổng 8883 với tên `bblp`, kiểm tra chứng chỉ của máy in với CA của Bambu và lấy serial làm tên máy chủ, hỏi toàn bộ trạng thái một lần, và giữ một bản gộp của mọi báo cáo, nên báo cáo từng phần của P1 và báo cáo đầy đủ của X1 đọc giống nhau. Các tag tự thêm vào: State (0 nghỉ, 1 chuẩn bị hoặc đang in, 2 tạm dừng, 3 thất bại, 4 hoàn tất, kèm từ riêng của máy in), Tool0Temp và Tool0Target, BedTemp và BedTarget, ChamberTemp, Progress, Layer và LayerTotal, PrintTimeLeft (phút), File, SpeedLevel, ba quạt, WifiSignal, ErrorCode, HmsList, AmsActiveTray, DeveloperMode (từ trường `fun` của chính máy in), Notice (các thông báo HMS của máy in bằng lời dễ hiểu) và Job (tên công việc, hoặc "No job"), và với mỗi bộ AMS mà máy in báo cáo, và mỗi khe nó có, một tag Filament nói bằng lời bên trong có gì ("PLA, red", hoặc "Empty") bên cạnh vật liệu thô, màu và phần trăm còn lại, và với mỗi bộ AMS mà máy in báo cáo là độ ẩm, nhiệt độ và Type, Color và Remain của từng khe. Tên trạng thái khớp với collector máy in của dashboard EmberNET, nên một thẻ Glass dùng được cho cả hai.
+HotLoop nói chuyện với máy in Bambu Lab X1, P1, A1 hoặc H2 qua MQTT cục bộ của chính máy in. Không có đám mây và không có broker của chúng tôi ở giữa. Thêm một thiết bị với giao thức `bambu`, địa chỉ của máy in, và `{"serial":"<serial number>","accessCode":"<LAN access code from the printer's screen>"}`.
 
-Thông báo cấp phép của Bambu nói rằng các bản đẩy trạng thái không cần cấp phép, còn bắt đầu in, chuyển động, nhiệt độ, quạt và cài đặt AMS thì cần, trừ khi máy in ở chế độ LAN Only với Developer Mode bật. Các tag điều khiển là JobControl (pause, resume, stop), NozzleSet (0 đến 300), BedSet (0 đến 120), SpeedSet (1 đến 4) và LightSet (đèn buồng). Chúng chỉ đọc cho đến khi một người kích hoạt, chúng đi qua cổng ghi như mọi tag, và mỗi cái chờ câu trả lời của chính máy in. G-code cho một nhiệt độ được dựng từ một số đã kiểm tra: không tag nào nhận G-code từ con người. Khi máy in được kết nối, trình điều khiển gửi một yêu cầu, cho toàn bộ trạng thái (`pushall`), và không gửi gì cần xác minh lệnh của Bambu; máy in tắt Developer Mode trả lời lệnh như vậy bằng HMS 0500-0500-0001-0007 trên màn hình của nó. Nếu thông báo đó nằm trong danh sách, Notice nói điều đó bằng lời dễ hiểu và bảo bật LAN Only và Developer Mode, hoặc, khi Developer Mode đã bật, khởi động lại máy in để xóa nó. Bắt đầu một lần in (tải lên FTPS và `project_file`) là bước kế tiếp và chưa có trong trình điều khiển này.
+Trình điều khiển kết nối tới cổng 8883 với tên `bblp`. Nó kiểm tra chứng chỉ của máy in với CA của Bambu, lấy serial làm tên máy chủ. Nó hỏi toàn bộ trạng thái một lần và giữ một bản gộp của mọi báo cáo. Nhờ vậy báo cáo từng phần của P1 và báo cáo đầy đủ của X1 đọc giống nhau.
+
+Các tag tự thêm vào:
+
+- State: 0 nghỉ, 1 chuẩn bị hoặc đang in, 2 tạm dừng, 3 thất bại, 4 hoàn tất. Từ riêng của máy in nằm bên cạnh.
+- Tool0Temp và Tool0Target, BedTemp và BedTarget, ChamberTemp.
+- Progress, Layer, LayerTotal, PrintTimeLeft (phút), File và SpeedLevel.
+- Ba quạt, WifiSignal, ErrorCode, HmsList và AmsActiveTray.
+- DeveloperMode, từ trường `fun` của chính máy in.
+- Notice: các thông báo HMS của máy in bằng lời dễ hiểu.
+- Job: tên công việc, hoặc "No job".
+- Filament nói bằng lời bên trong một khe AMS có gì, như "PLA, red" hoặc "Empty". Bạn nhận một tag cho mỗi khe máy in báo cáo.
+- Type, Color và Remain cho mỗi khe, cùng độ ẩm và nhiệt độ cho mỗi bộ AMS.
+
+Tên trạng thái khớp với collector máy in của dashboard EmberNET, nên một thẻ Glass dùng được cho cả hai.
+
+Thông báo cấp phép của Bambu nói các bản đẩy trạng thái không cần cấp phép. Bắt đầu in, chuyển động, nhiệt độ, quạt và cài đặt AMS thì cần. Ngoại lệ là máy in ở chế độ LAN Only với Developer Mode bật. Các tag điều khiển là:
+
+- JobControl: pause, resume hoặc stop.
+- NozzleSet: 0 đến 300.
+- BedSet: 0 đến 120.
+- SpeedSet: 1 đến 4.
+- LightSet: đèn buồng.
+
+Chúng chỉ đọc cho đến khi một người kích hoạt. Chúng đi qua cổng ghi như mọi tag, và mỗi cái chờ máy in trả lời. G-code cho một nhiệt độ được dựng từ một số đã kiểm tra: không tag nào nhận G-code từ con người. Khi máy in kết nối, trình điều khiển gửi một yêu cầu, cho toàn bộ trạng thái (`pushall`). Nó không gửi gì cần xác minh lệnh của Bambu. Máy in tắt Developer Mode trả lời lệnh như vậy bằng HMS 0500-0500-0001-0007 trên màn hình. Khi thông báo đó nằm trong danh sách, Notice nói bằng lời dễ hiểu. Nó bảo bật LAN Only và Developer Mode. Khi Developer Mode đã bật, nó bảo khởi động lại máy in để xóa thông báo. Bắt đầu một lần in (tải lên FTPS và `project_file`) là bước kế tiếp và chưa có trong trình điều khiển này.
 
 ### Shelly
 
