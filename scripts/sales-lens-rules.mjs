@@ -535,7 +535,7 @@ Bring EtherNet/IP tags into the same namespace as Modbus, OPC UA and MQTT. [Set 
 
 ## Is HotLoop a PLC gateway for more than Modbus?
 
-Yes. HotLoop ships twenty-one native drivers, including OPC UA, Modbus TCP and RTU, MQTT and Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP and SNMP. Each driver lists what it was tested against. As a PLC gateway it is a Modbus TCP gateway, an OPC UA gateway, an MQTT Sparkplug B gateway and a Siemens S7 gateway in one program.
+Yes. HotLoop ships twenty-one native drivers. They include OPC UA, Modbus TCP and RTU, MQTT and Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP and SNMP. Each driver lists what it was tested against. As a PLC gateway it is a Modbus TCP gateway, an OPC UA gateway, an MQTT Sparkplug B gateway and a Siemens S7 gateway in one program.
 
 ## Native drivers`] });
 
