@@ -3,10 +3,6 @@ title: "Git, miljøer og beskyttede instanser"
 description: "Hold en prosjekts workflows i et Git-repo, kall en instans utvikling eller produksjon, og la produksjon endres bare ved å hente."
 ---
 
-:::note[Dekker også det som kommer]
-Noe av denne siden er nyere enn HotLoop Cascade 1.9.5, så [utgivelsesnotatene](/nb/releases/) sier hva installasjonen din inneholder.
-:::
-
 Et prosjekts workflows kan ligge i et Git-repo. Du bygger på en utviklingsinstans og pusher, og en produksjonsinstans henter de samme workflowene. Dermed har hver endring i det som kjører på linjen en forfatter, en melding og en commit du kan gå gjennom. En produksjonsinstans kan beskyttes, og da endres workflowene ikke på noen annen måte.
 
 ## Koble til et prosjekt

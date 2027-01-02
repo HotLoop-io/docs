@@ -204,11 +204,18 @@ Body tools take a `body`, the same JSON the REST API takes. `describe_tool_body`
 
 Ten routes turn a key away themselves, because they want a person signed in, and the MCP server says so. They do these things:
 
-- Make an API key, a service account key or a SCIM token. - Add, change and delete an external secret provider. - Add, change and delete a log destination. - Set a person's own password.
+- Make an API key, a service account key or a SCIM token.
+- Add, change and delete an external secret provider.
+- Add, change and delete a log destination.
+- Set a person's own password.
 
 A key that can mint keys, or change where the audit log is sent, is a leaked key that keeps itself alive. Each of those is one tool that would only ever answer "not allowed", so none is offered. Everything beside them is a tool. Tools do these things:
 
-- List the log destinations, the secret providers and the SCIM tokens. - Revoke a SCIM token. - Test a provider or a destination. - List and revoke keys. - Open a workflow's test webhook. Another starts an OAuth2 sign-in and hands back the address a person then opens. A key can revoke itself, which is what a leaked key's holder should be able to do first.
+- List the log destinations, the secret providers and the SCIM tokens.
+- Revoke a SCIM token.
+- Test a provider or a destination.
+- List and revoke keys.
+- Open a workflow's test webhook. Another starts an OAuth2 sign-in and hands back the address a person then opens. A key can revoke itself, which is what a leaked key's holder should be able to do first.
 
 `/api/v1/openapi.json` is not a tool: `describe_tool_body` gives the bodies.
 
@@ -255,7 +262,10 @@ In the step's **MCP servers** setting, each server is an entry:
     "mcp:plant": "<the MCP server credential>"
 ```
 
-- `name` is how the server is called in the step. Its tools reach the model as `plant__read_tag`. The prefix is the server's name, two underscores, and the tool's name. Two servers can therefore have a tool of the same name, and a model can tell them apart. The server itself is the credential in the `mcp:plant` slot. A step with an entry and no credential for it doesn't save. - `tools` is `all`, or a list of the tool names the agent can use. A tool that isn't chosen isn't offered. A model that asks for it anyway is told there is no such tool, and the server is never asked. The editor lists what the server offers now. The **Refresh** button connects and asks again, and each tool has a checkbox. The same list is `POST /api/v1/credentials/{credential}/mcp-tools`, and it is also the `list_mcp_tools` tool of Cascade's own server. A server's tools are read every time the step runs. A tool the server added shows up with `all`, and one it removed stops being offered. - `approve` is `none` (the default), `all`, `writes`, or a list of tool names. `writes` means every tool the server doesn't mark read only. That is how a server says a tool changes something. A server can be wrong about that, which is why it is your setting and not the server's. - An agent is offered at most 128 tools, workflows and servers together, and up to 8 servers. A model handed hundreds of tools picks worse. Every one is paid for on every turn. Choose the tools it needs instead of `all` for a big server.
+- `name` is how the server is called in the step. Its tools reach the model as `plant__read_tag`. The prefix is the server's name, two underscores, and the tool's name. Two servers can therefore have a tool of the same name, and a model can tell them apart. The server itself is the credential in the `mcp:plant` slot. A step with an entry and no credential for it doesn't save.
+- `tools` is `all`, or a list of the tool names the agent can use. A tool that isn't chosen isn't offered. A model that asks for it anyway is told there is no such tool, and the server is never asked. The editor lists what the server offers now. The **Refresh** button connects and asks again, and each tool has a checkbox. The same list is `POST /api/v1/credentials/{credential}/mcp-tools`, and it is also the `list_mcp_tools` tool of Cascade's own server. A server's tools are read every time the step runs. A tool the server added shows up with `all`, and one it removed stops being offered.
+- `approve` is `none` (the default), `all`, `writes`, or a list of tool names. `writes` means every tool the server doesn't mark read only. That is how a server says a tool changes something. A server can be wrong about that, which is why it is your setting and not the server's.
+- An agent is offered at most 128 tools, workflows and servers together, and up to 8 servers. A model handed hundreds of tools picks worse. Every one is paid for on every turn. Choose the tools it needs instead of `all` for a big server.
 
 ### Approvals
 

@@ -4,7 +4,7 @@ description: "Hỏi một mô hình bạn tự chạy hoặc có khóa, hoặc �
 ---
 
 :::note[Sắp có gì nữa]
-Một phần của trang này mới hơn HotLoop Cascade 1.9.5, nên [ghi chú phát hành](/vi/releases/) cho biết bản cài của bạn có gì.
+Một phần của trang này mới hơn HotLoop Cascade 1.9.7, nên [ghi chú phát hành](/vi/releases/) cho biết bản cài của bạn có gì.
 :::
 
 Hai bước hỏi một mô hình ngôn ngữ. **AI: ask a model** (`ai.chat`) nhận một câu trả lời, còn **AI: run an agent** (`ai.agent`) làm việc hướng tới một mục tiêu. Công cụ của tác tử là các quy trình khác của bạn và công cụ của các máy chủ MCP bên ngoài.

@@ -6,7 +6,7 @@ editUrl: false
 ---
 
 :::note[Covers what is coming]
-This page is partly newer than HotLoop Cascade 1.9.5, so the [release notes](/releases/) say what your install holds.
+This page is partly newer than HotLoop Cascade 1.9.7, so the [release notes](/releases/) say what your install holds.
 :::
 
 Two steps ask a language model. **AI: ask a model** (`ai.chat`) gets one answer, while **AI: run an agent** (`ai.agent`) works toward a goal. An agent's tools are your other workflows and the tools of outside MCP servers.

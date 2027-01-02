@@ -56,7 +56,8 @@ HotLoop은 다음 데이터베이스에 씁니다.
 
 **보낼 수 없는 것을 소리 내어 말합니다.** 따라잡을 수 없는 것이 두 가지 있으며, 둘 다 몇 개인지와 언제인지와 함께 시스템 로그에 남습니다.
 
-- 타깃이 돌아올 때까지 HotLoop 자체의 보존 기간보다 오래된 판독값. HotLoop에서도 사라졌으며 로그에 정확한 범위가 남습니다. - 타깃의 데이터베이스가 아예 거부하는 판독값. 예를 들면 열에 담을 수 없는 값이나 누군가 테이블에 건 체크 제약입니다. HotLoop은 데이터베이스가 받지 않는 판독값을 찾을 때까지 배치를 나눕니다. 불량 판독값 하나가 나머지를 막는 일은 없으며 HotLoop은 그것들을 거부된 것으로 집계합니다. 데이터베이스가 담을 수 없는 태그는 폴링할 때마다 거부되므로 이 알림은 분당 한 번까지만 나갑니다.
+- 타깃이 돌아올 때까지 HotLoop 자체의 보존 기간보다 오래된 판독값. HotLoop에서도 사라졌으며 로그에 정확한 범위가 남습니다.
+- 타깃의 데이터베이스가 아예 거부하는 판독값. 예를 들면 열에 담을 수 없는 값이나 누군가 테이블에 건 체크 제약입니다. HotLoop은 데이터베이스가 받지 않는 판독값을 찾을 때까지 배치를 나눕니다. 불량 판독값 하나가 나머지를 막는 일은 없으며 HotLoop은 그것들을 거부된 것으로 집계합니다. 데이터베이스가 담을 수 없는 태그는 폴링할 때마다 거부되므로 이 알림은 분당 한 번까지만 나갑니다.
 
 HotLoop을 아예 들이지 않는 데이터베이스는 **멈춤**이며 결코 "거부"가 아닙니다. 잘못된 비밀번호, 삽입 권한 없음, 열이 빠진 테이블이 여기에 해당합니다. 판독값은 기다리고, 누군가 고치는 순간 도착합니다. HotLoop이 판독값을 포기하는 것은 거부의 이유가 그 판독값 자체에 있을 때뿐입니다.
 
@@ -92,7 +93,12 @@ Settings 카드는 같은 것을 실시간으로 보여 줍니다. 상태(`writi
  "username":"hotloop","password":"...","useTls":true}
 ```
 
-- 포트 기본값은 5432이고 테이블은 `hotloop_history`입니다. 테이블에는 스키마를 붙일 수 있으며(`history.hotloop`), 스키마는 존재해야 합니다. - 데이터베이스에 TimescaleDB 확장이 있으면 HotLoop이 만드는 테이블은 `ts`의 하이퍼테이블이 됩니다. 하이퍼테이블로 만들지 못해도 테이블은 일반 테이블로 남아 모든 판독값을 받고, 시스템 로그에 이유가 남습니다. - 로그인에는 연결, 처음 한 번의 테이블 생성, 삽입이 필요합니다. 위의 여섯 열로 직접 테이블을 만들 수도 있습니다. 로그인에는 그 이상이 필요 없습니다. 테이블을 읽을 수는 있어도 삽입할 수 없는 로그인은 멈춘 타깃입니다. 판독값을 거부하는 타깃이 아닙니다. - `useTls`는 서버 인증서를 확인하고(`sslmode=verify-full`), `insecureSkipVerify`는 확인 없이 암호화합니다(`sslmode=require`). `useTls`가 없으면 연결은 암호화되지 않습니다(`sslmode=disable`). - NaN과 무한대는 그대로 들어갑니다. `double precision`이 담을 수 있기 때문입니다. - 문장은 준비되지 않으므로, 데이터베이스 앞에 트랜잭션 모드의 PgBouncer가 있어도 괜찮습니다.
+- 포트 기본값은 5432이고 테이블은 `hotloop_history`입니다. 테이블에는 스키마를 붙일 수 있으며(`history.hotloop`), 스키마는 존재해야 합니다.
+- 데이터베이스에 TimescaleDB 확장이 있으면 HotLoop이 만드는 테이블은 `ts`의 하이퍼테이블이 됩니다. 하이퍼테이블로 만들지 못해도 테이블은 일반 테이블로 남아 모든 판독값을 받고, 시스템 로그에 이유가 남습니다.
+- 로그인에는 연결, 처음 한 번의 테이블 생성, 삽입이 필요합니다. 위의 여섯 열로 직접 테이블을 만들 수도 있습니다. 로그인에는 그 이상이 필요 없습니다. 테이블을 읽을 수는 있어도 삽입할 수 없는 로그인은 멈춘 타깃입니다. 판독값을 거부하는 타깃이 아닙니다.
+- `useTls`는 서버 인증서를 확인하고(`sslmode=verify-full`), `insecureSkipVerify`는 확인 없이 암호화합니다(`sslmode=require`). `useTls`가 없으면 연결은 암호화되지 않습니다(`sslmode=disable`).
+- NaN과 무한대는 그대로 들어갑니다. `double precision`이 담을 수 있기 때문입니다.
+- 문장은 준비되지 않으므로, 데이터베이스 앞에 트랜잭션 모드의 PgBouncer가 있어도 괜찮습니다.
 
 직접 테이블을 만들고 싶다면 다음과 같습니다.
 
@@ -115,7 +121,13 @@ CREATE TABLE hotloop_history (
  "username":"hotloop","password":"...","useTls":true}
 ```
 
-- 포트 기본값은 1433이고 테이블은 `dbo` 스키마의 `hotloop_history`입니다. 앞에 스키마를 붙인 이름(`history.hotloop`)은 그대로 쓰이며, 스키마는 존재해야 합니다. - 데이터베이스는 존재해야 합니다. HotLoop이 만드는 것은 테이블이지 데이터베이스가 아니기 때문입니다. - HotLoop이 만드는 테이블은 `ts`가 `datetime2(6)`, 이름이 `nvarchar`입니다. `value`는 `float`, `string_val`은 `nvarchar(max)`이며, 기본 키는 `(device_id, tag_name, ts)`입니다. 이 키 때문에 태그 이름은 최대 380자입니다. 더 긴 이름은 HotLoop이 판독값으로 거부하고 그렇게 알립니다. 클러스터형 키는 900바이트까지이기 때문입니다. - 로그인에는 연결, 처음 한 번의 테이블 생성, 삽입이 필요합니다. 그 여섯 열로 직접 테이블을 만들 수도 있습니다. 테이블을 읽을 수는 있어도 삽입할 수 없는 로그인은 멈춘 타깃이며, 판독값을 거부하는 타깃이 아닙니다. - **NaN과 무한대는 시각과 품질과 함께, 숫자 없이 들어갑니다.** SQL Server의 `float`은 담을 수 없으므로 판독값은 있고 `value`는 NULL입니다. - SQL Server는 로그인 자체를 암호화하므로 비밀번호가 평문으로 오가지 않습니다. `useTls`는 판독값도 암호화하고 서버 인증서를 확인합니다. `insecureSkipVerify`는 확인 없이 암호화합니다. - 이미 있는 판독값은 건너뛰므로, 두 번 보내도 한 행입니다.
+- 포트 기본값은 1433이고 테이블은 `dbo` 스키마의 `hotloop_history`입니다. 앞에 스키마를 붙인 이름(`history.hotloop`)은 그대로 쓰이며, 스키마는 존재해야 합니다.
+- 데이터베이스는 존재해야 합니다. HotLoop이 만드는 것은 테이블이지 데이터베이스가 아니기 때문입니다.
+- HotLoop이 만드는 테이블은 `ts`가 `datetime2(6)`, 이름이 `nvarchar`입니다. `value`는 `float`, `string_val`은 `nvarchar(max)`이며, 기본 키는 `(device_id, tag_name, ts)`입니다. 이 키 때문에 태그 이름은 최대 380자입니다. 더 긴 이름은 HotLoop이 판독값으로 거부하고 그렇게 알립니다. 클러스터형 키는 900바이트까지이기 때문입니다.
+- 로그인에는 연결, 처음 한 번의 테이블 생성, 삽입이 필요합니다. 그 여섯 열로 직접 테이블을 만들 수도 있습니다. 테이블을 읽을 수는 있어도 삽입할 수 없는 로그인은 멈춘 타깃이며, 판독값을 거부하는 타깃이 아닙니다.
+- **NaN과 무한대는 시각과 품질과 함께, 숫자 없이 들어갑니다.** SQL Server의 `float`은 담을 수 없으므로 판독값은 있고 `value`는 NULL입니다.
+- SQL Server는 로그인 자체를 암호화하므로 비밀번호가 평문으로 오가지 않습니다. `useTls`는 판독값도 암호화하고 서버 인증서를 확인합니다. `insecureSkipVerify`는 확인 없이 암호화합니다.
+- 이미 있는 판독값은 건너뛰므로, 두 번 보내도 한 행입니다.
 
 직접 테이블을 만들고 싶다면 다음과 같습니다.
 
@@ -140,7 +152,12 @@ CREATE TABLE dbo.hotloop_history (
 
 한 가지 종류가 둘 다 다룹니다. 같은 프로토콜을 쓰고 여기서는 같은 문장을 받으며, 둘 다 테스트 스위트에서 실행됩니다.
 
-- 포트 기본값은 3306이고 테이블은 `hotloop_history`입니다. 앞에 데이터베이스를 붙인 이름(`other.hotloop`)은 그대로 쓰입니다. 데이터베이스는 존재해야 합니다. HotLoop이 만드는 것은 테이블이지 데이터베이스가 아니기 때문입니다. - HotLoop이 만드는 테이블은 InnoDB입니다. `ts`는 UTC의 `DATETIME(6)`, `value`는 `DOUBLE`, `string_val`은 `LONGTEXT`이고, 기본 키는 `(device_id, tag_name, ts)`입니다. 이름은 `utf8mb4_bin`입니다. HotLoop의 태그 이름은 대소문자를 구분하는데 서버의 기본 콜레이션은 구분하지 않아 `Temp`와 `TEMP`가 하나의 키가 되기 때문입니다. 이 키 때문에 태그 이름은 최대 512자입니다. 더 긴 이름은 HotLoop이 판독값으로 거부하고 그렇게 알립니다. - **테이블이 있으면 필요한 권한은 INSERT뿐입니다.** HotLoop이 테이블을 만들게 하려면 처음 한 번 CREATE를 더하십시오. HotLoop은 테이블을 읽지 않고, UPDATE까지 요구하게 될 `ON DUPLICATE KEY UPDATE`도 쓰지 않습니다. 이미 있는 판독값은 기본 키 중복이며 HotLoop이 건너뜁니다. - **NaN과 무한대는 시각과 품질과 함께, 숫자 없이 들어갑니다.** `DOUBLE`은 담을 수 없으므로 `value`는 NULL입니다. - 누군가 추가한 다른 고유 인덱스에서의 중복은 같은 판독값이 아닙니다. HotLoop은 체크 제약처럼 그것을 거부하고 그렇게 알립니다. - `useTls`는 암호화하고 서버 인증서를 확인하며, `insecureSkipVerify`는 확인 없이 암호화합니다. `useTls`가 없어도 비밀번호는 평문으로 오가지 않습니다. MySQL 8의 기본 로그인은 서버의 키로 암호화해 보냅니다. 다만 중간의 누군가가 그 키를 바꿔치기할 수 있으므로, 공장 자체 회선이 아닌 곳에는 `useTls`를 지정하십시오.
+- 포트 기본값은 3306이고 테이블은 `hotloop_history`입니다. 앞에 데이터베이스를 붙인 이름(`other.hotloop`)은 그대로 쓰입니다. 데이터베이스는 존재해야 합니다. HotLoop이 만드는 것은 테이블이지 데이터베이스가 아니기 때문입니다.
+- HotLoop이 만드는 테이블은 InnoDB입니다. `ts`는 UTC의 `DATETIME(6)`, `value`는 `DOUBLE`, `string_val`은 `LONGTEXT`이고, 기본 키는 `(device_id, tag_name, ts)`입니다. 이름은 `utf8mb4_bin`입니다. HotLoop의 태그 이름은 대소문자를 구분하는데 서버의 기본 콜레이션은 구분하지 않아 `Temp`와 `TEMP`가 하나의 키가 되기 때문입니다. 이 키 때문에 태그 이름은 최대 512자입니다. 더 긴 이름은 HotLoop이 판독값으로 거부하고 그렇게 알립니다.
+- **테이블이 있으면 필요한 권한은 INSERT뿐입니다.** HotLoop이 테이블을 만들게 하려면 처음 한 번 CREATE를 더하십시오. HotLoop은 테이블을 읽지 않고, UPDATE까지 요구하게 될 `ON DUPLICATE KEY UPDATE`도 쓰지 않습니다. 이미 있는 판독값은 기본 키 중복이며 HotLoop이 건너뜁니다.
+- **NaN과 무한대는 시각과 품질과 함께, 숫자 없이 들어갑니다.** `DOUBLE`은 담을 수 없으므로 `value`는 NULL입니다.
+- 누군가 추가한 다른 고유 인덱스에서의 중복은 같은 판독값이 아닙니다. HotLoop은 체크 제약처럼 그것을 거부하고 그렇게 알립니다.
+- `useTls`는 암호화하고 서버 인증서를 확인하며, `insecureSkipVerify`는 확인 없이 암호화합니다. `useTls`가 없어도 비밀번호는 평문으로 오가지 않습니다. MySQL 8의 기본 로그인은 서버의 키로 암호화해 보냅니다. 다만 중간의 누군가가 그 키를 바꿔치기할 수 있으므로, 공장 자체 회선이 아닌 곳에는 `useTls`를 지정하십시오.
 
 직접 테이블을 만들고 싶다면 다음과 같습니다.
 
@@ -165,7 +182,15 @@ CREATE TABLE hotloop_history (
 
 하나의 타깃이 InfluxDB 2와 InfluxDB 3에 일반 HTTP(`/api/v2/write`, 라인 프로토콜, 마이크로초 타임스탬프)로 말합니다. 둘 다 여기에 답하므로 고정할 드라이버도, 고를 것도 없습니다.
 
-- 포트 기본값은 8086이며 InfluxDB 2의 것입니다. InfluxDB 3은 바꾸지 않으면 8181에서 듣기 때문에 포트를 지정하십시오. - `database`는 버킷입니다. `org`는 InfluxDB 2의 조직이며 InfluxDB 2에는 필요합니다. 없으면 모든 쓰기가 그렇게 알리는 400이 되고, 타깃은 그 메시지와 함께 멈춥니다. InfluxDB 3에는 조직이 없으므로 생략하십시오. - `password`는 API 토큰이며, 버킷(InfluxDB 2) 또는 데이터베이스(InfluxDB 3)에 대한 쓰기 권한이 필요합니다. HotLoop은 버킷을 만들지 않습니다. 없는 버킷은 404이며, 판독값 거부가 아니라 타깃이 멈춘 것입니다. InfluxDB 3은 쓰기가 오면 데이터베이스를 만듭니다. - `table`은 측정 이름이며 달리 말하지 않으면 `hotloop_history`입니다. - 판독값 하나는 포인트 하나입니다. 장치와 태그는 태그이므로 HotLoop의 태그 하나가 시리즈 하나가 됩니다. 숫자(`value`) 또는 텍스트(`string_val`)와 품질(`quality`)은 필드입니다. 같은 판독값을 두 번 보내면 스스로를 덮어씁니다. - **NaN과 무한대는 시각과 품질과 함께, `value` 필드 없이 들어갑니다.** 라인 프로토콜로는 쓸 수 없기 때문입니다. - InfluxDB는 필드의 유형을 영구히 유지합니다(2에서는 샤드별, 3에서는 열별). 다른 무언가가 이미 `string_val`에 숫자를, 또는 `value`에 텍스트를 썼다고 합시다. 그러면 다른 종류의 HotLoop 판독값은 거부되고, 집계되고, 시스템 로그에 이름이 나옵니다. 나머지는 들어갑니다. - 401 또는 403은 거부가 아니라 타깃이 멈춘 것입니다. HotLoop이 모르는 토큰이거나 쓸 수 없는 토큰이라는 뜻입니다. HotLoop은 아무것도 버리지 않으며, 토큰이 맞는 순간 판독값이 들어갑니다. - `useTls`는 `https`로 바꾸고 인증서를 확인하며, `insecureSkipVerify`는 확인하지 않습니다.
+- 포트 기본값은 8086이며 InfluxDB 2의 것입니다. InfluxDB 3은 바꾸지 않으면 8181에서 듣기 때문에 포트를 지정하십시오.
+- `database`는 버킷입니다. `org`는 InfluxDB 2의 조직이며 InfluxDB 2에는 필요합니다. 없으면 모든 쓰기가 그렇게 알리는 400이 되고, 타깃은 그 메시지와 함께 멈춥니다. InfluxDB 3에는 조직이 없으므로 생략하십시오.
+- `password`는 API 토큰이며, 버킷(InfluxDB 2) 또는 데이터베이스(InfluxDB 3)에 대한 쓰기 권한이 필요합니다. HotLoop은 버킷을 만들지 않습니다. 없는 버킷은 404이며, 판독값 거부가 아니라 타깃이 멈춘 것입니다. InfluxDB 3은 쓰기가 오면 데이터베이스를 만듭니다.
+- `table`은 측정 이름이며 달리 말하지 않으면 `hotloop_history`입니다.
+- 판독값 하나는 포인트 하나입니다. 장치와 태그는 태그이므로 HotLoop의 태그 하나가 시리즈 하나가 됩니다. 숫자(`value`) 또는 텍스트(`string_val`)와 품질(`quality`)은 필드입니다. 같은 판독값을 두 번 보내면 스스로를 덮어씁니다.
+- **NaN과 무한대는 시각과 품질과 함께, `value` 필드 없이 들어갑니다.** 라인 프로토콜로는 쓸 수 없기 때문입니다.
+- InfluxDB는 필드의 유형을 영구히 유지합니다(2에서는 샤드별, 3에서는 열별). 다른 무언가가 이미 `string_val`에 숫자를, 또는 `value`에 텍스트를 썼다고 합시다. 그러면 다른 종류의 HotLoop 판독값은 거부되고, 집계되고, 시스템 로그에 이름이 나옵니다. 나머지는 들어갑니다.
+- 401 또는 403은 거부가 아니라 타깃이 멈춘 것입니다. HotLoop이 모르는 토큰이거나 쓸 수 없는 토큰이라는 뜻입니다. HotLoop은 아무것도 버리지 않으며, 토큰이 맞는 순간 판독값이 들어갑니다.
+- `useTls`는 `https`로 바꾸고 인증서를 확인하며, `insecureSkipVerify`는 확인하지 않습니다.
 
 ### 차트에서
 
@@ -183,7 +208,12 @@ Kafka 타깃은 데이터베이스가 아니라 스트림입니다. 히스토리
  "options":{"sasl":"scram-sha-512","caCert":"-----BEGIN CERTIFICATE-----...","eventsTopic":"hotloop.events"}}
 ```
 
-- `address`는 쉼표로 구분한 브로커 목록이며, 달리 말하지 않으면 포트는 9092입니다. 브로커가 나머지 위치를 알려 주므로 출발점은 하나로 충분합니다. - `table`은 판독값 토픽입니다(달리 말하지 않으면 `hotloop.tags`). `options.eventsTopic`은 이벤트 토픽입니다. 양식에서 타깃을 추가하거나 API 호출에서 생략하면 `hotloop.events`입니다. 비우면 이벤트가 없습니다. 둘은 같은 토픽일 수 없습니다. - 토픽이 없으면 HotLoop이 만듭니다. 파티션과 복제는 브로커 자체의 기본값입니다. 토픽을 만들 수 없는 로그인은 브로커의 이유와 함께 멈춘 타깃입니다. 만들 수 없다면 토픽을 먼저 만드십시오. - `options.sasl`은 `scram-sha-512`, `scram-sha-256`, `plain` 중 하나이며 `username`과 `password`가 따릅니다. PLAIN은 비밀번호를 그대로 보내므로 HotLoop은 `useTls` 없이는 거부합니다. 브로커가 거절한 로그인은 **멈춤**이며 상태에 "the broker refused the login"이 나옵니다. 결코 "판독값 거부"가 아닙니다. - `useTls`는 브로커의 인증서를 확인하며, 자체 CA의 인증서는 `options.caCert`에 PEM으로 넣습니다. `insecureSkipVerify`는 확인 없이 암호화합니다. - 상호 TLS, Kerberos, OAuth, 스키마 레지스트리는 아래 절에서 같은 방식으로 설정합니다.
+- `address`는 쉼표로 구분한 브로커 목록이며, 달리 말하지 않으면 포트는 9092입니다. 브로커가 나머지 위치를 알려 주므로 출발점은 하나로 충분합니다.
+- `table`은 판독값 토픽입니다(달리 말하지 않으면 `hotloop.tags`). `options.eventsTopic`은 이벤트 토픽입니다. 양식에서 타깃을 추가하거나 API 호출에서 생략하면 `hotloop.events`입니다. 비우면 이벤트가 없습니다. 둘은 같은 토픽일 수 없습니다.
+- 토픽이 없으면 HotLoop이 만듭니다. 파티션과 복제는 브로커 자체의 기본값입니다. 토픽을 만들 수 없는 로그인은 브로커의 이유와 함께 멈춘 타깃입니다. 만들 수 없다면 토픽을 먼저 만드십시오.
+- `options.sasl`은 `scram-sha-512`, `scram-sha-256`, `plain` 중 하나이며 `username`과 `password`가 따릅니다. PLAIN은 비밀번호를 그대로 보내므로 HotLoop은 `useTls` 없이는 거부합니다. 브로커가 거절한 로그인은 **멈춤**이며 상태에 "the broker refused the login"이 나옵니다. 결코 "판독값 거부"가 아닙니다.
+- `useTls`는 브로커의 인증서를 확인하며, 자체 CA의 인증서는 `options.caCert`에 PEM으로 넣습니다. `insecureSkipVerify`는 확인 없이 암호화합니다.
+- 상호 TLS, Kerberos, OAuth, 스키마 레지스트리는 아래 절에서 같은 방식으로 설정합니다.
 
 ### 로그인
 
@@ -217,7 +247,10 @@ Kafka 타깃은 데이터베이스가 아니라 스트림입니다. 히스토리
 
 `options.registryUrl`을 지정하면 레코드가 Confluent의 직렬화기가 쓰는 방식 그대로 스키마를 번호로 담아, Confluent 자체 컨슈머, ksqlDB, Flink, Spark, kcat이 우리 코드 없이 읽습니다. Confluent의 REST API를 쓰는 모든 레지스트리와 동작합니다. Confluent Schema Registry, Apicurio Registry(`/apis/ccompat/v7` 주소), Karapace, Redpanda의 레지스트리가 그렇습니다.
 
-- `options.registryFormat`은 `avro`(레지스트리 URL이 있으면 기본값), `json`(JSON Schema), `protobuf` 중 하나입니다. - `options.registryUser`와 `secrets.registryPassword`는 레지스트리에 있다면 그 기본 로그인입니다. - HotLoop은 타깃이 연결할 때마다 스키마를 `<topic>-value`(레지스트리의 기본 서브젝트 이름)로 등록합니다. 레지스트리가 이미 가진 것을 등록하는 것은 아무 일도 하지 않습니다. 서브젝트가 이것과 충돌하는 스키마를 가지면 타깃은 레지스트리의 말과 함께 **멈춤**입니다. 아무도 읽을 수 없는 레코드는 쓰지 않습니다. - `https`에서는 타깃의 `caCert`와 `insecureSkipVerify`가 레지스트리에도 적용됩니다.
+- `options.registryFormat`은 `avro`(레지스트리 URL이 있으면 기본값), `json`(JSON Schema), `protobuf` 중 하나입니다.
+- `options.registryUser`와 `secrets.registryPassword`는 레지스트리에 있다면 그 기본 로그인입니다.
+- HotLoop은 타깃이 연결할 때마다 스키마를 `<topic>-value`(레지스트리의 기본 서브젝트 이름)로 등록합니다. 레지스트리가 이미 가진 것을 등록하는 것은 아무 일도 하지 않습니다. 서브젝트가 이것과 충돌하는 스키마를 가지면 타깃은 레지스트리의 말과 함께 **멈춤**입니다. 아무도 읽을 수 없는 레코드는 쓰지 않습니다.
+- `https`에서는 타깃의 `caCert`와 `insecureSkipVerify`가 레지스트리에도 적용됩니다.
 
 각 레코드의 값은 와이어 형식입니다. 바이트 `0`, 레지스트리에서 받은 4바이트 스키마 id(빅 엔디언), Protobuf라면 메시지 인덱스 `0`, 그다음 페이로드(Avro 바이너리, Protobuf, JSON Schema의 경우 위와 같은 JSON)입니다. 키는 계속 `deviceId/tag`입니다. `content-type`은 `application/avro`, `application/x-protobuf` 또는 `application/json`입니다.
 
@@ -244,7 +277,12 @@ Avro는 [hamba/avro](https://github.com/hamba/avro)(MIT) 위에 올린 HotLoop �
 
 `detail`은 그 줄이 담고 있던 JSON을 JSON으로, JSON이 아니면 텍스트로 넣은 것입니다. HotLoop은 히스토리언 타깃 자체에 대한 줄은 뺍니다. 멈춘 브로커가 자기 자신에게 자신의 멈춤을 보고하게 되기 때문입니다.
 
-**판독값은 최소 한 번, 이벤트는 최선 노력입니다.** - 판독값: 브로커의 동기화된 복제본이 모두 전달을 확인합니다. 중단 뒤의 따라잡기는 앞서 나간 것과 겹치므로 판독값이 두 번 도착할 수 있습니다. `deviceId`, `tag`, `ts`가 중복을 알려 주며, 신경 쓰는 소비자는 반복을 버립니다. 브로커에 닿지 못한 판독값은 미전송으로 남아 데이터베이스와 마찬가지로 HotLoop 자체 이력에서 전송됩니다. - 이벤트는 라이브 피드이며 따라잡을 이력이 없습니다. 브로커가 없는 동안이나 가득 찬 버퍼를 넘어 만들어진 것은 사라집니다. 타깃의 상태가 그것을 세고(`eventsLost`), Settings 카드가 그렇게 알립니다. - 쓰기 도중 사라진 브로커는 25초 안에 타깃을 **멈춤**으로 만듭니다. 그 쓰기의 판독값은 미전송입니다. 그렇지 않으면 franz-go가 도착하지 않았음을 증명할 수 없는 쓰기를 영원히 기다립니다. HotLoop은 그것이 포기하도록 하며, 그래서 중복이 가능합니다. - 메시지보다 큰 판독값은 브로커가 결코 받지 않습니다. HotLoop은 스스로 거부하고, 세고, 시스템 로그에 이름을 냅니다. 같은 배치의 나머지는 그대로 전송됩니다.
+**판독값은 최소 한 번, 이벤트는 최선 노력입니다.**
+
+- 판독값: 브로커의 동기화된 복제본이 모두 전달을 확인합니다. 중단 뒤의 따라잡기는 앞서 나간 것과 겹치므로 판독값이 두 번 도착할 수 있습니다. `deviceId`, `tag`, `ts`가 중복을 알려 주며, 신경 쓰는 소비자는 반복을 버립니다. 브로커에 닿지 못한 판독값은 미전송으로 남아 데이터베이스와 마찬가지로 HotLoop 자체 이력에서 전송됩니다.
+- 이벤트는 라이브 피드이며 따라잡을 이력이 없습니다. 브로커가 없는 동안이나 가득 찬 버퍼를 넘어 만들어진 것은 사라집니다. 타깃의 상태가 그것을 세고(`eventsLost`), Settings 카드가 그렇게 알립니다.
+- 쓰기 도중 사라진 브로커는 25초 안에 타깃을 **멈춤**으로 만듭니다. 그 쓰기의 판독값은 미전송입니다. 그렇지 않으면 franz-go가 도착하지 않았음을 증명할 수 없는 쓰기를 영원히 기다립니다. HotLoop은 그것이 포기하도록 하며, 그래서 중복이 가능합니다.
+- 메시지보다 큰 판독값은 브로커가 결코 받지 않습니다. HotLoop은 스스로 거부하고, 세고, 시스템 로그에 이름을 냅니다. 같은 배치의 나머지는 그대로 전송됩니다.
 
 ## Azure Event Hubs 및 Microsoft Fabric
 
@@ -255,7 +293,12 @@ Avro는 [hamba/avro](https://github.com/hamba/avro)(MIT) 위에 올린 HotLoop �
  "password":"Endpoint=sb://plant.servicebus.windows.net/;SharedAccessKeyName=send;SharedAccessKey=...;EntityPath=press-line"}
 ```
 
-- 비밀번호는 Azure가 이벤트 허브에 대해 주는 **연결 문자열**입니다. Settings의 Shared access policies에 있습니다. Fabric에서는 Eventstream의 사용자 지정 엔드포인트, Kafka 탭입니다. HotLoop은 `Endpoint=`에서 네임스페이스를, `EntityPath=`에서 허브를 읽으므로 문자열만으로 타깃 하나가 됩니다. 문자열이 네임스페이스의 것이어서 `EntityPath`가 없으면 `address`(`name.servicebus.windows.net`)와 `table`(허브)도 주십시오. - TLS는 켜져 있고, 로그인은 사용자 `$ConnectionString`의 SASL PLAIN이며, 포트는 9093입니다. 이 종류에서는 어느 것도 바꿀 수 없고 `insecureSkipVerify`는 무시됩니다. - **이벤트 허브는 존재해야 합니다.** Kafka 클라이언트가 요청해도 Azure는 허브를 만들지 않으므로 HotLoop도 시도하지 않습니다. 없는 허브는 "there is no event hub named ..."와 함께 타깃이 멈춘 것입니다. 허브를 만들면 스스로 연결됩니다. - 시스템 로그 피드(`eventsTopic`)는 만들어 둔 두 번째 허브를 API로 지정하지 않으면 꺼져 있습니다. - 프로듀서는 모든 복제본의 확인을 요구합니다. 멱등 쓰기는 요구하지 않습니다. 재시도가 두 번 들어갈 수 있으며, 스트림은 이미 그것을 알려 줍니다. `deviceId`, `tag`, `ts`가 중복을 알려 줍니다. - **Send** 권한이 있는 공유 액세스 정책이면 충분합니다. Basic 등급의 네임스페이스에는 Kafka 엔드포인트가 아예 없으므로(Azure의 제한) Standard 이상을 쓰십시오.
+- 비밀번호는 Azure가 이벤트 허브에 대해 주는 **연결 문자열**입니다. Settings의 Shared access policies에 있습니다. Fabric에서는 Eventstream의 사용자 지정 엔드포인트, Kafka 탭입니다. HotLoop은 `Endpoint=`에서 네임스페이스를, `EntityPath=`에서 허브를 읽으므로 문자열만으로 타깃 하나가 됩니다. 문자열이 네임스페이스의 것이어서 `EntityPath`가 없으면 `address`(`name.servicebus.windows.net`)와 `table`(허브)도 주십시오.
+- TLS는 켜져 있고, 로그인은 사용자 `$ConnectionString`의 SASL PLAIN이며, 포트는 9093입니다. 이 종류에서는 어느 것도 바꿀 수 없고 `insecureSkipVerify`는 무시됩니다.
+- **이벤트 허브는 존재해야 합니다.** Kafka 클라이언트가 요청해도 Azure는 허브를 만들지 않으므로 HotLoop도 시도하지 않습니다. 없는 허브는 "there is no event hub named ..."와 함께 타깃이 멈춘 것입니다. 허브를 만들면 스스로 연결됩니다.
+- 시스템 로그 피드(`eventsTopic`)는 만들어 둔 두 번째 허브를 API로 지정하지 않으면 꺼져 있습니다.
+- 프로듀서는 모든 복제본의 확인을 요구합니다. 멱등 쓰기는 요구하지 않습니다. 재시도가 두 번 들어갈 수 있으며, 스트림은 이미 그것을 알려 줍니다. `deviceId`, `tag`, `ts`가 중복을 알려 줍니다.
+- **Send** 권한이 있는 공유 액세스 정책이면 충분합니다. Basic 등급의 네임스페이스에는 Kafka 엔드포인트가 아예 없으므로(Azure의 제한) Standard 이상을 쓰십시오.
 
 **확인됨:** 로그인, 연결 문자열, 없는 허브, 타깃 계약을 Apache Kafka 4.4.0에 대해 확인했습니다. 계약은 중단, 재시작, 멈춘 브로커, 보존을 다룹니다. 브로커는 TLS, `$ConnectionString` 로그인, 토픽 자동 생성 끔으로 돌렸습니다. **다음:** 같은 계약을 Azure Event Hubs 네임스페이스와 Fabric Eventstream에 대해 실행합니다.
 
@@ -268,7 +311,11 @@ Avro는 [hamba/avro](https://github.com/hamba/avro)(MIT) 위에 올린 HotLoop �
  "username":"AKIA...","password":"<secret access key>","options":{"region":"us-east-2"}}
 ```
 
-- `address`는 엔드포인트입니다. 비어 있으면 `options.region`의 Amazon S3입니다(`s3.us-east-2.amazonaws.com`, TLS 사용). 자체 스토어는 `host:port`이며 `useTls`는 설정된 대로 켜거나 끕니다. Amazon 자체 엔드포인트는 버킷을 호스트 이름에 넣습니다. 다른 모든 엔드포인트는 경로에 넣으며, Garage와 MinIO가 요구하는 것이 그것입니다. - `database`는 버킷이고 `table`은 그 안의 폴더입니다(달리 말하지 않으면 `hotloop`). 버킷은 존재해야 합니다. HotLoop은 만들지 않습니다. - `username`은 액세스 키 id이고 `password`는 시크릿 액세스 키입니다. 키에는 `s3:PutObject`와 `s3:ListBucket`이 필요합니다. HotLoop이 연결할 때 버킷을 확인하고 쓰기 때문입니다. - `options.region`은 요청에 서명하는 리전이며 달리 말하지 않으면 `us-east-1`입니다. Garage는 설정된 리전에만 답하며 그렇게 알립니다. - 자체 인증서를 가진 스토어의 CA는 Kafka와 같이 `options.caCert`에 넣습니다.
+- `address`는 엔드포인트입니다. 비어 있으면 `options.region`의 Amazon S3입니다(`s3.us-east-2.amazonaws.com`, TLS 사용). 자체 스토어는 `host:port`이며 `useTls`는 설정된 대로 켜거나 끕니다. Amazon 자체 엔드포인트는 버킷을 호스트 이름에 넣습니다. 다른 모든 엔드포인트는 경로에 넣으며, Garage와 MinIO가 요구하는 것이 그것입니다.
+- `database`는 버킷이고 `table`은 그 안의 폴더입니다(달리 말하지 않으면 `hotloop`). 버킷은 존재해야 합니다. HotLoop은 만들지 않습니다.
+- `username`은 액세스 키 id이고 `password`는 시크릿 액세스 키입니다. 키에는 `s3:PutObject`와 `s3:ListBucket`이 필요합니다. HotLoop이 연결할 때 버킷을 확인하고 쓰기 때문입니다.
+- `options.region`은 요청에 서명하는 리전이며 달리 말하지 않으면 `us-east-1`입니다. Garage는 설정된 리전에만 답하며 그렇게 알립니다.
+- 자체 인증서를 가진 스토어의 CA는 Kafka와 같이 `options.caCert`에 넣습니다.
 
 **키의 모양:** `hotloop/dt=2026-12-06/hh=14/20261206T143000.123456Z-1a2b3c4d.jsonl`. 폴더와 시간은 배치의 첫 판독값의 것입니다(UTC). 끝은 배치 자체 해시의 16진수 여덟 자리입니다. 같은 배치를 두 번 보내면 같은 키이며 스스로를 대체합니다. 중단 뒤의 따라잡기는 라이브로 나간 것과 겹칩니다. 겹치기만 하는 배치는 다른 객체이므로, Kafka 종류와 마찬가지로 스트림은 최소 한 번입니다. `deviceId`, `tag`, `ts`가 중복을 알려 줍니다. `dt=`와 `hh=` 폴더는 Athena와 Spark가 파티션으로 읽는 것입니다.
 

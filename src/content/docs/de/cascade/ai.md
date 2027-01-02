@@ -4,7 +4,7 @@ description: "Fragen Sie ein eigenes Modell oder eines mit Ihrem Schlüssel, ode
 ---
 
 :::note[Enthält auch, was noch kommt]
-Ein Teil dieser Seite ist neuer als HotLoop Cascade 1.9.5, die [Versionshinweise](/de/releases/) sagen daher, was Ihre Installation enthält.
+Ein Teil dieser Seite ist neuer als HotLoop Cascade 1.9.7, die [Versionshinweise](/de/releases/) sagen daher, was Ihre Installation enthält.
 :::
 
 Zwei Schritte fragen ein Sprachmodell. **AI: ask a model** (`ai.chat`) erhält eine Antwort, während **AI: run an agent** (`ai.agent`) auf ein Ziel hinarbeitet. Die Werkzeuge eines Agenten sind Ihre anderen Workflows und die Werkzeuge externer MCP-Server.

@@ -56,7 +56,8 @@ HotLoop 写入这些数据库：
 
 **它会大声说出它发不出去的东西。**有两样东西无法追赶，都会连同数量和时间记入系统日志：
 
-- 等到目标恢复时，已经超过 HotLoop 自身保留期的读数。它们在 HotLoop 里也没有了，日志会写明确切的范围。 - 目标的数据库直接拒绝的读数。例如列放不下的值，或有人给表加的检查约束。HotLoop 会拆分批次，直到找出数据库不收的读数。一条坏读数不会拖住其余的，HotLoop 把这些读数计为被拒绝。它每分钟最多通知一次，因为数据库放不下的变量，每次轮询都会被拒绝。
+- 等到目标恢复时，已经超过 HotLoop 自身保留期的读数。它们在 HotLoop 里也没有了，日志会写明确切的范围。
+- 目标的数据库直接拒绝的读数。例如列放不下的值，或有人给表加的检查约束。HotLoop 会拆分批次，直到找出数据库不收的读数。一条坏读数不会拖住其余的，HotLoop 把这些读数计为被拒绝。它每分钟最多通知一次，因为数据库放不下的变量，每次轮询都会被拒绝。
 
 完全不让 HotLoop 进入的数据库是**停机**，绝不是“拒绝”。这包括密码错误、没有插入权限和缺少列的表。读数会等待，有人修好的那一刻，它们就会写入。只有当拒绝的原因在读数本身时，HotLoop 才会放弃一条读数。
 
@@ -92,7 +93,12 @@ Settings 卡片实时显示同样的信息。它显示状态（`writing`、`catc
  "username":"hotloop","password":"...","useTls":true}
 ```
 
-- 端口默认为 5432，表默认为 `hotloop_history`。表名可以带模式（`history.hotloop`），该模式必须存在。 - 如果数据库有 TimescaleDB 扩展，HotLoop 创建的表是以 `ts` 为时间列的超表。即使创建超表失败，表仍是普通表，仍然接收每一条读数，系统日志会说明原因。 - 登录账号需要连接、首次创建表以及向表中插入。您也可以按上面的六列自己创建表。账号不需要更多权限。能读表但不能插入的账号，是一个已停机的目标。它不是拒绝读数的目标。 - `useTls` 会校验服务器证书（`sslmode=verify-full`），而 `insecureSkipVerify` 加密但不校验（`sslmode=require`）。没有 `useTls` 时连接不加密（`sslmode=disable`）。 - NaN 和无穷大按原样写入，因为 `double precision` 能保存它们。 - 语句不做预处理，所以数据库前面放一个事务模式的 PgBouncer 也没有问题。
+- 端口默认为 5432，表默认为 `hotloop_history`。表名可以带模式（`history.hotloop`），该模式必须存在。
+- 如果数据库有 TimescaleDB 扩展，HotLoop 创建的表是以 `ts` 为时间列的超表。即使创建超表失败，表仍是普通表，仍然接收每一条读数，系统日志会说明原因。
+- 登录账号需要连接、首次创建表以及向表中插入。您也可以按上面的六列自己创建表。账号不需要更多权限。能读表但不能插入的账号，是一个已停机的目标。它不是拒绝读数的目标。
+- `useTls` 会校验服务器证书（`sslmode=verify-full`），而 `insecureSkipVerify` 加密但不校验（`sslmode=require`）。没有 `useTls` 时连接不加密（`sslmode=disable`）。
+- NaN 和无穷大按原样写入，因为 `double precision` 能保存它们。
+- 语句不做预处理，所以数据库前面放一个事务模式的 PgBouncer 也没有问题。
 
 如果您想自己建表，表结构如下：
 
@@ -115,7 +121,13 @@ CREATE TABLE hotloop_history (
  "username":"hotloop","password":"...","useTls":true}
 ```
 
-- 端口默认为 1433，表默认为 `dbo` 模式下的 `hotloop_history`。前面带模式的名称（`history.hotloop`）按原样使用，该模式必须存在。 - 数据库必须存在，因为 HotLoop 创建的是表，不是数据库。 - HotLoop 创建的表，`ts` 是 `datetime2(6)`，名称是 `nvarchar`。`value` 是 `float`，`string_val` 是 `nvarchar(max)`。主键是 `(device_id, tag_name, ts)`。正是这个主键，使变量名最长为 380 个字符。HotLoop 会把更长的名称作为读数拒绝并如实说明，因为聚集键最多 900 字节。 - 登录账号需要连接、首次创建表以及向表中插入。您也可以按那六列自己创建表。能读表但不能插入的账号，是一个已停机的目标。它不是拒绝读数的目标。 - **NaN 和无穷大连同时间和质量一起写入，不带数值。**SQL Server 的 `float` 放不下它们，所以读数在，`value` 为 NULL。 - SQL Server 会加密登录本身，所以密码绝不会明文传输。`useTls` 还会加密读数并校验服务器证书。`insecureSkipVerify` 加密但不校验。 - 已经存在的读数会被跳过，所以同一条发送两次也只有一行。
+- 端口默认为 1433，表默认为 `dbo` 模式下的 `hotloop_history`。前面带模式的名称（`history.hotloop`）按原样使用，该模式必须存在。
+- 数据库必须存在，因为 HotLoop 创建的是表，不是数据库。
+- HotLoop 创建的表，`ts` 是 `datetime2(6)`，名称是 `nvarchar`。`value` 是 `float`，`string_val` 是 `nvarchar(max)`。主键是 `(device_id, tag_name, ts)`。正是这个主键，使变量名最长为 380 个字符。HotLoop 会把更长的名称作为读数拒绝并如实说明，因为聚集键最多 900 字节。
+- 登录账号需要连接、首次创建表以及向表中插入。您也可以按那六列自己创建表。能读表但不能插入的账号，是一个已停机的目标。它不是拒绝读数的目标。
+- **NaN 和无穷大连同时间和质量一起写入，不带数值。**SQL Server 的 `float` 放不下它们，所以读数在，`value` 为 NULL。
+- SQL Server 会加密登录本身，所以密码绝不会明文传输。`useTls` 还会加密读数并校验服务器证书。`insecureSkipVerify` 加密但不校验。
+- 已经存在的读数会被跳过，所以同一条发送两次也只有一行。
 
 如果您想自己建表，表结构如下：
 
@@ -140,7 +152,12 @@ CREATE TABLE dbo.hotloop_history (
 
 一种类型涵盖两者。它们说同样的协议，在这里接受同样的语句，两者都在测试套件里运行。
 
-- 端口默认为 3306，表默认为 `hotloop_history`。前面带数据库的名称（`other.hotloop`）按原样使用。数据库必须存在，因为 HotLoop 创建的是表，不是数据库。 - HotLoop 创建的表是 InnoDB。它的 `ts` 是 UTC 的 `DATETIME(6)`，`value` 是 `DOUBLE`，`string_val` 是 `LONGTEXT`。主键是 `(device_id, tag_name, ts)`。名称使用 `utf8mb4_bin`。HotLoop 的变量名区分大小写，而服务器的默认排序规则不区分，`Temp` 和 `TEMP` 会变成同一个键。正是这个键，使变量名最长为 512 个字符。HotLoop 会把更长的名称作为读数拒绝并如实说明。 - **表建好之后，只需要 INSERT 权限。**如果想让 HotLoop 来建表，首次再加上 CREATE。HotLoop 不读表，也不使用 `ON DUPLICATE KEY UPDATE`，因为那还会要求 UPDATE 权限。已经存在的读数就是主键重复，HotLoop 会跳过它。 - **NaN 和无穷大连同时间和质量一起写入，不带数值。**`DOUBLE` 放不下它们，所以 `value` 为 NULL。 - 别人另外加的唯一索引上的重复，不算同一条读数。HotLoop 会像对待检查约束那样拒绝它并如实说明。 - `useTls` 加密并校验服务器证书，而 `insecureSkipVerify` 加密但不校验。没有 `useTls` 时，密码仍不会明文传输。MySQL 8 的默认登录用服务器的密钥加密后发送。不过中间人可以调换那把密钥，所以凡是不在工厂自己线路上的连接，都请设置 `useTls`。
+- 端口默认为 3306，表默认为 `hotloop_history`。前面带数据库的名称（`other.hotloop`）按原样使用。数据库必须存在，因为 HotLoop 创建的是表，不是数据库。
+- HotLoop 创建的表是 InnoDB。它的 `ts` 是 UTC 的 `DATETIME(6)`，`value` 是 `DOUBLE`，`string_val` 是 `LONGTEXT`。主键是 `(device_id, tag_name, ts)`。名称使用 `utf8mb4_bin`。HotLoop 的变量名区分大小写，而服务器的默认排序规则不区分，`Temp` 和 `TEMP` 会变成同一个键。正是这个键，使变量名最长为 512 个字符。HotLoop 会把更长的名称作为读数拒绝并如实说明。
+- **表建好之后，只需要 INSERT 权限。**如果想让 HotLoop 来建表，首次再加上 CREATE。HotLoop 不读表，也不使用 `ON DUPLICATE KEY UPDATE`，因为那还会要求 UPDATE 权限。已经存在的读数就是主键重复，HotLoop 会跳过它。
+- **NaN 和无穷大连同时间和质量一起写入，不带数值。**`DOUBLE` 放不下它们，所以 `value` 为 NULL。
+- 别人另外加的唯一索引上的重复，不算同一条读数。HotLoop 会像对待检查约束那样拒绝它并如实说明。
+- `useTls` 加密并校验服务器证书，而 `insecureSkipVerify` 加密但不校验。没有 `useTls` 时，密码仍不会明文传输。MySQL 8 的默认登录用服务器的密钥加密后发送。不过中间人可以调换那把密钥，所以凡是不在工厂自己线路上的连接，都请设置 `useTls`。
 
 如果您想自己建表，表结构如下：
 
@@ -165,7 +182,15 @@ CREATE TABLE hotloop_history (
 
 一个目标就能连接 InfluxDB 2 和 InfluxDB 3，使用普通 HTTP（`/api/v2/write`，行协议，微秒时间戳）。两者都能应答，所以没有驱动需要固定，也没有什么需要选择。
 
-- 端口默认为 8086，也就是 InfluxDB 2 的端口。InfluxDB 3 除非改过，监听 8181，所以请指定端口。 - `database` 是存储桶。`org` 是 InfluxDB 2 的组织，InfluxDB 2 需要它。没有它，每次写入都会返回一个说明原因的 400，目标会带着这条消息停机。InfluxDB 3 没有组织，请省略。 - `password` 是 API 令牌，需要对存储桶（InfluxDB 2）或数据库（InfluxDB 3）有写权限。HotLoop 不创建存储桶。不存在的存储桶会返回 404，这是目标停机，不是读数被拒绝。InfluxDB 3 在有数据写入时会创建数据库。 - `table` 是测量名，不另行指定时为 `hotloop_history`。 - 一条读数就是一个数据点。设备和变量是标签，所以 HotLoop 的每个变量就是一个序列。数字（`value`）或文本（`string_val`）和质量（`quality`）是字段。同一条读数发送两次，会覆盖它自己。 - **NaN 和无穷大连同时间和质量一起写入，不带 `value` 字段。**行协议写不出它们。 - InfluxDB 会永久保留字段的类型（InfluxDB 2 按分片，InfluxDB 3 按列）。假设别的东西已经把数字写进了 `string_val`，或把文本写进了 `value`。那么 HotLoop 另一种类型的读数就会被拒绝，被计数，并在系统日志里点名。其余的都会写入。 - 401 或 403 是目标停机，不是拒绝。它表示 HotLoop 不认识这个令牌，或者这个令牌不能写。HotLoop 不会丢掉任何东西，令牌一正确，读数就会写入。 - `useTls` 会切换到 `https` 并校验证书，`insecureSkipVerify` 则不校验。
+- 端口默认为 8086，也就是 InfluxDB 2 的端口。InfluxDB 3 除非改过，监听 8181，所以请指定端口。
+- `database` 是存储桶。`org` 是 InfluxDB 2 的组织，InfluxDB 2 需要它。没有它，每次写入都会返回一个说明原因的 400，目标会带着这条消息停机。InfluxDB 3 没有组织，请省略。
+- `password` 是 API 令牌，需要对存储桶（InfluxDB 2）或数据库（InfluxDB 3）有写权限。HotLoop 不创建存储桶。不存在的存储桶会返回 404，这是目标停机，不是读数被拒绝。InfluxDB 3 在有数据写入时会创建数据库。
+- `table` 是测量名，不另行指定时为 `hotloop_history`。
+- 一条读数就是一个数据点。设备和变量是标签，所以 HotLoop 的每个变量就是一个序列。数字（`value`）或文本（`string_val`）和质量（`quality`）是字段。同一条读数发送两次，会覆盖它自己。
+- **NaN 和无穷大连同时间和质量一起写入，不带 `value` 字段。**行协议写不出它们。
+- InfluxDB 会永久保留字段的类型（InfluxDB 2 按分片，InfluxDB 3 按列）。假设别的东西已经把数字写进了 `string_val`，或把文本写进了 `value`。那么 HotLoop 另一种类型的读数就会被拒绝，被计数，并在系统日志里点名。其余的都会写入。
+- 401 或 403 是目标停机，不是拒绝。它表示 HotLoop 不认识这个令牌，或者这个令牌不能写。HotLoop 不会丢掉任何东西，令牌一正确，读数就会写入。
+- `useTls` 会切换到 `https` 并校验证书，`insecureSkipVerify` 则不校验。
 
 ### 通过 chart
 
@@ -183,7 +208,12 @@ Kafka 目标是流，不是数据库。历史库保存的每一条读数都送�
  "options":{"sasl":"scram-sha-512","caCert":"-----BEGIN CERTIFICATE-----...","eventsTopic":"hotloop.events"}}
 ```
 
-- `address` 是以逗号分隔的代理列表，不指定时端口为 9092。从一个开始就够了，因为代理会告诉您其余的在哪里。 - `table` 是读数主题（不另行指定时为 `hotloop.tags`）。`options.eventsTopic` 是事件主题。从表单添加目标，或在 API 调用里省略它时，它是 `hotloop.events`。留空表示没有事件。两者不能是同一个主题。 - 主题不存在时，HotLoop 会创建，分区和副本使用代理自己的默认值。无法创建主题的账号，会带着代理给出的原因成为停机的目标。如果您的账号不能创建，请先创建主题。 - `options.sasl` 是 `scram-sha-512`、`scram-sha-256` 或 `plain`，带上 `username` 和 `password`。PLAIN 会原样发送密码，所以没有 `useTls` 时 HotLoop 会拒绝它。被代理拒绝的登录是**停机**，状态里显示“the broker refused the login”。它绝不是“拒绝读数”。 - `useTls` 会校验代理的证书，来自您自己 CA 的证书以 PEM 放进 `options.caCert`。`insecureSkipVerify` 加密但不校验。 - 双向 TLS、Kerberos、OAuth 和模式注册表，在下面的各节里以同样的方式设置。
+- `address` 是以逗号分隔的代理列表，不指定时端口为 9092。从一个开始就够了，因为代理会告诉您其余的在哪里。
+- `table` 是读数主题（不另行指定时为 `hotloop.tags`）。`options.eventsTopic` 是事件主题。从表单添加目标，或在 API 调用里省略它时，它是 `hotloop.events`。留空表示没有事件。两者不能是同一个主题。
+- 主题不存在时，HotLoop 会创建，分区和副本使用代理自己的默认值。无法创建主题的账号，会带着代理给出的原因成为停机的目标。如果您的账号不能创建，请先创建主题。
+- `options.sasl` 是 `scram-sha-512`、`scram-sha-256` 或 `plain`，带上 `username` 和 `password`。PLAIN 会原样发送密码，所以没有 `useTls` 时 HotLoop 会拒绝它。被代理拒绝的登录是**停机**，状态里显示“the broker refused the login”。它绝不是“拒绝读数”。
+- `useTls` 会校验代理的证书，来自您自己 CA 的证书以 PEM 放进 `options.caCert`。`insecureSkipVerify` 加密但不校验。
+- 双向 TLS、Kerberos、OAuth 和模式注册表，在下面的各节里以同样的方式设置。
 
 ### 登录
 
@@ -217,7 +247,10 @@ Kafka 目标是流，不是数据库。历史库保存的每一条读数都送�
 
 给出 `options.registryUrl` 后，记录会按编号携带它们的模式，写法与 Confluent 的序列化器一致，所以 Confluent 自己的消费者、ksqlDB、Flink、Spark 和 kcat 都无需我们的任何代码就能读取。它适用于任何使用 Confluent REST API 的注册表：Confluent Schema Registry、Apicurio Registry（它的 `/apis/ccompat/v7` 地址）、Karapace，以及 Redpanda 自带的。
 
-- `options.registryFormat` 是 `avro`（有了注册表 URL 后的默认值）、`json`（JSON Schema）或 `protobuf`。 - `options.registryUser` 和 `secrets.registryPassword` 是注册表的基本登录，注册表有的话才用。 - 每次目标连接时，HotLoop 都把它的模式注册到 `<topic>-value`（注册表默认的主体命名）之下。注册表已经有的，再注册不会有任何变化。如果主体里有一个与这个模式冲突的模式，目标会带着注册表的话成为**停机**。它不会写没有人能读的记录。 - 使用 `https` 时，目标的 `caCert` 和 `insecureSkipVerify` 也适用于注册表。
+- `options.registryFormat` 是 `avro`（有了注册表 URL 后的默认值）、`json`（JSON Schema）或 `protobuf`。
+- `options.registryUser` 和 `secrets.registryPassword` 是注册表的基本登录，注册表有的话才用。
+- 每次目标连接时，HotLoop 都把它的模式注册到 `<topic>-value`（注册表默认的主体命名）之下。注册表已经有的，再注册不会有任何变化。如果主体里有一个与这个模式冲突的模式，目标会带着注册表的话成为**停机**。它不会写没有人能读的记录。
+- 使用 `https` 时，目标的 `caCert` 和 `insecureSkipVerify` 也适用于注册表。
 
 每条记录的值是线路格式：字节 `0`、来自注册表的 4 字节模式 id（大端）、Protobuf 还有消息索引 `0`，然后是载荷：Avro 二进制、Protobuf，或者对 JSON Schema 来说就是上面那份相同的 JSON。键仍是 `deviceId/tag`。`content-type` 是 `application/avro`、`application/x-protobuf` 或 `application/json`。
 
@@ -244,7 +277,12 @@ Avro 是 HotLoop 在 [hamba/avro](https://github.com/hamba/avro)（MIT）之上�
 
 `detail` 是这一行所带的 JSON，以 JSON 的形式给出，不是 JSON 时则是文本。HotLoop 会略去关于历史库目标本身的行，因为停机的代理会向它自己报告自己停机了。
 
-**读数至少送达一次，事件尽力而为。** - 读数：代理的所有同步副本都确认送达。停机之后的追赶会与之前已发出的重叠，所以一条读数可能到达两次。`deviceId`、`tag` 和 `ts` 标明重复，在意的消费者会丢掉重复的。一条没有到达代理的读数是待发送的，会像数据库那样，从 HotLoop 自己的历史里发送。 - 事件是实时的信息流，没有可追赶的历史。代理不在期间，或缓冲区已满时产生的事件会丢失。目标的状态会计数（`eventsLost`），Settings 的卡片会说明。 - 写入过程中消失的代理，会在 25 秒内让目标**停机**。那次写入里的读数是待发送的。否则 franz-go 会永远等待一次无法证明没有落地的写入。HotLoop 让它放弃，这就是重复可能出现的原因。 - 比一条消息所能容纳的更大的读数，代理永远不会接收。HotLoop 自己拒绝它，计数，并在系统日志里点名。同一批里的其余读数照常发送。
+**读数至少送达一次，事件尽力而为。**
+
+- 读数：代理的所有同步副本都确认送达。停机之后的追赶会与之前已发出的重叠，所以一条读数可能到达两次。`deviceId`、`tag` 和 `ts` 标明重复，在意的消费者会丢掉重复的。一条没有到达代理的读数是待发送的，会像数据库那样，从 HotLoop 自己的历史里发送。
+- 事件是实时的信息流，没有可追赶的历史。代理不在期间，或缓冲区已满时产生的事件会丢失。目标的状态会计数（`eventsLost`），Settings 的卡片会说明。
+- 写入过程中消失的代理，会在 25 秒内让目标**停机**。那次写入里的读数是待发送的。否则 franz-go 会永远等待一次无法证明没有落地的写入。HotLoop 让它放弃，这就是重复可能出现的原因。
+- 比一条消息所能容纳的更大的读数，代理永远不会接收。HotLoop 自己拒绝它，计数，并在系统日志里点名。同一批里的其余读数照常发送。
 
 ## Azure Event Hubs 和 Microsoft Fabric
 
@@ -255,7 +293,12 @@ Avro 是 HotLoop 在 [hamba/avro](https://github.com/hamba/avro)（MIT）之上�
  "password":"Endpoint=sb://plant.servicebus.windows.net/;SharedAccessKeyName=send;SharedAccessKey=...;EntityPath=press-line"}
 ```
 
-- 密码是 Azure 给出的事件中心的**连接字符串**。它在 Settings 的 Shared access policies 下。对于 Fabric，它在 Eventstream 的自定义端点的 Kafka 标签页。HotLoop 从 `Endpoint=` 读取命名空间，从 `EntityPath=` 读取中心，所以单凭这个字符串就是一个完整的目标。当字符串是命名空间的、没有 `EntityPath` 时，还要给出 `address`（`name.servicebus.windows.net`）和 `table`（中心）。 - TLS 已开启，登录是用户为 `$ConnectionString` 的 SASL PLAIN，端口是 9093。这些类型里没有一项可以更改，`insecureSkipVerify` 会被忽略。 - **事件中心必须已经存在。**Kafka 客户端请求时，Azure 不会创建中心，所以 HotLoop 也不尝试。不存在的中心会使目标停机，并显示“there is no event hub named ...”。中心建好之后，它会自己连上。 - 系统日志信息流（`eventsTopic`）默认关闭，除非您通过 API 把它指向您创建的第二个中心。 - 生产者要求每个副本确认，不要求幂等写入。一次重试可能落两次，这一点信息流本身已经说明：`deviceId`、`tag` 和 `ts` 标明重复。 - 带 **Send** 权限的共享访问策略就够了。基本层的命名空间根本没有 Kafka 端点（Azure 的限制），所以请使用标准层或更高。
+- 密码是 Azure 给出的事件中心的**连接字符串**。它在 Settings 的 Shared access policies 下。对于 Fabric，它在 Eventstream 的自定义端点的 Kafka 标签页。HotLoop 从 `Endpoint=` 读取命名空间，从 `EntityPath=` 读取中心，所以单凭这个字符串就是一个完整的目标。当字符串是命名空间的、没有 `EntityPath` 时，还要给出 `address`（`name.servicebus.windows.net`）和 `table`（中心）。
+- TLS 已开启，登录是用户为 `$ConnectionString` 的 SASL PLAIN，端口是 9093。这些类型里没有一项可以更改，`insecureSkipVerify` 会被忽略。
+- **事件中心必须已经存在。**Kafka 客户端请求时，Azure 不会创建中心，所以 HotLoop 也不尝试。不存在的中心会使目标停机，并显示“there is no event hub named ...”。中心建好之后，它会自己连上。
+- 系统日志信息流（`eventsTopic`）默认关闭，除非您通过 API 把它指向您创建的第二个中心。
+- 生产者要求每个副本确认，不要求幂等写入。一次重试可能落两次，这一点信息流本身已经说明：`deviceId`、`tag` 和 `ts` 标明重复。
+- 带 **Send** 权限的共享访问策略就够了。基本层的命名空间根本没有 Kafka 端点（Azure 的限制），所以请使用标准层或更高。
 
 **已验证：**登录、连接字符串、缺失的中心和目标契约，均已对照 Apache Kafka 4.4.0 验证。该契约涵盖停机、重启、代理挂起和保留。代理运行时开启了 TLS 和 `$ConnectionString` 登录，并关闭了主题自动创建。**下一步：**对 Azure Event Hubs 命名空间和 Fabric Eventstream 运行同样的契约。
 
@@ -268,7 +311,11 @@ Avro 是 HotLoop 在 [hamba/avro](https://github.com/hamba/avro)（MIT）之上�
  "username":"AKIA...","password":"<secret access key>","options":{"region":"us-east-2"}}
 ```
 
-- `address` 是端点。留空表示 `options.region` 里的 Amazon S3（`s3.us-east-2.amazonaws.com`，走 TLS）。您自己的存储是 `host:port`，`useTls` 按它的设置开或关。Amazon 自己的端点把存储桶放在主机名里。其他所有端点把它放在路径里，Garage 和 MinIO 需要的就是这种。 - `database` 是存储桶，`table` 是其中的文件夹（不另行指定时为 `hotloop`）。存储桶必须存在，因为 HotLoop 不创建。 - `username` 是访问密钥 id，`password` 是秘密访问密钥。该密钥需要 `s3:PutObject` 和 `s3:ListBucket`，因为 HotLoop 连接时会查看存储桶，并写入。 - `options.region` 是请求签名所用的区域，不另行指定时为 `us-east-1`。Garage 只应答它设置时的那一个，并会说明。 - 带有自有证书的存储的 CA，像 Kafka 那样放在 `options.caCert` 里。
+- `address` 是端点。留空表示 `options.region` 里的 Amazon S3（`s3.us-east-2.amazonaws.com`，走 TLS）。您自己的存储是 `host:port`，`useTls` 按它的设置开或关。Amazon 自己的端点把存储桶放在主机名里。其他所有端点把它放在路径里，Garage 和 MinIO 需要的就是这种。
+- `database` 是存储桶，`table` 是其中的文件夹（不另行指定时为 `hotloop`）。存储桶必须存在，因为 HotLoop 不创建。
+- `username` 是访问密钥 id，`password` 是秘密访问密钥。该密钥需要 `s3:PutObject` 和 `s3:ListBucket`，因为 HotLoop 连接时会查看存储桶，并写入。
+- `options.region` 是请求签名所用的区域，不另行指定时为 `us-east-1`。Garage 只应答它设置时的那一个，并会说明。
+- 带有自有证书的存储的 CA，像 Kafka 那样放在 `options.caCert` 里。
 
 **键的样子：**`hotloop/dt=2026-12-06/hh=14/20261206T143000.123456Z-1a2b3c4d.jsonl`。文件夹和小时取自批次里第一条读数（UTC）。末尾是批次自身哈希的八位十六进制数。同一个批次发送两次，键相同，会替换它自己。停机之后的追赶会与实时发出的重叠。只是重叠的批次是另一个对象，所以与 Kafka 类型一样，这个流是至少送达一次。`deviceId`、`tag` 和 `ts` 标明重复。`dt=` 和 `hh=` 文件夹是 Athena 和 Spark 当作分区读取的。
 

@@ -197,11 +197,18 @@ Verktøy med kropp tar en `body`, den samme JSON-en REST API-et tar. `describe_t
 
 Ti ruter avviser en nøkkel selv, fordi de vil ha en innlogget person, og MCP-serveren sier det. De gjør disse tingene:
 
-- Lage en API-nøkkel, en tjenestekontonøkkel eller et SCIM-token. - Legge til, endre og slette en ekstern hemmelighetsleverandør. - Legge til, endre og slette et loggmål. - Sette en persons eget passord.
+- Lage en API-nøkkel, en tjenestekontonøkkel eller et SCIM-token.
+- Legge til, endre og slette en ekstern hemmelighetsleverandør.
+- Legge til, endre og slette et loggmål.
+- Sette en persons eget passord.
 
 En nøkkel som kan lage nøkler, eller endre hvor revisjonsloggen sendes, er en lekket nøkkel som holder seg i live. Hver av de ville vært ett verktøy som bare noen gang svarte «not allowed», så ingen tilbys. Alt ved siden av er et verktøy. Verktøy gjør disse tingene:
 
-- Liste loggmålene, hemmelighetsleverandørene og SCIM-tokenene. - Tilbakekalle et SCIM-token. - Teste en leverandør eller et mål. - Liste og tilbakekalle nøkler. - Åpne en arbeidsflyts test-webhook. Et annet starter en OAuth2-innlogging og leverer tilbake adressen en person så åpner. En nøkkel kan tilbakekalle seg selv, som er det innehaveren av en lekket nøkkel bør kunne gjøre først.
+- Liste loggmålene, hemmelighetsleverandørene og SCIM-tokenene.
+- Tilbakekalle et SCIM-token.
+- Teste en leverandør eller et mål.
+- Liste og tilbakekalle nøkler.
+- Åpne en arbeidsflyts test-webhook. Et annet starter en OAuth2-innlogging og leverer tilbake adressen en person så åpner. En nøkkel kan tilbakekalle seg selv, som er det innehaveren av en lekket nøkkel bør kunne gjøre først.
 
 `/api/v1/openapi.json` er ikke et verktøy: `describe_tool_body` gir innholdet.
 
@@ -247,7 +254,10 @@ I stegets innstilling **MCP-servere** er hver server en oppføring:
     "mcp:plant": "<the MCP server credential>"
 ```
 
-- `name` er hvordan serveren kalles i steget. Verktøyene når modellen som `plant__read_tag`. Prefikset er serverens navn, to understreker og verktøyets navn. To servere kan derfor ha et verktøy med samme navn, og en modell kan skille dem. Selve serveren er legitimasjonen i `mcp:plant`-plassen. Et steg med en oppføring og ingen legitimasjon for den, lagres ikke. - `tools` er `all`, eller en liste over verktøynavnene agenten kan bruke. Et verktøy som ikke er valgt, tilbys ikke. En modell som ber om det likevel, får beskjed om at det ikke finnes noe slikt verktøy, og serveren blir aldri spurt. Editoren lister det serveren tilbyr nå. **Refresh**-knappen kobler til og spør på nytt, og hvert verktøy har en avkrysningsboks. Den samme listen er `POST /api/v1/credentials/{credential}/mcp-tools`, og den er også verktøyet `list_mcp_tools` på Cascades egen server. En servers verktøy leses hver gang steget kjører. Et verktøy serveren la til, dukker opp med `all`, og ett den fjernet, tilbys ikke lenger. - `approve` er `none` (standarden), `all`, `writes`, eller en liste over verktøynavn. `writes` betyr hvert verktøy serveren ikke markerer som skrivebeskyttet. Slik sier en server at et verktøy endrer noe. En server kan ta feil om det, og derfor er det din innstilling og ikke serverens. - En agent tilbys høyst 128 verktøy, arbeidsflyter og servere til sammen, og opptil 8 servere. En modell som får hundrevis av verktøy, velger dårligere. Hvert ett betales for i hver runde. Velg verktøyene den trenger i stedet for `all` for en stor server.
+- `name` er hvordan serveren kalles i steget. Verktøyene når modellen som `plant__read_tag`. Prefikset er serverens navn, to understreker og verktøyets navn. To servere kan derfor ha et verktøy med samme navn, og en modell kan skille dem. Selve serveren er legitimasjonen i `mcp:plant`-plassen. Et steg med en oppføring og ingen legitimasjon for den, lagres ikke.
+- `tools` er `all`, eller en liste over verktøynavnene agenten kan bruke. Et verktøy som ikke er valgt, tilbys ikke. En modell som ber om det likevel, får beskjed om at det ikke finnes noe slikt verktøy, og serveren blir aldri spurt. Editoren lister det serveren tilbyr nå. **Refresh**-knappen kobler til og spør på nytt, og hvert verktøy har en avkrysningsboks. Den samme listen er `POST /api/v1/credentials/{credential}/mcp-tools`, og den er også verktøyet `list_mcp_tools` på Cascades egen server. En servers verktøy leses hver gang steget kjører. Et verktøy serveren la til, dukker opp med `all`, og ett den fjernet, tilbys ikke lenger.
+- `approve` er `none` (standarden), `all`, `writes`, eller en liste over verktøynavn. `writes` betyr hvert verktøy serveren ikke markerer som skrivebeskyttet. Slik sier en server at et verktøy endrer noe. En server kan ta feil om det, og derfor er det din innstilling og ikke serverens.
+- En agent tilbys høyst 128 verktøy, arbeidsflyter og servere til sammen, og opptil 8 servere. En modell som får hundrevis av verktøy, velger dårligere. Hvert ett betales for i hver runde. Velg verktøyene den trenger i stedet for `all` for en stor server.
 
 ### Godkjenninger
 

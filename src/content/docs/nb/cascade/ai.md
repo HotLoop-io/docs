@@ -4,7 +4,7 @@ description: "Spør en modell du kjører eller har nøkkel til, eller la en agen
 ---
 
 :::note[Dekker også det som kommer]
-Noe av denne siden er nyere enn HotLoop Cascade 1.9.5, så [utgivelsesnotatene](/nb/releases/) sier hva installasjonen din inneholder.
+Noe av denne siden er nyere enn HotLoop Cascade 1.9.7, så [utgivelsesnotatene](/nb/releases/) sier hva installasjonen din inneholder.
 :::
 
 To steg spør en språkmodell. **AI: ask a model** (`ai.chat`) får ett svar, mens **AI: run an agent** (`ai.agent`) arbeider mot et mål. En agents verktøy er dine andre workflows og verktøyene til eksterne MCP-servere.

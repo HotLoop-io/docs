@@ -197,11 +197,18 @@ Werkzeuge mit Body nehmen einen `body`, dasselbe JSON, das die REST-API nimmt. `
 
 Zehn Routen weisen einen Schlüssel selbst ab, weil sie eine angemeldete Person wollen, und der MCP-Server sagt das. Sie tun diese Dinge:
 
-- Einen API-Schlüssel, einen Dienstkontoschlüssel oder ein SCIM-Token anlegen. - Einen externen Geheimnisanbieter hinzufügen, ändern und löschen. - Ein Log-Ziel hinzufügen, ändern und löschen. - Das eigene Passwort einer Person setzen.
+- Einen API-Schlüssel, einen Dienstkontoschlüssel oder ein SCIM-Token anlegen.
+- Einen externen Geheimnisanbieter hinzufügen, ändern und löschen.
+- Ein Log-Ziel hinzufügen, ändern und löschen.
+- Das eigene Passwort einer Person setzen.
 
 Ein Schlüssel, der Schlüssel ausstellen oder ändern kann, wohin das Audit-Log geht, ist ein durchgesickerter Schlüssel, der sich selbst am Leben hält. Jedes davon wäre ein Werkzeug, das immer nur „nicht erlaubt“ antworten würde, also wird keines angeboten. Alles daneben ist ein Werkzeug. Werkzeuge tun diese Dinge:
 
-- Die Log-Ziele, die Geheimnisanbieter und die SCIM-Token auflisten. - Ein SCIM-Token widerrufen. - Einen Anbieter oder ein Ziel testen. - Schlüssel auflisten und widerrufen. - Den Test-Webhook eines Workflows öffnen. Ein anderes startet eine OAuth2-Anmeldung und gibt die Adresse zurück, die eine Person dann öffnet. Ein Schlüssel kann sich selbst widerrufen, und das sollte der Inhaber eines durchgesickerten Schlüssels als Erstes können.
+- Die Log-Ziele, die Geheimnisanbieter und die SCIM-Token auflisten.
+- Ein SCIM-Token widerrufen.
+- Einen Anbieter oder ein Ziel testen.
+- Schlüssel auflisten und widerrufen.
+- Den Test-Webhook eines Workflows öffnen. Ein anderes startet eine OAuth2-Anmeldung und gibt die Adresse zurück, die eine Person dann öffnet. Ein Schlüssel kann sich selbst widerrufen, und das sollte der Inhaber eines durchgesickerten Schlüssels als Erstes können.
 
 `/api/v1/openapi.json` ist kein Werkzeug: `describe_tool_body` liefert die Bodys.
 
@@ -247,7 +254,10 @@ In der Einstellung **MCP-Server** des Schritts ist jeder Server ein Eintrag:
     "mcp:plant": "<the MCP server credential>"
 ```
 
-- `name` ist, wie der Server im Schritt heißt. Seine Werkzeuge erreichen das Modell als `plant__read_tag`. Das Präfix ist der Name des Servers, zwei Unterstriche und der Name des Werkzeugs. Zwei Server können also ein Werkzeug gleichen Namens haben, und ein Modell kann sie unterscheiden. Der Server selbst ist das Zugangsdatum im Slot `mcp:plant`. Ein Schritt mit einem Eintrag und ohne Zugangsdatum dafür lässt sich nicht speichern. - `tools` ist `all` oder eine Liste der Werkzeugnamen, die der Agent nutzen kann. Ein Werkzeug, das nicht gewählt ist, wird nicht angeboten. Ein Modell, das es trotzdem verlangt, bekommt gesagt, dass es kein solches Werkzeug gibt, und der Server wird nie gefragt. Der Editor listet, was der Server jetzt anbietet. Der Button **Refresh** verbindet sich und fragt erneut, und jedes Werkzeug hat ein Kontrollkästchen. Dieselbe Liste ist `POST /api/v1/credentials/{credential}/mcp-tools`, und sie ist auch das Werkzeug `list_mcp_tools` des eigenen Servers von Cascade. Die Werkzeuge eines Servers werden jedes Mal gelesen, wenn der Schritt läuft. Ein Werkzeug, das der Server hinzugefügt hat, erscheint mit `all`, und eines, das er entfernt hat, wird nicht mehr angeboten. - `approve` ist `none` (der Standard), `all`, `writes` oder eine Liste von Werkzeugnamen. `writes` heißt jedes Werkzeug, das der Server nicht als nur lesend markiert. So sagt ein Server, dass ein Werkzeug etwas ändert. Ein Server kann sich dabei irren, darum ist es Ihre Einstellung und nicht die des Servers. - Einem Agenten werden höchstens 128 Werkzeuge angeboten, Workflows und Server zusammen, und bis zu 8 Server. Ein Modell, dem Hunderte Werkzeuge gegeben werden, wählt schlechter. Jedes wird bei jedem Durchgang mitbezahlt. Wählen Sie bei einem großen Server die Werkzeuge, die es braucht, statt `all`.
+- `name` ist, wie der Server im Schritt heißt. Seine Werkzeuge erreichen das Modell als `plant__read_tag`. Das Präfix ist der Name des Servers, zwei Unterstriche und der Name des Werkzeugs. Zwei Server können also ein Werkzeug gleichen Namens haben, und ein Modell kann sie unterscheiden. Der Server selbst ist das Zugangsdatum im Slot `mcp:plant`. Ein Schritt mit einem Eintrag und ohne Zugangsdatum dafür lässt sich nicht speichern.
+- `tools` ist `all` oder eine Liste der Werkzeugnamen, die der Agent nutzen kann. Ein Werkzeug, das nicht gewählt ist, wird nicht angeboten. Ein Modell, das es trotzdem verlangt, bekommt gesagt, dass es kein solches Werkzeug gibt, und der Server wird nie gefragt. Der Editor listet, was der Server jetzt anbietet. Der Button **Refresh** verbindet sich und fragt erneut, und jedes Werkzeug hat ein Kontrollkästchen. Dieselbe Liste ist `POST /api/v1/credentials/{credential}/mcp-tools`, und sie ist auch das Werkzeug `list_mcp_tools` des eigenen Servers von Cascade. Die Werkzeuge eines Servers werden jedes Mal gelesen, wenn der Schritt läuft. Ein Werkzeug, das der Server hinzugefügt hat, erscheint mit `all`, und eines, das er entfernt hat, wird nicht mehr angeboten.
+- `approve` ist `none` (der Standard), `all`, `writes` oder eine Liste von Werkzeugnamen. `writes` heißt jedes Werkzeug, das der Server nicht als nur lesend markiert. So sagt ein Server, dass ein Werkzeug etwas ändert. Ein Server kann sich dabei irren, darum ist es Ihre Einstellung und nicht die des Servers.
+- Einem Agenten werden höchstens 128 Werkzeuge angeboten, Workflows und Server zusammen, und bis zu 8 Server. Ein Modell, dem Hunderte Werkzeuge gegeben werden, wählt schlechter. Jedes wird bei jedem Durchgang mitbezahlt. Wählen Sie bei einem großen Server die Werkzeuge, die es braucht, statt `all`.
 
 ### Freigaben
 

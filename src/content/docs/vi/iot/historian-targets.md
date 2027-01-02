@@ -56,7 +56,8 @@ Khóa chính là `(device_id, tag_name, ts)`. Thiết bị và tag đứng trư�
 
 **Nó nói thẳng những gì nó không gửi được.** Hai thứ không thể bù, và cả hai đều vào log hệ thống, kèm số lượng và thời điểm:
 
-- Số đọc cũ hơn thời gian lưu giữ của chính HotLoop lúc đích trở lại. Chúng cũng đã mất khỏi HotLoop, và log nêu đúng khoảng đó. - Số đọc mà cơ sở dữ liệu của đích từ chối hẳn. Ví dụ là một giá trị cột của nó không chứa được, hoặc một ràng buộc check ai đó đặt lên bảng. HotLoop chia nhỏ lô cho đến khi tìm ra các số đọc cơ sở dữ liệu không nhận. Một số đọc xấu không bao giờ giữ chân phần còn lại, và HotLoop đếm chúng là bị từ chối. Nó nói điều đó nhiều nhất một lần mỗi phút, vì một tag mà cơ sở dữ liệu không chứa được bị từ chối ở mỗi lần poll.
+- Số đọc cũ hơn thời gian lưu giữ của chính HotLoop lúc đích trở lại. Chúng cũng đã mất khỏi HotLoop, và log nêu đúng khoảng đó.
+- Số đọc mà cơ sở dữ liệu của đích từ chối hẳn. Ví dụ là một giá trị cột của nó không chứa được, hoặc một ràng buộc check ai đó đặt lên bảng. HotLoop chia nhỏ lô cho đến khi tìm ra các số đọc cơ sở dữ liệu không nhận. Một số đọc xấu không bao giờ giữ chân phần còn lại, và HotLoop đếm chúng là bị từ chối. Nó nói điều đó nhiều nhất một lần mỗi phút, vì một tag mà cơ sở dữ liệu không chứa được bị từ chối ở mỗi lần poll.
 
 Cơ sở dữ liệu không cho HotLoop vào được là **ngừng hoạt động**, không bao giờ là "từ chối". Gồm sai mật khẩu, không có quyền chèn và bảng thiếu cột. Số đọc chờ, và ngay khi có người sửa, chúng được ghi vào. HotLoop chỉ bỏ một số đọc khi việc từ chối là về chính số đọc đó.
 
@@ -92,7 +93,12 @@ Chỉ HotLoop phục vụ UI mới ghi vào các đích. Một trợ lý `--mcp-
  "username":"hotloop","password":"...","useTls":true}
 ```
 
-- Cổng mặc định là 5432, và bảng là `hotloop_history`. Bảng có thể mang schema (`history.hotloop`), schema đó phải tồn tại. - Nếu cơ sở dữ liệu có extension TimescaleDB, bảng mà HotLoop tạo là hypertable trên `ts`. Nếu việc biến nó thành hypertable thất bại, bảng vẫn là bảng thường và vẫn nhận mọi số đọc, và nhật ký hệ thống nói vì sao. - Tài khoản cần kết nối được, tạo bảng lần đầu, và insert vào đó. Bạn có thể tự tạo bảng, với sáu cột ở trên. Tài khoản không cần gì hơn. Tài khoản đọc được bảng mà không insert được là đích đang ngừng. Nó không phải đích từ chối số đọc. - `useTls` kiểm tra chứng chỉ của máy chủ (`sslmode=verify-full`), còn `insecureSkipVerify` mã hóa mà không kiểm tra (`sslmode=require`). Không có `useTls` thì kết nối không được mã hóa (`sslmode=disable`). - NaN và vô cực đi vào nguyên trạng, vì `double precision` chứa được chúng. - Câu lệnh không được chuẩn bị trước, nên PgBouncer ở chế độ transaction đặt trước cơ sở dữ liệu vẫn ổn.
+- Cổng mặc định là 5432, và bảng là `hotloop_history`. Bảng có thể mang schema (`history.hotloop`), schema đó phải tồn tại.
+- Nếu cơ sở dữ liệu có extension TimescaleDB, bảng mà HotLoop tạo là hypertable trên `ts`. Nếu việc biến nó thành hypertable thất bại, bảng vẫn là bảng thường và vẫn nhận mọi số đọc, và nhật ký hệ thống nói vì sao.
+- Tài khoản cần kết nối được, tạo bảng lần đầu, và insert vào đó. Bạn có thể tự tạo bảng, với sáu cột ở trên. Tài khoản không cần gì hơn. Tài khoản đọc được bảng mà không insert được là đích đang ngừng. Nó không phải đích từ chối số đọc.
+- `useTls` kiểm tra chứng chỉ của máy chủ (`sslmode=verify-full`), còn `insecureSkipVerify` mã hóa mà không kiểm tra (`sslmode=require`). Không có `useTls` thì kết nối không được mã hóa (`sslmode=disable`).
+- NaN và vô cực đi vào nguyên trạng, vì `double precision` chứa được chúng.
+- Câu lệnh không được chuẩn bị trước, nên PgBouncer ở chế độ transaction đặt trước cơ sở dữ liệu vẫn ổn.
 
 Đây là bảng, nếu bạn thích tự tạo:
 
@@ -115,7 +121,13 @@ CREATE TABLE hotloop_history (
  "username":"hotloop","password":"...","useTls":true}
 ```
 
-- Cổng mặc định là 1433, và bảng là `hotloop_history` trong schema `dbo`. Schema đặt trước (`history.hotloop`) được dùng nguyên như đưa, và phải tồn tại. - Cơ sở dữ liệu phải tồn tại, vì HotLoop tạo bảng chứ không tạo cơ sở dữ liệu. - Bảng mà HotLoop tạo có `ts` là `datetime2(6)` và các tên là `nvarchar`. Nó có `value` là `float` và `string_val` là `nvarchar(max)`. Khóa chính là `(device_id, tag_name, ts)`. Khóa đó là lý do tên tag dài tối đa 380 ký tự. HotLoop từ chối tên dài hơn như một số đọc và nói rõ, vì khóa clustered có thể dài 900 byte. - Tài khoản cần kết nối được, tạo bảng lần đầu, và insert vào đó. Bạn có thể tự tạo bảng, với sáu cột đó. Tài khoản đọc được bảng mà không insert được là đích đang ngừng. Nó không phải đích từ chối số đọc. - **NaN và vô cực đi vào cùng thời gian và chất lượng của chúng mà không có số.** `float` của SQL Server không chứa được chúng, nên số đọc vẫn có và `value` là NULL. - SQL Server tự mã hóa đăng nhập, nên mật khẩu không bao giờ đi qua ở dạng thường. `useTls` mã hóa cả số đọc và kiểm tra chứng chỉ của máy chủ. `insecureSkipVerify` mã hóa mà không kiểm tra. - Số đọc đã có thì bị bỏ qua, nên gửi hai lần là một hàng.
+- Cổng mặc định là 1433, và bảng là `hotloop_history` trong schema `dbo`. Schema đặt trước (`history.hotloop`) được dùng nguyên như đưa, và phải tồn tại.
+- Cơ sở dữ liệu phải tồn tại, vì HotLoop tạo bảng chứ không tạo cơ sở dữ liệu.
+- Bảng mà HotLoop tạo có `ts` là `datetime2(6)` và các tên là `nvarchar`. Nó có `value` là `float` và `string_val` là `nvarchar(max)`. Khóa chính là `(device_id, tag_name, ts)`. Khóa đó là lý do tên tag dài tối đa 380 ký tự. HotLoop từ chối tên dài hơn như một số đọc và nói rõ, vì khóa clustered có thể dài 900 byte.
+- Tài khoản cần kết nối được, tạo bảng lần đầu, và insert vào đó. Bạn có thể tự tạo bảng, với sáu cột đó. Tài khoản đọc được bảng mà không insert được là đích đang ngừng. Nó không phải đích từ chối số đọc.
+- **NaN và vô cực đi vào cùng thời gian và chất lượng của chúng mà không có số.** `float` của SQL Server không chứa được chúng, nên số đọc vẫn có và `value` là NULL.
+- SQL Server tự mã hóa đăng nhập, nên mật khẩu không bao giờ đi qua ở dạng thường. `useTls` mã hóa cả số đọc và kiểm tra chứng chỉ của máy chủ. `insecureSkipVerify` mã hóa mà không kiểm tra.
+- Số đọc đã có thì bị bỏ qua, nên gửi hai lần là một hàng.
 
 Đây là bảng, nếu bạn thích tự tạo:
 
@@ -140,7 +152,12 @@ CREATE TABLE dbo.hotloop_history (
 
 Một loại phủ cả hai. Chúng nói cùng giao thức và nhận cùng các câu lệnh ở đây, và cả hai đều chạy trong bộ kiểm thử.
 
-- Cổng mặc định là 3306, và bảng là `hotloop_history`. Tên có cơ sở dữ liệu đặt trước (`other.hotloop`) được dùng nguyên như đưa. Cơ sở dữ liệu phải tồn tại, vì HotLoop tạo bảng chứ không tạo cơ sở dữ liệu. - Bảng mà HotLoop tạo là InnoDB. `ts` là `DATETIME(6)` theo UTC, `value` là `DOUBLE` và `string_val` là `LONGTEXT`. Khóa chính là `(device_id, tag_name, ts)`. Các tên là `utf8mb4_bin`. Tên tag của HotLoop phân biệt chữ hoa thường còn collation mặc định của máy chủ thì không, nên `Temp` và `TEMP` sẽ thành một khóa. Khóa đó là lý do tên tag dài tối đa 512 ký tự. HotLoop từ chối tên dài hơn như một số đọc và nói rõ. - **INSERT là đặc quyền duy nhất nó cần** khi bảng đã có. Thêm CREATE lần đầu nếu bạn muốn HotLoop tạo bảng. HotLoop không đọc bảng, và không dùng `ON DUPLICATE KEY UPDATE`, vốn cũng đòi UPDATE. Số đọc đã có là bản trùng trên khóa chính, và HotLoop bỏ qua nó. - **NaN và vô cực đi vào cùng thời gian và chất lượng của chúng mà không có số.** `DOUBLE` không chứa được chúng, nên `value` là NULL. - Bản trùng trên chỉ mục duy nhất khác mà ai đó thêm không phải cùng một số đọc. HotLoop từ chối nó và nói rõ, như ràng buộc check. - `useTls` mã hóa và kiểm tra chứng chỉ của máy chủ, còn `insecureSkipVerify` mã hóa mà không kiểm tra. Không có `useTls` mật khẩu vẫn không đi qua ở dạng thường. Đăng nhập mặc định của MySQL 8 gửi nó được mã hóa bằng khóa của máy chủ. Tuy vậy ai đứng giữa cũng có thể đánh tráo khóa đó. Hãy dùng `useTls` cho bất cứ gì không nằm trên dây riêng của nhà máy.
+- Cổng mặc định là 3306, và bảng là `hotloop_history`. Tên có cơ sở dữ liệu đặt trước (`other.hotloop`) được dùng nguyên như đưa. Cơ sở dữ liệu phải tồn tại, vì HotLoop tạo bảng chứ không tạo cơ sở dữ liệu.
+- Bảng mà HotLoop tạo là InnoDB. `ts` là `DATETIME(6)` theo UTC, `value` là `DOUBLE` và `string_val` là `LONGTEXT`. Khóa chính là `(device_id, tag_name, ts)`. Các tên là `utf8mb4_bin`. Tên tag của HotLoop phân biệt chữ hoa thường còn collation mặc định của máy chủ thì không, nên `Temp` và `TEMP` sẽ thành một khóa. Khóa đó là lý do tên tag dài tối đa 512 ký tự. HotLoop từ chối tên dài hơn như một số đọc và nói rõ.
+- **INSERT là đặc quyền duy nhất nó cần** khi bảng đã có. Thêm CREATE lần đầu nếu bạn muốn HotLoop tạo bảng. HotLoop không đọc bảng, và không dùng `ON DUPLICATE KEY UPDATE`, vốn cũng đòi UPDATE. Số đọc đã có là bản trùng trên khóa chính, và HotLoop bỏ qua nó.
+- **NaN và vô cực đi vào cùng thời gian và chất lượng của chúng mà không có số.** `DOUBLE` không chứa được chúng, nên `value` là NULL.
+- Bản trùng trên chỉ mục duy nhất khác mà ai đó thêm không phải cùng một số đọc. HotLoop từ chối nó và nói rõ, như ràng buộc check.
+- `useTls` mã hóa và kiểm tra chứng chỉ của máy chủ, còn `insecureSkipVerify` mã hóa mà không kiểm tra. Không có `useTls` mật khẩu vẫn không đi qua ở dạng thường. Đăng nhập mặc định của MySQL 8 gửi nó được mã hóa bằng khóa của máy chủ. Tuy vậy ai đứng giữa cũng có thể đánh tráo khóa đó. Hãy dùng `useTls` cho bất cứ gì không nằm trên dây riêng của nhà máy.
 
 Đây là bảng, nếu bạn thích tự tạo:
 
@@ -165,7 +182,15 @@ CREATE TABLE hotloop_history (
 
 Một đích nói chuyện với InfluxDB 2 và InfluxDB 3, qua HTTP thuần (`/api/v2/write`, line protocol, dấu thời gian micro giây). Cả hai đều trả lời nó, nên không có trình điều khiển nào phải ghim và không gì phải chọn.
 
-- Cổng mặc định là 8086, của InfluxDB 2. InfluxDB 3 lắng nghe ở 8181 trừ khi bạn đổi, nên hãy đưa cổng. - `database` là bucket. `org` là tổ chức của InfluxDB 2, và InfluxDB 2 cần một cái. Không có nó mọi lệnh ghi là 400 nói rõ điều đó, và đích ngừng với thông điệp ấy. InfluxDB 3 không có tổ chức, nên bỏ qua. - `password` là API token, và nó cần quyền ghi trên bucket (InfluxDB 2) hoặc trên cơ sở dữ liệu (InfluxDB 3). HotLoop không tạo bucket. Bucket không có là 404, nghĩa là đích ngừng chứ không phải số đọc bị từ chối. InfluxDB 3 tạo cơ sở dữ liệu khi có thứ ghi vào. - `table` là measurement, `hotloop_history` trừ khi bạn nói khác. - Một số đọc là một điểm. Thiết bị và tag là các tag, nên mỗi tag của HotLoop là một chuỗi. Số (`value`) hoặc văn bản (`string_val`) và chất lượng (`quality`) là các trường. Gửi một số đọc hai lần thì nó ghi đè chính nó. - **NaN và vô cực đi vào cùng thời gian và chất lượng của chúng mà không có trường `value`.** Line protocol không ghi được chúng. - InfluxDB giữ kiểu của một trường vĩnh viễn (theo shard ở bản 2, theo cột ở bản 3). Giả sử thứ khác đã ghi số vào `string_val` hoặc văn bản vào `value`. Khi đó số đọc của HotLoop thuộc loại kia bị từ chối, được đếm và nêu tên trong nhật ký hệ thống. Phần còn lại vào bình thường. - 401 hoặc 403 là đích ngừng chứ không phải từ chối. Nó nghĩa là token mà HotLoop không biết, hoặc không ghi được. HotLoop không bỏ gì, và số đọc vào ngay khi token đúng. - `useTls` chuyển sang `https` và kiểm tra chứng chỉ, còn `insecureSkipVerify` không kiểm tra.
+- Cổng mặc định là 8086, của InfluxDB 2. InfluxDB 3 lắng nghe ở 8181 trừ khi bạn đổi, nên hãy đưa cổng.
+- `database` là bucket. `org` là tổ chức của InfluxDB 2, và InfluxDB 2 cần một cái. Không có nó mọi lệnh ghi là 400 nói rõ điều đó, và đích ngừng với thông điệp ấy. InfluxDB 3 không có tổ chức, nên bỏ qua.
+- `password` là API token, và nó cần quyền ghi trên bucket (InfluxDB 2) hoặc trên cơ sở dữ liệu (InfluxDB 3). HotLoop không tạo bucket. Bucket không có là 404, nghĩa là đích ngừng chứ không phải số đọc bị từ chối. InfluxDB 3 tạo cơ sở dữ liệu khi có thứ ghi vào.
+- `table` là measurement, `hotloop_history` trừ khi bạn nói khác.
+- Một số đọc là một điểm. Thiết bị và tag là các tag, nên mỗi tag của HotLoop là một chuỗi. Số (`value`) hoặc văn bản (`string_val`) và chất lượng (`quality`) là các trường. Gửi một số đọc hai lần thì nó ghi đè chính nó.
+- **NaN và vô cực đi vào cùng thời gian và chất lượng của chúng mà không có trường `value`.** Line protocol không ghi được chúng.
+- InfluxDB giữ kiểu của một trường vĩnh viễn (theo shard ở bản 2, theo cột ở bản 3). Giả sử thứ khác đã ghi số vào `string_val` hoặc văn bản vào `value`. Khi đó số đọc của HotLoop thuộc loại kia bị từ chối, được đếm và nêu tên trong nhật ký hệ thống. Phần còn lại vào bình thường.
+- 401 hoặc 403 là đích ngừng chứ không phải từ chối. Nó nghĩa là token mà HotLoop không biết, hoặc không ghi được. HotLoop không bỏ gì, và số đọc vào ngay khi token đúng.
+- `useTls` chuyển sang `https` và kiểm tra chứng chỉ, còn `insecureSkipVerify` không kiểm tra.
 
 ### Từ chart
 
@@ -183,7 +208,12 @@ Chart sở hữu những gì nó nêu: địa chỉ, bucket, tổ chức và tok
  "options":{"sasl":"scram-sha-512","caCert":"-----BEGIN CERTIFICATE-----...","eventsTopic":"hotloop.events"}}
 ```
 
-- `address` là danh sách broker, phân cách bằng dấu phẩy, cổng 9092 nếu không nêu. Một cái là đủ để bắt đầu, vì broker cho biết các cái còn lại ở đâu. - `table` là topic cho số đọc (`hotloop.tags` trừ khi bạn nói khác). `options.eventsTopic` là topic cho sự kiện. Nó là `hotloop.events` khi bạn thêm đích từ biểu mẫu hoặc bỏ nó khỏi lệnh gọi API. Nó rỗng nếu không có sự kiện. Hai topic không thể là một. - HotLoop tạo các topic nếu chúng chưa có, với partition và nhân bản mặc định của chính broker. Tài khoản không tạo được chúng là đích ngừng với lý do của broker. Hãy tạo topic trước nếu của bạn không tạo được. - `options.sasl` là `scram-sha-512`, `scram-sha-256` hoặc `plain`, với `username` và `password`. PLAIN gửi mật khẩu nguyên trạng, nên HotLoop từ chối nó khi không có `useTls`. Tài khoản mà broker từ chối là **ngừng**, với "the broker refused the login" trong trạng thái. Nó không bao giờ là "refusing readings". - `useTls` kiểm tra chứng chỉ của broker, và chứng chỉ từ CA của riêng bạn đặt trong `options.caCert` dưới dạng PEM. `insecureSkipVerify` mã hóa mà không kiểm tra. - Mutual TLS, Kerberos, OAuth và schema registry được thiết lập theo cùng cách, trong các mục bên dưới.
+- `address` là danh sách broker, phân cách bằng dấu phẩy, cổng 9092 nếu không nêu. Một cái là đủ để bắt đầu, vì broker cho biết các cái còn lại ở đâu.
+- `table` là topic cho số đọc (`hotloop.tags` trừ khi bạn nói khác). `options.eventsTopic` là topic cho sự kiện. Nó là `hotloop.events` khi bạn thêm đích từ biểu mẫu hoặc bỏ nó khỏi lệnh gọi API. Nó rỗng nếu không có sự kiện. Hai topic không thể là một.
+- HotLoop tạo các topic nếu chúng chưa có, với partition và nhân bản mặc định của chính broker. Tài khoản không tạo được chúng là đích ngừng với lý do của broker. Hãy tạo topic trước nếu của bạn không tạo được.
+- `options.sasl` là `scram-sha-512`, `scram-sha-256` hoặc `plain`, với `username` và `password`. PLAIN gửi mật khẩu nguyên trạng, nên HotLoop từ chối nó khi không có `useTls`. Tài khoản mà broker từ chối là **ngừng**, với "the broker refused the login" trong trạng thái. Nó không bao giờ là "refusing readings".
+- `useTls` kiểm tra chứng chỉ của broker, và chứng chỉ từ CA của riêng bạn đặt trong `options.caCert` dưới dạng PEM. `insecureSkipVerify` mã hóa mà không kiểm tra.
+- Mutual TLS, Kerberos, OAuth và schema registry được thiết lập theo cùng cách, trong các mục bên dưới.
 
 ### Đăng nhập
 
@@ -217,7 +247,10 @@ Mọi thứ ở đây nằm trên cùng biểu mẫu với phần còn lại (Se
 
 Đặt `options.registryUrl` và các bản ghi mang schema của chúng theo số, như cách các bộ tuần tự hóa của Confluent ghi, nên chính các consumer của Confluent, ksqlDB, Flink, Spark và kcat đọc chúng mà không cần mã của chúng tôi. Nó hoạt động với mọi registry nói API REST của Confluent: Confluent Schema Registry, Apicurio Registry (địa chỉ `/apis/ccompat/v7` của nó), Karapace, registry của Redpanda.
 
-- `options.registryFormat` là `avro` (mặc định khi đã có URL registry), `json` (JSON Schema) hoặc `protobuf`. - `options.registryUser` và `secrets.registryPassword` là đăng nhập cơ bản của registry, khi nó có. - HotLoop đăng ký schema của nó dưới `<topic>-value` (cách đặt tên subject mặc định của registry) mỗi lần đích kết nối. Đăng ký những gì registry đã có thì không làm gì. Nếu subject giữ một schema mà cái này xung đột, đích **ngừng** với lời của registry. Nó không ghi bản ghi mà không ai đọc được. - Với `https`, `caCert` và `insecureSkipVerify` của đích cũng áp dụng cho registry.
+- `options.registryFormat` là `avro` (mặc định khi đã có URL registry), `json` (JSON Schema) hoặc `protobuf`.
+- `options.registryUser` và `secrets.registryPassword` là đăng nhập cơ bản của registry, khi nó có.
+- HotLoop đăng ký schema của nó dưới `<topic>-value` (cách đặt tên subject mặc định của registry) mỗi lần đích kết nối. Đăng ký những gì registry đã có thì không làm gì. Nếu subject giữ một schema mà cái này xung đột, đích **ngừng** với lời của registry. Nó không ghi bản ghi mà không ai đọc được.
+- Với `https`, `caCert` và `insecureSkipVerify` của đích cũng áp dụng cho registry.
 
 Giá trị của mỗi bản ghi là định dạng truyền: byte `0`, id schema 4 byte từ registry (big endian), với Protobuf là chỉ mục thông điệp `0`, rồi đến phần tải: Avro nhị phân, Protobuf hoặc, với JSON Schema, cùng JSON như ở trên. Khóa vẫn là `deviceId/tag`. `content-type` ghi `application/avro`, `application/x-protobuf` hoặc `application/json`.
 
@@ -244,7 +277,12 @@ Số là `value`, và văn bản là `text` với `value` null. JSON không mang
 
 `detail` là JSON mà dòng mang theo, dưới dạng JSON, hoặc văn bản khi nó không phải JSON. HotLoop bỏ các dòng về chính các đích historian, vì broker đang ngừng sẽ báo chính nó ngừng cho chính nó.
 
-**Số đọc là ít nhất một lần, và sự kiện là cố gắng hết sức.** - Số đọc: mọi replica đồng bộ của broker xác nhận việc giao. Việc bù sau sự cố chồng lên những gì đã đi trước đó, nên một số đọc có thể đến hai lần. `deviceId`, `tag` và `ts` nêu tên bản trùng, và bên tiêu thụ quan tâm sẽ bỏ bản lặp. Số đọc không bao giờ đến broker là món nợ và được gửi từ lịch sử của chính HotLoop, như với cơ sở dữ liệu. - Sự kiện là luồng trực tiếp, không có lịch sử để bù. Sự kiện được tạo khi broker vắng mặt, hoặc vượt quá bộ đệm đầy, bị mất. Trạng thái của đích đếm nó (`eventsLost`), và thẻ Settings nói vậy. - Broker biến mất giữa lúc ghi làm đích **ngừng** trong vòng 25 giây. Các số đọc trong lần ghi đó là món nợ. franz-go nếu không sẽ chờ mãi một lần ghi mà nó không chứng minh được là chưa tới nơi. HotLoop để nó bỏ cuộc, và đó là lý do bản trùng có thể xảy ra. - Số đọc lớn hơn một thông điệp có thể là số đọc mà broker sẽ không bao giờ nhận. HotLoop tự từ chối nó, đếm nó và nêu tên nó trong nhật ký hệ thống. Phần còn lại của lô vẫn đi.
+**Số đọc là ít nhất một lần, và sự kiện là cố gắng hết sức.**
+
+- Số đọc: mọi replica đồng bộ của broker xác nhận việc giao. Việc bù sau sự cố chồng lên những gì đã đi trước đó, nên một số đọc có thể đến hai lần. `deviceId`, `tag` và `ts` nêu tên bản trùng, và bên tiêu thụ quan tâm sẽ bỏ bản lặp. Số đọc không bao giờ đến broker là món nợ và được gửi từ lịch sử của chính HotLoop, như với cơ sở dữ liệu.
+- Sự kiện là luồng trực tiếp, không có lịch sử để bù. Sự kiện được tạo khi broker vắng mặt, hoặc vượt quá bộ đệm đầy, bị mất. Trạng thái của đích đếm nó (`eventsLost`), và thẻ Settings nói vậy.
+- Broker biến mất giữa lúc ghi làm đích **ngừng** trong vòng 25 giây. Các số đọc trong lần ghi đó là món nợ. franz-go nếu không sẽ chờ mãi một lần ghi mà nó không chứng minh được là chưa tới nơi. HotLoop để nó bỏ cuộc, và đó là lý do bản trùng có thể xảy ra.
+- Số đọc lớn hơn một thông điệp có thể là số đọc mà broker sẽ không bao giờ nhận. HotLoop tự từ chối nó, đếm nó và nêu tên nó trong nhật ký hệ thống. Phần còn lại của lô vẫn đi.
 
 ## Azure Event Hubs và Microsoft Fabric
 
@@ -255,7 +293,12 @@ Gửi số đọc tới Azure Event Hubs, hoặc tới Microsoft Fabric Eventstr
  "password":"Endpoint=sb://plant.servicebus.windows.net/;SharedAccessKeyName=send;SharedAccessKey=...;EntityPath=press-line"}
 ```
 
-- Mật khẩu là **connection string** mà Azure cấp cho event hub. Nó nằm ở Settings, Shared access policies. Với Fabric, đó là custom endpoint của Eventstream, tab Kafka. HotLoop đọc namespace từ `Endpoint=` và hub từ `EntityPath=`, nên chuỗi đó một mình là một đích hoàn chỉnh. Hãy đưa cả `address` (`name.servicebus.windows.net`) và `table` (hub) khi chuỗi là của namespace. Nó không có `EntityPath`. - TLS bật, đăng nhập là SASL PLAIN với người dùng `$ConnectionString`, và cổng là 9093. Không điều nào trong đó đổi được ở các loại này, và `insecureSkipVerify` bị bỏ qua. - **Event hub phải tồn tại.** Azure không tạo một cái khi client Kafka yêu cầu, nên HotLoop không thử. Hub không có là đích ngừng, với "there is no event hub named ...". Nó tự kết nối khi hub được tạo. - Luồng nhật ký hệ thống (`eventsTopic`) tắt trừ khi bạn đặt nó qua API tới hub thứ hai mà bạn đã tạo. - Producer yêu cầu mọi replica xác nhận. Nó không yêu cầu ghi idempotent. Lần thử lại có thể đến hai lần, điều mà luồng đã nói: `deviceId`, `tag` và `ts` nêu tên nó. - Một shared access policy có **Send** là đủ. Namespace ở bậc Basic hoàn toàn không có endpoint Kafka (giới hạn của Azure), nên hãy dùng Standard trở lên.
+- Mật khẩu là **connection string** mà Azure cấp cho event hub. Nó nằm ở Settings, Shared access policies. Với Fabric, đó là custom endpoint của Eventstream, tab Kafka. HotLoop đọc namespace từ `Endpoint=` và hub từ `EntityPath=`, nên chuỗi đó một mình là một đích hoàn chỉnh. Hãy đưa cả `address` (`name.servicebus.windows.net`) và `table` (hub) khi chuỗi là của namespace. Nó không có `EntityPath`.
+- TLS bật, đăng nhập là SASL PLAIN với người dùng `$ConnectionString`, và cổng là 9093. Không điều nào trong đó đổi được ở các loại này, và `insecureSkipVerify` bị bỏ qua.
+- **Event hub phải tồn tại.** Azure không tạo một cái khi client Kafka yêu cầu, nên HotLoop không thử. Hub không có là đích ngừng, với "there is no event hub named ...". Nó tự kết nối khi hub được tạo.
+- Luồng nhật ký hệ thống (`eventsTopic`) tắt trừ khi bạn đặt nó qua API tới hub thứ hai mà bạn đã tạo.
+- Producer yêu cầu mọi replica xác nhận. Nó không yêu cầu ghi idempotent. Lần thử lại có thể đến hai lần, điều mà luồng đã nói: `deviceId`, `tag` và `ts` nêu tên nó.
+- Một shared access policy có **Send** là đủ. Namespace ở bậc Basic hoàn toàn không có endpoint Kafka (giới hạn của Azure), nên hãy dùng Standard trở lên.
 
 **Đã kiểm chứng:** đăng nhập, connection string, hub bị thiếu và hợp đồng đích, với Apache Kafka 4.4.0. Hợp đồng phủ sự cố, khởi động lại, broker treo và lưu giữ. Broker chạy với TLS, đăng nhập `$ConnectionString` và tự tạo topic tắt. **Tiếp theo:** chạy cùng hợp đồng trên namespace Azure Event Hubs và Fabric Eventstream.
 
@@ -268,7 +311,11 @@ Bạn có thể ghi số đọc dưới dạng đối tượng vào Amazon S3 ho
  "username":"AKIA...","password":"<secret access key>","options":{"region":"us-east-2"}}
 ```
 
-- `address` là endpoint. Để trống nghĩa là Amazon S3 ở `options.region` (`s3.us-east-2.amazonaws.com`, qua TLS). Kho của riêng bạn là `host:port`, với `useTls` bật hoặc tắt như nó được thiết lập. Endpoint riêng của Amazon đặt bucket trong tên host. Mọi endpoint khác đặt nó trong đường dẫn, là điều Garage và MinIO cần. - `database` là bucket và `table` là thư mục trong đó (`hotloop` trừ khi bạn nói khác). Bucket phải tồn tại, vì HotLoop không tạo cái nào. - `username` là access key id và `password` là secret access key. Khóa cần `s3:PutObject` và `s3:ListBucket`, vì HotLoop nhìn vào bucket khi kết nối, và ghi. - `options.region` là vùng mà yêu cầu được ký cho, `us-east-1` trừ khi bạn nói khác. Garage chỉ trả lời vùng mà nó được thiết lập, và nói vậy. - CA của kho có chứng chỉ riêng đặt trong `options.caCert`, như với Kafka.
+- `address` là endpoint. Để trống nghĩa là Amazon S3 ở `options.region` (`s3.us-east-2.amazonaws.com`, qua TLS). Kho của riêng bạn là `host:port`, với `useTls` bật hoặc tắt như nó được thiết lập. Endpoint riêng của Amazon đặt bucket trong tên host. Mọi endpoint khác đặt nó trong đường dẫn, là điều Garage và MinIO cần.
+- `database` là bucket và `table` là thư mục trong đó (`hotloop` trừ khi bạn nói khác). Bucket phải tồn tại, vì HotLoop không tạo cái nào.
+- `username` là access key id và `password` là secret access key. Khóa cần `s3:PutObject` và `s3:ListBucket`, vì HotLoop nhìn vào bucket khi kết nối, và ghi.
+- `options.region` là vùng mà yêu cầu được ký cho, `us-east-1` trừ khi bạn nói khác. Garage chỉ trả lời vùng mà nó được thiết lập, và nói vậy.
+- CA của kho có chứng chỉ riêng đặt trong `options.caCert`, như với Kafka.
 
 **Khóa trông như thế nào:** `hotloop/dt=2026-12-06/hh=14/20261206T143000.123456Z-1a2b3c4d.jsonl`. Thư mục và giờ là của số đọc đầu tiên trong lô (UTC). Phần đuôi là tám chữ số hex từ hash của chính lô. Cùng một lô gửi hai lần là cùng khóa và tự thay chính nó. Việc bù sau sự cố chồng lên những gì đã đi trực tiếp. Lô chỉ chồng lên là đối tượng khác, nên luồng là ít nhất một lần, như loại Kafka. `deviceId`, `tag` và `ts` nêu tên bản trùng. Các thư mục `dt=` và `hh=` là thứ mà Athena và Spark đọc làm partition.
 

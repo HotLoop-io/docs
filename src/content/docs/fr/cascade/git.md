@@ -3,10 +3,6 @@ title: "Git, environnements et instances protégées"
 description: "Gardez les workflows d'un projet dans un dépôt Git, nommez une instance développement ou production, et ne faites changer la production que par pull."
 ---
 
-:::note[Couvre aussi ce qui arrive]
-Une partie de cette page est plus récente que HotLoop Cascade 1.9.5 : les [notes de version](/fr/releases/) disent ce que contient votre installation.
-:::
-
 Les workflows d'un projet peuvent vivre dans un dépôt Git. Vous construisez sur une instance de développement et vous faites un push, puis une instance de production fait un pull des mêmes workflows. Ainsi, chaque modification de ce qui tourne sur la ligne a un auteur, un message et un commit que vous pouvez relire. Une instance de production peut être protégée, et ses workflows ne changent alors d'aucune autre façon.
 
 ## Connecter un projet

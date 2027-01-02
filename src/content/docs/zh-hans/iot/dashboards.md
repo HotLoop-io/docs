@@ -59,7 +59,14 @@ ISA-101 HMI 是保持画面干净的方法。HotLoop Glass 遵循这套做法，
 }
 ```
 
-- **`id`** 是小写字母、数字、连字符和下划线，以字母开头。它在地址里，永不改变，`wall` 属于墙面看板。 - **`kind`** 是 `cards`，墙面看板则是 `wall`。 - **`roles`** 是可以看到这个 Glass 界面的角色。为空表示每个角色。持有 `dashboards.write` 的人无论它怎么写，都能看到每个 Glass 界面，因为他们需要修复别人都打不开的那个。没有被提供该界面的角色，按名称访问会得到 `404`。查看者无法通过询问得知有什么存在。 - **`homeFor`** 是在没有地址指定任何内容时，它为哪些角色打开。一个角色最多有一个，而且这个 Glass 界面必须提供给它作为主页的角色。 - **`screens`** 是它所对应的物理屏幕。一个屏幕名属于一个 Glass 界面。 - **`position`** 决定切换器的顺序，新界面排在最后。 - **`cards`** 按阅读顺序排列，每个 Glass 界面最多 60 张，全部合计 2 MB。 - **`version`** 每次保存加一。
+- **`id`** 是小写字母、数字、连字符和下划线，以字母开头。它在地址里，永不改变，`wall` 属于墙面看板。
+- **`kind`** 是 `cards`，墙面看板则是 `wall`。
+- **`roles`** 是可以看到这个 Glass 界面的角色。为空表示每个角色。持有 `dashboards.write` 的人无论它怎么写，都能看到每个 Glass 界面，因为他们需要修复别人都打不开的那个。没有被提供该界面的角色，按名称访问会得到 `404`。查看者无法通过询问得知有什么存在。
+- **`homeFor`** 是在没有地址指定任何内容时，它为哪些角色打开。一个角色最多有一个，而且这个 Glass 界面必须提供给它作为主页的角色。
+- **`screens`** 是它所对应的物理屏幕。一个屏幕名属于一个 Glass 界面。
+- **`position`** 决定切换器的顺序，新界面排在最后。
+- **`cards`** 按阅读顺序排列，每个 Glass 界面最多 60 张，全部合计 2 MB。
+- **`version`** 每次保存加一。
 
 卡片有一个 `id`，在它的 Glass 界面里唯一，由页面生成。它有 `type`、可选的 `title`、`w`（1 到 12）和 `h`（1 到 8）。它的 `config` 取决于类型。省略 `w` 和 `h`，就使用该类型的默认值。config 会被严格检查。类型没有的键是错误，保存下来的内容会填满每个默认值。卡片点名的变量、实体、脚本或配方如果不存在，保存 Glass 界面时会被拒绝。对没有标为可写的变量的按钮，或数字超出变量范围的按钮，也一样。关卡会拒绝每一次按下，而该听到这一点的，应当是构建它的人，不是按下它的人。
 
@@ -86,19 +93,48 @@ ISA-101 HMI 是保持画面干净的方法。HotLoop Glass 遵循这套做法，
 
 关于那些不太明显的卡片，这里是值得了解的内容：
 
-- **`button`** 按保存时的类型发送 `value`。数字就是数字，`true` 是布尔值，字符串是文本。`1` 和 `1.0` 对 PLC 来说是不同的写入，而关卡按 JSON 类型判断，所以卡片绝不会把其中一个变成另一个。`confirm` 默认开启，除非关闭，此时卡片会带着当前值和一个写入审计记录的理由，询问“this commands real equipment”（留空则为 `Glass screen <id> / <card>`）。关闭它是工程师为那种按住按钮本身就是目的的面板所做的决定。Settings 界面的“Confirm before writing”会把它改回开启。 - **`alarms`** 列出整个工厂的报警，除非您把它指向某处。`devices` 是设备 id 列表。`equipment` 是来自 `GET /api/equipment` 的设备树节点 id 列表。节点可以在任何层级：站点、区域、产线或单元。一个节点代表放在它位置及其之下的每台设备，所以一个区域的页面显示该区域的报警，不显示别人的。两者都给时，只要报警属于其中任何一个就会列出。省略它们或留空，卡片就是整个工厂，这也是这些字段出现之前保存的每张卡片的行为。数量上限按过滤后剩下的来计，`outstanding` 仍会去掉已恢复正常且已确认的。限定在一个没有报警的位置的卡片会写“here”，所以没人会把它当成一个平静的工厂。所属设备树节点后来被删除的卡片，会如实说明，而不是显示一个空列表。设备树节点以节点的 id 保存，所以重命名或移动节点绝不会破坏卡片。设备或节点不存在时，HotLoop 在保存时会拒绝这个 Glass 界面。在构建器里您输入路径（`Plant 2 / Scrubbers / Kettle 3`），它保存 id。这张卡片读取设备树，所以角色需要 `equipment.read`，操作员和查看者都有。
+- **`button`** 按保存时的类型发送 `value`。数字就是数字，`true` 是布尔值，字符串是文本。`1` 和 `1.0` 对 PLC 来说是不同的写入，而关卡按 JSON 类型判断，所以卡片绝不会把其中一个变成另一个。`confirm` 默认开启，除非关闭，此时卡片会带着当前值和一个写入审计记录的理由，询问“this commands real equipment”（留空则为 `Glass screen <id> / <card>`）。关闭它是工程师为那种按住按钮本身就是目的的面板所做的决定。Settings 界面的“Confirm before writing”会把它改回开启。
+- **`alarms`** 列出整个工厂的报警，除非您把它指向某处。`devices` 是设备 id 列表。`equipment` 是来自 `GET /api/equipment` 的设备树节点 id 列表。节点可以在任何层级：站点、区域、产线或单元。一个节点代表放在它位置及其之下的每台设备，所以一个区域的页面显示该区域的报警，不显示别人的。两者都给时，只要报警属于其中任何一个就会列出。省略它们或留空，卡片就是整个工厂，这也是这些字段出现之前保存的每张卡片的行为。数量上限按过滤后剩下的来计，`outstanding` 仍会去掉已恢复正常且已确认的。限定在一个没有报警的位置的卡片会写“here”，所以没人会把它当成一个平静的工厂。所属设备树节点后来被删除的卡片，会如实说明，而不是显示一个空列表。设备树节点以节点的 id 保存，所以重命名或移动节点绝不会破坏卡片。设备或节点不存在时，HotLoop 在保存时会拒绝这个 Glass 界面。在构建器里您输入路径（`Plant 2 / Scrubbers / Kettle 3`），它保存 id。这张卡片读取设备树，所以角色需要 `equipment.read`，操作员和查看者都有。
 
-```json { "id": "kettle-alarms", "type": "alarms", "title": "Scrubber alarms", "w": 6, "h": 3, "config": { "outstanding": true, "limit": 10, "equipment": [14], "devices": ["oven-1"] } } ```
+```json
+{
+  "id": "kettle-alarms", "type": "alarms", "title": "Scrubber alarms", "w": 6, "h": 3,
+  "config": { "outstanding": true, "limit": 10, "equipment": [14], "devices": ["oven-1"] }
+}
+```
 
-- **`trend`** draws the window you asked for, ending now, and not only the span the readings happened to cover. `minutes: 480` is an axis of the last eight hours, with a tick on each round hour in the time zone of whoever is looking. A tag that has not moved is a flat line at its last good reading. That is what a stopped mill or a closed valve looks like. The historian keeps a reading only when a value moves past its deadband, so a window can hold one reading, or none. Nothing on the line is made up. What the tag held when the window began is its last good reading before it (`GET /api/history` says so with `carry=true`). The line is that value from the start of the window to the first reading inside it. After the last reading, it is held to the last time the tag was heard from and never past now. There is no line before the first reading anybody has. A tag whose last reading before the window was bad has no carry at all, because what it held is not known. A stretch of bad readings is a gap, the same as it always was. One reading on its own is a line to now, or a dot if there is nowhere to draw it to.
+- **`trend`** 画出您要求的时间窗口，以现在为终点，而不只是读数恰好覆盖的那一段。`minutes: 480` 是最近八小时的坐标轴，在查看者所在时区的每个整点有一个刻度。没有变化的变量，是停在最后一次良好读数上的一条平线。停转的磨机或关闭的阀门看起来就是这样。只有当值越过死区而变化时，历史库才保存一条读数，所以一个窗口里可能有一条读数，也可能一条都没有。线上没有任何东西是编造的。窗口开始时变量持有的值，就是在它之前的最后一次良好读数（`GET /api/history` 用 `carry=true` 说明这一点）。线从窗口开始到窗口内的第一条读数，就是那个值。在最后一条读数之后，它保持到最后一次收到该变量消息的时间，绝不超过现在。在任何人拥有的第一条读数之前，没有线。窗口之前最后一次读数是坏值的变量，完全没有延续，因为它持有什么是未知的。一段坏读数就是一个缺口，与一直以来相同。只有一条读数时，就是延伸到现在的一条线，如果没有地方可画，就是一个点。
 
-The legend names each line by the tag's own name, the same name the number card shows, without the device in front. Two lines with the same name from different devices keep their full ids, so you can tell them apart. `labels` is an optional object from a tag in `tags` to the text you want instead, 1 to 80 characters. HotLoop refuses a label for a tag that is not plotted. The hover tooltip always has the full id next to the label.
+图例用变量自己的名称给每条线命名，与数值卡片显示的名称相同，前面不带设备名。来自不同设备、名称相同的两条线保留完整 id，这样您能分辨它们。`labels` 是一个可选对象，从 `tags` 中的一个变量对应到您想用的文字，长度 1 到 80 个字符。HotLoop 拒绝没有绘出的变量的标签。悬停提示里，标签旁边始终有完整的 id。
 
-```json { "id": "mills", "type": "trend", "title": "Mill temperatures", "w": 6, "h": 3, "config": { "tags": ["plant-5-temperatures/Large Sand Mill Temperature", "plant-5-temperatures/Small Sand Mill Temperature"], "minutes": 480, "labels": { "plant-5-temperatures/Large Sand Mill Temperature": "Large mill" } } } ```
+```json
+{
+  "id": "mills", "type": "trend", "title": "Mill temperatures", "w": 6, "h": 3,
+  "config": {
+    "tags": ["plant-5-temperatures/Large Sand Mill Temperature", "plant-5-temperatures/Small Sand Mill Temperature"],
+    "minutes": 480,
+    "labels": { "plant-5-temperatures/Large Sand Mill Temperature": "Large mill" }
+  }
+}
+```
 
-- **`camera`** 在浏览器里加载这个地址，而不是在服务器上。打开这个 Glass 界面的每个角色都能读到卡片的 config。所以保存 Glass 界面时，HotLoop 会拒绝带有登录信息或令牌的地址。请使用工厂网络里不需要登录的地址，或者加上登录信息的代理。静态图每隔 `refreshSec` 秒带着 `_hl` 查询参数重新获取一次，所以浏览器不会永远显示第一张。 - **`map`** 是带标记的图片。图片是一个 http(s) 地址，或上传到卡片里的文件（png、jpeg、webp 或 gif，最大 500 KB，存放在卡片里）。标记是变量，按图片宽度和高度的百分比放置，所以无论什么大小，它们都留在放置的位置。这是平面图，不是街道地图。瓦片地图需要互联网上的瓦片服务器，而工厂的面板电脑通常连不上。 - **`setpoint`** 用于有人输入的数字，例如温度、速度或液位。输入框知道变量的单位（或卡片的 `unit`）和它的限值。限值是 `min` 和 `max` 一起给出，卡片没给时就是变量自己的范围。卡片只能缩小变量的范围，不能放宽。无论卡片怎么说，Safe writes 都会拒绝超出变量范围的值。保存 Glass 界面时，HotLoop 会拒绝提供更多的卡片。它也拒绝用在存放文本或开关的变量上的卡片，那些用 `button`。超出限值、偏离 `step` 或不是数字时，输入框下面会这样说明，**Set** 保持关闭。****Set** 会先询问，带上当前值和一个写入审计记录的理由。只有当卡片建立时 `confirm` 已关闭、而且 Settings 没有把它改回来时，它才会跳过询问。然后它经过 `POST /api/write`，带着与其他每次写入相同的总写入开关、可写标志、角色权限和审计行。卡片随后等待设备的读数显示这个值。它再观察两秒，并说明设备里是什么： - “Read back 70 C from the device: it is the value sent”。 - “The device took 70 C and then changed it to 60 C”，这是 PLC 接受了写入、又把它拉回自己的限值时的情况。 - “The device reports 60 C, not 70 C”，这是读数始终没有显示它时的情况。
+- **`camera`** 在浏览器里加载这个地址，而不是在服务器上。打开这个 Glass 界面的每个角色都能读到卡片的 config。所以保存 Glass 界面时，HotLoop 会拒绝带有登录信息或令牌的地址。请使用工厂网络里不需要登录的地址，或者加上登录信息的代理。静态图每隔 `refreshSec` 秒带着 `_hl` 查询参数重新获取一次，所以浏览器不会永远显示第一张。
+- **`map`** 是带标记的图片。图片是一个 http(s) 地址，或上传到卡片里的文件（png、jpeg、webp 或 gif，最大 500 KB，存放在卡片里）。标记是变量，按图片宽度和高度的百分比放置，所以无论什么大小，它们都留在放置的位置。这是平面图，不是街道地图。瓦片地图需要互联网上的瓦片服务器，而工厂的面板电脑通常连不上。
+- **`setpoint`** 用于有人输入的数字，例如温度、速度或液位。输入框知道变量的单位（或卡片的 `unit`）和它的限值。限值是 `min` 和 `max` 一起给出，卡片没给时就是变量自己的范围。卡片只能缩小变量的范围，不能放宽。无论卡片怎么说，Safe writes 都会拒绝超出变量范围的值。保存 Glass 界面时，HotLoop 会拒绝提供更多的卡片。它也拒绝用在存放文本或开关的变量上的卡片，那些用 `button`。超出限值、偏离 `step` 或不是数字时，输入框下面会这样说明，**Set** 保持关闭。****Set** 会先询问，带上当前值和一个写入审计记录的理由。只有当卡片建立时 `confirm` 已关闭、而且 Settings 没有把它改回来时，它才会跳过询问。然后它经过 `POST /api/write`，带着与其他每次写入相同的总写入开关、可写标志、角色权限和审计行。卡片随后等待设备的读数显示这个值。它再观察两秒，并说明设备里是什么：
+- “Read back 70 C from the device: it is the value sent”。
+- “The device took 70 C and then changed it to 60 C”，这是 PLC 接受了写入、又把它拉回自己的限值时的情况。
+- “The device reports 60 C, not 70 C”，这是读数始终没有显示它时的情况。
 
-“in the device now”这一行始终是实时读数。它也会显示 PLC 程序之后覆盖这个值。当设备没有良好读数时，比如 PLC 关机或连不上，输入框和 Set 会关闭。卡片会说明设备没有应答。写入只会被拒绝。 - **`symbols`** 是一台机器的图。`width` 和 `height` 是页面自己的像素尺寸（省略时为 800 × 450）。`image` 是可选的背景，一个 http(s) 地址，或上传到卡片里的图片，与 `map` 相同。`symbols` 是一个列表，列出从左上角起按像素放置的东西：`{"id": "p1", "type": "pump", "x": 120, "y": 300, "tag": "plc/bPumpRun"}`。页面作为一幅缩放的图来绘制，所以无论卡片多大、在手机上，每个符号都保持在原来的位置。类型有： - `pump`、`motor` 和 `fan`，变量为开时旋转。 - `valve`，开或关。 - `tank`，在 `min` 和 `max` 之间填充，或按变量的范围，或 0 到 100。 - `heater` 和 `lamp`，开时亮起。 - `pipe`，可选的变量为开时，里面的东西流动。 - `readout`，数字，带 `unit` 和 `decimals`。 - `label`，固定文字。
+“in the device now”这一行始终是实时读数。它也会显示 PLC 程序之后覆盖这个值。当设备没有良好读数时，比如 PLC 关机或连不上，输入框和 Set 会关闭。卡片会说明设备没有应答。写入只会被拒绝。
+
+- **`symbols`** 是一台机器的图。`width` 和 `height` 是页面自己的像素尺寸（省略时为 800 × 450）。`image` 是可选的背景，一个 http(s) 地址，或上传到卡片里的图片，与 `map` 相同。`symbols` 是一个列表，列出从左上角起按像素放置的东西：`{"id": "p1", "type": "pump", "x": 120, "y": 300, "tag": "plc/bPumpRun"}`。页面作为一幅缩放的图来绘制，所以无论卡片多大、在手机上，每个符号都保持在原来的位置。类型有：
+- `pump`、`motor` 和 `fan`，变量为开时旋转。
+- `valve`，开或关。
+- `tank`，在 `min` 和 `max` 之间填充，或按变量的范围，或 0 到 100。
+- `heater` 和 `lamp`，开时亮起。
+- `pipe`，可选的变量为开时，里面的东西流动。
+- `readout`，数字，带 `unit` 和 `decimals`。
+- `label`，固定文字。
 
 `invert` 把变量反过来读。指示灯的 `tone`（`ok`、`warn`、`bad` 或 `info`）是它亮起的颜色。运行灯是绿色，故障灯是红色，变量只说明它是否亮。
 
@@ -121,7 +157,9 @@ The legend names each line by the tag's own name, the same name the number card 
 
 **工具栏。**每张符号卡片的右上角都有一个工具栏，查看时和构建时都有。它有放大、缩小、适应页面、小地图和高性能视图。缩放也可以用 Ctrl 加滚轮，或页面上的 `+`、`-` 和 `0`。单独滚动滚轮仍是滚动 Glass 界面。拖动页面可以平移。放大之后，小地图显示整个页面，并用一个框标出您所在的位置。按住或拖动它就能到那里。
 
-高性能视图是 ISA-101 的灰色页面。它用灰色画设备和灰色画管线。运行或打开用更深的填充，而不是绿色。管线的介质以旁边的一个短代码显示（W 表示水，S 表示蒸汽，SIG 表示信号）。只有处于报警或被规则上色的东西才有颜色。把 `view` 设为 `hp`，页面就以它打开。工具栏为查看的人在两者之间切换，不会保存任何东西。只有当用户没有要求系统减少动态效果时，流动才有动画。 - **`machine`** 是一张卡片上的一台机器，所以四十台机器是四十个磁贴，不是四百张卡片。卡片的标题是机器的名称。它的状态是按这个顺序第一个符合的。`fault` 规则成立时是 **fault**，给定的 `online` 规则不成立时是 **offline**。`running` 规则成立时，或没有 `running` 规则而阶段大于零时，是 **running**。否则是 **idle**。一台还没有任何消息的机器是 idle，画得很平静，不是错误。没有良好读数的变量绝不会让机器变成 fault 或 offline。规则就是符号的规则：`tag`、`op`、`value`，以及它们的 `all` 或 `any`。所以让指示灯亮起的那条规则，也说明一台机器正在运行。
+高性能视图是 ISA-101 的灰色页面。它用灰色画设备和灰色画管线。运行或打开用更深的填充，而不是绿色。管线的介质以旁边的一个短代码显示（W 表示水，S 表示蒸汽，SIG 表示信号）。只有处于报警或被规则上色的东西才有颜色。把 `view` 设为 `hp`，页面就以它打开。工具栏为查看的人在两者之间切换，不会保存任何东西。只有当用户没有要求系统减少动态效果时，流动才有动画。
+
+- **`machine`** 是一张卡片上的一台机器，所以四十台机器是四十个磁贴，不是四百张卡片。卡片的标题是机器的名称。它的状态是按这个顺序第一个符合的。`fault` 规则成立时是 **fault**，给定的 `online` 规则不成立时是 **offline**。`running` 规则成立时，或没有 `running` 规则而阶段大于零时，是 **running**。否则是 **idle**。一台还没有任何消息的机器是 idle，画得很平静，不是错误。没有良好读数的变量绝不会让机器变成 fault 或 offline。规则就是符号的规则：`tag`、`op`、`value`，以及它们的 `all` 或 `any`。所以让指示灯亮起的那条规则，也说明一台机器正在运行。
 
 `stage` 是一个变量，`names` 把阶段号（作为文本）映射到它的名称。例如 `{"tag": "dryer-5/stage", "names": {"1": "Freeze"}}`。没有名称的数字，按用户的语言读作“Stage 3”，零读作没有阶段。`clock` 是循环中的时间，来自 `hours`、`minutes` 和 `seconds` 变量（任意几个），循环进行时显示为 `3:25`。空闲机器的寄存器保存着它上一个循环，所以它什么也不显示。
 
@@ -148,7 +186,10 @@ The legend names each line by the tag's own name, the same name the number card 
 }
 ```
 
-- **`bits`** 是以命名位表示的报警或状态字，最多 64 位。每一项有 `tag` 和 `label`。标签是它的全名，是单元格的提示文字，也是屏幕阅读器读出的内容。最多六个字符的可选 `short` 是单元格显示的内容，省略时显示编号。变量为开时，单元格按卡片的 `tone` 亮起：`bad`（默认）、`warn`、`ok` 或 `info`。单元格除了颜色，还用文字说明“on”或“off”。`invert` 把一位反过来读。没有良好读数的位呈暗色，带虚线边缘，它既不是亮起，也不是错误。在网格下面，卡片说明有多少位为开，并点出前三个的名称。 - **数字绝不会被截断。**`value` 卡片按卡片宽度调整它的数字大小。所以 `-1234.56` 和 `12345` 在窄卡片里也完整可读，单位也计入宽度。 - **`markdown`** 构建为 DOM 节点，绝不构建为 HTML，所以输入的任何内容都不会变成标记或脚本。链接是 `[text](https://...)` 或 `[text](screen:dryer-5)`。第二种在 HotLoop 内打开另一个 Glass 界面，`screen:` 后面的 id 是界面 id。只有这个人被提供了该界面时，它才是链接，在墙面显示屏上则不是。其他任何地方，它只读作它的文字。 - **`gauge`、`value`、`map`、`setpoint`** 在 Glass 界面保存之后，如果它们的变量被删除，就显示“not on this gateway any more”。您绝不会看到一个永远不动的表盘。
+- **`bits`** 是以命名位表示的报警或状态字，最多 64 位。每一项有 `tag` 和 `label`。标签是它的全名，是单元格的提示文字，也是屏幕阅读器读出的内容。最多六个字符的可选 `short` 是单元格显示的内容，省略时显示编号。变量为开时，单元格按卡片的 `tone` 亮起：`bad`（默认）、`warn`、`ok` 或 `info`。单元格除了颜色，还用文字说明“on”或“off”。`invert` 把一位反过来读。没有良好读数的位呈暗色，带虚线边缘，它既不是亮起，也不是错误。在网格下面，卡片说明有多少位为开，并点出前三个的名称。
+- **数字绝不会被截断。**`value` 卡片按卡片宽度调整它的数字大小。所以 `-1234.56` 和 `12345` 在窄卡片里也完整可读，单位也计入宽度。
+- **`markdown`** 构建为 DOM 节点，绝不构建为 HTML，所以输入的任何内容都不会变成标记或脚本。链接是 `[text](https://...)` 或 `[text](screen:dryer-5)`。第二种在 HotLoop 内打开另一个 Glass 界面，`screen:` 后面的 id 是界面 id。只有这个人被提供了该界面时，它才是链接，在墙面显示屏上则不是。其他任何地方，它只读作它的文字。
+- **`gauge`、`value`、`map`、`setpoint`** 在 Glass 界面保存之后，如果它们的变量被删除，就显示“not on this gateway any more”。您绝不会看到一个永远不动的表盘。
 
 ## 面板卡片
 
@@ -156,7 +197,19 @@ The legend names each line by the tag's own name, the same name the number card 
 
 配置会保留人写下的文本，所以画面文件读起来就像它来源的那张画面：
 
-* `width`、`height`：放置元素的框，会按屏幕缩放。 * `root`：一个框。框按比例（`mode` 为 percent，`pos` 的 x、y、w、h 取 0 到 1）或按像素（`fixed`）放置它的子元素。元素类型有 `box`、`text`、`button`、`toggle`、`input`、`number`、`image`、`bar`、`alarms`、`alarmlog`、`view`、`spark`、`flow` 和 `alarmbanner`。 * `props`：元素显示的内容（包括 `text`、`enabled` 和 `style`）。style 是不含地址的 CSS 属性白名单。 * `bind`：一个属性以及驱动它的表达式，例如 `"style.backgroundColor": "if(tag(\"[edge]M1/Sts_Run\"), \"#D7E5DC\", \"#E1E5E7\")"`。表达式语言有 `tag`、`if`、`isGood`、`getBit`、`numberFormat`、`toStr`、`replace`、`now`、`dateExtract`、`dateFormat`、`upper`、`isAuthorized` 等。运算符有 `+ - * / % = != < <= > >= && || !`。它读取 `{view.params.x}`、`{view.custom.x}`、`{page.props.path}` 和 `{session.props.auth.user.userName}`。没有良好读数的变量是坏值，`isGood` 能把它区分出来。 * `on`：一个事件（`action`、`press`、`release`、`cancel`、`leave`、`startup`、`shutdown`）和处理程序。处理程序是一小段 Python，支持赋值、`if`、`for`、`def`、调用、列表、字典、切片，以及算术和位运算符。它读写变量，打开和关闭弹窗，导航，检查这个人的安全级别，并查询报警。调用其他任何东西的处理程序无法保存。 * `params`、`custom`：面板的参数和它自己的值，每个都有让它保持最新的表达式。面板会从打开它的地方取得参数。 * `path`、`route`、`hidden`、`popup`、`docks`：面板作为页面所在的地址、切换器是否列出它、弹窗如何打开、其他面板如何打开它，以及沿它顶部和底部绘制的面板。 * `spark`：来自历史的一个变量的小趋势线，终点是页面当前持有的读数。它取 `props.tag` 或 `tag` 上的绑定，加上 `minutes`、`step`、`min`、`max`、`threshold`、`color`、`unit` 和 `format`。 * `flow`：当它的 `active` 绑定为真时移动的轨道（`direction` 为 1 或 -1、`thickness`、`color`）。绑定为假时静止，对要求设备减少动态效果的人也静止。 * `alarmbanner`：当前最严重的报警，用编号和形状以及颜色显示优先级，带每个优先级的数量，以及给持有 `alarms.ack` 的人用的 Acknowledge。`readOnly: true` 会去掉这个按钮，用于墙面看板。 * `themes`：面板样式以 `var(--name)` 读取的 CSS 自定义属性，`light` 一套，`dark` 一套，随着用户切换主题而应用。只有一套的面板，在两种主题下都用它。 * `phone`：宽度小于 700 像素的屏幕用来代替的那个面板的 `path`，按手机的自然大小布局。 * `tags`：每个变量提供方对应哪台设备。`[edge]A/B` 是 `tags.edge` 所指设备上的变量 `A/B`，所以把面板移到另一台 PLC，只需一条（`remap.devices`）。
+* `width`、`height`：放置元素的框，会按屏幕缩放。
+* `root`：一个框。框按比例（`mode` 为 percent，`pos` 的 x、y、w、h 取 0 到 1）或按像素（`fixed`）放置它的子元素。元素类型有 `box`、`text`、`button`、`toggle`、`input`、`number`、`image`、`bar`、`alarms`、`alarmlog`、`view`、`spark`、`flow` 和 `alarmbanner`。
+* `props`：元素显示的内容（包括 `text`、`enabled` 和 `style`）。style 是不含地址的 CSS 属性白名单。
+* `bind`：一个属性以及驱动它的表达式，例如 `"style.backgroundColor": "if(tag(\"[edge]M1/Sts_Run\"), \"#D7E5DC\", \"#E1E5E7\")"`。表达式语言有 `tag`、`if`、`isGood`、`getBit`、`numberFormat`、`toStr`、`replace`、`now`、`dateExtract`、`dateFormat`、`upper`、`isAuthorized` 等。运算符有 `+ - * / % = != < <= > >= && || !`。它读取 `{view.params.x}`、`{view.custom.x}`、`{page.props.path}` 和 `{session.props.auth.user.userName}`。没有良好读数的变量是坏值，`isGood` 能把它区分出来。
+* `on`：一个事件（`action`、`press`、`release`、`cancel`、`leave`、`startup`、`shutdown`）和处理程序。处理程序是一小段 Python，支持赋值、`if`、`for`、`def`、调用、列表、字典、切片，以及算术和位运算符。它读写变量，打开和关闭弹窗，导航，检查这个人的安全级别，并查询报警。调用其他任何东西的处理程序无法保存。
+* `params`、`custom`：面板的参数和它自己的值，每个都有让它保持最新的表达式。面板会从打开它的地方取得参数。
+* `path`、`route`、`hidden`、`popup`、`docks`：面板作为页面所在的地址、切换器是否列出它、弹窗如何打开、其他面板如何打开它，以及沿它顶部和底部绘制的面板。
+* `spark`：来自历史的一个变量的小趋势线，终点是页面当前持有的读数。它取 `props.tag` 或 `tag` 上的绑定，加上 `minutes`、`step`、`min`、`max`、`threshold`、`color`、`unit` 和 `format`。
+* `flow`：当它的 `active` 绑定为真时移动的轨道（`direction` 为 1 或 -1、`thickness`、`color`）。绑定为假时静止，对要求设备减少动态效果的人也静止。
+* `alarmbanner`：当前最严重的报警，用编号和形状以及颜色显示优先级，带每个优先级的数量，以及给持有 `alarms.ack` 的人用的 Acknowledge。`readOnly: true` 会去掉这个按钮，用于墙面看板。
+* `themes`：面板样式以 `var(--name)` 读取的 CSS 自定义属性，`light` 一套，`dark` 一套，随着用户切换主题而应用。只有一套的面板，在两种主题下都用它。
+* `phone`：宽度小于 700 像素的屏幕用来代替的那个面板的 `path`，按手机的自然大小布局。
+* `tags`：每个变量提供方对应哪台设备。`[edge]A/B` 是 `tags.edge` 所指设备上的变量 `A/B`，所以把面板移到另一台 PLC，只需一条（`remap.devices`）。
 
 保存时会解析全部内容，并按元素指出每一个问题。一个面板画面连同其中的图片可以达到 4 MiB。
 
@@ -270,4 +323,7 @@ service worker 不应答、不保存也不排队任何写入，也没有后台�
 
 ## Glass 留给其他工具的部分
 
-- **精确到像素的布局。**这是有意为之，如上所述。如果一台机器的 HMI 需要某个控件在固定位置，那就是为那台机器专门构建的界面。 - **逐卡片的可见性。**Glass 界面提供给角色，卡片不是。需要不同卡片的两类受众，就是两个 Glass 界面。 - **瓦片地图。**见 `map` 卡片。 - **Relay 里的 Glass 界面。**它没有界面。
+- **精确到像素的布局。**这是有意为之，如上所述。如果一台机器的 HMI 需要某个控件在固定位置，那就是为那台机器专门构建的界面。
+- **逐卡片的可见性。**Glass 界面提供给角色，卡片不是。需要不同卡片的两类受众，就是两个 Glass 界面。
+- **瓦片地图。**见 `map` 卡片。
+- **Relay 里的 Glass 界面。**它没有界面。

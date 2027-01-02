@@ -3,10 +3,6 @@ title: "Git, Umgebungen und geschützte Instanzen"
 description: "Halten Sie die Workflows eines Projekts in einem Git-Repository, nennen Sie eine Instanz Entwicklung oder Produktion und ändern Sie die Produktion nur per Pull."
 ---
 
-:::note[Enthält auch, was noch kommt]
-Ein Teil dieser Seite ist neuer als HotLoop Cascade 1.9.5, die [Versionshinweise](/de/releases/) sagen daher, was Ihre Installation enthält.
-:::
-
 Die Workflows eines Projekts können in einem Git-Repository liegen. Sie bauen auf einer Entwicklungsinstanz und pushen, und eine Produktionsinstanz pullt dieselben Workflows. So hat jede Änderung an dem, was auf der Linie läuft, einen Autor, eine Nachricht und einen Commit, den Sie prüfen können. Eine Produktionsinstanz lässt sich schützen, und dann ändern sich ihre Workflows auf keinem anderen Weg.
 
 ## Ein Projekt verbinden

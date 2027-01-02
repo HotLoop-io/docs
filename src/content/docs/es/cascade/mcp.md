@@ -197,11 +197,18 @@ Las herramientas con cuerpo toman un `body`, el mismo JSON que toma la API REST.
 
 Diez rutas rechazan una clave por sí mismas, porque quieren a una persona con sesión iniciada, y el servidor MCP lo dice. Hacen estas cosas:
 
-- Crear una clave de API, una clave de cuenta de servicio o un token SCIM. - Añadir, cambiar y borrar un proveedor de secretos externo. - Añadir, cambiar y borrar un destino de registro. - Fijar la contraseña propia de una persona.
+- Crear una clave de API, una clave de cuenta de servicio o un token SCIM.
+- Añadir, cambiar y borrar un proveedor de secretos externo.
+- Añadir, cambiar y borrar un destino de registro.
+- Fijar la contraseña propia de una persona.
 
 Una clave que puede crear claves, o cambiar adónde se envía el registro de auditoría, es una clave filtrada que se mantiene viva a sí misma. Cada una de esas sería una herramienta que solo respondería «no permitido», así que no se ofrece ninguna. Todo lo demás es una herramienta. Las herramientas hacen estas cosas:
 
-- Listar los destinos de registro, los proveedores de secretos y los tokens SCIM. - Revocar un token SCIM. - Probar un proveedor o un destino. - Listar y revocar claves. - Abrir el webhook de prueba de un flujo de trabajo. Otra inicia un inicio de sesión OAuth2 y devuelve la dirección que una persona abre después. Una clave puede revocarse a sí misma, que es lo primero que debería poder hacer quien tiene una clave filtrada.
+- Listar los destinos de registro, los proveedores de secretos y los tokens SCIM.
+- Revocar un token SCIM.
+- Probar un proveedor o un destino.
+- Listar y revocar claves.
+- Abrir el webhook de prueba de un flujo de trabajo. Otra inicia un inicio de sesión OAuth2 y devuelve la dirección que una persona abre después. Una clave puede revocarse a sí misma, que es lo primero que debería poder hacer quien tiene una clave filtrada.
 
 `/api/v1/openapi.json` no es una herramienta: `describe_tool_body` da los cuerpos.
 
@@ -247,7 +254,10 @@ En el ajuste **Servidores MCP** del paso, cada servidor es una entrada:
     "mcp:plant": "<the MCP server credential>"
 ```
 
-- `name` es cómo se llama el servidor en el paso. Sus herramientas llegan al modelo como `plant__read_tag`. El prefijo es el nombre del servidor, dos guiones bajos y el nombre de la herramienta. Por eso dos servidores pueden tener una herramienta con el mismo nombre, y un modelo puede distinguirlas. El servidor en sí es la credencial de la ranura `mcp:plant`. Un paso con una entrada y sin credencial para ella no se guarda. - `tools` es `all`, o una lista de los nombres de herramientas que puede usar el agente. Una herramienta que no se elige no se ofrece. Un modelo que la pide de todos modos recibe la respuesta de que no existe tal herramienta, y nunca se pregunta al servidor. El editor lista lo que ofrece ahora el servidor. El botón **Actualizar** conecta y vuelve a preguntar, y cada herramienta tiene una casilla. La misma lista es `POST /api/v1/credentials/{credential}/mcp-tools`, y es también la herramienta `list_mcp_tools` del propio servidor de Cascade. Las herramientas de un servidor se leen cada vez que se ejecuta el paso. Una herramienta que el servidor añadió aparece con `all`, y una que quitó deja de ofrecerse. - `approve` es `none` (el valor por defecto), `all`, `writes` o una lista de nombres de herramientas. `writes` significa toda herramienta que el servidor no marca como de solo lectura. Así es como un servidor dice que una herramienta cambia algo. Un servidor puede equivocarse en eso, por lo que es su ajuste y no el del servidor. - A un agente se le ofrecen como máximo 128 herramientas, flujos de trabajo y servidores juntos, y hasta 8 servidores. Un modelo al que se entregan cientos de herramientas elige peor. Cada una se paga en cada turno. Elija las herramientas que necesita en lugar de `all` para un servidor grande.
+- `name` es cómo se llama el servidor en el paso. Sus herramientas llegan al modelo como `plant__read_tag`. El prefijo es el nombre del servidor, dos guiones bajos y el nombre de la herramienta. Por eso dos servidores pueden tener una herramienta con el mismo nombre, y un modelo puede distinguirlas. El servidor en sí es la credencial de la ranura `mcp:plant`. Un paso con una entrada y sin credencial para ella no se guarda.
+- `tools` es `all`, o una lista de los nombres de herramientas que puede usar el agente. Una herramienta que no se elige no se ofrece. Un modelo que la pide de todos modos recibe la respuesta de que no existe tal herramienta, y nunca se pregunta al servidor. El editor lista lo que ofrece ahora el servidor. El botón **Actualizar** conecta y vuelve a preguntar, y cada herramienta tiene una casilla. La misma lista es `POST /api/v1/credentials/{credential}/mcp-tools`, y es también la herramienta `list_mcp_tools` del propio servidor de Cascade. Las herramientas de un servidor se leen cada vez que se ejecuta el paso. Una herramienta que el servidor añadió aparece con `all`, y una que quitó deja de ofrecerse.
+- `approve` es `none` (el valor por defecto), `all`, `writes` o una lista de nombres de herramientas. `writes` significa toda herramienta que el servidor no marca como de solo lectura. Así es como un servidor dice que una herramienta cambia algo. Un servidor puede equivocarse en eso, por lo que es su ajuste y no el del servidor.
+- A un agente se le ofrecen como máximo 128 herramientas, flujos de trabajo y servidores juntos, y hasta 8 servidores. Un modelo al que se entregan cientos de herramientas elige peor. Cada una se paga en cada turno. Elija las herramientas que necesita en lugar de `all` para un servidor grande.
 
 ### Aprobaciones
 

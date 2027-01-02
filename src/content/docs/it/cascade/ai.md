@@ -4,7 +4,7 @@ description: "Interroga un modello tuo o con la tua chiave, o lascia che un agen
 ---
 
 :::note[Comprende anche ciò che sta arrivando]
-Una parte di questa pagina è più recente di HotLoop Cascade 1.9.5, quindi le [note di rilascio](/it/releases/) dicono cosa contiene la tua installazione.
+Una parte di questa pagina è più recente di HotLoop Cascade 1.9.7, quindi le [note di rilascio](/it/releases/) dicono cosa contiene la tua installazione.
 :::
 
 Due passi interrogano un modello linguistico. **AI: ask a model** (`ai.chat`) ottiene una risposta, mentre **AI: run an agent** (`ai.agent`) lavora verso un obiettivo. Gli strumenti di un agente sono gli altri tuoi workflow e gli strumenti di server MCP esterni.

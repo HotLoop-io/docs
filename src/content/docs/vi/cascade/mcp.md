@@ -197,11 +197,18 @@ Công cụ có phần thân nhận một `body`, cùng JSON mà REST API nhận.
 
 Mười route tự từ chối khóa, vì chúng cần một người đã đăng nhập, và máy chủ MCP nói rõ điều đó. Chúng làm những việc này:
 
-- Tạo khóa API, khóa tài khoản dịch vụ hoặc token SCIM. - Thêm, đổi và xóa nhà cung cấp bí mật bên ngoài. - Thêm, đổi và xóa đích log. - Đặt mật khẩu riêng của một người.
+- Tạo khóa API, khóa tài khoản dịch vụ hoặc token SCIM.
+- Thêm, đổi và xóa nhà cung cấp bí mật bên ngoài.
+- Thêm, đổi và xóa đích log.
+- Đặt mật khẩu riêng của một người.
 
 Một khóa có thể tạo khóa, hoặc đổi nơi nhật ký kiểm toán được gửi tới, là một khóa bị lộ tự giữ mình sống. Mỗi thứ đó sẽ là một công cụ chỉ luôn trả lời "không được phép", nên không cái nào được cung cấp. Mọi thứ bên cạnh chúng đều là công cụ. Công cụ làm những việc này:
 
-- Liệt kê đích log, nhà cung cấp bí mật và token SCIM. - Thu hồi một token SCIM. - Thử một nhà cung cấp hay một đích. - Liệt kê và thu hồi khóa. - Mở test webhook của một quy trình. Một công cụ khác bắt đầu đăng nhập OAuth2 và trả về địa chỉ để một người mở tiếp. Một khóa có thể tự thu hồi, đó là điều người giữ một khóa bị lộ nên làm được trước tiên.
+- Liệt kê đích log, nhà cung cấp bí mật và token SCIM.
+- Thu hồi một token SCIM.
+- Thử một nhà cung cấp hay một đích.
+- Liệt kê và thu hồi khóa.
+- Mở test webhook của một quy trình. Một công cụ khác bắt đầu đăng nhập OAuth2 và trả về địa chỉ để một người mở tiếp. Một khóa có thể tự thu hồi, đó là điều người giữ một khóa bị lộ nên làm được trước tiên.
 
 `/api/v1/openapi.json` không phải công cụ: `describe_tool_body` cho các nội dung.
 
@@ -247,7 +254,10 @@ Trong cài đặt **Máy chủ MCP** của bước, mỗi máy chủ là một m
     "mcp:plant": "<the MCP server credential>"
 ```
 
-- `name` là cách máy chủ được gọi trong bước. Công cụ của nó đến mô hình dưới dạng `plant__read_tag`. Tiền tố là tên máy chủ, hai dấu gạch dưới, rồi tên công cụ. Vì vậy hai máy chủ có thể có công cụ trùng tên, và mô hình vẫn phân biệt được. Bản thân máy chủ là thông tin xác thực ở ô `mcp:plant`. Một bước có mục nhập mà không có thông tin xác thực cho nó thì không lưu được. - `tools` là `all`, hoặc danh sách tên công cụ mà tác tử được dùng. Công cụ không được chọn thì không được đưa ra. Mô hình vẫn đòi nó sẽ được báo là không có công cụ như vậy, và máy chủ không bao giờ bị hỏi. Editor liệt kê những gì máy chủ cung cấp lúc này. Nút **Refresh** kết nối và hỏi lại, và mỗi công cụ có một checkbox. Cùng danh sách đó là `POST /api/v1/credentials/{credential}/mcp-tools`, và cũng là công cụ `list_mcp_tools` của chính máy chủ Cascade. Công cụ của máy chủ được đọc mỗi lần bước chạy. Một công cụ máy chủ vừa thêm sẽ xuất hiện với `all`, và một công cụ nó gỡ đi thì thôi được đưa ra. - `approve` là `none` (mặc định), `all`, `writes`, hoặc danh sách tên công cụ. `writes` nghĩa là mọi công cụ mà máy chủ không đánh dấu chỉ đọc. Đó là cách một máy chủ nói một công cụ thay đổi thứ gì. Máy chủ có thể sai về điều đó, nên đó là cài đặt của bạn chứ không phải của máy chủ. - Một tác tử được đưa tối đa 128 công cụ, gồm cả quy trình và máy chủ, và tối đa 8 máy chủ. Mô hình bị giao hàng trăm công cụ sẽ chọn tệ hơn. Mỗi cái phải trả tiền ở mỗi lượt. Hãy chọn các công cụ nó cần thay vì `all` cho một máy chủ lớn.
+- `name` là cách máy chủ được gọi trong bước. Công cụ của nó đến mô hình dưới dạng `plant__read_tag`. Tiền tố là tên máy chủ, hai dấu gạch dưới, rồi tên công cụ. Vì vậy hai máy chủ có thể có công cụ trùng tên, và mô hình vẫn phân biệt được. Bản thân máy chủ là thông tin xác thực ở ô `mcp:plant`. Một bước có mục nhập mà không có thông tin xác thực cho nó thì không lưu được.
+- `tools` là `all`, hoặc danh sách tên công cụ mà tác tử được dùng. Công cụ không được chọn thì không được đưa ra. Mô hình vẫn đòi nó sẽ được báo là không có công cụ như vậy, và máy chủ không bao giờ bị hỏi. Editor liệt kê những gì máy chủ cung cấp lúc này. Nút **Refresh** kết nối và hỏi lại, và mỗi công cụ có một checkbox. Cùng danh sách đó là `POST /api/v1/credentials/{credential}/mcp-tools`, và cũng là công cụ `list_mcp_tools` của chính máy chủ Cascade. Công cụ của máy chủ được đọc mỗi lần bước chạy. Một công cụ máy chủ vừa thêm sẽ xuất hiện với `all`, và một công cụ nó gỡ đi thì thôi được đưa ra.
+- `approve` là `none` (mặc định), `all`, `writes`, hoặc danh sách tên công cụ. `writes` nghĩa là mọi công cụ mà máy chủ không đánh dấu chỉ đọc. Đó là cách một máy chủ nói một công cụ thay đổi thứ gì. Máy chủ có thể sai về điều đó, nên đó là cài đặt của bạn chứ không phải của máy chủ.
+- Một tác tử được đưa tối đa 128 công cụ, gồm cả quy trình và máy chủ, và tối đa 8 máy chủ. Mô hình bị giao hàng trăm công cụ sẽ chọn tệ hơn. Mỗi cái phải trả tiền ở mỗi lượt. Hãy chọn các công cụ nó cần thay vì `all` cho một máy chủ lớn.
 
 ### Phê duyệt
 

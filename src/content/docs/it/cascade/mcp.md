@@ -197,11 +197,18 @@ Gli strumenti con corpo prendono un `body`, lo stesso JSON che prende l'API REST
 
 Dieci rotte rifiutano da sole una chiave, perché vogliono una persona connessa, e il server MCP lo dice. Servono a questo:
 
-- Creare una chiave API, una chiave di account di servizio o un token SCIM. - Aggiungere, modificare ed eliminare un provider di segreti esterno. - Aggiungere, modificare ed eliminare una destinazione dei log. - Impostare la password di una persona.
+- Creare una chiave API, una chiave di account di servizio o un token SCIM.
+- Aggiungere, modificare ed eliminare un provider di segreti esterno.
+- Aggiungere, modificare ed eliminare una destinazione dei log.
+- Impostare la password di una persona.
 
 Una chiave che può creare chiavi, o cambiare dove va il registro di audit, è una chiave trapelata che si mantiene in vita da sola. Ognuna di queste sarebbe uno strumento che risponderebbe sempre solo « non consentito », quindi nessuna viene offerta. Tutto il resto è uno strumento. Gli strumenti servono a questo:
 
-- Elencare le destinazioni dei log, i provider di segreti e i token SCIM. - Revocare un token SCIM. - Provare un provider o una destinazione. - Elencare e revocare chiavi. - Aprire il webhook di prova di un workflow. Un altro avvia un accesso OAuth2 e restituisce l'indirizzo che una persona apre poi. Una chiave può revocare se stessa, ed è la prima cosa che chi detiene una chiave trapelata deve poter fare.
+- Elencare le destinazioni dei log, i provider di segreti e i token SCIM.
+- Revocare un token SCIM.
+- Provare un provider o una destinazione.
+- Elencare e revocare chiavi.
+- Aprire il webhook di prova di un workflow. Un altro avvia un accesso OAuth2 e restituisce l'indirizzo che una persona apre poi. Una chiave può revocare se stessa, ed è la prima cosa che chi detiene una chiave trapelata deve poter fare.
 
 `/api/v1/openapi.json` non è uno strumento: `describe_tool_body` dà i corpi.
 
@@ -247,7 +254,10 @@ Nell'impostazione **Server MCP** del passo, ogni server è una voce:
     "mcp:plant": "<the MCP server credential>"
 ```
 
-- `name` è il nome con cui il server è chiamato nel passo. I suoi strumenti arrivano al modello come `plant__read_tag`. Il prefisso è il nome del server, due trattini bassi e il nome dello strumento. Due server possono quindi avere uno strumento con lo stesso nome, e un modello li distingue. Il server stesso è la credenziale nello slot `mcp:plant`. Un passo con una voce e senza credenziale per essa non si salva. - `tools` è `all`, oppure un elenco dei nomi degli strumenti che l'agente può usare. Uno strumento non scelto non viene offerto. Un modello che lo chiede comunque si sente dire che non esiste tale strumento, e il server non viene mai interrogato. L'editor elenca ciò che il server offre adesso. Il pulsante **Refresh** si connette e chiede di nuovo, e ogni strumento ha una casella. Lo stesso elenco è `POST /api/v1/credentials/{credential}/mcp-tools`, ed è anche lo strumento `list_mcp_tools` del server proprio di Cascade. Gli strumenti di un server vengono letti a ogni esecuzione del passo. Uno strumento che il server ha aggiunto compare con `all`, e uno che ha tolto smette di essere offerto. - `approve` è `none` (predefinito), `all`, `writes`, oppure un elenco di nomi di strumenti. `writes` indica ogni strumento che il server non segna come di sola lettura. È così che un server dice che uno strumento cambia qualcosa. Un server può sbagliarsi su questo, ed è per questo che è una tua impostazione e non quella del server. - A un agente vengono offerti al massimo 128 strumenti, workflow e server insieme, e fino a 8 server. Un modello a cui si danno centinaia di strumenti sceglie peggio. Ognuno si paga a ogni turno. Scegli gli strumenti che gli servono invece di `all` per un server grande.
+- `name` è il nome con cui il server è chiamato nel passo. I suoi strumenti arrivano al modello come `plant__read_tag`. Il prefisso è il nome del server, due trattini bassi e il nome dello strumento. Due server possono quindi avere uno strumento con lo stesso nome, e un modello li distingue. Il server stesso è la credenziale nello slot `mcp:plant`. Un passo con una voce e senza credenziale per essa non si salva.
+- `tools` è `all`, oppure un elenco dei nomi degli strumenti che l'agente può usare. Uno strumento non scelto non viene offerto. Un modello che lo chiede comunque si sente dire che non esiste tale strumento, e il server non viene mai interrogato. L'editor elenca ciò che il server offre adesso. Il pulsante **Refresh** si connette e chiede di nuovo, e ogni strumento ha una casella. Lo stesso elenco è `POST /api/v1/credentials/{credential}/mcp-tools`, ed è anche lo strumento `list_mcp_tools` del server proprio di Cascade. Gli strumenti di un server vengono letti a ogni esecuzione del passo. Uno strumento che il server ha aggiunto compare con `all`, e uno che ha tolto smette di essere offerto.
+- `approve` è `none` (predefinito), `all`, `writes`, oppure un elenco di nomi di strumenti. `writes` indica ogni strumento che il server non segna come di sola lettura. È così che un server dice che uno strumento cambia qualcosa. Un server può sbagliarsi su questo, ed è per questo che è una tua impostazione e non quella del server.
+- A un agente vengono offerti al massimo 128 strumenti, workflow e server insieme, e fino a 8 server. Un modello a cui si danno centinaia di strumenti sceglie peggio. Ognuno si paga a ogni turno. Scegli gli strumenti che gli servono invece di `all` per un server grande.
 
 ### Approvazioni
 

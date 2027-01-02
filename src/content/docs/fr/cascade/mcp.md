@@ -197,11 +197,18 @@ Les outils à corps prennent un `body`, le même JSON que prend l'API REST. `des
 
 Dix routes refusent elles-mêmes une clé, parce qu'elles veulent une personne connectée, et le serveur MCP le dit. Elles servent à ceci :
 
-- Créer une clé d'API, une clé de compte de service ou un jeton SCIM. - Ajouter, modifier et supprimer un fournisseur de secrets externe. - Ajouter, modifier et supprimer une destination de journaux. - Définir le mot de passe d'une personne.
+- Créer une clé d'API, une clé de compte de service ou un jeton SCIM.
+- Ajouter, modifier et supprimer un fournisseur de secrets externe.
+- Ajouter, modifier et supprimer une destination de journaux.
+- Définir le mot de passe d'une personne.
 
 Une clé qui peut créer des clés, ou changer où part le journal d'audit, est une clé qui a fuité et qui s'entretient elle-même. Chacune de ces routes ferait un outil qui ne répondrait jamais que « non autorisé », alors aucun n'est proposé. Tout le reste est un outil. Les outils servent à ceci :
 
-- Lister les destinations de journaux, les fournisseurs de secrets et les jetons SCIM. - Révoquer un jeton SCIM. - Tester un fournisseur ou une destination. - Lister et révoquer des clés. - Ouvrir le webhook de test d'un workflow. Un autre démarre une connexion OAuth2 et rend l'adresse qu'une personne ouvre ensuite. Une clé peut se révoquer elle-même, ce que le détenteur d'une clé qui a fuité doit pouvoir faire en premier.
+- Lister les destinations de journaux, les fournisseurs de secrets et les jetons SCIM.
+- Révoquer un jeton SCIM.
+- Tester un fournisseur ou une destination.
+- Lister et révoquer des clés.
+- Ouvrir le webhook de test d'un workflow. Un autre démarre une connexion OAuth2 et rend l'adresse qu'une personne ouvre ensuite. Une clé peut se révoquer elle-même, ce que le détenteur d'une clé qui a fuité doit pouvoir faire en premier.
 
 `/api/v1/openapi.json` n'est pas un outil : `describe_tool_body` donne les corps.
 
@@ -247,7 +254,10 @@ Dans le réglage **Serveurs MCP** de l'étape, chaque serveur est une entrée :
     "mcp:plant": "<the MCP server credential>"
 ```
 
-- `name` est le nom sous lequel le serveur est appelé dans l'étape. Ses outils arrivent au modèle sous la forme `plant__read_tag`. Le préfixe est le nom du serveur, deux tirets bas, puis le nom de l'outil. Deux serveurs peuvent donc avoir un outil du même nom, et un modèle les distingue. Le serveur lui-même est l'identifiant placé dans l'emplacement `mcp:plant`. Une étape avec une entrée et sans identifiant pour elle ne s'enregistre pas. - `tools` vaut `all`, ou une liste des noms d'outils que l'agent peut utiliser. Un outil non choisi n'est pas proposé. Un modèle qui le demande quand même apprend qu'il n'existe pas d'outil de ce nom, et le serveur n'est jamais interrogé. L'éditeur liste ce que le serveur propose maintenant. Le bouton **Refresh** se connecte et demande de nouveau, et chaque outil a une case à cocher. La même liste est `POST /api/v1/credentials/{credential}/mcp-tools`, et c'est aussi l'outil `list_mcp_tools` du serveur propre à Cascade. Les outils d'un serveur sont lus à chaque exécution de l'étape. Un outil que le serveur a ajouté apparaît avec `all`, et un outil qu'il a retiré cesse d'être proposé. - `approve` vaut `none` (par défaut), `all`, `writes`, ou une liste de noms d'outils. `writes` désigne tout outil que le serveur ne marque pas en lecture seule. C'est ainsi qu'un serveur dit qu'un outil change quelque chose. Un serveur peut se tromper là-dessus, c'est pourquoi c'est votre réglage et non celui du serveur. - Un agent reçoit au plus 128 outils, workflows et serveurs ensemble, et jusqu'à 8 serveurs. Un modèle à qui l'on donne des centaines d'outils choisit moins bien. Chacun se paie à chaque tour. Choisissez les outils qu'il lui faut au lieu de `all` pour un gros serveur.
+- `name` est le nom sous lequel le serveur est appelé dans l'étape. Ses outils arrivent au modèle sous la forme `plant__read_tag`. Le préfixe est le nom du serveur, deux tirets bas, puis le nom de l'outil. Deux serveurs peuvent donc avoir un outil du même nom, et un modèle les distingue. Le serveur lui-même est l'identifiant placé dans l'emplacement `mcp:plant`. Une étape avec une entrée et sans identifiant pour elle ne s'enregistre pas.
+- `tools` vaut `all`, ou une liste des noms d'outils que l'agent peut utiliser. Un outil non choisi n'est pas proposé. Un modèle qui le demande quand même apprend qu'il n'existe pas d'outil de ce nom, et le serveur n'est jamais interrogé. L'éditeur liste ce que le serveur propose maintenant. Le bouton **Refresh** se connecte et demande de nouveau, et chaque outil a une case à cocher. La même liste est `POST /api/v1/credentials/{credential}/mcp-tools`, et c'est aussi l'outil `list_mcp_tools` du serveur propre à Cascade. Les outils d'un serveur sont lus à chaque exécution de l'étape. Un outil que le serveur a ajouté apparaît avec `all`, et un outil qu'il a retiré cesse d'être proposé.
+- `approve` vaut `none` (par défaut), `all`, `writes`, ou une liste de noms d'outils. `writes` désigne tout outil que le serveur ne marque pas en lecture seule. C'est ainsi qu'un serveur dit qu'un outil change quelque chose. Un serveur peut se tromper là-dessus, c'est pourquoi c'est votre réglage et non celui du serveur.
+- Un agent reçoit au plus 128 outils, workflows et serveurs ensemble, et jusqu'à 8 serveurs. Un modèle à qui l'on donne des centaines d'outils choisit moins bien. Chacun se paie à chaque tour. Choisissez les outils qu'il lui faut au lieu de `all` pour un gros serveur.
 
 ### Approbations
 

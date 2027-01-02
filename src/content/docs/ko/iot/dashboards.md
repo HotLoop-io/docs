@@ -59,7 +59,14 @@ ISA-101 HMI는 화면을 깔끔하게 유지하는 방법입니다. HotLoop Glas
 }
 ```
 
-- **`id`**는 영문자로 시작하는 소문자, 숫자, 하이픈, 밑줄입니다. 주소에 들어가며 절대 바뀌지 않고, `wall`은 월 보드의 것입니다. - **`kind`**는 `cards`이며, 월 보드는 `wall`입니다. - **`roles`**는 Glass 화면이 제공되는 역할입니다. 비어 있으면 모든 역할입니다. `dashboards.write`를 가진 사람은 설정과 상관없이 모든 Glass 화면을 봅니다. 다른 누구도 열 수 없는 것을 고쳐야 하기 때문입니다. 제공되지 않은 역할이 이름을 대면 `404`를 받습니다. 뷰어는 물어서 무엇이 있는지 알 수 없습니다. - **`homeFor`**는 아무것도 요청하지 않는 주소로 도착했을 때 이 화면이 열리는 역할입니다. 역할은 최대 하나를 가지며, Glass 화면은 그것이 홈인 역할에게 제공되어야 합니다. - **`screens`**는 그것이 대상으로 하는 물리 화면입니다. 화면 이름은 Glass 화면 하나에 속합니다. - **`position`**은 전환기의 순서를 정하며, 새 화면은 맨 뒤에 갑니다. - **`cards`**는 읽는 순서이며 Glass 화면당 최대 60개, 전체 2 MB입니다. - **`version`**은 저장할 때마다 하나씩 올라갑니다.
+- **`id`**는 영문자로 시작하는 소문자, 숫자, 하이픈, 밑줄입니다. 주소에 들어가며 절대 바뀌지 않고, `wall`은 월 보드의 것입니다.
+- **`kind`**는 `cards`이며, 월 보드는 `wall`입니다.
+- **`roles`**는 Glass 화면이 제공되는 역할입니다. 비어 있으면 모든 역할입니다. `dashboards.write`를 가진 사람은 설정과 상관없이 모든 Glass 화면을 봅니다. 다른 누구도 열 수 없는 것을 고쳐야 하기 때문입니다. 제공되지 않은 역할이 이름을 대면 `404`를 받습니다. 뷰어는 물어서 무엇이 있는지 알 수 없습니다.
+- **`homeFor`**는 아무것도 요청하지 않는 주소로 도착했을 때 이 화면이 열리는 역할입니다. 역할은 최대 하나를 가지며, Glass 화면은 그것이 홈인 역할에게 제공되어야 합니다.
+- **`screens`**는 그것이 대상으로 하는 물리 화면입니다. 화면 이름은 Glass 화면 하나에 속합니다.
+- **`position`**은 전환기의 순서를 정하며, 새 화면은 맨 뒤에 갑니다.
+- **`cards`**는 읽는 순서이며 Glass 화면당 최대 60개, 전체 2 MB입니다.
+- **`version`**은 저장할 때마다 하나씩 올라갑니다.
 
 카드에는 `id`가 있으며 Glass 화면 안에서 고유하고 페이지가 만듭니다. `type`, 선택적 `title`, `w`(1에서 12), `h`(1에서 8)가 있습니다. `config`는 유형에 따라 다릅니다. `w`와 `h`를 생략하면 유형의 기본값이 쓰입니다. config는 엄격하게 검사됩니다. 유형에 없는 키는 오류이며, 저장되는 것에는 모든 기본값이 채워집니다. 존재하지 않는 태그, 엔티티, 스크립트, 레시피를 지목하는 카드는 Glass 화면을 저장할 때 거부됩니다. 쓰기 가능으로 표시되지 않은 태그의 버튼이나, 숫자가 태그의 범위를 벗어난 버튼도 같습니다. 게이트는 모든 누름을 거부할 것이므로, 그것을 들어야 할 사람은 누르는 사람이 아니라 만드는 사람입니다.
 
@@ -86,19 +93,48 @@ ISA-101 HMI는 화면을 깔끔하게 유지하는 방법입니다. HotLoop Glas
 
 분명하지 않은 카드에 대해 알아 둘 만한 것은 다음과 같습니다.
 
-- **`button`**은 `value`를 저장된 유형 그대로 보냅니다. 숫자는 숫자, `true`는 불리언, 문자열은 텍스트입니다. `1`과 `1.0`은 PLC에서 서로 다른 쓰기이고 게이트는 JSON 유형으로 판단하므로, 카드는 하나를 다른 하나로 바꾸지 않습니다. `confirm`은 끄지 않으면 켜져 있으며, 그러면 카드는 현재 값과 감사 기록에 남는 이유와 함께 "this commands real equipment"를 묻습니다(비워 두면 `Glass screen <id> / <card>`). 끄는 것은 버튼을 누르고 있는 것 자체가 목적인 패널을 위한 엔지니어의 결정입니다. Settings 화면의 "Confirm before writing"은 그것을 다시 켜는 쪽으로 덮어씁니다. - **`alarms`**는 어디를 지정하지 않으면 플랜트 전체의 알람을 나열합니다. `devices`는 장치 id 목록입니다. `equipment`는 `GET /api/equipment`의 설비 노드 id 목록입니다. 노드는 어느 수준에든 있을 수 있습니다. 사이트, 구역, 라인, 셀입니다. 노드는 그 위치와 그 아래에 놓인 모든 장치를 대표하므로, 구역의 페이지에는 그 구역의 알람만 나옵니다. 둘 다 지정하면 어느 한쪽에 해당하는 알람이 나열됩니다. 생략하거나 비우면 카드는 플랜트 전체이며, 이 필드가 생기기 전에 저장된 모든 카드가 그랬습니다. 한도는 필터 뒤에 남은 것을 세고, `outstanding`은 여전히 정상으로 돌아와 확인된 것을 뺍니다. 알람이 없는 장소로 한정된 카드는 "here"라고 하므로 조용한 플랜트로 읽히지 않습니다. 설비가 나중에 삭제된 카드는 빈 목록 대신 그렇게 알립니다. 설비는 노드의 id로 저장되므로 노드의 이름을 바꾸거나 옮겨도 카드는 깨지지 않습니다. 장치나 노드가 없으면 HotLoop은 저장할 때 Glass 화면을 거부합니다. 빌더에서는 경로(`Plant 2 / Scrubbers / Kettle 3`)를 입력하면 id가 유지됩니다. 이 카드는 트리를 읽으므로 역할에 `equipment.read`가 필요하며, 운영자와 뷰어에게는 있습니다.
+- **`button`**은 `value`를 저장된 유형 그대로 보냅니다. 숫자는 숫자, `true`는 불리언, 문자열은 텍스트입니다. `1`과 `1.0`은 PLC에서 서로 다른 쓰기이고 게이트는 JSON 유형으로 판단하므로, 카드는 하나를 다른 하나로 바꾸지 않습니다. `confirm`은 끄지 않으면 켜져 있으며, 그러면 카드는 현재 값과 감사 기록에 남는 이유와 함께 "this commands real equipment"를 묻습니다(비워 두면 `Glass screen <id> / <card>`). 끄는 것은 버튼을 누르고 있는 것 자체가 목적인 패널을 위한 엔지니어의 결정입니다. Settings 화면의 "Confirm before writing"은 그것을 다시 켜는 쪽으로 덮어씁니다.
+- **`alarms`**는 어디를 지정하지 않으면 플랜트 전체의 알람을 나열합니다. `devices`는 장치 id 목록입니다. `equipment`는 `GET /api/equipment`의 설비 노드 id 목록입니다. 노드는 어느 수준에든 있을 수 있습니다. 사이트, 구역, 라인, 셀입니다. 노드는 그 위치와 그 아래에 놓인 모든 장치를 대표하므로, 구역의 페이지에는 그 구역의 알람만 나옵니다. 둘 다 지정하면 어느 한쪽에 해당하는 알람이 나열됩니다. 생략하거나 비우면 카드는 플랜트 전체이며, 이 필드가 생기기 전에 저장된 모든 카드가 그랬습니다. 한도는 필터 뒤에 남은 것을 세고, `outstanding`은 여전히 정상으로 돌아와 확인된 것을 뺍니다. 알람이 없는 장소로 한정된 카드는 "here"라고 하므로 조용한 플랜트로 읽히지 않습니다. 설비가 나중에 삭제된 카드는 빈 목록 대신 그렇게 알립니다. 설비는 노드의 id로 저장되므로 노드의 이름을 바꾸거나 옮겨도 카드는 깨지지 않습니다. 장치나 노드가 없으면 HotLoop은 저장할 때 Glass 화면을 거부합니다. 빌더에서는 경로(`Plant 2 / Scrubbers / Kettle 3`)를 입력하면 id가 유지됩니다. 이 카드는 트리를 읽으므로 역할에 `equipment.read`가 필요하며, 운영자와 뷰어에게는 있습니다.
 
-```json { "id": "kettle-alarms", "type": "alarms", "title": "Scrubber alarms", "w": 6, "h": 3, "config": { "outstanding": true, "limit": 10, "equipment": [14], "devices": ["oven-1"] } } ```
+```json
+{
+  "id": "kettle-alarms", "type": "alarms", "title": "Scrubber alarms", "w": 6, "h": 3,
+  "config": { "outstanding": true, "limit": 10, "equipment": [14], "devices": ["oven-1"] }
+}
+```
 
-- **`trend`** draws the window you asked for, ending now, and not only the span the readings happened to cover. `minutes: 480` is an axis of the last eight hours, with a tick on each round hour in the time zone of whoever is looking. A tag that has not moved is a flat line at its last good reading. That is what a stopped mill or a closed valve looks like. The historian keeps a reading only when a value moves past its deadband, so a window can hold one reading, or none. Nothing on the line is made up. What the tag held when the window began is its last good reading before it (`GET /api/history` says so with `carry=true`). The line is that value from the start of the window to the first reading inside it. After the last reading, it is held to the last time the tag was heard from and never past now. There is no line before the first reading anybody has. A tag whose last reading before the window was bad has no carry at all, because what it held is not known. A stretch of bad readings is a gap, the same as it always was. One reading on its own is a line to now, or a dot if there is nowhere to draw it to.
+- **`trend`**는 판독값이 우연히 덮은 범위만이 아니라 요청한 기간을 지금을 끝으로 그립니다. `minutes: 480`은 지난 여덟 시간의 축이며, 보는 사람의 시간대에서 정시마다 눈금이 붙습니다. 움직이지 않은 태그는 마지막 양호한 판독값에서 평평한 선이 됩니다. 멈춘 밀이나 닫힌 밸브가 그렇게 보입니다. 히스토리언은 값이 데드밴드를 넘어 움직일 때만 판독값을 보관하므로, 한 기간에 판독값이 하나만 있거나 하나도 없을 수 있습니다. 선 위의 어떤 것도 지어낸 것이 아닙니다. 기간이 시작될 때 태그가 갖고 있던 값은 그 앞의 마지막 양호한 판독값입니다(`GET /api/history`가 `carry=true`로 그렇게 알립니다). 선은 기간의 시작부터 그 안의 첫 판독값까지 그 값입니다. 마지막 판독값 뒤에는 태그로부터 마지막으로 소식을 들은 시각까지 유지되며 지금을 넘지 않습니다. 누구도 가진 적 없는 첫 판독값 앞에는 선이 없습니다. 기간 앞의 마지막 판독값이 불량인 태그는 갖고 있던 것을 알 수 없으므로 이월이 전혀 없습니다. 불량 판독값 구간은 전과 같이 끊김입니다. 판독값 하나만 있으면 지금까지의 선이 되고, 그릴 곳이 없으면 점이 됩니다.
 
-The legend names each line by the tag's own name, the same name the number card shows, without the device in front. Two lines with the same name from different devices keep their full ids, so you can tell them apart. `labels` is an optional object from a tag in `tags` to the text you want instead, 1 to 80 characters. HotLoop refuses a label for a tag that is not plotted. The hover tooltip always has the full id next to the label.
+범례는 각 선을 태그 자신의 이름으로 알립니다. 숫자 카드가 보여 주는 것과 같은 이름이며 앞에 장치 이름은 붙지 않습니다. 서로 다른 장치의 같은 이름 선 두 개는 전체 id를 유지하므로 구별할 수 있습니다. `labels`는 `tags`의 태그에서 대신 쓰고 싶은 텍스트(1자에서 80자)로 가는 선택적 객체입니다. 그려지지 않는 태그의 라벨은 HotLoop이 거부합니다. 마우스를 올렸을 때의 툴팁에는 라벨 옆에 항상 전체 id가 있습니다.
 
-```json { "id": "mills", "type": "trend", "title": "Mill temperatures", "w": 6, "h": 3, "config": { "tags": ["plant-5-temperatures/Large Sand Mill Temperature", "plant-5-temperatures/Small Sand Mill Temperature"], "minutes": 480, "labels": { "plant-5-temperatures/Large Sand Mill Temperature": "Large mill" } } } ```
+```json
+{
+  "id": "mills", "type": "trend", "title": "Mill temperatures", "w": 6, "h": 3,
+  "config": {
+    "tags": ["plant-5-temperatures/Large Sand Mill Temperature", "plant-5-temperatures/Small Sand Mill Temperature"],
+    "minutes": 480,
+    "labels": { "plant-5-temperatures/Large Sand Mill Temperature": "Large mill" }
+  }
+}
+```
 
-- **`camera`**는 주소를 서버가 아니라 브라우저에서 불러옵니다. Glass 화면을 여는 모든 역할이 카드의 config를 읽을 수 있습니다. 그래서 HotLoop은 로그인이나 토큰이 들어 있는 주소를 Glass 화면을 저장할 때 거부합니다. 로그인이 필요 없는 플랜트 네트워크의 주소나, 로그인을 덧붙이는 프록시를 쓰십시오. 정지 화면은 `refreshSec`초마다 `_hl` 쿼리 파라미터와 함께 다시 가져오므로, 브라우저가 첫 번째 것을 계속 보여 주는 일은 없습니다. - **`map`**은 마커가 있는 그림입니다. 그림은 http(s) 주소이거나, 카드에 올린 것(png, jpeg, webp, gif, 500 KB까지, 카드에 저장)입니다. 마커는 태그이며 그림 너비와 높이의 퍼센트로 놓이므로 어떤 크기에서도 놓은 자리에 남습니다. 이것은 평면도이지 도로 지도가 아닙니다. 타일 지도는 인터넷의 타일 서버가 필요한데, 플랜트의 패널 PC는 보통 거기에 닿지 못합니다. - **`setpoint`**는 온도, 속도, 레벨처럼 누군가 입력하는 숫자를 위한 것입니다. 필드는 태그의 단위(또는 카드의 `unit`)와 한계를 압니다. 한계는 `min`과 `max`를 함께 쓴 것이며, 카드가 주지 않으면 태그 자체의 범위입니다. 카드는 태그의 범위를 좁히기만 할 수 있고 넓힐 수는 없습니다. 카드가 무엇을 말하든 Safe writes는 태그의 범위를 벗어난 값을 거부합니다. HotLoop은 더 많이 제시하는 카드를 Glass 화면을 저장할 때 거부합니다. 텍스트나 스위치를 가진 태그의 카드도 거부하며, 그런 것은 `button`이 다룹니다. 한계 밖이거나 `step`에서 벗어났거나 숫자가 아니면 입력란 아래에 그렇게 표시되고 **Set**은 꺼진 채로 남습니다. ****Set**은 먼저 현재 값과 감사 기록을 위한 이유와 함께 묻습니다. 묻지 않는 것은 카드가 `confirm`을 끄고 만들어졌고 Settings가 그것을 덮어쓰지 않을 때뿐입니다. 그런 다음 `POST /api/write`를 거치며, 다른 모든 쓰기와 같은 마스터 쓰기 스위치, 쓰기 가능 플래그, 역할 권한, 감사 행이 따릅니다. 카드는 그 뒤 장치의 판독값이 그 값을 보여 줄 때까지 기다립니다. 2초 더 지켜보고 장치가 가진 값을 알려 줍니다. - "Read back 70 C from the device: it is the value sent". - "The device took 70 C and then changed it to 60 C". PLC가 쓰기를 받은 뒤 자기 한계로 되돌린 경우입니다. - "The device reports 60 C, not 70 C". 판독값이 끝내 그 값을 보여 주지 않은 경우입니다.
+- **`camera`**는 주소를 서버가 아니라 브라우저에서 불러옵니다. Glass 화면을 여는 모든 역할이 카드의 config를 읽을 수 있습니다. 그래서 HotLoop은 로그인이나 토큰이 들어 있는 주소를 Glass 화면을 저장할 때 거부합니다. 로그인이 필요 없는 플랜트 네트워크의 주소나, 로그인을 덧붙이는 프록시를 쓰십시오. 정지 화면은 `refreshSec`초마다 `_hl` 쿼리 파라미터와 함께 다시 가져오므로, 브라우저가 첫 번째 것을 계속 보여 주는 일은 없습니다.
+- **`map`**은 마커가 있는 그림입니다. 그림은 http(s) 주소이거나, 카드에 올린 것(png, jpeg, webp, gif, 500 KB까지, 카드에 저장)입니다. 마커는 태그이며 그림 너비와 높이의 퍼센트로 놓이므로 어떤 크기에서도 놓은 자리에 남습니다. 이것은 평면도이지 도로 지도가 아닙니다. 타일 지도는 인터넷의 타일 서버가 필요한데, 플랜트의 패널 PC는 보통 거기에 닿지 못합니다.
+- **`setpoint`**는 온도, 속도, 레벨처럼 누군가 입력하는 숫자를 위한 것입니다. 필드는 태그의 단위(또는 카드의 `unit`)와 한계를 압니다. 한계는 `min`과 `max`를 함께 쓴 것이며, 카드가 주지 않으면 태그 자체의 범위입니다. 카드는 태그의 범위를 좁히기만 할 수 있고 넓힐 수는 없습니다. 카드가 무엇을 말하든 Safe writes는 태그의 범위를 벗어난 값을 거부합니다. HotLoop은 더 많이 제시하는 카드를 Glass 화면을 저장할 때 거부합니다. 텍스트나 스위치를 가진 태그의 카드도 거부하며, 그런 것은 `button`이 다룹니다. 한계 밖이거나 `step`에서 벗어났거나 숫자가 아니면 입력란 아래에 그렇게 표시되고 **Set**은 꺼진 채로 남습니다. ****Set**은 먼저 현재 값과 감사 기록을 위한 이유와 함께 묻습니다. 묻지 않는 것은 카드가 `confirm`을 끄고 만들어졌고 Settings가 그것을 덮어쓰지 않을 때뿐입니다. 그런 다음 `POST /api/write`를 거치며, 다른 모든 쓰기와 같은 마스터 쓰기 스위치, 쓰기 가능 플래그, 역할 권한, 감사 행이 따릅니다. 카드는 그 뒤 장치의 판독값이 그 값을 보여 줄 때까지 기다립니다. 2초 더 지켜보고 장치가 가진 값을 알려 줍니다.
+- "Read back 70 C from the device: it is the value sent".
+- "The device took 70 C and then changed it to 60 C". PLC가 쓰기를 받은 뒤 자기 한계로 되돌린 경우입니다.
+- "The device reports 60 C, not 70 C". 판독값이 끝내 그 값을 보여 주지 않은 경우입니다.
 
-"in the device now" 줄은 언제나 실시간 판독값입니다. 나중에 PLC 프로그램이 값을 덮어쓰는 것도 보여 줍니다. PLC가 꺼졌거나 닿지 않아 장치에 좋은 판독값이 없으면 입력란과 Set이 꺼집니다. 카드는 장치가 응답하지 않는다고 알립니다. 쓰기는 거부될 뿐이기 때문입니다. - **`symbols`**는 기계의 그림입니다. `width`와 `height`는 페이지 자체의 크기(픽셀, 생략하면 800 × 450)입니다. `image`는 선택적 배경이며, `map`과 같이 http(s) 주소이거나 카드에 올린 그림입니다. `symbols`는 왼쪽 위 모서리에서 픽셀로 놓이는 것들의 목록입니다. `{"id": "p1", "type": "pump", "x": 120, "y": 300, "tag": "plc/bPumpRun"}`. 페이지는 크기를 조절한 한 장의 그림으로 그려지므로, 모든 심볼이 어떤 카드 크기에서도, 휴대폰에서도 자기 자리를 지킵니다. 유형은 다음과 같습니다. - `pump`, `motor`, `fan`. 태그가 켜져 있는 동안 돕니다. - `valve`. 열림 또는 닫힘. - `tank`. `min`과 `max`, 또는 태그의 범위, 또는 0에서 100 사이로 채워집니다. - `heater`와 `lamp`. 켜져 있는 동안 불이 들어옵니다. - `pipe`. 선택적 태그가 켜져 있는 동안 안의 것이 움직입니다. - `readout`. 숫자이며 `unit`과 `decimals`가 있습니다. - `label`. 고정된 텍스트.
+"in the device now" 줄은 언제나 실시간 판독값입니다. 나중에 PLC 프로그램이 값을 덮어쓰는 것도 보여 줍니다. PLC가 꺼졌거나 닿지 않아 장치에 좋은 판독값이 없으면 입력란과 Set이 꺼집니다. 카드는 장치가 응답하지 않는다고 알립니다. 쓰기는 거부될 뿐이기 때문입니다.
+
+- **`symbols`**는 기계의 그림입니다. `width`와 `height`는 페이지 자체의 크기(픽셀, 생략하면 800 × 450)입니다. `image`는 선택적 배경이며, `map`과 같이 http(s) 주소이거나 카드에 올린 그림입니다. `symbols`는 왼쪽 위 모서리에서 픽셀로 놓이는 것들의 목록입니다. `{"id": "p1", "type": "pump", "x": 120, "y": 300, "tag": "plc/bPumpRun"}`. 페이지는 크기를 조절한 한 장의 그림으로 그려지므로, 모든 심볼이 어떤 카드 크기에서도, 휴대폰에서도 자기 자리를 지킵니다. 유형은 다음과 같습니다.
+- `pump`, `motor`, `fan`. 태그가 켜져 있는 동안 돕니다.
+- `valve`. 열림 또는 닫힘.
+- `tank`. `min`과 `max`, 또는 태그의 범위, 또는 0에서 100 사이로 채워집니다.
+- `heater`와 `lamp`. 켜져 있는 동안 불이 들어옵니다.
+- `pipe`. 선택적 태그가 켜져 있는 동안 안의 것이 움직입니다.
+- `readout`. 숫자이며 `unit`과 `decimals`가 있습니다.
+- `label`. 고정된 텍스트.
 
 `invert`는 태그를 반대로 읽습니다. 램프의 `tone`(`ok`, `warn`, `bad`, `info`)은 불이 들어오는 색입니다. 운전 램프는 초록, 고장 램프는 빨강이며, 태그가 알려 주는 것은 켜졌는지뿐입니다.
 
@@ -121,7 +157,9 @@ The legend names each line by the tag's own name, the same name the number card 
 
 **도구 모음.** 모든 심볼 카드에는 보는 중에도 만드는 중에도 오른쪽 위에 도구 모음이 있습니다. 확대, 축소, 페이지에 맞춤, 미니맵, 고성능 보기가 있습니다. 확대와 축소는 Ctrl과 휠, 또는 페이지 위의 `+`, `-`, `0`으로도 합니다. 휠만 쓰면 Glass 화면이 그대로 스크롤됩니다. 페이지를 끌면 이동합니다. 확대하면 미니맵이 페이지 전체와 현재 위치의 틀을 보여 줍니다. 거기를 누르거나 끌면 그곳으로 갑니다.
 
-고성능 보기는 ISA-101 회색 페이지입니다. 회색 설비와 회색 배관을 그립니다. 운전 중이거나 열림은 초록 대신 더 진한 채움이 됩니다. 배관의 매질은 옆에 짧은 코드로 표시됩니다(물은 W, 증기는 S, 신호는 SIG). 색은 알람 중이거나 규칙으로 칠해진 것에만 나타납니다. `view`를 `hp`로 하면 페이지가 그것으로 열립니다. 도구 모음은 보는 사람을 위해 어느 쪽으로든 전환하며, 그것으로 저장되는 것은 없습니다. 흐름은 사용자가 시스템에 움직임을 줄이도록 요청하지 않았을 때만 애니메이션됩니다. - **`machine`**은 카드 하나에 기계 하나이므로, 기계 마흔 대는 카드 사백 장이 아니라 타일 마흔 개입니다. 카드의 제목이 기계의 이름입니다. 상태는 다음 순서에서 처음 맞는 것입니다. `fault` 규칙이 성립하면 **fault**이고, 주어진 `online` 규칙이 성립하지 않으면 **offline**입니다. `running` 규칙이 성립하거나, `running` 규칙이 없을 때 단계가 0보다 크면 **running**입니다. 그렇지 않으면 **idle**입니다. 아직 아무도 소식을 듣지 못한 기계는 idle이며, 오류가 아니라 차분하게 그려집니다. 좋은 판독값이 없는 태그가 기계를 fault나 offline으로 만드는 일은 없습니다. 규칙은 심볼 규칙, 즉 `tag`, `op`, `value`, 그리고 그것들의 `all` 또는 `any`입니다. 그래서 램프를 켜는 것과 같은 규칙이 기계가 운전 중임을 알려 줍니다.
+고성능 보기는 ISA-101 회색 페이지입니다. 회색 설비와 회색 배관을 그립니다. 운전 중이거나 열림은 초록 대신 더 진한 채움이 됩니다. 배관의 매질은 옆에 짧은 코드로 표시됩니다(물은 W, 증기는 S, 신호는 SIG). 색은 알람 중이거나 규칙으로 칠해진 것에만 나타납니다. `view`를 `hp`로 하면 페이지가 그것으로 열립니다. 도구 모음은 보는 사람을 위해 어느 쪽으로든 전환하며, 그것으로 저장되는 것은 없습니다. 흐름은 사용자가 시스템에 움직임을 줄이도록 요청하지 않았을 때만 애니메이션됩니다.
+
+- **`machine`**은 카드 하나에 기계 하나이므로, 기계 마흔 대는 카드 사백 장이 아니라 타일 마흔 개입니다. 카드의 제목이 기계의 이름입니다. 상태는 다음 순서에서 처음 맞는 것입니다. `fault` 규칙이 성립하면 **fault**이고, 주어진 `online` 규칙이 성립하지 않으면 **offline**입니다. `running` 규칙이 성립하거나, `running` 규칙이 없을 때 단계가 0보다 크면 **running**입니다. 그렇지 않으면 **idle**입니다. 아직 아무도 소식을 듣지 못한 기계는 idle이며, 오류가 아니라 차분하게 그려집니다. 좋은 판독값이 없는 태그가 기계를 fault나 offline으로 만드는 일은 없습니다. 규칙은 심볼 규칙, 즉 `tag`, `op`, `value`, 그리고 그것들의 `all` 또는 `any`입니다. 그래서 램프를 켜는 것과 같은 규칙이 기계가 운전 중임을 알려 줍니다.
 
 `stage`는 태그이며, `names`는 단계 번호(텍스트)를 그 이름에 대응시킵니다. 예는 `{"tag": "dryer-5/stage", "names": {"1": "Freeze"}}`입니다. 이름이 없는 숫자는 사용자의 언어로 "Stage 3"으로 읽히고, 0은 단계 없음으로 읽힙니다. `clock`은 사이클의 시간으로, `hours`, `minutes`, `seconds` 태그(어느 것이든)에서 얻으며 사이클이 진행 중일 때 `3:25`처럼 보입니다. 유휴 기계의 레지스터에는 마지막 사이클이 남아 있으므로 아무것도 보이지 않습니다.
 
@@ -148,7 +186,10 @@ The legend names each line by the tag's own name, the same name the number card 
 }
 ```
 
-- **`bits`**는 이름 붙은 비트로 된 알람 또는 상태 워드이며 최대 64개입니다. 각 항목에는 `tag`와 `label`이 있습니다. 라벨은 전체 이름이며 셀의 툴팁이고 스크린 리더가 읽어 주는 것입니다. 최대 여섯 글자의 선택적 `short`는 셀에 보이는 것이며, 생략하면 번호가 보입니다. 셀은 태그가 켜져 있는 동안 카드의 `tone`으로 켜집니다. `bad`(기본값), `warn`, `ok`, `info`입니다. 셀은 색뿐 아니라 말로도 "on"이나 "off"를 알립니다. `invert`는 비트를 반대로 읽습니다. 좋은 판독값이 없는 비트는 점선 테두리로 어두워지며, 켜진 것도 오류도 아닙니다. 격자 아래에서 카드는 몇 개가 켜져 있는지 알리고 처음 세 개의 이름을 댑니다. - **숫자는 잘리지 않습니다.** `value` 카드는 숫자를 카드 너비에 맞춥니다. 그래서 `-1234.56`과 `12345`는 좁은 카드에서도 전부 읽히며, 단위도 너비에 포함됩니다. - **`markdown`**은 DOM 노드로 만들어지고 HTML로는 결코 만들어지지 않으므로, 입력한 어떤 것도 마크업이나 스크립트가 될 수 없습니다. 링크는 `[text](https://...)` 또는 `[text](screen:dryer-5)`입니다. 두 번째 것은 HotLoop 안에서 다른 Glass 화면을 열며, `screen:` 뒤는 화면 id입니다. 이 사람에게 그 화면이 제공될 때만 링크이며, 월 디스플레이에서는 아닙니다. 그 밖에서는 글자로 읽힙니다. - **`gauge`, `value`, `map`, `setpoint`**는 Glass 화면을 저장한 뒤 태그가 삭제되면 "not on this gateway any more"를 보여 줍니다. 움직이지 않는 다이얼을 보는 일은 없습니다.
+- **`bits`**는 이름 붙은 비트로 된 알람 또는 상태 워드이며 최대 64개입니다. 각 항목에는 `tag`와 `label`이 있습니다. 라벨은 전체 이름이며 셀의 툴팁이고 스크린 리더가 읽어 주는 것입니다. 최대 여섯 글자의 선택적 `short`는 셀에 보이는 것이며, 생략하면 번호가 보입니다. 셀은 태그가 켜져 있는 동안 카드의 `tone`으로 켜집니다. `bad`(기본값), `warn`, `ok`, `info`입니다. 셀은 색뿐 아니라 말로도 "on"이나 "off"를 알립니다. `invert`는 비트를 반대로 읽습니다. 좋은 판독값이 없는 비트는 점선 테두리로 어두워지며, 켜진 것도 오류도 아닙니다. 격자 아래에서 카드는 몇 개가 켜져 있는지 알리고 처음 세 개의 이름을 댑니다.
+- **숫자는 잘리지 않습니다.** `value` 카드는 숫자를 카드 너비에 맞춥니다. 그래서 `-1234.56`과 `12345`는 좁은 카드에서도 전부 읽히며, 단위도 너비에 포함됩니다.
+- **`markdown`**은 DOM 노드로 만들어지고 HTML로는 결코 만들어지지 않으므로, 입력한 어떤 것도 마크업이나 스크립트가 될 수 없습니다. 링크는 `[text](https://...)` 또는 `[text](screen:dryer-5)`입니다. 두 번째 것은 HotLoop 안에서 다른 Glass 화면을 열며, `screen:` 뒤는 화면 id입니다. 이 사람에게 그 화면이 제공될 때만 링크이며, 월 디스플레이에서는 아닙니다. 그 밖에서는 글자로 읽힙니다.
+- **`gauge`, `value`, `map`, `setpoint`**는 Glass 화면을 저장한 뒤 태그가 삭제되면 "not on this gateway any more"를 보여 줍니다. 움직이지 않는 다이얼을 보는 일은 없습니다.
 
 ## 패널 카드
 
@@ -156,7 +197,19 @@ The legend names each line by the tag's own name, the same name the number card 
 
 설정에는 사람이 쓴 텍스트가 그대로 남으므로, 화면 파일은 그것이 나온 화면처럼 읽힙니다.
 
-* `width`, `height`: 요소가 놓이는 상자이며 화면에 맞게 조절됩니다. * `root`: 상자. 상자는 자식을 비율(`mode` percent, `pos` x, y, w, h는 0에서 1)이나 픽셀(`fixed`)로 놓습니다. 요소 유형은 `box`, `text`, `button`, `toggle`, `input`, `number`, `image`, `bar`, `alarms`, `alarmlog`, `view`, `spark`, `flow`, `alarmbanner`입니다. * `props`: 요소가 보여 주는 것(`text`, `enabled`, `style` 등). style은 주소가 들어 있지 않은 CSS 속성의 허용 목록입니다. * `bind`: 속성과 그것을 움직이는 식이며, 예를 들어 `"style.backgroundColor": "if(tag(\"[edge]M1/Sts_Run\"), \"#D7E5DC\", \"#E1E5E7\")"`입니다. 식 언어에는 `tag`, `if`, `isGood`, `getBit`, `numberFormat`, `toStr`, `replace`, `now`, `dateExtract`, `dateFormat`, `upper`, `isAuthorized` 등이 있습니다. 연산자는 `+ - * / % = != < <= > >= && || !`입니다. `{view.params.x}`, `{view.custom.x}`, `{page.props.path}`, `{session.props.auth.user.userName}`을 읽습니다. 좋은 판독값이 없는 태그는 불량 값이며, `isGood`이 그것을 구별합니다. * `on`: 이벤트(`action`, `press`, `release`, `cancel`, `leave`, `startup`, `shutdown`)와 핸들러. 핸들러는 대입, `if`, `for`, `def`, 호출, 리스트, 딕셔너리, 슬라이스, 산술과 비트 연산자를 갖춘 작은 Python입니다. 태그를 읽고 쓰며, 팝업을 열고 닫고, 이동하고, 사람의 보안 수준을 확인하고, 알람을 조회합니다. 그 밖의 것을 호출하는 핸들러는 저장할 수 없습니다. * `params`, `custom`: 패널의 파라미터와 자체 값이며, 각각을 최신으로 유지하는 식이 있습니다. 페이스플레이트는 자신을 연 것으로부터 파라미터를 받습니다. * `path`, `route`, `hidden`, `popup`, `docks`: 패널이 페이지로서 갖는 주소, 전환기에 나열되는지, 팝업이 열리는 방식, 다른 패널이 그것을 여는 방식, 위아래를 따라 그려지는 패널. * `spark`: 이력에서 가져온 태그 하나의 작은 트렌드이며, 페이지가 지금 가진 판독값에서 끝납니다. `props.tag` 또는 `tag`의 바인딩에 더해 `minutes`, `step`, `min`, `max`, `threshold`, `color`, `unit`, `format`을 받습니다. * `flow`: `active` 바인딩이 참인 동안 움직이는 트랙(`direction` 1 또는 -1, `thickness`, `color`). 바인딩이 거짓이면 멈추고, 기기에 움직임을 줄이도록 요청한 사람에게도 멈춥니다. * `alarmbanner`: 서 있는 최악의 알람이며, 색뿐 아니라 번호와 모양으로 우선순위를 보여 주고, 우선순위별 개수와, `alarms.ack`를 가진 사람을 위한 Acknowledge가 있습니다. `readOnly: true`는 버튼을 빼며, 월 보드용입니다. * `themes`: 패널의 스타일이 `var(--name)`으로 읽는 CSS 사용자 지정 속성이며, `light`와 `dark`에 한 세트씩 있고 사람이 테마를 바꿀 때 적용됩니다. 한 세트만 있는 패널은 둘 다에 그것을 씁니다. * `phone`: 너비 700픽셀 미만의 화면이 대신 그리는 패널의 `path`이며, 휴대폰용으로 자연스러운 크기로 배치됩니다. * `tags`: 각 태그 공급자가 어느 장치인지. `[edge]A/B`는 `tags.edge`가 지목하는 장치의 태그 `A/B`이므로, 패널을 다른 PLC로 옮기는 것은 항목 하나입니다(`remap.devices`).
+* `width`, `height`: 요소가 놓이는 상자이며 화면에 맞게 조절됩니다.
+* `root`: 상자. 상자는 자식을 비율(`mode` percent, `pos` x, y, w, h는 0에서 1)이나 픽셀(`fixed`)로 놓습니다. 요소 유형은 `box`, `text`, `button`, `toggle`, `input`, `number`, `image`, `bar`, `alarms`, `alarmlog`, `view`, `spark`, `flow`, `alarmbanner`입니다.
+* `props`: 요소가 보여 주는 것(`text`, `enabled`, `style` 등). style은 주소가 들어 있지 않은 CSS 속성의 허용 목록입니다.
+* `bind`: 속성과 그것을 움직이는 식이며, 예를 들어 `"style.backgroundColor": "if(tag(\"[edge]M1/Sts_Run\"), \"#D7E5DC\", \"#E1E5E7\")"`입니다. 식 언어에는 `tag`, `if`, `isGood`, `getBit`, `numberFormat`, `toStr`, `replace`, `now`, `dateExtract`, `dateFormat`, `upper`, `isAuthorized` 등이 있습니다. 연산자는 `+ - * / % = != < <= > >= && || !`입니다. `{view.params.x}`, `{view.custom.x}`, `{page.props.path}`, `{session.props.auth.user.userName}`을 읽습니다. 좋은 판독값이 없는 태그는 불량 값이며, `isGood`이 그것을 구별합니다.
+* `on`: 이벤트(`action`, `press`, `release`, `cancel`, `leave`, `startup`, `shutdown`)와 핸들러. 핸들러는 대입, `if`, `for`, `def`, 호출, 리스트, 딕셔너리, 슬라이스, 산술과 비트 연산자를 갖춘 작은 Python입니다. 태그를 읽고 쓰며, 팝업을 열고 닫고, 이동하고, 사람의 보안 수준을 확인하고, 알람을 조회합니다. 그 밖의 것을 호출하는 핸들러는 저장할 수 없습니다.
+* `params`, `custom`: 패널의 파라미터와 자체 값이며, 각각을 최신으로 유지하는 식이 있습니다. 페이스플레이트는 자신을 연 것으로부터 파라미터를 받습니다.
+* `path`, `route`, `hidden`, `popup`, `docks`: 패널이 페이지로서 갖는 주소, 전환기에 나열되는지, 팝업이 열리는 방식, 다른 패널이 그것을 여는 방식, 위아래를 따라 그려지는 패널.
+* `spark`: 이력에서 가져온 태그 하나의 작은 트렌드이며, 페이지가 지금 가진 판독값에서 끝납니다. `props.tag` 또는 `tag`의 바인딩에 더해 `minutes`, `step`, `min`, `max`, `threshold`, `color`, `unit`, `format`을 받습니다.
+* `flow`: `active` 바인딩이 참인 동안 움직이는 트랙(`direction` 1 또는 -1, `thickness`, `color`). 바인딩이 거짓이면 멈추고, 기기에 움직임을 줄이도록 요청한 사람에게도 멈춥니다.
+* `alarmbanner`: 서 있는 최악의 알람이며, 색뿐 아니라 번호와 모양으로 우선순위를 보여 주고, 우선순위별 개수와, `alarms.ack`를 가진 사람을 위한 Acknowledge가 있습니다. `readOnly: true`는 버튼을 빼며, 월 보드용입니다.
+* `themes`: 패널의 스타일이 `var(--name)`으로 읽는 CSS 사용자 지정 속성이며, `light`와 `dark`에 한 세트씩 있고 사람이 테마를 바꿀 때 적용됩니다. 한 세트만 있는 패널은 둘 다에 그것을 씁니다.
+* `phone`: 너비 700픽셀 미만의 화면이 대신 그리는 패널의 `path`이며, 휴대폰용으로 자연스러운 크기로 배치됩니다.
+* `tags`: 각 태그 공급자가 어느 장치인지. `[edge]A/B`는 `tags.edge`가 지목하는 장치의 태그 `A/B`이므로, 패널을 다른 PLC로 옮기는 것은 항목 하나입니다(`remap.devices`).
 
 저장하면 모든 것을 구문 분석하고 문제를 요소별로 짚어 줍니다. 패널 화면은 그림을 안에 넣은 상태로 4 MiB까지 가능합니다.
 
@@ -270,4 +323,7 @@ Try again when the connection is back.
 
 ## Glass가 다른 도구에 맡기는 것
 
-- **픽셀 단위 정확한 레이아웃.** 의도적입니다. 위와 같습니다. 기계의 HMI가 고정된 자리에 컨트롤을 필요로 하면, 그것은 그 기계를 위해 만든 화면입니다. - **카드별 가시성.** Glass 화면은 역할에 제공되고 카드는 그렇지 않습니다. 카드가 다른 두 독자는 두 개의 Glass 화면입니다. - **타일 지도.** `map` 카드를 참조하십시오. - **Relay의 Glass 화면.** UI가 없습니다.
+- **픽셀 단위 정확한 레이아웃.** 의도적입니다. 위와 같습니다. 기계의 HMI가 고정된 자리에 컨트롤을 필요로 하면, 그것은 그 기계를 위해 만든 화면입니다.
+- **카드별 가시성.** Glass 화면은 역할에 제공되고 카드는 그렇지 않습니다. 카드가 다른 두 독자는 두 개의 Glass 화면입니다.
+- **타일 지도.** `map` 카드를 참조하십시오.
+- **Relay의 Glass 화면.** UI가 없습니다.

@@ -4,7 +4,7 @@ description: "向您自己运行或持有密钥的模型提问，或让智能体
 ---
 
 :::note[包含即将推出的内容]
-本页有一部分比 HotLoop Cascade 1.9.5 更新，所以您安装的版本里有什么，请看[发布说明](/zh-hans/releases/)。
+本页有一部分比 HotLoop Cascade 1.9.7 更新，所以您安装的版本里有什么，请看[发布说明](/zh-hans/releases/)。
 :::
 
 两个步骤会询问语言模型。**AI: ask a model**（`ai.chat`）得到一个回答，而 **AI: run an agent**（`ai.agent`）朝目标工作。智能体的工具是您的其他工作流和外部 MCP 服务器的工具。

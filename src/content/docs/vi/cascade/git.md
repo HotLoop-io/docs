@@ -3,10 +3,6 @@ title: "Git, môi trường và instance được bảo vệ"
 description: "Giữ quy trình của dự án trong kho Git, đặt tên instance là phát triển hoặc sản xuất, và chỉ cho sản xuất thay đổi bằng cách pull."
 ---
 
-:::note[Sắp có gì nữa]
-Một phần của trang này mới hơn HotLoop Cascade 1.9.5, nên [ghi chú phát hành](/vi/releases/) cho biết bản cài của bạn có gì.
-:::
-
 Quy trình của một dự án có thể nằm trong một kho Git. Bạn xây dựng trên instance phát triển rồi push, và instance sản xuất pull cùng các quy trình đó. Nhờ vậy mọi thay đổi với thứ đang chạy trên dây chuyền đều có tác giả, thông điệp và một commit bạn có thể xem lại. Instance sản xuất có thể được bảo vệ, và khi đó quy trình của nó không đổi theo cách nào khác.
 
 ## Kết nối một dự án
