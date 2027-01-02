@@ -5,7 +5,7 @@ sidebar:
   label: "4.34.8"
 ---
 
-Đường hầm Flux chạy bên cạnh HotLoop giữ chứng chỉ hậu lượng tử qua mọi lần khởi động lại. Giờ nó chạy từ một volume nhỏ riêng. Chứng chỉ ML-DSA được cấp cho nó ở lại cùng nó khi pod được tạo lại. Mọi liên kết đều ký bằng khóa hậu lượng tử.
+Đường hầm Flux chạy bên cạnh HotLoop giữ chứng chỉ hậu lượng tử qua mọi lần khởi động lại. Giờ nó chạy từ một volume nhỏ riêng. Chứng chỉ ML-DSA được cấp cho nó ở lại cùng nó khi pod được tạo lại. Nhờ vậy mọi liên kết đều ký bằng khóa hậu lượng tử.
 
 Đích historian có cơ sở dữ liệu nhận kết nối mà im lặng giữ tối đa ba lần thử chờ. Nó ở trạng thái Down và nói lý do. Trước đây một hộp nhà máy thêm một lần gần như mỗi phút suốt thời gian sự cố.
 

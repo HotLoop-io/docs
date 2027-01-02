@@ -5,9 +5,9 @@ sidebar:
   label: "4.34.8"
 ---
 
-Flux-tunnelen som kjører ved siden av HotLoop, beholder postkvantesertifikatet sitt gjennom hver omstart. Den kjører nå fra et lite eget volum. ML-DSA-sertifikatet den utstedes, blir hos den når poden lages på nytt. Hver lenke logger inn med postkvantenøkler.
+Flux-tunnelen som kjører ved siden av HotLoop, beholder postkvantesertifikatet sitt gjennom hver omstart. Den kjører nå fra et lite eget volum. ML-DSA-sertifikatet den utstedes, blir hos den når poden lages på nytt. Så hver lenke logger inn med postkvantenøkler.
 
-Et historian-mål hvis database tar imot tilkoblinger og aldri svarer, holder høyst tre ventende forsøk. Det forblir Down og sier hvorfor. En anleggsboks pleide å legge til ett omtrent hvert minutt så lenge bruddet varte.
+Et historian-mål hvis database tar imot tilkoblinger og aldri svarer, holder høyst tre ventende forsøk. Den forblir Down og sier hvorfor. En anleggsboks pleide å legge til ett omtrent hvert minutt så lenge bruddet varte.
 
 Alarmlisten leses i klart språk. Du ser «active, not acknowledged» og «cleared, not acknowledged», ikke tilstandsordet serveren sender.
 

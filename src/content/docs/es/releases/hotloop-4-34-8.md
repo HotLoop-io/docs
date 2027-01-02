@@ -5,7 +5,7 @@ sidebar:
   label: "4.34.8"
 ---
 
-El túnel Flux que funciona junto a HotLoop conserva su certificado poscuántico en cada reinicio. Ahora funciona desde un pequeño volumen propio. El certificado ML-DSA que se le emite se queda con él cuando se recrea el pod. Cada enlace inicia sesión con claves poscuánticas.
+El túnel Flux que funciona junto a HotLoop conserva su certificado poscuántico en cada reinicio. Ahora funciona desde un pequeño volumen propio. El certificado ML-DSA que se le emite se queda con él cuando se recrea el pod. Así cada enlace inicia sesión con claves poscuánticas.
 
 Un destino del historiador cuya base de datos acepta conexiones y nunca responde mantiene como máximo tres intentos en espera. Sigue Caído y dice por qué. Una caja de planta solía añadir uno cada minuto más o menos mientras durara la caída.
 

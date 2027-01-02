@@ -5,4 +5,4 @@ sidebar:
   label: "4.34.9"
 ---
 
-4.34.9 是 4.34.8 的多架构构建，代码相同。它除 amd64 之外，还为 arm64 构建。Edge、IoT 和 Relay 还有 arm/v7。4.34.8 的全部内容都包含在内，变更内容请阅读 [4.34.8](/zh-hans/releases/hotloop-4-34-8/)。
+4.34.9 是 4.34.8 的多架构构建，代码相同。除 amd64 外，也为 arm64 构建。Edge、IoT 和 Relay 还提供 arm/v7。4.34.8 的全部内容都包含在内，变更内容请阅读 [4.34.8](/zh-hans/releases/hotloop-4-34-8/)。
