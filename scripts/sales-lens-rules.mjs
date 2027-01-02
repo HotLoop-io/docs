@@ -463,7 +463,7 @@ Every finished step is checkpointed, so a job picks up where it stopped after an
     { sub: [ws('The [benchmarks page](/flow/benchmarks/) has the method and the measured limits.'), `The [benchmarks page](/flow/benchmarks/) has the method and the measured limits.\n\n${PLANT}`] },
   ],
   'flow/plant-floor': [
-    { sub: [ws('`scan` could find a PLC, and now the palette can talk to it. Modbus TCP, S7, EtherNet/IP, OPC UA and Sparkplug B are in now.'),
+    { sub: [/`scan`\s+could\s+find\s+a\s+PLC(?:,\s+and\s+now\s+the\s+palette\s+can\s+talk\s+to\s+it|\s+and\s+nothing\s+in\s+the\s+palette\s+could\s+talk\s+to\s+it,\s+which\s+is\s+a\s+funny\s+thing\s+to\s+ship\s+in\s+a\s+product\s+for\s+plants)\.\s+Modbus\s+TCP,\s+S7,\s+EtherNet\/IP,\s+OPC\s+UA\s+and\s+Sparkplug\s+B\s+are\s+in\s+now\./g,
       'Flow talks to PLCs and brokers in Modbus TCP, S7, EtherNet/IP, OPC UA and Sparkplug B.'] },
   ],
   'flow/where-it-stands': [

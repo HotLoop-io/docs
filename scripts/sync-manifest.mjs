@@ -317,7 +317,7 @@ Object.assign(SLUG_RULES, {
   'edge/edge-publish': [
   ],
   'flow/durable-state': [
-    [ws("A historian going down for an hour shouldn't cost you an hour of readings. A counter in a flow"), "A historian going down for an hour shouldn't cost you an hour of readings, as long as the outage fits the disk quota (256 MiB by default: about an hour at 100 readings a second for a 120-byte reading, measured on 2.13.1). A counter in a flow"],
+    [/A\s+historian\s+going\s+down\s+for\s+an\s+hour\s+shouldn't\s+cost\s+you\s+an\s+hour\s+of\s+readings(?:\.\s+A|,\s+and\s+a)\s+counter\s+in\s+a\s+flow/g, "A historian going down for an hour shouldn't cost you an hour of readings, as long as the outage fits the disk quota (256 MiB by default: about an hour at 100 readings a second for a 120-byte reading, measured on 2.13.1). A counter in a flow"],
   ],
   // The queue behind "backfilled, not a hole" is bounded, and the overview sentence did not say so. Say how long the default holds at a stated rate.
   // The sync refuses the license name on purpose. These sentences are about libraries Flow links, not about a HotLoop product, so they say permissive and keep the facts.
