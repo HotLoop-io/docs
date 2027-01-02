@@ -62,6 +62,8 @@ Here is exactly what happens when a target is down, because this is the part tha
 
 A database that won't let HotLoop in at all is **down**, and never "refusing". That covers a wrong password, no insert permission and a table missing a column. The readings wait, and the moment somebody fixes it, they land. HotLoop gives up on a reading only when the refusal is about the reading itself.
 
+A database that takes the connection and never answers is **down** too, and HotLoop holds at most three waiting attempts on it. The status says why, and the next attempt starts the moment one of the three ends. A plant box with a database that hangs for a day keeps a steady three open connections and no growing pile.
+
 Each step goes in the system log, under the subject `historian/<id>`:
 
 ```
