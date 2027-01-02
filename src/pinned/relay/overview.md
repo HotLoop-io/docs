@@ -16,7 +16,7 @@ Upgrading a Relay? [Upgrading from 4.18.10](/gateway/upgrading/#quadlet-and-the-
 
 ## A Relay links only what it needs to poll and forward
 
-The Relay is its own binary, and it is not a smaller Gateway with the options turned off. It never links the database, the web UI and its auth, the automation engine, the entity registry or MCP. The Relay carries only what it needs. Every build is checked, so none of those packages slips in through a shared one. No Relay mode hides in the Gateway. A mode is a switch, and one bad environment variable on an unwatched box can flip a switch. A package that was never linked cannot be flipped on.
+The Relay is its own binary, and it is not a smaller Gateway with the options turned off. It never links the database, the web UI and its auth, the automation engine, the entity registry or MCP. Every build is checked, so none of those packages slips in through a shared one. No Relay mode hides in the Gateway. A mode is a switch, and one bad environment variable on an unwatched box can flip a switch. A package that was never linked cannot be flipped on.
 
 Writes, screens and agent answers all need a signed-in person to pin the action on. A Relay has no users, so it reads and forwards, and that is the whole job.
 
