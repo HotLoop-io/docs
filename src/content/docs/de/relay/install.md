@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-Zwei Installationswege halten die Messwerte Ihrer Maschine weitergeleitet, wenn der Uplink ausfällt. HotLoop Relay läuft aus dem Helm-Chart auf einem Cluster oder aus einer Podman-Quadlet-Unit auf einer Box, die in keinem steckt. Beide starten beim Booten und starten nach einem Absturz neu. Ein nacktes `podman run` aus einer SSH-Sitzung ist ein schneller Weg, das Relay auszuprobieren. Der Container geht mit der Sitzung, wenn sich jemand abmeldet, und der Historian hat ein Loch, das niemand bemerkt, also nutzen Sie für ein Relay, das zählt, Helm oder Quadlet.
+Zwei Installationswege halten die Messwerte Ihrer Maschine weitergeleitet, wenn der Uplink ausfällt. HotLoop Relay läuft aus dem Helm-Chart auf einem Cluster. Auf einer Box außerhalb eines Clusters läuft es aus einer Podman-Quadlet-Unit. Beide starten beim Booten und starten neu, wenn sie sterben. Ein einfaches `podman run` aus einer SSH-Sitzung ist ein schneller Weg, das Relay auszuprobieren. Der Container geht mit der Sitzung, wenn sich jemand abmeldet. Der Historian bekommt dann ein Loch, das niemand bemerkt, nutzen Sie also Helm oder Quadlet für ein Relay, auf das es ankommt.
 
 Welchen Weg Sie auch wählen, das Relay braucht zwei Dinge: einen Broker zum Veröffentlichen und eine Sparkplug-Gruppen-ID. Das Image lässt sich ohne Login laden.
 
@@ -16,7 +16,7 @@ Welchen Weg Sie auch wählen, das Relay braucht zwei Dinge: einen Broker zum Ver
 Edge Relay ist jetzt HotLoop Relay. Eine laufende Installation funktioniert weiter. Das Image `ghcr.io/hotloop-io/hotloop-edge-relay` ist dasselbe Image, einschließlich `:stable`. Aktualisieren Sie ein vorhandenes Helm-Release mit dem Chart `hotloop-edge-relay`, damit der Pod-Selektor gleich bleibt. Eine Neuinstallation nutzt `hotloop-relay`. Die Binärdatei `/edge-relay` ist dieselbe Datei wie `/relay`. `HOTLOOP_EDGE_RELAY_*` wird gelesen, wenn `HOTLOOP_RELAY_*` nicht gesetzt ist. Die Quadlet-Datei `edge-relay.container` installiert weiter `edge-relay.service`. Installieren Sie nur eine der beiden Dateien, `edge-relay.container` oder `relay.container`. Das Konfigurations-Topic `hotloop/edge-relay-config/<group>/<node>` bleibt unverändert.
 
 :::note[Von 4.17.0 oder 4.16.0 kommend]
-Aktualisieren Sie das Chart mit `--reset-then-reuse-values`, und Quadlet-Nutzer nehmen das neue `relay.container`, das `:stable` folgt, statt ein Release festzunageln. [Upgrade ab 4.18.10](/de/gateway/upgrading/#quadlet-und-das-relay) enthält den Teil für das Relay.
+Aktualisieren Sie das Chart mit `--reset-then-reuse-values`. Quadlet-Nutzer nehmen die neue `relay.container`, die `:stable` folgt, statt ein Release festzulegen. [Upgrade ab 4.18.10](/de/gateway/upgrading/#quadlet-und-das-relay) hat den Teil des Relays.
 :::
 
 ## Beschreiben Sie Ihre Geräte und Tags in einer Gerätedatei
@@ -47,13 +47,13 @@ Beide Wege lesen dasselbe Dokument: die abzufragenden Geräte und die darauf zu 
 }
 ```
 
-Das sind dieselben Geräte- und Tag-Formen, die die API des Gateways annimmt, geprüft mit denselben Regeln: Ein Gerät braucht ein Protokoll, das HotLoop kennt, und ein Tag braucht ein Gerät, das existiert. Obendrein fängt das Relay die beiden Fehler ab, die eine von Hand bearbeitete Datei macht und die eine Datenbank gefangen hätte. Es lehnt eine doppelt deklarierte Geräte-ID ab und einen Tag, der auf ein nie deklariertes Gerät zeigt.
+Das sind dieselben Geräte- und Tag-Formen, die die API des Gateways nimmt, mit denselben Regeln geprüft. Ein Gerät braucht ein Protokoll, das HotLoop kennt, und ein Tag braucht ein Gerät, das existiert. Darüber hinaus fängt das Relay die zwei Fehler ab, die eine von Hand bearbeitete Datei macht und die eine Datenbank gefangen hätte. Es lehnt eine doppelt deklarierte Geräte-ID ab und ein Tag, das auf ein nie deklariertes Gerät zeigt.
 
-Das Relay liest die lokale Datei beim Start und erneut, wenn ein Push gelöscht wird, also starten Sie das Relay nach einer Änderung neu. Eine von einem Gateway gepushte Gerätedatei ist die, die live gilt, und sie hat Vorrang vor der lokalen Datei, solange sie existiert.
+Das Relay liest die lokale Datei beim Start und erneut, wenn ein Push gelöscht wird. Starten Sie das Relay nach einer Änderung neu. Eine vom Gateway gepushte Gerätedatei gilt live. Sie gewinnt gegen die lokale Datei, solange sie existiert.
 
-Die Datei kann außerdem eine `discovery`-Liste von MQTT-Brokern tragen, auf die das Relay lauscht, um Geräte zu finden, die sich selbst melden, nur lesend. [Die Referenz](/de/relay/reference/) hat das Format.
+Die Datei kann auch eine Liste `discovery` von MQTT-Brokern tragen. Das Relay hört sie nur lesend nach Geräten ab, die sich selbst melden. [Die Referenz](/de/relay/reference/) hat das Format.
 
-Der `config`-Block eines Geräts kann Zugangsdaten enthalten, etwa `username` und `password` für OPC UA. Sie stehen in dieser Datei im Klartext, und das Relay hat keine API, hinter der es sie verstecken könnte, also kommt es darauf an, wo die Datei liegt. Beide Wege unten decken das ab.
+Der Block `config` eines Geräts kann Zugangsdaten halten, etwa `username` und `password` eines OPC UA. Sie stehen in dieser Datei im Klartext. Das Relay hat keine API, hinter der man sie verbergen könnte, also kommt es darauf an, wo die Datei liegt. Beide Wege unten decken das ab.
 
 ## Installieren Sie auf einem Cluster mit Helm
 
@@ -68,7 +68,7 @@ helm install press-line-3 hotloop/hotloop-relay \
   -f devices.yaml
 ```
 
-Setzen Sie `edgePublish.broker` und `edgePublish.group`, denn das Chart weigert sich, ohne sie zu rendern. Setzen Sie auch `edgePublish.node`. Bleibt es leer, ist es der Hostname des Pods, und der Pod eines Deployments bekommt bei jedem Ersetzen einen neuen Namen. Nach dem nächsten Node-Drain würden die Flotte des Gateways und jeder Sparkplug-Host oben einen ganz neuen Edge-Knoten sehen, und der, den Sie registriert haben, erschiene offline.
+Setzen Sie `edgePublish.broker` und `edgePublish.group`, denn das Chart lässt sich ohne sie nicht rendern. Setzen Sie auch `edgePublish.node`. Leer gelassen ist es der Hostname des Pods, der sich jedes Mal ändert, wenn ein Deployment den Pod ersetzt. Nach dem nächsten Node-Drain würden die Flotte des Gateways und jeder Sparkplug-Host weiter oben einen neuen Edge-Knoten sehen. Der, den Sie registriert haben, erschiene offline.
 
 Broker-Passwort: Tragen Sie es in `edgePublish.password` ein, oder nennen Sie ein Secret mit einem `password`-Schlüssel in `edgePublish.existingSecret`. Schalten Sie `edgePublish.tls` ein, wenn der Broker TLS spricht.
 
@@ -90,7 +90,7 @@ tags:
     enabled: true
 ```
 
-Diese landen in einer ConfigMap und im Helm-Release-Eintrag. Jeder, der ConfigMaps im Namespace lesen kann, kann sie lesen. Wenn ein Gerät ein Passwort trägt, legen Sie die ganze Gerätedatei in ein Secret unter dem Schlüssel `devices.json` und nennen Sie es. Das Secret wird anstelle der ConfigMap eingehängt, und `devices` und `tags` werden ignoriert:
+Diese landen in einer ConfigMap und im Helm-Release-Eintrag. Jeder, der ConfigMaps im Namespace lesen kann, kann sie lesen. Trägt ein Gerät ein Passwort, legen Sie die ganze Gerätedatei in ein Secret unter dem Schlüssel `devices.json`. Nennen Sie stattdessen dieses Secret. Das Secret wird anstelle der ConfigMap eingehängt, und `devices` und `tags` werden ignoriert:
 
 ```bash
 kubectl -n hotloop create secret generic press-devices --from-file=devices.json
@@ -98,9 +98,9 @@ helm upgrade press-line-3 hotloop/hotloop-relay --version 4.33.1 \
   --reset-then-reuse-values --set devicesSecret=press-devices
 ```
 
-Nutzen Sie `--reset-then-reuse-values` und lassen Sie `--reuse-values` weg. Das einfache spielt die Werte wieder ein, die das Release schon hat, und überspringt jeden Standardwert, den ein neueres Chart hinzugefügt hat. Bei einem mit 4.16.0 installierten Relay lässt es `pushedDevicesFile` fallen, sodass ein Push wieder am schreibgeschützten Mount stirbt, und nichts schlägt fehl, um es Ihnen zu sagen.
+Nutzen Sie `--reset-then-reuse-values` und lassen Sie `--reuse-values` weg. Das einfache spielt die Werte wieder ein, die das Release schon hat, und überspringt jeden Standard, den ein neueres Chart hinzugefügt hat. Bei einem mit 4.16.0 installierten Relay verliert es `pushedDevicesFile`. Ein Push stirbt dann wieder am schreibgeschützten Mount, und nichts schlägt fehl, um es Ihnen zu sagen.
 
-Die Installationshinweise warnen dann, dass keine Geräte konfiguriert sind, weil sie die `devices`-Liste des Charts zählen, die Sie leer gelassen haben. Prüfen Sie stattdessen `/status`:
+Die Installationshinweise warnen dann, dass keine Geräte konfiguriert sind. Sie zählen die Liste `devices` des Charts, die Sie leer gelassen haben. Prüfen Sie stattdessen `/status`:
 
 ```bash
 kubectl -n hotloop logs deploy/press-line-3
@@ -112,11 +112,11 @@ curl localhost:8081/status
 
 Die Weiterleitungs-Warteschlange liegt auf einem eigenen PVC, standardmäßig 256Mi (`persistence.size`), sodass gepufferte Messwerte überleben, wenn der Pod umzieht. Dasselbe Volume hält das OPC-UA-Client-Zertifikat und seinen Trust Store unter `/data/opcua-client-pki`. Ein gesicherter Server vertraut dem Relay dann einmal und nicht nach jedem Neustart.
 
-`edgePublish.queueMaxBytes` ist standardmäßig 64 MiB (`67108864`), wo es früher `0` war, unbegrenzt. Über der Grenze werden die ältesten Messwerte verworfen und gezählt. Das sind etwa 248.000 Messwerte, etwa zwei Minuten bei 2.000 Messwerten pro Sekunde, also bemessen Sie es nach Ihrer eigenen Rate, etwa 240 Byte pro Messwert bei kurzen Tag-Namen (gemessen an derselben Warteschlange in Edge 4.21.1), und halten Sie es deutlich unter `persistence.size`. Setzen Sie es auf `0`, ist es wieder unbegrenzt: Ein ausreichend langer Broker-Ausfall füllt dann das Volume, statt alte Messwerte zu verwerfen, ein volles Volume ist ein zweiter Ausfall obendrauf, und die Installationshinweise sagen das. Ein mit `--reuse-values` aktualisiertes Relay behält, was es hatte.
+`edgePublish.queueMaxBytes` ist standardmäßig 64 MiB (`67108864`), wo es früher `0` war, unbegrenzt. Über der Grenze werden die ältesten Messwerte verworfen und gezählt. Das sind etwa 248.000 Messwerte, oder etwa zwei Minuten bei 2.000 Messwerten pro Sekunde. Bemessen Sie es nach Ihrer eigenen Rate. Ein Messwert braucht etwa 240 Bytes bei kurzen Tag-Namen, gemessen an derselben Warteschlange in Edge 4.21.1. Halten Sie es bequem unter `persistence.size`. Setzen Sie es auf `0`, und es ist wieder unbegrenzt. Ein ausreichend langer Broker-Ausfall füllt dann das Volume, statt alte Messwerte zu verwerfen. Ein volles Volume ist ein zweiter Ausfall auf dem ersten, und die Installationshinweise sagen das. Ein mit `--reuse-values` aktualisiertes Relay behält, was es hatte.
 
-Seit 4.17.0 können Sie mit `persistence.enabled=false` laufen (unter 4.16.0 tötete es das Relay beim Booten). Das Relay nutzt dann ein emptyDir unter `/data`, begrenzt auf `persistence.size`. Jedes Ersetzen des Pods verliert die Weiterleitungs-Warteschlange und jeden darin gepufferten Messwert. Ein Node-Drain, eine Eviction, ein `kubectl delete pod` und ein `helm upgrade`, das den Pod neu ausrollt, ersetzen ihn alle. Das Ersatz-Pod verliert außerdem jede gepushte Gerätedatei, sodass das Relay zu den `devices` des Charts zurückkehrt, und es verliert das OPC-UA-Client-Zertifikat, sodass jeder gesicherte Server dem Relay von vorn vertraut. Die Installationshinweise drucken diese Warnung. Das passt für einen Test, und ein Relay, dessen Messwerte zählen, behält das PVC.
+Sie können seit 4.17.0 mit `persistence.enabled=false` laufen (unter 4.16.0 tötete es das Relay beim Booten). Das Relay nutzt dann ein emptyDir unter `/data`, begrenzt auf `persistence.size`. Jeder Pod-Austausch verliert die Weiterleitungswarteschlange und jeden darin gepufferten Messwert. Ein Node-Drain, eine Eviction, ein `kubectl delete pod` und ein `helm upgrade`, der den Pod ausrollt, ersetzen ihn alle. Der Ersatz verliert auch jede gepushte Gerätedatei, sodass das Relay zu den `devices` des Charts zurückgeht. Er verliert auch das OPC-UA-Client-Zertifikat, sodass jeder gesicherte Server dem Relay wieder von vorn vertraut. Die Installationshinweise geben diese Warnung aus. Das passt zu einem Test, und ein Relay, auf dessen Messwerte es ankommt, behält das PVC.
 
-Eine gepushte Gerätedatei liegt auf demselben Volume, unter `/data/pushed-devices.json` (`pushedDevicesFile` in den Werten des Charts). Sie hat Vorrang vor den `devices` des Charts, solange sie existiert, über Neustarts, Neuplanungen und ein `helm upgrade`, das `devices` ändert, hinweg. Das Relay protokolliert, von welcher Datei es gebootet hat. Um zur Liste des Charts zurückzukehren, löschen Sie den Push mit `DELETE /api/fleet/{id}/config` auf dem Gateway, während das Relay verbunden ist, und es wechselt sofort zur Liste des Charts. Ein Push wird außerdem live angewendet, ohne Neustart.
+Eine gepushte Gerätedatei liegt auf demselben Volume, unter `/data/pushed-devices.json` (`pushedDevicesFile` in den Werten des Charts). Sie gewinnt gegen die `devices` des Charts, solange sie existiert. Das gilt über Neustarts, Neuplanungen und einen `helm upgrade`, der `devices` ändert, hinweg. Das Relay protokolliert, von welcher Datei es gebootet hat. Um zur Liste des Charts zurückzukehren, löschen Sie den Push, während das Relay verbunden ist. Senden Sie `DELETE /api/fleet/{id}/config` an das Gateway. Es schaltet sofort auf die Liste des Charts um. Ein Push gilt ebenfalls live, ohne Neustart.
 
 ## Installieren Sie auf einer Box mit Podman Quadlet
 
@@ -200,7 +200,7 @@ TimeoutStartSec=120
 WantedBy=multi-user.target
 ```
 
-Und dies als `/etc/containers/systemd/relay-data.volume`. Es enthält die Weiterleitungswarteschlange und jede gepushte Gerätedatei. Es ist ein benanntes Volume, damit es einen `podman system prune` überlebt und damit sein Besitzer ohne chown zum Nicht-Root-Benutzer des Containers passt:
+Und dies als `/etc/containers/systemd/relay-data.volume`. Es hält die Weiterleitungswarteschlange und jede gepushte Gerätedatei. Da es ein benanntes Volume ist, übersteht es ein `podman system prune`. Sein Besitzer stimmt ohne chown mit dem Nicht-Root-Benutzer des Containers überein:
 
 ```ini
 [Volume]
@@ -219,7 +219,7 @@ curl localhost:8081/status
 
 Wenn Ihr Broker anonyme Verbindungen annimmt, lassen Sie das Secret weg und löschen Sie die Zeile `Secret=`, was für ein isoliertes OT-Netz passt. Das `:Z` am Mount der Gerätedatei ist für SELinux und harmlos auf einer Distribution ohne.
 
-Um Geräte von der Box aus zu ändern, bearbeiten Sie die Datei und führen Sie `sudo systemctl restart relay.service` aus. Eine vom Gateway gepushte Gerätedatei braucht nichts davon, weil sie live gilt. Solange ein Push besteht, ist er das, was das Relay ausführt und wovon es bootet, sodass Ihre Änderungen an der lokalen Datei wirksam werden, sobald Sie den Push mit `DELETE /api/fleet/{id}/config` auf dem Gateway löschen. Wenn etwas falsch aussieht, führen Sie zuerst `sudo journalctl -u relay.service` aus. Das Relay sagt, auf welcher Datei es läuft, und warum es eine Gerätedatei oder einen Push abgelehnt hat, und das zu lesen geht schneller, als an Ihrem JSON zu zweifeln.
+Um Geräte von der Box aus zu ändern, bearbeiten Sie die Datei und führen Sie `sudo systemctl restart relay.service` aus. Eine vom Gateway gepushte Gerätedatei braucht nichts davon, denn sie gilt live. Solange ein Push besteht, ist er das, was das Relay ausführt und von dem es bootet. Ihre Änderungen an der lokalen Datei wirken, sobald Sie den Push mit `DELETE /api/fleet/{id}/config` am Gateway löschen. Wenn etwas falsch aussieht, nutzen Sie vor allem anderen `sudo journalctl -u relay.service`. Das Relay sagt, auf welcher Datei es ist und warum es eine Gerätedatei oder einen Push abgelehnt hat. Das zu lesen dauert weniger, als Ihrem JSON zu misstrauen.
 
 ### Lassen Sie Podman das Relay aktualisieren und ein schlechtes Image zurückrollen
 
@@ -229,13 +229,13 @@ Die Unit folgt `:stable`, und Podman aktualisiert sie, sobald sein Timer läuft:
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Wenn der Timer auslöst, lädt Podman `:stable`, und hat sich der Digest geändert, startet es die Unit mit dem neuen Image neu. Die Unit ist erst oben, wenn der eigene Healthcheck des Relays besteht, sodass Podman, wenn das neue Image ihn nie besteht, das vorherige zurücksetzt und startet. Ein Release, das nicht starten kann, kostet ein paar Minuten auf einer Box, und das Relay bleibt nicht unten. Die Weiterleitungs-Warteschlange und eine gepushte Gerätedatei liegen auf dem Daten-Volume, das ein neues Image nicht anfasst. Die Flottenliste des Gateways zeigt Version und Image-Digest jedes Relays und protokolliert eine Zeile, wenn sich eines ändert.
+Wenn der Timer feuert, zieht Podman `:stable`, und hat sich der Digest geändert, startet es die Unit auf dem neuen Image neu. Die Unit ist erst oben, wenn der eigene Healthcheck des Relays besteht. Tut er das auf dem neuen Image nie, setzt Podman das vorherige zurück und startet dieses. Ein Release, das nicht starten kann, kostet auf einer Box ein paar Minuten, und das Relay bleibt nicht aus. Die Weiterleitungswarteschlange und eine gepushte Gerätedatei liegen auf dem Daten-Volume, das ein neues Image nicht berührt. Die Flottenliste des Gateways zeigt Version und Image-Digest jedes Relays und protokolliert eine Zeile, wenn sich eines ändert.
 
-Podman aktualisiert beim Lauf jeden beschrifteten Container auf der Maschine, nicht nur diesen. Ein Standort, der will, dass ein Mensch sagt, wann, hat zwei Opt-ins, beide in `deploy/quadlet/`. `relay-hold.conf` hält Updates zurück, bis ein Admin auf dem Gateway sie mit `POST /api/fleet/{id}/update` freigibt, und es braucht den Timer für die ganze Maschine aus. `update-window.conf` lässt den Timer nur in einem Fenster auslösen, etwa sonntags um 03:00. Das Gateway listet auf, was jedes Relay gerade ausführt. Die Zurückhaltung lief mit einem echten Update, das 30 Sekunden gehalten und dann auf Freigabe übernommen wurde, und die Referenzseite [Ein Relay aktualisieren](/de/relay/reference/#ein-relay-aktualisieren) hat alles, was sie tut und nicht kann.
+Podman aktualisiert jeden beschrifteten Container auf der Maschine, wenn es läuft, nicht nur diesen. Ein Werk, das will, dass eine Person sagt, wann, hat zwei Opt-ins, beide in `deploy/quadlet/`. `relay-hold.conf` hält Updates zurück, bis ein Administrator am Gateway sie mit `POST /api/fleet/{id}/update` freigibt. Es braucht den Timer für die ganze Maschine aus. `update-window.conf` lässt den Timer nur in einem Fenster feuern, etwa sonntags um 03:00. Das Gateway listet, was jedes Relay jetzt ausführt. Das Halten wurde mit einem echten Update durchgespielt, das 30 Sekunden zurückgehalten und dann auf Freigabe übernommen wurde. Die Referenzseite [Ein Relay aktualisieren](/de/relay/reference/#ein-relay-aktualisieren) hat alles, was es tut und nicht kann.
 
 ## Verwalten Sie jedes Relay von einem Gateway aus
 
-Die Flottenverwaltung ist im Gateway standardmäßig eingeschaltet. Ohne `HOTLOOP_FLEET_BROKER` lauscht es auf dem eingebetteten Broker des Gateways selbst, sodass ein auf das Gateway gerichtetes Relay ohne jede Konfiguration erscheint. Um einen anderen Broker zu nutzen, richten Sie `HOTLOOP_FLEET_BROKER` auf den Broker, auf dem die Relays veröffentlichen, mit `HOTLOOP_FLEET_USER`, `HOTLOOP_FLEET_PASSWORD` und `HOTLOOP_FLEET_TLS`, falls nötig. Das Gateway-Chart hat keine eigenen Flottenwerte, sie gehören also in sein `extraEnv`:
+Die Flottenverwaltung ist im Gateway standardmäßig an. Ohne `HOTLOOP_FLEET_BROKER` lauscht es auf dem eigenen eingebetteten Broker des Gateways. Ein auf das Gateway gerichtetes Relay erscheint dann ohne jede Konfiguration. Um einen anderen Broker zu nutzen, richten Sie `HOTLOOP_FLEET_BROKER` auf den Broker, auf dem die Relays veröffentlichen. Fügen Sie `HOTLOOP_FLEET_USER`, `HOTLOOP_FLEET_PASSWORD` und `HOTLOOP_FLEET_TLS` hinzu, wenn er sie braucht. Das Gateway-Chart hat keine eigenen Flottenwerte, sie kommen also in sein `extraEnv`:
 
 ```yaml
 extraEnv:
@@ -259,4 +259,4 @@ Registrieren Sie dann jedes Relay mit Gruppe und Knoten. Ein Relay, das auf dem 
 
 `statusUrl` ist optional. Ohne ihn kennt das Gateway online und offline aus Births und Deaths. Mit ihm fragt das Gateway außerdem den `/status` des Relays nach Warteschlangentiefe und Gerätezahlen ab. Ein Relay, das es nicht erreicht, erscheint als nicht erreichbar, nie als gesunde Null. Die Quadlet-Unit oben veröffentlicht 8081 auf `127.0.0.1`. Ändern Sie `PublishPort=`, damit ein Gateway auf einer anderen Box `/status` erreicht, und dann erreicht es auch jeder in diesem Netz.
 
-Von da an verfolgt das Gateway das Relay. Es kann `POST /api/fleet/{id}/rebirth`, `POST /api/fleet/{id}/restart`, `POST /api/fleet/{id}/update` oder `POST /api/fleet/{id}/config` senden. Das letzte ist der Push, ab 4.17.0 verfügbar und ab 4.18.10 live angewendet. `DELETE /api/fleet/{id}/config` löscht einen Push, und das Relay kehrt sofort zu seiner lokalen Datei zurück. All das steuern Sie über die API und MCP. Bevor Sie sich auf irgendetwas davon verlassen, sperren Sie die ACL des Brokers, sodass nur das Gateway Befehle und Gerätedateien veröffentlichen kann. [Die Übersicht](/de/relay/overview/#wer-es-steuern-darf) sagt, warum.
+Ab dann verfolgt das Gateway das Relay. Es kann `POST /api/fleet/{id}/rebirth`, `POST /api/fleet/{id}/restart`, `POST /api/fleet/{id}/update` oder `POST /api/fleet/{id}/config` senden. Das Letzte ist der Push, verfügbar ab 4.17.0 und live wirkend ab 4.18.10. `DELETE /api/fleet/{id}/config` löscht einen Push, und das Relay geht sofort zu seiner lokalen Datei zurück. Sie steuern all das über die API und MCP. Bevor Sie sich auf etwas davon verlassen, sperren Sie die ACL des Brokers ab. Nur das Gateway sollte Befehle und Gerätedateien veröffentlichen. [Die Übersicht](/de/relay/overview/#wer-es-steuern-darf) sagt warum.
