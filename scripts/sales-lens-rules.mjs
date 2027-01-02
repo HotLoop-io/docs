@@ -204,7 +204,7 @@ export const PRE = {
   'relay/reference': [
     { sub: [/^\| Source \| `cmd\/relay`[^\n]*\n/m, ''] },
     { sub: [ws('`cmd/relay` never imports `internal/store` (PostgreSQL/TimescaleDB), `internal/api` (the web UI and auth), `internal/mcpserver`, `internal/mcpclient`, `internal/automation` or `internal/entity` (the entity registry).'),
-      'It carries no database, no web UI, no authentication, no MCP server or client, no automation engine and no entity registry.'] },
+      'It carries no database, no web UI, no authentication and no MCP server or client. It has no automation engine and no entity registry.'] },
   ],
   'flow/durable-state': [
     { sub: [ws('Measured 2026-10-19 on Linux under WSL2, with the native binary built from this branch and a real InfluxDB 2.9.1 (`docker.io/library/influxdb:2.9.1`, the newest 2.x on docker.io that day) in Podman. Nothing is mocked. The script is store-and-forward.sh, and it is the whole experiment:'),
